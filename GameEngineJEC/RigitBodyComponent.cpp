@@ -1,0 +1,96 @@
+// ----------------------------------------------------------------
+// From Game Programming in C++ by Tomohiro Nozue
+// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// ----------------------------------------------------------------
+
+#include "RigitBodyComponent.h"
+#include "ColliderComponent.h"
+#include "Actor.h"
+#include "Game.h"
+#include "PhysWorldEx.h"
+#include "Bullet\btBulletDynamicsCommon.h"
+#include "Bullet\BulletCollision\CollisionDispatch\btGhostObject.h"
+#include "Bullet\BulletDynamics\Character\btKinematicCharacterController.h"
+
+
+RigitBodyComponent::RigitBodyComponent(Actor* owner)
+	:Component(owner)
+	,mpMyMotionState(nullptr)
+	,mpRigitBody(nullptr)
+	,mCenter(Vector3::Zero)
+{
+	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBodyComponent(this);
+}
+
+RigitBodyComponent::~RigitBodyComponent()
+{
+	if (mpRigitBody) {
+		mOwner->GetGame()->GetPhysWorldEx()->RemoveRigitBody(mpRigitBody);
+		delete mpRigitBody;
+	}
+	if (mpMyMotionState) {
+		delete mpMyMotionState;
+	}
+
+	mOwner->GetGame()->GetPhysWorldEx()->RemoveRigitBodyComponent(this);
+}
+
+void RigitBodyComponent::Update(float deltaTime)
+{
+	// Base class update moves based on forward speed
+	if (mpRigitBody) {
+		btTransform trans = mpRigitBody->getWorldTransform();
+
+		Vector3 pos;
+		pos.x = float(trans.getOrigin().getX());
+		pos.y = float(trans.getOrigin().getY());
+		pos.z = float(trans.getOrigin().getZ());
+		mOwner->SetPosition(pos - mCenter);
+
+		auto _qt= trans.getRotation();
+		Quaternion qt;
+		qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
+		mOwner->SetRotation(qt);
+	}
+}
+
+void RigitBodyComponent::SetRigitBody()
+{
+	btCollisionShape* colShape = nullptr;
+	auto cc = this->GetOwner()->GetComponent<ColliderComponent>();
+	if (cc) {
+		colShape = cc->GetCollisionShape();
+		mCenter = cc->GetCenter();
+		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(cc->GetGhostObject());
+	}
+
+
+	/// Create Dynamic Objects
+	btTransform startTransform;
+	startTransform.setIdentity();
+	auto pos = mOwner->GetPosition() + mCenter;
+	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
+	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
+
+	btScalar mass(1000.f);
+
+	//rigidbody is dynamic if and only if mass is non zero, otherwise static
+	bool isDynamic = (mass != 0.f);
+
+	btVector3 localInertia(0, 0, 0);
+	if (isDynamic && colShape)
+		colShape->calculateLocalInertia(mass, localInertia);
+
+	//using motionstate is recommended, it provides interpolation capabilities, and only synchronizes 'active' objects
+	mpMyMotionState = new btDefaultMotionState(startTransform);
+	btRigidBody::btRigidBodyConstructionInfo rbInfo(mass, mpMyMotionState, colShape, localInertia);
+	mpRigitBody = new btRigidBody(rbInfo);
+	mpRigitBody->setUserPointer((void*)cc);
+	mpRigitBody->setFriction(cc->GetFriction());
+	mpRigitBody->setRestitution(cc->GetRestitution());
+
+	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
+}

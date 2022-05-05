@@ -1,0 +1,35 @@
+// ----------------------------------------------------------------
+// From Game Programming in C++ by Tomohiro Nozue
+// Copyright (C) 2021 Tomohiro Nozue. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// ----------------------------------------------------------------
+
+#pragma once
+
+#include <SDL/SDL_types.h>
+
+class Scene {
+private:
+	float mDeltaTime;
+	Uint32 mTicksCount;
+
+protected:
+	class Game* mGame;
+
+	// ƒVƒXƒeƒ€ŠÔ‚ğæ“¾‚µ‚Ä‚¨‚­
+
+public:
+	Scene(class Game* game);
+
+	// Œp³æ‚ÅÀ‘•‚³‚ê‚éŠÖ”.
+	virtual void ProcessInput(const uint8_t* keys);
+	//virtual void HandleKeyPress(int key);
+	virtual void UpdateGame();
+	virtual void UpdateAfterGame();
+	virtual void GenerateOutput();
+	virtual void LoadData();
+	virtual void UnloadData();
+
+};

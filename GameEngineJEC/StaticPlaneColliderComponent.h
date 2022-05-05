@@ -1,0 +1,21 @@
+// ----------------------------------------------------------------
+// From Game Programming in C++ by Tomohiro Nozue
+// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// ----------------------------------------------------------------
+
+#pragma once
+#include "ColliderComponent.h"
+
+class StaticPlaneColliderComponent : public ColliderComponent
+{
+public:
+	StaticPlaneColliderComponent(class Actor* owner, bool isTrigger);
+	~StaticPlaneColliderComponent();
+
+	void SetCollisionObject(class Vector3 center, class Vector3 normal, float constant) override;
+
+private:
+};
