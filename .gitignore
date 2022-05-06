@@ -33,3 +33,17 @@
 /x64/Debug
 /GameEngineJEC/x64/Debug
 /.vs/GameEngineJEC/v17
+
+# Make External a git managed target
+!/External/*.lib
+!/External/*/*.lib
+!/External/*/*/*.lib
+!/External/*/*/*/*.lib
+!/External/*/*/*/*/*.lib
+!/External/*/*/*/*/*/*.lib
+!/External/*.dll
+!/External/*/*.dll
+!/External/*/*/*.dll
+!/External/*/*/*/*.dll
+!/External/*/*/*/*/*.dll
+!/External/*/*/*/*/*/*.dll
