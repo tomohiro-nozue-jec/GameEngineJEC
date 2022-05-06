@@ -14,6 +14,7 @@
 #include "AudioSystem.h"
 #include "HUD.h"
 #include "Actor.h"
+#include "ArrowActor.h"
 #include "FollowActor.h"
 #include "MeshComponent.h"
 #include "EffectComponent.h"
@@ -122,13 +123,11 @@ void GameScene::LoadData()
 		}
 #endif
 		{
-			a = new Actor(mGame);
-			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-			auto mc = new MeshComponent(a);
-			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
-			mc->SetMesh(mesh);
+			a = new ArrowActor(mGame);
+			//a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		}
 
+#if 0
 		{
 			a = new Actor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
@@ -136,6 +135,7 @@ void GameScene::LoadData()
 			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_test.gpmesh");
 			mc->SetMesh(mesh);
 		}
+#endif
 	}
 
 	// UI elements
