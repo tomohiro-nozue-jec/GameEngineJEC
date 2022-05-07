@@ -201,6 +201,7 @@
     <ClCompile Include="SkeletalMeshComponent.cpp" />
     <ClCompile Include="Skeleton.cpp" />
     <ClCompile Include="SoundEvent.cpp" />
+    <ClCompile Include="SphereColliderComponent.cpp" />
     <ClCompile Include="SpriteComponent.cpp" />
     <ClCompile Include="StaticPlaneColliderComponent.cpp" />
     <ClCompile Include="TargetComponent.cpp" />
@@ -248,6 +249,7 @@
     <ClInclude Include="SkeletalMeshComponent.h" />
     <ClInclude Include="Skeleton.h" />
     <ClInclude Include="SoundEvent.h" />
+    <ClInclude Include="SphereColliderComponent.h" />
     <ClInclude Include="SpriteComponent.h" />
     <ClInclude Include="StaticPlaneColliderComponent.h" />
     <ClInclude Include="TargetComponent.h" />
