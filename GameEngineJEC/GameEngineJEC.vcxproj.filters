@@ -136,6 +136,9 @@
     <ClCompile Include="StaticPlaneColliderComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
+    <ClCompile Include="SphereColliderComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
     <ClCompile Include="CubeActor.cpp">
       <Filter>ソースファイル\Actor</Filter>
     </ClCompile>
@@ -278,12 +281,6 @@
     </ClInclude>
     <ClInclude Include="StaticPlaneColliderComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
-    </ClInclude>
-    <ClInclude Include="CubeActor.h">
-      <Filter>ヘッダーファイル\Actor</Filter>
-    </ClInclude>
-    <ClInclude Include="ArrowActor.h">
-      <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

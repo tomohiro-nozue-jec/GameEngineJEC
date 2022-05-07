@@ -34,6 +34,7 @@ public:
 
 	virtual void SetCollisionObject(class Vector3 center);
 	virtual void SetCollisionObject(class Vector3 center, class Vector3 size);
+	virtual void SetCollisionObject(class Vector3 center, float radius);
 	virtual void SetCollisionObject(class Vector3 center, float radius, float height);
 	virtual void SetCollisionObject(Vector3 center, float radius, float height, float stepHeight, float slopeRadians);
 	virtual void SetCollisionObject(class Vector3 center, class Vector3 normal, float constant);
