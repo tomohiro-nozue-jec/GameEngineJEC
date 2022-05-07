@@ -89,6 +89,10 @@ void ColliderComponent::SetCollisionObject(Vector3 center, Vector3 size)
 {
 }
 
+void ColliderComponent::SetCollisionObject(Vector3 center, float radius)
+{
+}
+
 void ColliderComponent::SetCollisionObject(Vector3 center, float radius, float height)
 {
 }
