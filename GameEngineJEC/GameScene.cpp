@@ -14,13 +14,13 @@
 #include "AudioSystem.h"
 #include "HUD.h"
 #include "Actor.h"
-#include "ArrowActor.h"
 #include "FollowActor.h"
 #include "MeshComponent.h"
 #include "EffectComponent.h"
 #include "MoveComponent.h"
 #include "SpriteComponent.h"
 #include "RigitBodyComponent.h"
+#include "SphereColliderComponent.h"
 #include "BoxColliderComponent.h"
 #include "StaticPlaneColliderComponent.h"
 #include "CharacterControllerComponent.h"
@@ -73,36 +73,50 @@ void GameScene::LoadData()
 #if 1
 		{
 			a = new Actor(mGame);
-			a->SetPosition(Vector3(0.0f, 10.0f, 300.0f));
+			a->SetPosition(Vector3(0.0f, 10.0f, 550.0f));
 			auto mc = new MeshComponent(a);
-			auto mesh= mGame->GetRenderer()->GetMesh("Assets/Cube02.gpmesh");
+			auto mesh= mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh");
 			mc->SetMesh(mesh);
 
-			auto bcm = new BoxColliderComponent(a, false);
-			bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
-			bcm->SetFriction(1.f);
-			auto rb = new RigitBodyComponent(a);
+			auto scm = new SphereColliderComponent(a, false);
+			scm->SetCollisionObject(Vector3::Zero, 12.5);
+			scm->SetFriction(1.f);
+			auto rb = new RigidBodyComponent(a);
 			rb->SetRigitBody();
 		}
 
 		{
 			a = new Actor(mGame);
-			a->SetPosition(Vector3(0.0f, 0.0, 140.0f));
+			a->SetPosition(Vector3(0.0f, 10.0f, 450.0f));
 			auto mc = new MeshComponent(a);
 			auto mesh = mGame->GetRenderer()->GetMesh("Assets/Cube02.gpmesh");
 			mc->SetMesh(mesh);
-			auto cccm = new CharacterControllerComponent(a, false);
-			cccm->SetCollisionObject(Vector3::Zero, 50, 1);
-		}
 
-		{
-			a = new Actor(mGame);
-			auto mc = new MeshComponent(a);
-			auto mesh = mGame->GetRenderer()->GetMesh("Assets/Cube02.gpmesh");
-			mc->SetMesh(mesh);
 			auto bcm = new BoxColliderComponent(a, false);
 			bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
+			bcm->SetFriction(1.f);
+			auto rb = new RigidBodyComponent(a);
+			rb->SetRigitBody();
 		}
+
+		//{
+		//	a = new Actor(mGame);
+		//	a->SetPosition(Vector3(0.0f, 0.0, 140.0f));
+		//	auto mc = new MeshComponent(a);
+		//	auto mesh = mGame->GetRenderer()->GetMesh("Assets/Cube02.gpmesh");
+		//	mc->SetMesh(mesh);
+		//	auto ccc = new CharacterControllerComponent(a, false);
+		//	ccc->SetCollisionObject(Vector3::Zero, 50, 1);
+		//}
+
+		//{
+		//	a = new Actor(mGame);
+		//	auto mc = new MeshComponent(a);
+		//	auto mesh = mGame->GetRenderer()->GetMesh("Assets/Cube02.gpmesh");
+		//	mc->SetMesh(mesh);
+		//	auto bcm = new BoxColliderComponent(a, false);
+		//	bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
+		//}
 
 		{
 			a = new Actor(mGame);
@@ -117,25 +131,26 @@ void GameScene::LoadData()
 
 		{
 			a = new Actor(mGame);
-			a->SetPosition(Vector3(0.0f, 0, -100.0f));
+			a->SetPosition(Vector3(0.0f, 0, 0.f));
 			auto bcm = new StaticPlaneColliderComponent(a, false);
 			bcm->SetCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 		}
 #endif
 		{
-			a = new ArrowActor(mGame);
-			//a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-		}
-
-#if 0
-		{
 			a = new Actor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 			auto mc = new MeshComponent(a);
-			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_test.gpmesh");
+			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
 			mc->SetMesh(mesh);
 		}
-#endif
+
+		//{
+		//	a = new Actor(mGame);
+		//	a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
+		//	auto mc = new MeshComponent(a);
+		//	auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_test.gpmesh");
+		//	mc->SetMesh(mesh);
+		//}
 	}
 
 	// UI elements
