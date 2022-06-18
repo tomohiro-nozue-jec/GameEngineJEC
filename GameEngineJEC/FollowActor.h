@@ -18,8 +18,12 @@ public:
 
 	void SetVisible(bool visible);
 private:
-	class MoveComponent* mMoveComp;
 	class FollowCamera* mCameraComp;
 	class SkeletalMeshComponent* mMeshComp;
+#if 0
+	class MoveComponent* mMoveComp;
+#else
+	class CharacterControllerComponent* mCharaCntrlComp;
+#endif
 	bool mMoving;
 };
