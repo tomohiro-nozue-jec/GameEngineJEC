@@ -181,12 +181,12 @@ void PhysWorldEx::Update(float deltaTime)
 	}
 }
 
-void PhysWorldEx::AddRigitBodyComponent(RigitBodyComponent* pRigitBodyComponent)
+void PhysWorldEx::AddRigitBodyComponent(RigidBodyComponent* pRigitBodyComponent)
 {
 	mpRigitBodyComponents.emplace_back(pRigitBodyComponent);
 }
 
-void PhysWorldEx::RemoveRigitBodyComponent(RigitBodyComponent* pRigitBodyComponent)
+void PhysWorldEx::RemoveRigitBodyComponent(RigidBodyComponent* pRigitBodyComponent)
 {
 	auto iter = std::find(mpRigitBodyComponents.begin(), mpRigitBodyComponents.end(), pRigitBodyComponent);
 	if (iter != mpRigitBodyComponents.end())
