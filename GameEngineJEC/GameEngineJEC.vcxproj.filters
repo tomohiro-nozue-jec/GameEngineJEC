@@ -49,9 +49,6 @@
     <ClCompile Include="Texture.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="unicode.cpp">
-      <Filter>ソースファイル</Filter>
-    </ClCompile>
     <ClCompile Include="VertexArray.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
@@ -267,9 +264,6 @@
     <ClInclude Include="PhysWorldEx.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
-    <ClInclude Include="RigitBodyComponent.h">
-      <Filter>ヘッダーファイル</Filter>
-    </ClInclude>
     <ClInclude Include="ColliderComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
@@ -280,6 +274,18 @@
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
     <ClInclude Include="StaticPlaneColliderComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="ArrowActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="CubeActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="SphereColliderComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="RigitBodyComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>
