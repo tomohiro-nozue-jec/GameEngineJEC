@@ -172,11 +172,15 @@
     <ClCompile Include="BoneTransform.cpp" />
     <ClCompile Include="BoxColliderComponent.cpp" />
     <ClCompile Include="CameraComponent.cpp" />
+    <ClCompile Include="CapsuleActor.cpp" />
+    <ClCompile Include="CapsuleColliderComponent.cpp" />
     <ClCompile Include="CharacterControllerComponent.cpp" />
     <ClCompile Include="Collision.cpp" />
     <ClCompile Include="ColliderComponent.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="CubeActor.cpp" />
+    <ClCompile Include="CylinderActor.cpp" />
+    <ClCompile Include="CylinderColliderComponent.cpp" />
     <ClCompile Include="DialogBox.cpp" />
     <ClCompile Include="EffectComponent.cpp" />
     <ClCompile Include="EffectSystem.cpp" />
@@ -195,6 +199,8 @@
     <ClCompile Include="MoveComponent.cpp" />
     <ClCompile Include="PauseMenu.cpp" />
     <ClCompile Include="PhysWorldEx.cpp" />
+    <ClCompile Include="PlaneActor.cpp" />
+    <ClCompile Include="PlaneColliderComponent.cpp" />
     <ClCompile Include="PointLightComponent.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="RigitBodyComponent.cpp" />
@@ -203,6 +209,7 @@
     <ClCompile Include="SkeletalMeshComponent.cpp" />
     <ClCompile Include="Skeleton.cpp" />
     <ClCompile Include="SoundEvent.cpp" />
+    <ClCompile Include="SphereActor.cpp" />
     <ClCompile Include="SphereColliderComponent.cpp" />
     <ClCompile Include="SpriteComponent.cpp" />
     <ClCompile Include="StaticPlaneColliderComponent.cpp" />
@@ -221,11 +228,15 @@
     <ClInclude Include="BoneTransform.h" />
     <ClInclude Include="BoxColliderComponent.h" />
     <ClInclude Include="CameraComponent.h" />
+    <ClInclude Include="CapsuleActor.h" />
+    <ClInclude Include="CapsuleColliderComponent.h" />
     <ClInclude Include="CharacterControllerComponent.h" />
     <ClInclude Include="Collision.h" />
     <ClInclude Include="ColliderComponent.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="CubeActor.h" />
+    <ClInclude Include="CylinderActor.h" />
+    <ClInclude Include="CylinderColliderComponent.h" />
     <ClInclude Include="DialogBox.h" />
     <ClInclude Include="EffectComponent.h" />
     <ClInclude Include="EffectSystem.h" />
@@ -244,6 +255,8 @@
     <ClInclude Include="MoveComponent.h" />
     <ClInclude Include="PauseMenu.h" />
     <ClInclude Include="PhysWorldEx.h" />
+    <ClInclude Include="PlaneActor.h" />
+    <ClInclude Include="PlaneColliderComponent.h" />
     <ClInclude Include="PointLightComponent.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="RigitBodyComponent.h" />
@@ -252,6 +265,7 @@
     <ClInclude Include="SkeletalMeshComponent.h" />
     <ClInclude Include="Skeleton.h" />
     <ClInclude Include="SoundEvent.h" />
+    <ClInclude Include="SphereActor.h" />
     <ClInclude Include="SphereColliderComponent.h" />
     <ClInclude Include="SpriteComponent.h" />
     <ClInclude Include="StaticPlaneColliderComponent.h" />
