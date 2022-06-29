@@ -10,10 +10,11 @@
 #include "SkeletalMeshComponent.h"
 #include "Game.h"
 #include "Renderer.h"
+#include "Mesh.h"
 
 CubeActor::CubeActor(Game* game)
 	:Actor(game)
 {
 	mMeshComp = new MeshComponent(this);
-	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/Cube.gpmesh"));
+	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/cube.gpmesh"));
 }
