@@ -43,8 +43,9 @@ public:
 	// Getters/setters
 	const Vector3& GetPosition() const { return mPosition; }
 	void SetPosition(const Vector3& pos) { mPosition = pos; mRecomputeWorldTransform = true; }
-	float GetScale() const { return mScale; }
-	void SetScale(float scale) { mScale = scale;  mRecomputeWorldTransform = true; }
+	float GetScale() const { return mScale.Length(); }
+	virtual void SetScale(Vector3 scale) { mScale = scale;  mRecomputeWorldTransform = true; }
+	void SetScale(float scale) { mScale = Vector3(scale, scale, scale);  mRecomputeWorldTransform = true; }
 	const Quaternion& GetRotation() const { return mRotation; }
 	void SetRotation(const Quaternion& rotation) { mRotation = rotation;  mRecomputeWorldTransform = true; }
 	
@@ -95,11 +96,13 @@ private:
 	Matrix4 mWorldTransform;
 	Vector3 mPosition;
 	Quaternion mRotation;
-	float mScale;
-	bool mRecomputeWorldTransform;
+	Vector3 mScale;
 
 	std::string mLayer;
 
 	std::vector<class Component*> mComponents;
 	class Game* mGame;
+
+protected:
+	bool mRecomputeWorldTransform;
 };

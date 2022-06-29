@@ -16,7 +16,7 @@
 #include "Bullet\BulletDynamics\Character\btKinematicCharacterController.h"
 
 
-RigitBodyComponent::RigitBodyComponent(Actor* owner)
+RigidBodyComponent::RigidBodyComponent(Actor* owner)
 	:Component(owner)
 	,mpMyMotionState(nullptr)
 	,mpRigitBody(nullptr)
@@ -25,7 +25,7 @@ RigitBodyComponent::RigitBodyComponent(Actor* owner)
 	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBodyComponent(this);
 }
 
-RigitBodyComponent::~RigitBodyComponent()
+RigidBodyComponent::~RigidBodyComponent()
 {
 	if (mpRigitBody) {
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveRigitBody(mpRigitBody);
@@ -38,7 +38,7 @@ RigitBodyComponent::~RigitBodyComponent()
 	mOwner->GetGame()->GetPhysWorldEx()->RemoveRigitBodyComponent(this);
 }
 
-void RigitBodyComponent::Update(float deltaTime)
+void RigidBodyComponent::Update(float deltaTime)
 {
 	// Base class update moves based on forward speed
 	if (mpRigitBody) {
@@ -57,7 +57,7 @@ void RigitBodyComponent::Update(float deltaTime)
 	}
 }
 
-void RigitBodyComponent::SetRigitBody()
+void RigidBodyComponent::SetRigitBody()
 {
 	btCollisionShape* colShape = nullptr;
 	auto cc = this->GetOwner()->GetComponent<ColliderComponent>();

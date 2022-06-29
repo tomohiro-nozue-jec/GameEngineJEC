@@ -49,9 +49,6 @@
     <ClCompile Include="Texture.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="unicode.cpp">
-      <Filter>ソースファイル</Filter>
-    </ClCompile>
     <ClCompile Include="VertexArray.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
@@ -137,6 +134,33 @@
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
     <ClCompile Include="SphereColliderComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="CubeActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="ArrowActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="SphereActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="CylinderActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="CapsuleActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="CylinderColliderComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="CapsuleColliderComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="PlaneActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="PlaneColliderComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
   </ItemGroup>
@@ -261,9 +285,6 @@
     <ClInclude Include="PhysWorldEx.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
-    <ClInclude Include="RigitBodyComponent.h">
-      <Filter>ヘッダーファイル</Filter>
-    </ClInclude>
     <ClInclude Include="ColliderComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
@@ -276,7 +297,37 @@
     <ClInclude Include="StaticPlaneColliderComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
+    <ClInclude Include="ArrowActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="CubeActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
     <ClInclude Include="SphereColliderComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="RigitBodyComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="CylinderActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="SphereActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="CapsuleActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="CylinderColliderComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="CapsuleColliderComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="PlaneActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="PlaneColliderComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>

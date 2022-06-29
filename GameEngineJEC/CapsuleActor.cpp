@@ -1,0 +1,42 @@
+// ----------------------------------------------------------------
+// From Game Programming in C++ by Tomohiro Nozue
+// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// ----------------------------------------------------------------
+
+#include "CapsuleActor.h"
+#include "MeshComponent.h"
+#include "Game.h"
+#include "Renderer.h"
+#include "Mesh.h"
+
+CapsuleActor::CapsuleActor(Game* game)
+	:Actor(game)
+
+{
+	mSphereTopMeshComp = new MeshComponent(this);
+	mSphereTopMeshComp->SetPosition(Vector3(0.f, 0.f, 0.5f));
+	mSphereTopMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/sphere.gpmesh"));
+
+	mSphereBottomMeshComp = new MeshComponent(this);
+	mSphereBottomMeshComp->SetPosition(Vector3(0.f, 0.f, -0.5f));
+	mSphereBottomMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/sphere.gpmesh"));
+
+	mCylinderMeshComp = new MeshComponent(this);
+	mCylinderMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/cylinder.gpmesh"));
+}
+
+void CapsuleActor::SetScale(Vector3 scale) 
+{
+	mSphereTopMeshComp->SetScale(Vector3( scale.x, scale.y, scale.x));
+	mSphereBottomMeshComp->SetScale(Vector3(scale.x, scale.y, scale.x));
+
+	mSphereTopMeshComp->SetPosition(Vector3(0.f, 0.f, scale.z/2.f));
+	mSphereBottomMeshComp->SetPosition(Vector3(0.f, 0.f, -scale.z /2.f));
+
+	mCylinderMeshComp->SetScale(Vector3(scale.x, scale.y, scale.z));
+
+	mRecomputeWorldTransform = true;
+}

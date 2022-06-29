@@ -10,7 +10,6 @@
 #include <SDL/SDL_log.h>
 #include <vector>
 #include "Math.h"
-#include "unicode.h"
 #include "Game.h"
 #include "EffectComponent.h"
 
@@ -121,32 +120,57 @@ void EffectSystem::SetCameraMatrix(const class Matrix4& matrix) {
 	mRenderer->SetCameraMatrix(viewMat);
 }
 
+inline int32_t ConvertUtf8ToUtf16(char16_t* dst, int32_t dst_size, const char* src)
+{
+	int32_t i, code = 0;
+	int8_t c0, c1, c2 = 0;
+	int8_t* srci = reinterpret_cast<int8_t*>(const_cast<char*>(src));
+	if (dst_size == 0)
+		return 0;
 
-std::string SjistoUTF8(std::string srcSjis) {
-	//Unicodeへ変換後の文字列長を得る
-	int lenghtUnicode = MultiByteToWideChar(CP_THREAD_ACP, 0, srcSjis.c_str(), (int)srcSjis.size() + 1, NULL, 0);
+	dst_size -= 1;
 
-	//必要な分だけUnicode文字列のバッファを確保
-	wchar_t* bufUnicode = new wchar_t[lenghtUnicode];
+	for (i = 0; i < dst_size; i++)
+	{
+		uint16_t wc;
 
-	//ShiftJISからUnicodeへ変換
-	MultiByteToWideChar(CP_THREAD_ACP, 0, srcSjis.c_str(), (int)srcSjis.size() + 1, bufUnicode, lenghtUnicode);
-
-	//UTF8へ変換後の文字列長を得る
-	int lengthUTF8 = WideCharToMultiByte(CP_UTF8, 0, bufUnicode, -1, NULL, 0, NULL, NULL);
-
-	//必要な分だけUTF8文字列のバッファを確保
-	char* bufUTF8 = new char[lengthUTF8];
-
-	//UnicodeからUTF8へ変換
-	WideCharToMultiByte(CP_UTF8, 0, bufUnicode, lenghtUnicode + 1, bufUTF8, lengthUTF8, NULL, NULL);
-
-	std::string strUTF8(bufUTF8);
-
-	delete [] bufUnicode;
-	delete [] bufUTF8;
-
-	return strUTF8;
+		c0 = *srci;
+		srci++;
+		if (c0 == '\0')
+		{
+			break;
+		}
+		// convert UTF8 to UTF16
+		code = (uint8_t)c0 >> 4;
+		if (code <= 7)
+		{
+			// 8bit character
+			wc = c0;
+		}
+		else if (code >= 12 && code <= 13)
+		{
+			// 16bit  character
+			c1 = *srci;
+			srci++;
+			wc = ((c0 & 0x1F) << 6) | (c1 & 0x3F);
+		}
+		else if (code == 14)
+		{
+			// 24bit character
+			c1 = *srci;
+			srci++;
+			c2 = *srci;
+			srci++;
+			wc = ((c0 & 0x0F) << 12) | ((c1 & 0x3F) << 6) | (c2 & 0x3F);
+		}
+		else
+		{
+			continue;
+		}
+		dst[i] = wc;
+	}
+	dst[i] = 0;
+	return i;
 }
 
 Effekseer::Handle EffectSystem::GetEffect(const std::string& fileName)
@@ -159,8 +183,9 @@ Effekseer::Handle EffectSystem::GetEffect(const std::string& fileName)
 	}
 	else
 	{
-		auto utf16 = nodec::unicode::utf8to16<std::u16string>(fileName);
-		m = Effekseer::Effect::Create(GetManager(), (char16_t*)utf16.c_str());
+		char16_t utf16[512];
+		ConvertUtf8ToUtf16(utf16, 512, fileName.c_str());
+		m = Effekseer::Effect::Create(GetManager(), utf16);
 		if (m != nullptr)
 		{
 			mEffects.emplace(fileName, m);

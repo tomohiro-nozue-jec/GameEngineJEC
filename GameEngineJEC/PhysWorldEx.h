@@ -24,7 +24,7 @@ public:
 		// Normal at collision
 		Vector3 mNormal;
 		// Component collided with
-		class RigitBodyComponent* mRigitBody;
+		class RigidBodyComponent* mRigitBody;
 		// Owning actor of componnet
 		class Actor* mActor;
 	};
@@ -34,8 +34,8 @@ public:
 	void Update(float deltaTime);
 
 	// Add/remove box components from world
-	void AddRigitBodyComponent(class RigitBodyComponent* pRigitBodyComponent);
-	void RemoveRigitBodyComponent(class RigitBodyComponent* pRigitBodyComponent);
+	void AddRigitBodyComponent(class RigidBodyComponent* pRigitBodyComponent);
+	void RemoveRigitBodyComponent(class RigidBodyComponent* pRigitBodyComponent);
 	void AddRigitBody(class btRigidBody* pRigitBody);
 	void RemoveRigitBody(class btRigidBody* pRigitBody);
 
@@ -48,7 +48,7 @@ public:
 	void RemoveAction(class btKinematicCharacterController* controller);
 private:
 	class Game* mGame;
-	std::vector<class RigitBodyComponent*> mpRigitBodyComponents;
+	std::vector<class RigidBodyComponent*> mpRigitBodyComponents;
 	std::vector<class ColliderComponent*> mpColliderComponents;
 
 	class btBroadphaseInterface* mpBroadphase;

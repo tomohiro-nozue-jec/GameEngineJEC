@@ -10,11 +10,11 @@
 #include "Component.h"
 #include "Math.h"
 
-class RigitBodyComponent : public Component
+class RigidBodyComponent : public Component
 {
 public:
-	RigitBodyComponent(class Actor* owner);
-	~RigitBodyComponent();
+	RigidBodyComponent(class Actor* owner);
+	~RigidBodyComponent();
 
 	void SetRigitBody();
 	class btRigidBody* GetRigitBody() { return mpRigitBody; }

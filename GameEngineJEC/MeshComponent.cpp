@@ -21,6 +21,10 @@ MeshComponent::MeshComponent(Actor* owner, bool isSkeletal)
 	,mTextureIndex(0)
 	,mVisible(true)
 	,mIsSkeletal(isSkeletal)
+	,mPosition(Vector3::Zero)
+	,mRotation(Quaternion::Identity)
+	,mScale(Vector3(1, 1, 1))
+
 {
 	mOwner->GetGame()->GetRenderer()->AddMeshComp(this);
 }
@@ -30,13 +34,27 @@ MeshComponent::~MeshComponent()
 	mOwner->GetGame()->GetRenderer()->RemoveMeshComp(this);
 }
 
+void MeshComponent::SetMesh(class Mesh* mesh)
+{
+	mMesh = mesh;
+}
+
+
 void MeshComponent::Draw(Shader* shader)
 {
 	if (mMesh)
 	{
+#if 0
 		// Set the world transform
-		shader->SetMatrixUniform("uWorldTransform", 
-			mOwner->GetWorldTransform());
+		shader->SetMatrixUniform("uWorldTransform", mOwner->GetWorldTransform());
+#else
+		mWorldTransform = Matrix4::CreateScale(mScale);
+		mWorldTransform *= Matrix4::CreateFromQuaternion(mRotation);
+		mWorldTransform *= Matrix4::CreateTranslation(mPosition);
+
+		// Set the world transform
+		shader->SetMatrixUniform("uWorldTransform", mWorldTransform * mOwner->GetWorldTransform());
+#endif
 		// Set specular power
 		shader->SetFloatUniform("uSpecPower", mMesh->GetSpecPower());
 		// Set the active texture

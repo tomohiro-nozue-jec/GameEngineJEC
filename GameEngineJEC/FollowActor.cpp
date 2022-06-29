@@ -7,12 +7,22 @@
 // ----------------------------------------------------------------
 
 #include "FollowActor.h"
+#include "Mesh.h"
+#include "Skeleton.h"
+#include "Animation.h"
 #include "SkeletalMeshComponent.h"
 #include "Game.h"
 #include "Renderer.h"
 #include "FollowCamera.h"
-#include "MoveComponent.h"
 #include "MirrorCamera.h"
+#if 0
+#include "MoveComponent.h"
+#else
+#include "Bullet\btBulletDynamicsCommon.h"
+#include "Bullet\BulletCollision\CollisionDispatch\btGhostObject.h"
+#include "Bullet\BulletDynamics\Character\btKinematicCharacterController.h"
+#include "CharacterControllerComponent.h"
+#endif
 
 FollowActor::FollowActor(Game* game)
 	:Actor(game)
@@ -22,15 +32,29 @@ FollowActor::FollowActor(Game* game)
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/CatWarrior.gpmesh"));
 	mMeshComp->SetSkeleton(game->GetSkeleton("Assets/CatWarrior.gpskel"));
 	mMeshComp->PlayAnimation(game->GetAnimation("Assets/CatActionIdle.gpanim"));
-	SetPosition(Vector3(0.0f, 0.0f, -100.0f));
+	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
 
-	mMoveComp = new MoveComponent(this);
 	mCameraComp = new FollowCamera(this);
 	mCameraComp->SnapToIdeal();
 
 	// Add a component for the mirror camera
 	MirrorCamera* mirror = new MirrorCamera(this);
 	mirror->SnapToIdeal();
+
+#if 0 
+	mMoveComp = new MoveComponent(this);
+#else
+	mCharaCntrlComp= new CharacterControllerComponent(this, false);
+	mCharaCntrlComp->SetCollisionObject(Vector3(0, 0, 80), 30, 100);
+
+	auto cc = mCharaCntrlComp->GetBtCharacterController();
+	if (cc) {
+		cc->setGravity(btVector3(0, 0, -1000.f));
+		cc->setFallSpeed(1000.f);
+	}
+
+#endif
+
 }
 
 void FollowActor::ActorInput(const uint8_t* keys)
@@ -67,8 +91,19 @@ void FollowActor::ActorInput(const uint8_t* keys)
 		mMoving = false;
 		mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/CatActionIdle.gpanim"));
 	}
+#if 0
 	mMoveComp->SetForwardSpeed(forwardSpeed);
 	mMoveComp->SetAngularSpeed(angularSpeed);
+#endif
+	{
+		auto cc= mCharaCntrlComp->GetBtCharacterController();
+		if (cc) {
+			cc->setAngularVelocity(btVector3(0, 0, btScalar(angularSpeed)));
+
+			auto dir = GetForward() * forwardSpeed * (1/60.f);
+			cc->setWalkDirection(btVector3(btScalar(dir.x), btScalar(dir.y), btScalar(dir.z)));
+		}
+	}
 }
 
 void FollowActor::SetVisible(bool visible)
