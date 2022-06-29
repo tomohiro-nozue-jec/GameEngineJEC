@@ -15,7 +15,7 @@ public:
 	BoxColliderComponent(class Actor* owner, bool isTrigger);
 	~BoxColliderComponent();
 
-	void SetCollisionObject(class Vector3 size, class Vector3 pos) override;
+	void SetCollisionObject(class Vector3 center, class Vector3 pos) override;
 
 private:
 };
