@@ -7,7 +7,7 @@
 // ----------------------------------------------------------------
 
 #include "ArrowActor.h"
-#include "SkeletalMeshComponent.h"
+#include "MeshComponent.h"
 #include "Game.h"
 #include "Renderer.h"
 
