@@ -73,7 +73,7 @@ void UIScreen::Draw(Shader* shader)
 	// Override in subclasses to draw any textures
 }
 
-void UIScreen::ProcessInput(const uint8_t* keys)
+void UIScreen::ProcessInput(const struct InputState& state)
 {
 	// Do we have buttons?
 	if (!mButtons.empty())

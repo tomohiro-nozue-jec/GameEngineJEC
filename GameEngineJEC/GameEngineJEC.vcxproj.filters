@@ -163,6 +163,9 @@
     <ClCompile Include="PlaneColliderComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
+    <ClCompile Include="InputSystem.cpp">
+      <Filter>ソースファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Collision.h">
@@ -329,6 +332,9 @@
     </ClInclude>
     <ClInclude Include="PlaneColliderComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="InputSystem.h">
+      <Filter>ヘッダーファイル</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -27,7 +27,7 @@ Scene::Scene(Game* game)
 	mTicksCount = SDL_GetTicks();
 }
 
-void Scene::ProcessInput(const uint8_t* keys)
+void Scene::ProcessInput(const struct InputState& state)
 {
 }
 

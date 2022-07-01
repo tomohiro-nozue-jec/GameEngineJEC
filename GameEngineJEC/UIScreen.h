@@ -52,7 +52,7 @@ public:
 	// UIScreen subclasses can override these
 	virtual void Update(float deltaTime);
 	virtual void Draw(class Shader* shader);
-	virtual void ProcessInput(const uint8_t* keys);
+	virtual void ProcessInput(const struct InputState& state);
 	virtual void HandleKeyPress(int key);
 	// Tracks if the UI is active or closing
 	enum UIState

@@ -15,6 +15,7 @@
 #include "Renderer.h"
 #include "FollowCamera.h"
 #include "MirrorCamera.h"
+#include "InputSystem.h"
 #if 0
 #include "MoveComponent.h"
 #else
@@ -57,24 +58,24 @@ FollowActor::FollowActor(Game* game)
 
 }
 
-void FollowActor::ActorInput(const uint8_t* keys)
+void FollowActor::ActorInput(const struct InputState& state)
 {
 	float forwardSpeed = 0.0f;
 	float angularSpeed = 0.0f;
 	// wasd movement
-	if (keys[SDL_SCANCODE_W])
+	if (state.Keyboard.GetKeyState(SDL_SCANCODE_W))
 	{
 		forwardSpeed += 400.0f;
 	}
-	if (keys[SDL_SCANCODE_S])
+	if (state.Keyboard.GetKeyState(SDL_SCANCODE_S))
 	{
 		forwardSpeed -= 400.0f;
 	}
-	if (keys[SDL_SCANCODE_A])
+	if (state.Keyboard.GetKeyState(SDL_SCANCODE_A))
 	{
 		angularSpeed -= Math::Pi;
 	}
-	if (keys[SDL_SCANCODE_D])
+	if (state.Keyboard.GetKeyState(SDL_SCANCODE_D))
 	{
 		angularSpeed += Math::Pi;
 	}

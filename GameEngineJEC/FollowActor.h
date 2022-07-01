@@ -14,7 +14,7 @@ class FollowActor : public Actor
 public:
 	FollowActor(class Game* game);
 
-	void ActorInput(const uint8_t* keys) override;
+	void ActorInput(const struct InputState& state) override;
 
 	void SetVisible(bool visible);
 private:
