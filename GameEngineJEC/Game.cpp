@@ -34,6 +34,7 @@
 #include "PointLightComponent.h"
 #include "EffectComponent.h"
 #include "GameScene.h"
+#include "InputSystem.h"
 
 
 Game::Game()
@@ -53,7 +54,7 @@ Game::Game()
 
 bool Game::Initialize()
 {
-	if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO) != 0)
+	if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0)
 	{
 		SDL_Log("Unable to initialize SDL: %s", SDL_GetError());
 		return false;
@@ -104,6 +105,14 @@ bool Game::Initialize()
 
 	//mHUD = new HUD(this);
 
+	// Initialize input system
+	mInputSystem = new InputSystem();
+	if (!mInputSystem->Initialize())
+	{
+		SDL_Log("Failed to initialize input system");
+		return false;
+	}
+
 	// Initialize SDL_ttf
 	if (TTF_Init() != 0)
 	{
@@ -134,6 +143,7 @@ void Game::RunLoop()
 
 void Game::ProcessInput()
 {
+#if 0
 	SDL_Event event;
 	while (SDL_PollEvent(&event))
 	{
@@ -172,6 +182,7 @@ void Game::ProcessInput()
 				break;
 		}
 	}
+	mInputSystem->Update();
 
 	const Uint8* state = SDL_GetKeyboardState(NULL);
 
@@ -191,6 +202,70 @@ void Game::ProcessInput()
 	{
 		mUIStack.back()->ProcessInput(state);
 	}
+#else
+	mInputSystem->PrepareForUpdate();
+
+	SDL_Event event;
+	while (SDL_PollEvent(&event))
+	{
+		switch (event.type)
+		{
+		case SDL_QUIT:
+			mGameState = EQuit;
+			break;
+			// This fires when a key's initially pressed
+		case SDL_KEYDOWN:
+			if (!event.key.repeat)
+			{
+				if (mGameState == EGameplay)
+				{
+					HandleKeyPress(event.key.keysym.sym);
+				}
+				else if (!mUIStack.empty())
+				{
+					mUIStack.back()->
+						HandleKeyPress(event.key.keysym.sym);
+				}
+			}
+			break;
+		case SDL_MOUSEBUTTONDOWN:
+			if (mGameState == EGameplay)
+			{
+				HandleKeyPress(event.button.button);
+			}
+			else if (!mUIStack.empty())
+			{
+				mUIStack.back()->
+					HandleKeyPress(event.button.button);
+			}
+			break;
+		case SDL_MOUSEWHEEL:
+			mInputSystem->ProcessEvent(event);
+			break;
+		default:
+			break;
+		}
+	}
+	mInputSystem->Update();
+	const InputState& state = mInputSystem->GetState();
+
+	mNowScene->ProcessInput(state);
+
+	if (mGameState == EGameplay)
+	{
+		for (auto actor : mActors)
+		{
+			if (actor->GetState() == Actor::EActive)
+			{
+				actor->ProcessInput(state);
+			}
+		}
+	}
+	else if (!mUIStack.empty())
+	{
+		mUIStack.back()->ProcessInput(state);
+	}
+#endif
 }
 
 void Game::HandleKeyPress(int key)
@@ -243,6 +318,12 @@ void Game::Shutdown()
 	mNowScene->UnloadData();
 
 	TTF_Quit();
+
+	if (mInputSystem) 
+	{
+		mInputSystem->Shutdown();
+		delete mInputSystem;
+	}
 
 	if (mPhysWorldEx)
 	{

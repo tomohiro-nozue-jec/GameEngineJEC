@@ -24,7 +24,7 @@ public:
 	Scene(class Game* game);
 
 	// Œp³æ‚ÅÀ‘•‚³‚ê‚éŠÖ”.
-	virtual void ProcessInput(const uint8_t* keys);
+	virtual void ProcessInput(const struct InputState& state);
 	//virtual void HandleKeyPress(int key);
 	virtual void UpdateGame();
 	virtual void UpdateAfterGame();
