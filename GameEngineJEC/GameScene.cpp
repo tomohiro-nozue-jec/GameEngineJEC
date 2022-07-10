@@ -41,6 +41,10 @@
 #include "Texture.h"
 #include "HUD.h"
 
+#include "Skeleton.h"
+#include "Animation.h"
+#include "SkeletalMeshComponent.h"
+
 GameScene::GameScene(Game* game) : Scene(game)
 	, mFollowActor( nullptr)
 {
@@ -174,16 +178,33 @@ void GameScene::LoadData()
 
 		{
 			a = new Actor(mGame);
-			a->SetPosition(Vector3(0.0f, 10.0f, 450.0f));
+			a->SetPosition(Vector3(0.0f, 10.0f, 100.f));
+			a->SetScale(50.f);
 			auto mc = new MeshComponent(a);
-			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
+			auto mesh = mGame->GetRenderer()->GetMesh("Assets/jec_cube_test_001.gpmesh");
 			mc->SetMesh(mesh);
 
-			auto bcm = new BoxColliderComponent(a, false);
-			bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
-			bcm->SetFriction(1.f);
-			auto rb = new RigidBodyComponent(a);
-			rb->SetRigitBody();
+			//auto bcm = new BoxColliderComponent(a, false);
+			//bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
+			//bcm->SetFriction(1.f);
+			//auto rb = new RigidBodyComponent(a);
+			//rb->SetRigitBody();
+		}
+
+		{
+			a = new Actor(mGame);
+			a->SetPosition(Vector3(450.0f, 10.0f, 100.f));
+			a->SetScale(50.f);
+			auto smc = new SkeletalMeshComponent(a);
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/jec_cube_test_anime00.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/jec_cube_test_anime00.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/jec_cube_test_anime00.gpanim"));
+
+			//auto bcm = new BoxColliderComponent(a, false);
+			//bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
+			//bcm->SetFriction(1.f);
+			//auto rb = new RigidBodyComponent(a);
+			//rb->SetRigitBody();
 		}
 
 		{
