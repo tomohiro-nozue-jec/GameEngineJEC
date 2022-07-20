@@ -30,28 +30,19 @@ def write_gpmesh(context, filepath, vertFormat):
         # vertices
         # We have to create our own storage for because uvs are stored separately
         verts = [dict() for x in range(len(mesh.vertices))]
-        print( "len(mesh.vertices): " + str(len(mesh.vertices)))
-        print( "len(verts): " + str(len(verts)))
         for v in mesh.vertices:
             verts[v.index]["pos"] = v.co
             verts[v.index]["norm"] = v.normal
             for vge in v.groups:
                 print("vindex:{0} group index:{1} weight:{2}".format(v.index, vge.group, vge.weight))
 
-        verts_and_uv = [dict() for x in range(len(mesh.loops))]
-        print("len(mesh.uv_layers.active.data): "+ str(len(mesh.uv_layers.active.data)))
-        print("len(mesh.loops): " + str(len(mesh.loops)))
+        
         for l in mesh.loops:
             verts[l.vertex_index]["uv"] = mesh.uv_layers.active.data[l.index].uv
-            print('l.vertex_index:{}, l.index:{}, uv:{}'.format(l.vertex_index, l.index, mesh.uv_layers.active.data[l.index].uv))
-            verts_and_uv[l.index]["pos"]= verts[l.vertex_index]["pos"]
-            verts_and_uv[l.index]["norm"]= verts[l.vertex_index]["norm"]
-            verts_and_uv[l.index]["uv"] = mesh.uv_layers.active.data[l.index].uv
         
         f.write("\t\"vertices\":[\n")
         first = True
-        #for v in verts:
-        for v in verts_and_uv:
+        for v in verts:
             if first:
                 f.write("\t\t[")
                 first = False
@@ -66,16 +57,13 @@ def write_gpmesh(context, filepath, vertFormat):
         # indices
         f.write("\t\"indices\":[\n")
         first = True
-        _idx= 0
         for p in mesh.polygons:
             if first:
                 f.write("\t\t")
                 first = False
             else:
                 f.write(",\n\t\t")
-            #.write("[%d,%d,%d]" % (p.vertices[0], p.vertices[1], p.vertices[2]))
-            f.write("[%d,%d,%d]" % ( _idx, _idx+1, _idx+2))
-            _idx += 3
+            f.write("[%d,%d,%d]" % (p.vertices[0], p.vertices[1], p.vertices[2]))
         f.write("\n\t]\n")
         
         f.write("}\n")
