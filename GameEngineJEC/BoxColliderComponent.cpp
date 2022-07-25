@@ -11,8 +11,8 @@
 #include "Actor.h"
 #include "Game.h"
 #include "PhysWorldEx.h"
-#include "Bullet\btBulletDynamicsCommon.h"
-#include "Bullet\BulletCollision\CollisionDispatch\btGhostObject.h"
+#include "btBulletDynamicsCommon.h"
+#include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
 BoxColliderComponent::BoxColliderComponent(Actor* owner, bool isTrigger= 0)
 	:ColliderComponent(owner, isTrigger)
