@@ -177,6 +177,10 @@ def generate_gpanim_json(action):
     active_object = bpy.context.active_object
     # active_object.animation_data.action = action
     armature = find_armature(active_object)
+
+    if armature.animation_data.action != action:
+        return gpanim
+    
     armature.animation_data.action = action
     frame_start, frame_end = int(action.frame_range.x), int(action.frame_range.y)
     gpanim["sequence"]["frames"] = frame_end - 1 # TODO: Hacky (engine expects duplicate of first keyframe at the end but should not count as one)
@@ -195,6 +199,7 @@ def generate_gpanim_json(action):
             rot = localMat.to_quaternion().inverted()
             trans = localMat.to_translation()
             gpanim["sequence"]["tracks"][i]["transforms"].append({ "rot": [rot.x, -rot.y, rot.z, rot.w], "trans": [trans.x, -trans.y, trans.z] })
+        
 
     return gpanim
 
@@ -204,7 +209,6 @@ def write_to_disk(context, filepath, export_gpmesh, export_gpskel, export_gpanim
     if export_gpmesh:
         gpmesh = generate_gpmesh_json()
         f = open(filepath, 'w', encoding='utf-8')
-        # f.write("Hello World %s" % use_some_setting)
         f.write(json.dumps(gpmesh, sort_keys=False, indent=2))
         f.close()
     
@@ -220,12 +224,13 @@ def write_to_disk(context, filepath, export_gpmesh, export_gpskel, export_gpanim
         actions = bpy.data.actions
         print(actions)
         for action in actions:
-            gpanim = generate_gpanim_json(action)
-            gpanim_filepath = filepath.split(".")[0] + str(action.name) + '.gpanim'
-            f = open(gpanim_filepath, "w", encoding="utf-8")
-            f.write(json.dumps(gpanim, sort_keys=False, indent=2))
-            f.close()
-    
+            gpanim= generate_gpanim_json(action)
+            if gpanim != None:
+                #gpanim_filepath = filepath.split(".")[0] + str(action.name) + '.gpanim'
+                gpanim_filepath = filepath.split(".")[0] + str("VRoid") + '.gpanim'
+                f = open(gpanim_filepath, "w", encoding="utf-8")
+                f.write(json.dumps(gpanim, sort_keys=False, indent=2))
+                f.close()
     print("Done!")
 
     return {'FINISHED'}
