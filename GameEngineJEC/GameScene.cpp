@@ -193,19 +193,20 @@ void GameScene::LoadData()
 			a = new Actor(mGame);
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(450.0f, 350.0f, 0.f));
-			a->SetScale(100.f);
+			//a->SetScale(100.f);
 			auto smc = new SkeletalMeshComponent(a);
 			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
 			smc->SetSkeleton(mGame->GetSkeleton("Assets/MobManSkin001.gpskel"));
 			smc->PlayAnimation(mGame->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));
+			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
 			a = new Actor(mGame);
-			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(450.0f, 500.0f, 0.f));
-			a->SetScale(100.f);
 			auto smc = new MeshComponent(a);
 			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/MobMan001.gpmesh"));
+			smc->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
+			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
 			a = new Actor(mGame);
