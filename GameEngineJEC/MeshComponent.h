@@ -25,6 +25,7 @@ public:
 	void SetVisible(bool visible) { mVisible = visible; }
 	void SetScale(Vector3 scale) { mScale = scale; }
 	void SetPosition(Vector3 pos) { mPosition = pos; }
+	void SetRotation(Quaternion qt) { mRotation = qt; }
 	bool GetVisible() const { return mVisible; }
 
 	bool GetIsSkeletal() const { return mIsSkeletal; }
