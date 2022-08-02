@@ -159,11 +159,11 @@ void Actor::RemoveComponent(Component* component)
 }
 
 
-void Actor::OnCollisionEnter()
+void Actor::OnCollisionEnter( const Collision& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnCollisionEnter();
+		comp->OnCollisionEnter( other);
 	}
 }
 
@@ -175,20 +175,20 @@ void Actor::OnCollisionStay()
 	}
 }
 
-void Actor::OnCollisionExit()
+void Actor::OnCollisionExit(const Collision& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnCollisionExit();
+		comp->OnCollisionExit( other);
 	}
 
 }
 
-void Actor::OnTriggerEnter()
+void Actor::OnTriggerEnter(const Collision& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnTriggerEnter();
+		comp->OnTriggerEnter(other);
 	}
 }
 
@@ -200,11 +200,11 @@ void Actor::OnTriggerStay()
 	}
 }
 
-void Actor::OnTriggerExit()
+void Actor::OnTriggerExit(const Collision& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnTriggerExit();
+		comp->OnTriggerExit( other);
 	}
 }
 

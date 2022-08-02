@@ -17,5 +17,7 @@ public:
 
 	void SetCollisionObject(class Vector3 center, class Vector3 pos) override;
 
+	void HogeUpdate();
+
 private:
 };

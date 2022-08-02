@@ -18,9 +18,10 @@ ColliderComponent::ColliderComponent(Actor* owner, bool isTrigger)
 	:Component(owner)
 	,mpGhostObject(nullptr)
 	,mIsTrigger(isTrigger)
-	, mpColShape(nullptr)
+	,mpColShape(nullptr)
 {
 	mOwner->GetGame()->GetPhysWorldEx()->AddColliderComponent(this);
+	mCount.clear();
 }
 
 ColliderComponent::~ColliderComponent()
@@ -33,7 +34,7 @@ ColliderComponent::~ColliderComponent()
 	if(mpColShape) delete mpColShape;
 
 	mOwner->GetGame()->GetPhysWorldEx()->RemoveColliderComponent(this);
-
+	mCount.clear();
 }
 
 void ColliderComponent::Update(float deltaTime)

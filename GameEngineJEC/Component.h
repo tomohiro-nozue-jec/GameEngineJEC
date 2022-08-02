@@ -26,13 +26,14 @@ public:
 	// Called when world transform changes
 	virtual void OnUpdateWorldTransform() { }
 
-	virtual void OnCollisionEnter();
+	virtual void OnCollisionEnter(const class Collision& other);
 	virtual void OnCollisionStay();
-	virtual void OnCollisionExit();
+	virtual void OnCollisionExit(const class Collision& other);
 
-	virtual void OnTriggerEnter();
+	virtual void OnTriggerEnter(const class Collision& other);
 	virtual void OnTriggerStay();
-	virtual void OnTriggerExit();
+	virtual void OnTriggerExit(const class Collision& other);
+
 
 
 	class Actor* GetOwner() { return mOwner; }
