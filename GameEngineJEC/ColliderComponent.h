@@ -25,6 +25,34 @@ public:
 	bool IsStayEx(class btCollisionObject* pco) { return mIsStayEx[pco]; }
 	void SetIsStayEx(class btCollisionObject* pco, bool isStay) { mIsStayEx[pco]= isStay; }
 
+	bool IsEnter(class btCollisionObject* pco) {
+		if (mCount[pco] == 0) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
+	bool IsStay(class btCollisionObject* pco) {
+		if (mCount[pco] > 0) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
+
+	bool IsExit(class btCollisionObject* pco) {
+		if (mCount[pco] > 0) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
+	void IncCount(class btCollisionObject* pco) { mCount[pco]++; }
+	void ClearCount(class btCollisionObject* pco) { mCount[pco]= 0; }
+
 	void SetFriction(float f);
 	float GetFriction();
 	void SetRestitution(float f);
@@ -47,5 +75,6 @@ protected:
 	 Vector3 mCenter;
 	bool mIsTrigger;
 	std::map<class btCollisionObject *, bool> mIsStayEx;
+	std::map<class btCollisionObject*, int> mCount;
 
 };

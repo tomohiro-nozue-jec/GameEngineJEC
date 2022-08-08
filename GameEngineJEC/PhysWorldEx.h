@@ -58,3 +58,13 @@ private:
 	class btDiscreteDynamicsWorld* mpWorld;
 
 };
+
+struct Collision {
+	class btCollisionShape* mCollider;
+	Vector3 mPoint;
+	Vector3 mNormal;
+	float	mImpulse;
+	class Actor* mActor;
+	class RigidBodyComponent* mRBComponet;
+	Matrix4 mTransform;
+};

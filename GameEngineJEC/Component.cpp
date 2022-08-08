@@ -26,11 +26,11 @@ void Component::Update(float deltaTime)
 {
 }
 
-void Component::OnCollisionEnter() {}
+void Component::OnCollisionEnter(const Collision& other) {}
 void Component::OnCollisionStay() {}
-void Component::OnCollisionExit() {}
+void Component::OnCollisionExit(const Collision& other) {}
 
-void Component::OnTriggerEnter() {}
+void Component::OnTriggerEnter(const Collision& other) {}
 void Component::OnTriggerStay() {}
-void Component::OnTriggerExit() {}
+void Component::OnTriggerExit(const Collision& other) {}
 
