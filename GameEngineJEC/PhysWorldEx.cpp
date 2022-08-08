@@ -17,51 +17,71 @@
 
 PhysWorldEx::PhysWorldEx(Game* game)
 	:mGame(game)
-	,mpCollisionConfiguration(nullptr)
-	,mpDispatcher(nullptr)
-	,mpBroadphase(nullptr)
-	,mpSolver(nullptr)
-	,mpWorld(nullptr)
+	, mpCollisionConfiguration(nullptr)
+	, mpDispatcher(nullptr)
+	, mpBroadphase(nullptr)
+	, mpSolver(nullptr)
+	, mpWorld(nullptr)
 {
 }
 
 
 static void ContactStartedCallBack(btPersistentManifold* const& manifold)
 {
-	printf("Started\n");
+	//printf("Started\n");
 
 	ColliderComponent* cc0 = (ColliderComponent*)manifold->getBody0()->getUserPointer();
 	ColliderComponent* cc1 = (ColliderComponent*)manifold->getBody1()->getUserPointer();
+	auto body0 = (btCollisionObject*)manifold->getBody0();
+	auto body1 = (btCollisionObject*)manifold->getBody1();
 
-	//struct Collision cc0
-	{
-		//auto collider = cc1;
-		auto contactCount = manifold->getNumContacts();
-		auto actor = cc1->GetOwner();
-		//auto rigitbody = cc1->GetRigitBody();
-		auto transform = cc1->GetOwner()->GetWorldTransform();
+	if (cc0->IsEnter(body1)) {
+		Collision other;
+
+		other.mCollider= body1->getCollisionShape();
+		//auto point= manifold->getContactPoint(0).getPositionWorldOnB();
+		//other.mPoint.Set(point.getX(), point.getY(), point.getZ());
+		//auto normal= manifold->getContactPoint(0).m_normalWorldOnB*(-1.f);
+		//other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
+		//other.mImpulse= manifold->getContactPoint(0).getAppliedImpulse();
+		other.mActor= cc1->GetOwner();
+		other.mRBComponet= cc1->GetOwner()->GetComponent<RigidBodyComponent>();
+		other.mTransform= cc1->GetOwner()->GetWorldTransform();
+		if (cc0->IsTrigger()) {
+			cc0->GetOwner()->OnTriggerEnter( other);
+		}
+		else {
+			cc0->GetOwner()->OnCollisionEnter( other);
+		}
+		cc0->IncCount(body1);
 	}
 
-	if (cc0->IsTrigger()) {
-		cc0->GetOwner()->OnTriggerEnter();
-	}
-	else {
-		cc0->GetOwner()->OnCollisionEnter();
-	}
+	if (cc1->IsEnter(body0)) {
+		Collision other;
 
-	if (cc1->IsTrigger()) {
-		cc1->GetOwner()->OnTriggerEnter();
-	}
-	else {
-		cc1->GetOwner()->OnCollisionEnter();
+		other.mCollider = body0->getCollisionShape();
+		//auto point = manifold->getContactPoint(0).getPositionWorldOnA();
+		//other.mPoint.Set(point.getX(), point.getY(), point.getZ());
+		//auto normal = manifold->getContactPoint(0).m_normalWorldOnB;
+		//other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
+		//other.mImpulse = manifold->getContactPoint(0).getAppliedImpulse();
+		other.mActor = cc0->GetOwner();
+		other.mRBComponet = cc0->GetOwner()->GetComponent<RigidBodyComponent>();
+		other.mTransform = cc0->GetOwner()->GetWorldTransform();
+		if (cc1->IsTrigger()) {
+			cc1->GetOwner()->OnTriggerEnter(other);
+		}
+		else {
+			cc1->GetOwner()->OnCollisionEnter(other);
+		}
+		cc1->IncCount(body0);
 	}
 }
 
 static  bool ContactProcessedCallBack(btManifoldPoint& cp, void* body0, void* body1)
 {
-	printf("Processed\n");
-
-	ColliderComponent* cc0= (ColliderComponent* )((btCollisionObject*)body0)->getUserPointer();
+	//printf("Processed\n");
+	ColliderComponent* cc0 = (ColliderComponent*)((btCollisionObject*)body0)->getUserPointer();
 	ColliderComponent* cc1 = (ColliderComponent*)((btCollisionObject*)body1)->getUserPointer();
 
 	//struct Collider cc0
@@ -71,7 +91,6 @@ static  bool ContactProcessedCallBack(btManifoldPoint& cp, void* body0, void* bo
 		auto isTrigger = cc1->IsTrigger();
 	}
 	if (!cc0->IsStayEx((btCollisionObject*)body1)) {
-		printf("Processed cc0\n");
 		if (cc0->IsTrigger()) {
 			cc0->GetOwner()->OnTriggerStay();
 		}
@@ -82,7 +101,7 @@ static  bool ContactProcessedCallBack(btManifoldPoint& cp, void* body0, void* bo
 	}
 
 	if (!cc1->IsStayEx((btCollisionObject*)body0)) {
-		printf("Processed cc1\n");
+		//printf("Processed cc1\n");
 		if (cc1->IsTrigger()) {
 			cc1->GetOwner()->OnTriggerStay();
 		}
@@ -97,27 +116,59 @@ static  bool ContactProcessedCallBack(btManifoldPoint& cp, void* body0, void* bo
 
 static void ContactEnedCallBack(btPersistentManifold* const& manifold)
 {
-	printf("Ended\n");
+	//printf("Ended\n");
 	ColliderComponent* cc0 = (ColliderComponent*)manifold->getBody0()->getUserPointer();
-	if (cc0->IsTrigger()) {
-		cc0->GetOwner()->OnTriggerExit();
-	}
-	else {
-		cc0->GetOwner()->OnCollisionExit();
+	ColliderComponent* cc1 = (ColliderComponent*)manifold->getBody1()->getUserPointer();
+	auto body0 = (btCollisionObject*)manifold->getBody0();
+	auto body1 = (btCollisionObject*)manifold->getBody1();
+
+	if (cc0->IsExit(body1)) {
+		Collision other;
+
+		other.mCollider = body1->getCollisionShape();
+		//auto point = manifold->getContactPoint(0).getPositionWorldOnB();
+		//other.mPoint.Set(point.getX(), point.getY(), point.getZ());
+		//auto normal = manifold->getContactPoint(0).m_normalWorldOnB * (-1.f);
+		//other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
+		//other.mImpulse = manifold->getContactPoint(0).getAppliedImpulse();
+		other.mActor = cc1->GetOwner();
+		other.mRBComponet = cc1->GetOwner()->GetComponent<RigidBodyComponent>();
+		other.mTransform = cc1->GetOwner()->GetWorldTransform();
+
+		if (cc0->IsTrigger()) {
+			cc0->GetOwner()->OnTriggerExit(other);
+		}
+		else {
+			cc0->GetOwner()->OnCollisionExit(other);
+		}
+		cc0->ClearCount(body1);
 	}
 
-	ColliderComponent* cc1 = (ColliderComponent*)manifold->getBody1()->getUserPointer();
-	if (cc1->IsTrigger()) {
-		cc1->GetOwner()->OnTriggerExit();
-	}
-	else {
-		cc1->GetOwner()->OnCollisionExit();
+	if (cc1->IsExit(body0)) {
+		Collision other;
+
+		other.mCollider = body0->getCollisionShape();
+		//auto point = manifold->getContactPoint(0).getPositionWorldOnA();
+		//other.mPoint.Set(point.getX(), point.getY(), point.getZ());
+		//auto normal = manifold->getContactPoint(0).m_normalWorldOnB;
+		//other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
+		//other.mImpulse = manifold->getContactPoint(0).getAppliedImpulse();
+		other.mActor = cc0->GetOwner();
+		other.mRBComponet = cc0->GetOwner()->GetComponent<RigidBodyComponent>();
+		other.mTransform = cc0->GetOwner()->GetWorldTransform();
+		if (cc1->IsTrigger()) {
+			cc1->GetOwner()->OnTriggerExit(other);
+		}
+		else {
+			cc1->GetOwner()->OnCollisionExit(other);
+		}
+		cc1->ClearCount(body0);
 	}
 }
 
 static bool ContactDestroyedCallBack(void* userPersistentData)
 {
-	printf("Destroyed");
+	//printf("Destroyed");
 	return true;
 }
 
@@ -149,16 +200,16 @@ bool PhysWorldEx::Initialize()
 
 void PhysWorldEx::Shutdown()
 {
-	if(mpWorld) delete mpWorld;
-	if(mpSolver) delete mpSolver;
-	if(mpBroadphase) delete mpBroadphase;
-	if(mpDispatcher) delete mpDispatcher;
-	if(mpCollisionConfiguration) delete mpCollisionConfiguration;
+	if (mpWorld) delete mpWorld;
+	if (mpSolver) delete mpSolver;
+	if (mpBroadphase) delete mpBroadphase;
+	if (mpDispatcher) delete mpDispatcher;
+	if (mpCollisionConfiguration) delete mpCollisionConfiguration;
 }
 
 void PhysWorldEx::Update(float deltaTime)
 {
-	printf("PhysWorldEx::Update()\n");
+	//printf("PhysWorldEx::Update()\n");
 	if (!mpWorld) return;
 
 	mpWorld->stepSimulation(deltaTime, 10);

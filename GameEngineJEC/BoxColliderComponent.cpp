@@ -50,3 +50,13 @@ void BoxColliderComponent::SetCollisionObject(Vector3 center, Vector3 size)
 	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject);
 
 }
+
+void BoxColliderComponent::HogeUpdate()
+{
+	btTransform startTransform;
+	startTransform.setIdentity();
+	auto pos = mOwner->GetPosition() + mCenter;
+	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
+	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
+	mpGhostObject->setWorldTransform(startTransform);
+}

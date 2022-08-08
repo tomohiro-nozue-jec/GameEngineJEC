@@ -80,13 +80,13 @@ public:
 
 	std::string GetLayer() { return mLayer; }
 
-	void OnCollisionEnter();
-	void OnCollisionStay();
-	void OnCollisionExit();
+	virtual void OnCollisionEnter(const class Collision &other);
+	virtual void OnCollisionStay();
+	virtual void OnCollisionExit(const class Collision &other);
 
-	void OnTriggerEnter();
-	void OnTriggerStay();
-	void OnTriggerExit();
+	virtual void OnTriggerEnter(const class Collision& other);
+	virtual void OnTriggerStay();
+	virtual void OnTriggerExit(const class Collision& other);
 
 private:
 	// Actor's state
