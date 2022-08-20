@@ -23,6 +23,7 @@
 #include "Mesh.h"
 #include "Texture.h"
 #include "HUD.h"
+#include "Font.h"
 
 TitleScene::TitleScene(Game* game) : Scene(game)
 {
@@ -31,15 +32,25 @@ TitleScene::TitleScene(Game* game) : Scene(game)
 
 void TitleScene::LoadData()
 {
+	// Load English text
+	mGame->LoadText("Assets/English.gptext");
+
 	Actor* a = nullptr;
 	{
 		a = new Actor(mGame);
-		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-		a->SetScale(10.f);
-		auto mc = new MeshComponent(a);
-		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
-		mc->SetMesh(mesh);
+		auto mc = new SpriteComponent(a);
+		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
+		mc->SetTexture(img);
 	}
+	a->SetScale(0.5);
+	a->SetPosition(Vector3(100.f, 300, 0));
+	a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(10)));
+
+	mGame->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh");
+	mGame->GetSkeleton("Assets/MobManSkin001.gpskel");
+	mGame->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim");
+	mGame->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim");
+
 }
 
 void TitleScene::UnloadData()
@@ -53,8 +64,8 @@ void TitleScene::GenerateOutput()
 	Scene::GenerateOutput();
 
 	static int frame = 0;
-	if (frame++ >= 60 * 3) {
+	//if (frame++ >= 60) {
 		frame = 0;
 		mGame->SetScene(std::make_unique<GameScene>(mGame));
-	}
+	//}
 }
