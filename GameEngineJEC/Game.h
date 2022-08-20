@@ -37,6 +37,7 @@ public:
 	std::vector<class Actor*> GetActors() { return mActors; }
 	std::vector<class Actor*> GetPendingActors() { return mPendingActors; }
 	bool GetUpdatingActors() { return mUpdatingActors; }
+	class InputSystem* GetInputSystem() { return mInputSystem; }
 
 	// Manage UI stack
 	std::vector<class UIScreen*>& GetUIStack() { return mUIStack; }

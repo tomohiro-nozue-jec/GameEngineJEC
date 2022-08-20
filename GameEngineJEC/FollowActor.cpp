@@ -71,6 +71,7 @@ void FollowActor::ActorInput(const struct InputState& state)
 	float forwardSpeed = 0.0f;
 	float angularSpeed = 0.0f;
 	// wasd movement
+#if 0
 	if (state.Keyboard.GetKeyState(SDL_SCANCODE_W))
 	{
 		forwardSpeed += 400.0f;
@@ -87,6 +88,10 @@ void FollowActor::ActorInput(const struct InputState& state)
 	{
 		angularSpeed += Math::Pi;
 	}
+#else
+	forwardSpeed += 400.0f * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
+	angularSpeed += Math::Pi * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
+#endif
 
 	// Did we just start moving?
 	if (!mMoving && !Math::NearZero(forwardSpeed))

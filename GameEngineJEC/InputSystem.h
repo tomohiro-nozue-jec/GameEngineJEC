@@ -4,6 +4,8 @@
 // 
 // Released under the BSD License
 // See LICENSE in root directory for full details.
+// 
+// Add Mapping By Tomohiro Nozue
 // ----------------------------------------------------------------
 
 #pragma once
@@ -11,6 +13,7 @@
 #include <SDL/SDL_gamecontroller.h>
 #include <SDL/SDL_mouse.h>
 #include "Math.h"
+#include <string>
 
 // The different button states
 enum ButtonState
@@ -74,6 +77,7 @@ public:
 
 	const Vector2& GetLeftStick() const { return mLeftStick; }
 	const Vector2& GetRightStick() const { return mRightStick; }
+	float GetStick(SDL_GameControllerAxis code);
 	float GetLeftTrigger() const { return mLeftTrigger; }
 	float GetRightTrigger() const { return mRightTrigger; }
 
@@ -116,6 +120,9 @@ public:
 	const InputState& GetState() const { return mState; }
 
 	void SetRelativeMouseMode(bool value);
+
+	ButtonState GetActionMapingState(const std::string& actionName);
+	float GetAxisMapingValue(const std::string& actionName);
 private:
 	float Filter1D(int input);
 	Vector2 Filter2D(int inputX, int inputY);

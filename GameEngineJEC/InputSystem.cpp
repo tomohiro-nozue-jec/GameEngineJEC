@@ -4,11 +4,15 @@
 // 
 // Released under the BSD License
 // See LICENSE in root directory for full details.
+// 
+// Add Mapping By Tomohiro Nozue
 // ----------------------------------------------------------------
 
 #include "InputSystem.h"
 #include <SDL/SDL.h>
 #include <cstring>
+#include <map>
+#include <vector>
 
 bool KeyboardState::GetKeyValue(SDL_Scancode keyCode) const
 {
@@ -103,6 +107,39 @@ ButtonState ControllerState::GetButtonState(SDL_GameControllerButton button) con
 		}
 	}
 }
+
+float ControllerState::GetStick(SDL_GameControllerAxis code)
+{
+	float ret = 0;
+	switch (code) {
+	case SDL_CONTROLLER_AXIS_LEFTX:
+		ret = GetLeftStick().x;
+		break;
+
+	case SDL_CONTROLLER_AXIS_LEFTY:
+		ret = GetLeftStick().y;
+		break;
+
+	case SDL_CONTROLLER_AXIS_RIGHTX:
+		ret = GetRightStick().x;
+		break;
+
+	case SDL_CONTROLLER_AXIS_RIGHTY:
+		ret = GetRightStick().y;
+		break;
+
+	case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
+		ret = GetLeftTrigger();
+		break;
+
+	case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
+		ret = GetRightTrigger();
+		break;
+	}
+	return ret;
+}
+
+
 
 bool InputSystem::Initialize()
 {
@@ -279,4 +316,136 @@ Vector2 InputSystem::Filter2D(int inputX, int inputY)
 	}
 
 	return dir;
+}
+
+
+enum _InputType
+{
+	EKeyboard,
+	EMouse,
+	EController0
+};
+
+enum _MouseButton
+{
+	E_None = 0,
+	E_Left,
+	E_Middle,
+	E_Right
+};
+
+struct _InputActionMap
+{
+	_InputType inputType;
+	int code;
+};
+
+struct _InputAxisMap
+{
+	_InputType inputType;
+	int code;
+	float value;
+};
+
+//ActionMappings
+static std::map<std::string, std::vector<_InputActionMap>> actionMappings =
+{
+	{
+		"Jump",
+		{
+			{EKeyboard,SDL_SCANCODE_SPACE},
+			{EMouse,_MouseButton::E_Left},
+			{EController0,SDL_CONTROLLER_BUTTON_Y}
+		}
+	},
+	{
+		"Fire",
+		{
+			{ EKeyboard,SDL_SCANCODE_C},
+			{ EMouse,_MouseButton::E_Right},
+			{ EController0,SDL_CONTROLLER_BUTTON_B },
+		}
+	}
+};
+
+//AxisMappings
+static std::map<std::string, std::vector<_InputAxisMap>> axisMappings =
+{
+	{
+		"MoveFoward",
+		{
+			{EKeyboard,SDL_SCANCODE_W,1.f},
+			{EKeyboard,SDL_SCANCODE_S,-1.f},
+			{EController0,SDL_CONTROLLER_AXIS_LEFTY,1.f},
+		}
+	},
+	{
+		"MoveRight",
+		{
+			{EKeyboard,SDL_SCANCODE_D,1.f},
+			{EKeyboard,SDL_SCANCODE_A,-1.f},
+			{EController0,SDL_CONTROLLER_AXIS_TRIGGERRIGHT,1.f},
+			{EController0,SDL_CONTROLLER_AXIS_TRIGGERLEFT,-1.f},
+		}
+	}
+};
+
+ButtonState InputSystem::GetActionMapingState(const std::string& actionName)
+{
+	ButtonState state = ENone;
+	if (actionMappings.find(actionName) == actionMappings.end()) {
+		auto mapping = actionMappings[actionName];
+		for (auto itr = mapping.begin(); itr != mapping.end(); ++itr) {
+
+			switch ((*itr).inputType) {
+			case EKeyboard:
+				state = mState.Keyboard.GetKeyState((SDL_Scancode)(*itr).code);
+				break;
+
+			case EMouse:
+				state = mState.Mouse.GetButtonState((*itr).code);
+				break;
+
+			case EController0:
+				state = mState.Controller.GetButtonState((SDL_GameControllerButton)(*itr).code);
+				break;
+
+			}
+
+			if (state != ENone) break;
+		}
+	}
+	return state;
+}
+
+float InputSystem::GetAxisMapingValue(const std::string& actionName)
+{
+	ButtonState state = ENone;
+	float ret = 0.f;
+	if (axisMappings.find(actionName) != axisMappings.end()) {
+		auto mapping = axisMappings[actionName];
+		for (auto itr = mapping.begin(); itr != mapping.end(); ++itr) {
+
+			switch ((*itr).inputType) {
+			case EKeyboard:
+				state = mState.Keyboard.GetKeyState((SDL_Scancode)(*itr).code);
+				break;
+
+			case EMouse:
+				state = mState.Mouse.GetButtonState((*itr).code);
+				break;
+
+			case EController0:
+				if( ret <= 0.001f)
+					ret = mState.Controller.GetStick((SDL_GameControllerAxis)(*itr).code) * (*itr).value;
+				break;
+			}
+
+			if (state != ENone) {
+				ret = (*itr).value;
+				break;
+			}
+		}
+	}
+	return ret;
 }
