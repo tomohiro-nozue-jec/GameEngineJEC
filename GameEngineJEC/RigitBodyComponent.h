@@ -17,11 +17,14 @@ public:
 	~RigidBodyComponent();
 
 	void SetRigitBody();
-	class btRigidBody* GetRigitBody() { return mpRigitBody; }
+	class btRigidBody* GetRigitBody();
 	void Update(float deltaTime);
 
+	void SetLinearFactor(const Vector3 vec);
+	void SetAngularFactor(const Vector3 vec);
+
 private:
-	class btRigidBody *mpRigitBody;
+	class btRigidBody* mpRigitBody;
 	class btDefaultMotionState* mpMyMotionState;
 	Vector3 mCenter;
 };

@@ -18,9 +18,9 @@
 
 RigidBodyComponent::RigidBodyComponent(Actor* owner)
 	:Component(owner)
-	,mpMyMotionState(nullptr)
-	,mpRigitBody(nullptr)
-	,mCenter(Vector3::Zero)
+	, mpMyMotionState(nullptr)
+	, mpRigitBody(nullptr)
+	, mCenter(Vector3::Zero)
 {
 	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBodyComponent(this);
 }
@@ -50,7 +50,7 @@ void RigidBodyComponent::Update(float deltaTime)
 		pos.z = float(trans.getOrigin().getZ());
 		mOwner->SetPosition(pos - mCenter);
 
-		auto _qt= trans.getRotation();
+		auto _qt = trans.getRotation();
 		Quaternion qt;
 		qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
 		mOwner->SetRotation(qt);
@@ -93,4 +93,20 @@ void RigidBodyComponent::SetRigitBody()
 	mpRigitBody->setRestitution(cc->GetRestitution());
 
 	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
+}
+
+
+btRigidBody* RigidBodyComponent::GetRigitBody() {
+	return mpRigitBody;
+}
+
+
+void RigidBodyComponent::SetLinearFactor(const Vector3 vec)
+{
+	mpRigitBody->setLinearFactor(btVector3(vec.x, vec.y, vec.z));
+}
+
+void RigidBodyComponent::SetAngularFactor(const Vector3 vec)
+{
+	mpRigitBody->setAngularFactor(btVector3(vec.x, vec.y, vec.z));
 }
