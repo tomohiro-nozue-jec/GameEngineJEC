@@ -19,9 +19,9 @@
 #if 0
 #include "MoveComponent.h"
 #else
-#include "Bullet\btBulletDynamicsCommon.h"
-#include "Bullet\BulletCollision\CollisionDispatch\btGhostObject.h"
-#include "Bullet\BulletDynamics\Character\btKinematicCharacterController.h"
+#include "btBulletDynamicsCommon.h"
+#include "BulletCollision\CollisionDispatch\btGhostObject.h"
+#include "BulletDynamics\Character\btKinematicCharacterController.h"
 #include "CharacterControllerComponent.h"
 #endif
 
@@ -30,9 +30,17 @@ FollowActor::FollowActor(Game* game)
 	,mMoving(false)
 {
 	mMeshComp = new SkeletalMeshComponent(this);
+#if 0
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/CatWarrior.gpmesh"));
 	mMeshComp->SetSkeleton(game->GetSkeleton("Assets/CatWarrior.gpskel"));
 	mMeshComp->PlayAnimation(game->GetAnimation("Assets/CatActionIdle.gpanim"));
+#else
+	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
+	mMeshComp->SetSkeleton(game->GetSkeleton("Assets/MobManSkin001.gpskel"));
+	mMeshComp->PlayAnimation(game->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));
+	mMeshComp->SetScale(Vector3(100.f, 100.f, 100.f));
+	mMeshComp->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
+#endif
 	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
 
 	mCameraComp = new FollowCamera(this);
@@ -63,6 +71,7 @@ void FollowActor::ActorInput(const struct InputState& state)
 	float forwardSpeed = 0.0f;
 	float angularSpeed = 0.0f;
 	// wasd movement
+#if 0
 	if (state.Keyboard.GetKeyState(SDL_SCANCODE_W))
 	{
 		forwardSpeed += 400.0f;
@@ -79,18 +88,25 @@ void FollowActor::ActorInput(const struct InputState& state)
 	{
 		angularSpeed += Math::Pi;
 	}
+#else
+	forwardSpeed += 400.0f * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
+	angularSpeed += Math::Pi * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
+#endif
 
 	// Did we just start moving?
 	if (!mMoving && !Math::NearZero(forwardSpeed))
 	{
 		mMoving = true;
-		mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/CatRunSprint.gpanim"), 1.25f);
+		//mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/CatRunSprint.gpanim"), 1.25f);
+		mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"), 1.5f);
+
 	}
 	// Or did we just stop moving?
 	else if (mMoving && Math::NearZero(forwardSpeed))
 	{
 		mMoving = false;
-		mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/CatActionIdle.gpanim"));
+		//mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/CatActionIdle.gpanim"));
+		mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));
 	}
 #if 0
 	mMoveComp->SetForwardSpeed(forwardSpeed);

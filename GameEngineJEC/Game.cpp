@@ -248,6 +248,7 @@ void Game::ProcessInput()
 			break;
 		}
 	}
+
 	mInputSystem->Update();
 	const InputState& state = mInputSystem->GetState();
 

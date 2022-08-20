@@ -11,9 +11,9 @@
 #include "Actor.h"
 #include "Game.h"
 #include "PhysWorldEx.h"
-#include "Bullet\btBulletDynamicsCommon.h"
-#include "Bullet\BulletCollision\CollisionDispatch\btGhostObject.h"
-#include "Bullet\BulletDynamics\Character\btKinematicCharacterController.h"
+#include "btBulletDynamicsCommon.h"
+#include "BulletCollision\CollisionDispatch\btGhostObject.h"
+#include "BulletDynamics\Character\btKinematicCharacterController.h"
 
 
 RigidBodyComponent::RigidBodyComponent(Actor* owner)

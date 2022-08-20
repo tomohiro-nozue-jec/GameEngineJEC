@@ -3,7 +3,7 @@
 	"vertexformat":"PosNormTex",
 	"shader":"BasicMesh",
 	"textures":[
-		"Assets/xyz_arrow_100.gpmesh.tga"
+		"Assets/xyz_arrow_100.tga"
 	],
 	"specularPower":100,
 	"vertices":[
