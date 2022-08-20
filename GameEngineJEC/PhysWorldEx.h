@@ -59,7 +59,8 @@ private:
 
 };
 
-struct Collision {
+class Collision {
+public:
 	class btCollisionShape* mCollider;
 	Vector3 mPoint;
 	Vector3 mNormal;

@@ -46,7 +46,7 @@
 #include "SkeletalMeshComponent.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
-	, mFollowActor( nullptr)
+, mFollowActor(nullptr)
 {
 }
 
@@ -98,6 +98,7 @@ void GameScene::LoadData()
 			scm->SetFriction(1.f);
 			auto rb = new RigidBodyComponent(a);
 			rb->SetRigitBody();
+			rb->GetRigitBody();
 		}
 
 		{
@@ -107,7 +108,7 @@ void GameScene::LoadData()
 				auto scale = Vector3(100.0f, 100.0f, 100.0f);
 				a->SetScale(scale);
 				auto scm = new CylinderColliderComponent(a, false);
-				scm->SetCollisionObject(Vector3::Zero, Vector3(scale.x/2.f, scale.x, scale.z/2.f));
+				scm->SetCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x, scale.z / 2.f));
 				scm->SetFriction(1.f);
 				auto rb = new RigidBodyComponent(a);
 				rb->SetRigitBody();
@@ -129,7 +130,7 @@ void GameScene::LoadData()
 				a->SetPosition(Vector3(0.0f, -400.0f, 50.0f));
 				auto scale = 100.0f;
 				a->SetScale(scale);
-				auto scm = new SphereColliderComponent(a, scale/2.f);
+				auto scm = new SphereColliderComponent(a, scale / 2.f);
 				scm->SetCollisionObject(Vector3::Zero, 50.f);
 				scm->SetFriction(1.f);
 				auto rb = new RigidBodyComponent(a);
@@ -139,25 +140,26 @@ void GameScene::LoadData()
 		{
 			{
 				auto a = new CapsuleActor(mGame);
-				a->SetPosition(Vector3(0.0f, 400.0f, 400.0f));
+				a->SetPosition(Vector3(0.0f, 400.0f, 500.0f));
 				auto scale = Vector3(100.0f, 100.0f, 300.0f);
 				a->SetScale(scale);
 				auto scm = new CapsuleColliderComponent(a, false);
-				scm->SetCollisionObject(Vector3::Zero, scale.x/2.f, scale.z);
+				scm->SetCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
 				scm->SetFriction(1.f);
 				auto rb = new RigidBodyComponent(a);
 				rb->SetRigitBody();
 			}
 			{
 				a = new SphereActor(mGame);
-				a->SetPosition(Vector3(0.0f, 410.0f, 60.0f));
+				a->SetPosition(Vector3(0.0f, 410.0f, 200.0f));
 				auto scale = 100.f;
 				a->SetScale(scale);
 				auto scm = new SphereColliderComponent(a, false);
-				scm->SetCollisionObject(Vector3::Zero, scale/2.f);
+				scm->SetCollisionObject(Vector3::Zero, scale / 2.f);
 				scm->SetFriction(1.f);
 				auto rb = new RigidBodyComponent(a);
 				rb->SetRigitBody();
+				rb->SetLinearFactor(Vector3(1, 1, 0));
 			}
 		}
 
@@ -293,7 +295,7 @@ void GameScene::UnloadData()
 	mGame->GetEffectSystem()->UnloadData("Assets/Effekseer/MagmaEffect.efk");
 
 	//
-	mGame->GetAudioSystem()->SetBusPaused("event:/Music",true);
+	mGame->GetAudioSystem()->SetBusPaused("event:/Music", true);
 }
 
 void GameScene::GenerateOutput()
