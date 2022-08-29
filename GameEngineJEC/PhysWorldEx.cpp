@@ -38,11 +38,11 @@ static void ContactStartedCallBack(btPersistentManifold* const& manifold)
 		Collision other;
 
 		other.mCollider= body1->getCollisionShape();
-		//auto point= manifold->getContactPoint(0).getPositionWorldOnB();
-		//other.mPoint.Set(point.getX(), point.getY(), point.getZ());
-		//auto normal= manifold->getContactPoint(0).m_normalWorldOnB*(-1.f);
-		//other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
-		//other.mImpulse= manifold->getContactPoint(0).getAppliedImpulse();
+		auto point= manifold->getContactPoint(0).getPositionWorldOnB();
+		other.mPoint.Set(point.getX(), point.getY(), point.getZ());
+		auto normal= manifold->getContactPoint(0).m_normalWorldOnB*(-1.f);
+		other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
+		other.mImpulse= manifold->getContactPoint(0).getAppliedImpulse();
 		other.mActor= cc1->GetOwner();
 		other.mRBComponet= cc1->GetOwner()->GetComponent<RigidBodyComponent>();
 		other.mTransform= cc1->GetOwner()->GetWorldTransform();
@@ -59,11 +59,11 @@ static void ContactStartedCallBack(btPersistentManifold* const& manifold)
 		Collision other;
 
 		other.mCollider = body0->getCollisionShape();
-		//auto point = manifold->getContactPoint(0).getPositionWorldOnA();
-		//other.mPoint.Set(point.getX(), point.getY(), point.getZ());
-		//auto normal = manifold->getContactPoint(0).m_normalWorldOnB;
-		//other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
-		//other.mImpulse = manifold->getContactPoint(0).getAppliedImpulse();
+		auto point = manifold->getContactPoint(0).getPositionWorldOnA();
+		other.mPoint.Set(point.getX(), point.getY(), point.getZ());
+		auto normal = manifold->getContactPoint(0).m_normalWorldOnB;
+		other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
+		other.mImpulse = manifold->getContactPoint(0).getAppliedImpulse();
 		other.mActor = cc0->GetOwner();
 		other.mRBComponet = cc0->GetOwner()->GetComponent<RigidBodyComponent>();
 		other.mTransform = cc0->GetOwner()->GetWorldTransform();
@@ -185,7 +185,7 @@ bool PhysWorldEx::Initialize()
 	mpSolver = new btSequentialImpulseConstraintSolver();
 
 	mpWorld = new btDiscreteDynamicsWorld(mpDispatcher, mpBroadphase, mpSolver, mpCollisionConfiguration);
-	mpWorld->setGravity(btVector3(0, 0, -100.f));
+	mpWorld->setGravity(btVector3(0, 0, -980.f));
 
 	gContactStartedCallback = ContactStartedCallBack;
 	gContactProcessedCallback = ContactProcessedCallBack;
@@ -211,7 +211,12 @@ void PhysWorldEx::Update(float deltaTime)
 	//printf("PhysWorldEx::Update()\n");
 	if (!mpWorld) return;
 
+#if 0
 	mpWorld->stepSimulation(deltaTime, 10);
+#else
+	// ŒvŽZ‚Í1/120@•b‚Å
+	mpWorld->stepSimulation(deltaTime, 10, 1.f / 120.f);
+#endif
 
 	//print positions of all objects
 	for (int j = mpWorld->getNumCollisionObjects() - 1; j >= 0; j--)
