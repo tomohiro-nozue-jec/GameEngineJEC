@@ -41,18 +41,12 @@ void ColliderComponent::Update(float deltaTime)
 {
 	// Base class update moves based on forward speed
 	if (mpGhostObject) {
-		btTransform trans = mpGhostObject->getWorldTransform();
-
-		Vector3 pos;
-		pos.x = float(trans.getOrigin().getX());
-		pos.y = float(trans.getOrigin().getY());
-		pos.z = float(trans.getOrigin().getZ());
-		mOwner->SetPosition(pos-mCenter);
-
-		auto _qt= trans.getRotation();
-		Quaternion qt;
-		qt.Set( (float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
-		mOwner->SetRotation(qt);
+		btTransform startTransform;
+		startTransform.setIdentity();
+		auto pos = mOwner->GetPosition() + mCenter;
+		startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
+		startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
+		mpGhostObject->setWorldTransform(startTransform);
 	}
 
 	mIsStayEx.clear();

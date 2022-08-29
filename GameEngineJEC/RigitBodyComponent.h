@@ -16,12 +16,15 @@ public:
 	RigidBodyComponent(class Actor* owner);
 	~RigidBodyComponent();
 
-	void SetRigitBody();
+	void SetRigitBody(float _mass= 10.f);
 	class btRigidBody* GetRigitBody();
 	void Update(float deltaTime);
 
-	void SetLinearFactor(const Vector3 vec);
-	void SetAngularFactor(const Vector3 vec);
+	void SetLinearFactor(const Vector3 &vec);
+	void SetAngularFactor(const Vector3 &vec);
+	void SetGravity(const Vector3& vec);
+
+	void ApplyForce(const Vector3& force, const Vector3& pos);
 
 private:
 	class btRigidBody* mpRigitBody;

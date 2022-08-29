@@ -21,6 +21,7 @@ public:
 
 	void SetCollisionObject(Vector3 center, float radius, float height, float stepHeight= 0.5, float slopeRadians= Math::ToRadians(45.0)) override;
 
+	void Update(float deltaTime) override;
 protected:
 	class btKinematicCharacterController* mpCharacterController;
 };

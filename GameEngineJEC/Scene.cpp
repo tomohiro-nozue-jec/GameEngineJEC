@@ -48,6 +48,10 @@ void Scene::UpdateGame()
 	if (mGame->GetState() == Game::EGameplay)
 	{
 
+		if (mGame->GetPhysWorldEx()) {
+			mGame->GetPhysWorldEx()->Update(mDeltaTime);
+		}
+
 		// Update all actors
 		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetActors())
@@ -81,9 +85,9 @@ void Scene::UpdateGame()
 			delete actor;
 		}
 
-		if (mGame->GetPhysWorldEx()) {
-			mGame->GetPhysWorldEx()->Update(mDeltaTime);
-		}
+		//if (mGame->GetPhysWorldEx()) {
+		//	mGame->GetPhysWorldEx()->Update(mDeltaTime);
+		//}
 
 		// Update effect system
 		if (mGame->GetEffectSystem()) {

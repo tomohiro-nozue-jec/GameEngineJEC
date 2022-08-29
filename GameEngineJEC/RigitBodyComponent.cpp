@@ -57,7 +57,7 @@ void RigidBodyComponent::Update(float deltaTime)
 	}
 }
 
-void RigidBodyComponent::SetRigitBody()
+void RigidBodyComponent::SetRigitBody(float _mass)
 {
 	btCollisionShape* colShape = nullptr;
 	auto cc = this->GetOwner()->GetComponent<ColliderComponent>();
@@ -75,10 +75,10 @@ void RigidBodyComponent::SetRigitBody()
 	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
 	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
 
-	btScalar mass(1000.f);
+	btScalar mass(_mass);
 
 	//rigidbody is dynamic if and only if mass is non zero, otherwise static
-	bool isDynamic = (mass != 0.f);
+	bool isDynamic = (mass > 0.00001f);
 
 	btVector3 localInertia(0, 0, 0);
 	if (isDynamic && colShape)
@@ -91,6 +91,7 @@ void RigidBodyComponent::SetRigitBody()
 	mpRigitBody->setUserPointer((void*)cc);
 	mpRigitBody->setFriction(cc->GetFriction());
 	mpRigitBody->setRestitution(cc->GetRestitution());
+	mpRigitBody->setGravity(btVector3(0, 0, -10000.f));
 
 	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
 }
@@ -101,12 +102,23 @@ btRigidBody* RigidBodyComponent::GetRigitBody() {
 }
 
 
-void RigidBodyComponent::SetLinearFactor(const Vector3 vec)
+void RigidBodyComponent::SetLinearFactor(const Vector3 &vec)
 {
 	mpRigitBody->setLinearFactor(btVector3(vec.x, vec.y, vec.z));
 }
 
-void RigidBodyComponent::SetAngularFactor(const Vector3 vec)
+void RigidBodyComponent::SetAngularFactor(const Vector3 &vec)
 {
 	mpRigitBody->setAngularFactor(btVector3(vec.x, vec.y, vec.z));
+}
+
+
+void RigidBodyComponent::ApplyForce(const Vector3& force, const Vector3& pos)
+{
+	mpRigitBody->applyForce(btVector3(force.x, force.y, force.z), btVector3(pos.x, pos.y, pos.z));
+}
+
+void RigidBodyComponent::SetGravity(const Vector3& vec)
+{
+	mpRigitBody->setGravity(btVector3(vec.x, vec.y, vec.z));
 }

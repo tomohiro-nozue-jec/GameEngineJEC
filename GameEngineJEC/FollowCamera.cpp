@@ -45,7 +45,7 @@ void FollowCamera::Update(float deltaTime)
 
 void FollowCamera::SnapToIdeal()
 {
-	// Set actual position to ideal
+	// Set actual position to idealv
 	mActualPos = ComputeCameraPos();
 	// Zero velocity
 	mVelocity = Vector3::Zero;
