@@ -26,6 +26,9 @@ public:
 	class Texture* RenderText(const std::string& textKey,
 							  const Vector3& color = Color::White,
 							  int pointSize = 30);
+	class Texture* RenderTextEx(const std::string& actualText,
+		const Vector3& color = Color::White,
+		int pointSize = 30);
 private:
 	// Map of point sizes to font data
 	std::unordered_map<int, TTF_Font*> mFontData;
