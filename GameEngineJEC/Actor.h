@@ -43,7 +43,8 @@ public:
 	// Getters/setters
 	const Vector3& GetPosition() const { return mPosition; }
 	void SetPosition(const Vector3& pos) { mPosition = pos; mRecomputeWorldTransform = true; }
-	float GetScale() const { return mScale.Length(); }
+	float GetScaleLength() const { return mScale.Length(); }
+	const Vector3& GetScale() const { return mScale; }
 	virtual void SetScale(Vector3 scale) { mScale = scale;  mRecomputeWorldTransform = true; }
 	void SetScale(float scale) { mScale = Vector3(scale, scale, scale);  mRecomputeWorldTransform = true; }
 	const Quaternion& GetRotation() const { return mRotation; }
