@@ -35,6 +35,8 @@
 #include "StaticPlaneColliderComponent.h"
 #include "PlaneColliderComponent.h"
 
+#include "CameraComponent.h"
+
 #include "CharacterControllerComponent.h"
 #include "PointLightComponent.h"
 #include "Mesh.h"
@@ -84,9 +86,22 @@ void GameScene::LoadData()
 #endif
 
 		// Different camera actors
+#if 1
 		{
 			mFollowActor = new FollowActor(mGame);
 		}
+#else
+		{
+			a = new Actor(mGame);
+			a->SetPosition(Vector3(-500.0f, 0.0f, 100.0f));
+			auto cm = new CameraComponent(a);
+			auto camPos = a->GetPosition();
+			auto camTarget = Vector3().Zero;
+
+			Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
+			cm->SetViewMatrix(view);
+		}
+#endif
 
 		// Physics Test
 		{
@@ -95,44 +110,46 @@ void GameScene::LoadData()
 			a->SetScale(100.f);
 			auto scm = new SphereColliderComponent(a, false);
 			scm->SetCollisionObject(Vector3::Zero, 50.f);
-			scm->SetFriction(1.f);
+			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);
 			rb->SetRigitBody();
-			rb->GetRigitBody();
 		}
 
 		{
 			{
 				a = new CylinderActor(mGame);
-				a->SetPosition(Vector3(0.0f, -400.0f, 500.0f));
+				a->SetPosition(Vector3(0.0f, -400.0f, 700.0f));
 				auto scale = Vector3(100.0f, 100.0f, 100.0f);
 				a->SetScale(scale);
-				auto scm = new CylinderColliderComponent(a, false);
-				scm->SetCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x, scale.z / 2.f));
-				scm->SetFriction(1.f);
+				auto ccm = new CylinderColliderComponent(a, false);
+				ccm->SetCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x, scale.z / 2.f));
+				ccm->SetFriction(1.f);
+				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
 				rb->SetRigitBody();
 			}
 			{
 				a = new CylinderActor(mGame);
-				a->SetPosition(Vector3(0.0f, -400.0f, 300.0f));
+				a->SetPosition(Vector3(0.0f, -400.0f, 500.0f));
 				auto scale = Vector3(100.0f, 100.0f, 100.0f);
 				a->SetScale(scale);
-				auto scm = new CylinderColliderComponent(a, false);
-				scm->SetCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x, scale.z / 2.f));
-				scm->SetFriction(1.f);
+				auto ccm = new CylinderColliderComponent(a, false);
+				ccm->SetCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x, scale.z / 2.f));
+				ccm->SetFriction(1.f);
+				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
 				rb->SetRigitBody();
 			}
 
 			{
 				a = new SphereActor(mGame);
-				a->SetPosition(Vector3(0.0f, -400.0f, 50.0f));
+				a->SetPosition(Vector3(0.0f, -400.0f, 200.0f));
 				auto scale = 100.0f;
 				a->SetScale(scale);
-				auto scm = new SphereColliderComponent(a, scale / 2.f);
-				scm->SetCollisionObject(Vector3::Zero, 50.f);
-				scm->SetFriction(1.f);
+				auto ccm = new SphereColliderComponent(a, scale / 2.f);
+				ccm->SetCollisionObject(Vector3::Zero, 50.f);
+				ccm->SetFriction(1.f);
+				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
 				rb->SetRigitBody();
 			}
@@ -140,12 +157,13 @@ void GameScene::LoadData()
 		{
 			{
 				auto a = new CapsuleActor(mGame);
-				a->SetPosition(Vector3(0.0f, 400.0f, 500.0f));
+				a->SetPosition(Vector3(0.0f, 400.0f, 600.0f));
 				auto scale = Vector3(100.0f, 100.0f, 300.0f);
 				a->SetScale(scale);
-				auto scm = new CapsuleColliderComponent(a, false);
-				scm->SetCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
-				scm->SetFriction(1.f);
+				auto ccm = new CapsuleColliderComponent(a, false);
+				ccm->SetCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
+				ccm->SetFriction(1.f);
+				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
 				rb->SetRigitBody();
 			}
@@ -154,12 +172,12 @@ void GameScene::LoadData()
 				a->SetPosition(Vector3(0.0f, 410.0f, 200.0f));
 				auto scale = 100.f;
 				a->SetScale(scale);
-				auto scm = new SphereColliderComponent(a, false);
-				scm->SetCollisionObject(Vector3::Zero, scale / 2.f);
-				scm->SetFriction(1.f);
+				auto ccm = new SphereColliderComponent(a, false);
+				ccm->SetCollisionObject(Vector3::Zero, scale / 2.f);
+				ccm->SetFriction(1.f);
+				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
 				rb->SetRigitBody();
-				rb->SetLinearFactor(Vector3(1, 1, 0));
 			}
 		}
 
@@ -168,15 +186,16 @@ void GameScene::LoadData()
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 			a->SetScale(Vector3(1.0f, 1.0f, 1.0f));
-			auto bcm = new StaticPlaneColliderComponent(a, false);
-			bcm->SetCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
+			auto ccm = new StaticPlaneColliderComponent(a, false);
+			ccm->SetCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
+			ccm->SetRestitution(0.75f);
 #else
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 			a->SetScale(Vector3(1.0f, 1.0f, 1.0f));
 			a->SetRotation(Quaternion(Vector3::UnitX, Math::ToRadians(20)));
-			auto bcm = new PlaneColliderComponent(a, false);
-			bcm->SetCollisionObject(Vector3::Zero, Vector2(2000, 2000));
+			auto ccm = new PlaneColliderComponent(a, false);
+			ccm->SetCollisionObject(Vector3::Zero, Vector2(2000, 2000));
 #endif
 		}
 
@@ -231,7 +250,7 @@ void GameScene::LoadData()
 			a->SetScale(Vector3(100.f, 200.f, 200.f));
 			auto bcm = new BoxColliderComponent(a, false);
 			bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 100, 100));
-			bcm->SetFriction(1.f);
+			bcm->SetRestitution(0.9f);
 			auto rb = new RigidBodyComponent(a);
 			rb->SetRigitBody();
 		}
@@ -303,8 +322,8 @@ void GameScene::GenerateOutput()
 	Scene::GenerateOutput();
 
 	static int frame = 0;
-	//if (frame++ >= 60 * 10) {
-	//	frame = 0;
-	//	mGame->SetScene(std::make_unique<TitleScene>(mGame));
-	//}
+	if (frame++ >= 60 * 3) {
+		frame = 0;
+		mGame->SetScene(std::make_unique<TitleScene>(mGame));
+	}
 }

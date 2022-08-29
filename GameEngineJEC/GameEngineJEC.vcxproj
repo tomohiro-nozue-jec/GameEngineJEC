@@ -169,6 +169,8 @@
     <ClCompile Include="ArrowActor.cpp" />
     <ClCompile Include="AudioComponent.cpp" />
     <ClCompile Include="AudioSystem.cpp" />
+    <ClCompile Include="BarActor.cpp" />
+    <ClCompile Include="BlockScriptComponent.cpp" />
     <ClCompile Include="BoneTransform.cpp" />
     <ClCompile Include="BoxColliderComponent.cpp" />
     <ClCompile Include="CameraComponent.cpp" />
@@ -205,6 +207,7 @@
     <ClCompile Include="PointLightComponent.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="RigitBodyComponent.cpp" />
+    <ClCompile Include="SampleGame00Scene.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="SkeletalMeshComponent.cpp" />
@@ -226,6 +229,8 @@
     <ClInclude Include="ArrowActor.h" />
     <ClInclude Include="AudioComponent.h" />
     <ClInclude Include="AudioSystem.h" />
+    <ClInclude Include="BarActor.h" />
+    <ClInclude Include="BlockScriptComponent.h" />
     <ClInclude Include="BoneTransform.h" />
     <ClInclude Include="BoxColliderComponent.h" />
     <ClInclude Include="CameraComponent.h" />
@@ -262,6 +267,7 @@
     <ClInclude Include="PointLightComponent.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="RigitBodyComponent.h" />
+    <ClInclude Include="SampleGame00Scene.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="SkeletalMeshComponent.h" />

@@ -10,6 +10,7 @@
 #include "Game.h"
 #include "TitleScene.h"
 #include "GameScene.h"
+#include "SampleGame00Scene.h"
 #include "Renderer.h"
 #include "EffectSystem.h"
 #include "HUD.h"
@@ -23,7 +24,6 @@
 #include "Mesh.h"
 #include "Texture.h"
 #include "HUD.h"
-#include "Font.h"
 
 TitleScene::TitleScene(Game* game) : Scene(game)
 {
@@ -50,13 +50,11 @@ void TitleScene::LoadData()
 	mGame->GetSkeleton("Assets/MobManSkin001.gpskel");
 	mGame->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim");
 	mGame->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim");
-
 }
 
 void TitleScene::UnloadData()
 {
 	Scene::UnloadData();
-
 }
 
 void TitleScene::GenerateOutput()
@@ -64,8 +62,8 @@ void TitleScene::GenerateOutput()
 	Scene::GenerateOutput();
 
 	static int frame = 0;
-	//if (frame++ >= 60) {
+	if (frame++ >= 60 * 3) {
 		frame = 0;
-		mGame->SetScene(std::make_unique<GameScene>(mGame));
-	//}
+		mGame->SetScene(std::make_unique<SampleGame00Scene>(mGame));
+	}
 }
