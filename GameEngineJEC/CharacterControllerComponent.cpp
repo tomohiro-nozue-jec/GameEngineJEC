@@ -18,7 +18,7 @@
 
 CharacterControllerComponent::CharacterControllerComponent(Actor* owner, bool isTrigger = 0)
 	:ColliderComponent(owner, isTrigger)
-	,mpCharacterController(nullptr)
+	, mpCharacterController(nullptr)
 {
 }
 
@@ -28,6 +28,7 @@ CharacterControllerComponent::~CharacterControllerComponent()
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(mpCharacterController);
 		delete mpCharacterController;
 	}
+
 }
 
 
@@ -54,9 +55,26 @@ void CharacterControllerComponent::SetCollisionObject(Vector3 center, float radi
 
 	mpGhostObject->setWorldTransform(startTransform);
 
-	mpCharacterController = new btKinematicCharacterController(mpGhostObject, (btConvexShape *)mpColShape, stepHeight, btVector3(0, 0, 1.0));
+	mpCharacterController = new btKinematicCharacterController(mpGhostObject, (btConvexShape*)mpColShape, stepHeight, btVector3(0, 0, 1.0));
 	mpCharacterController->setMaxSlope(slopeRadians);
 
 	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::DefaultFilter);
 	mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
+}
+
+
+void CharacterControllerComponent::Update(float deltaTime)
+{
+	btTransform trans = mpGhostObject->getWorldTransform();
+
+	Vector3 pos;
+	pos.x = float(trans.getOrigin().getX());
+	pos.y = float(trans.getOrigin().getY());
+	pos.z = float(trans.getOrigin().getZ());
+	mOwner->SetPosition(pos - mCenter);
+
+	auto _qt = trans.getRotation();
+	Quaternion qt;
+	qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
+	mOwner->SetRotation(qt);
 }
