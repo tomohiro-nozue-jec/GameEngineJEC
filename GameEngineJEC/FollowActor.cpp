@@ -43,13 +43,6 @@ FollowActor::FollowActor(Game* game)
 #endif
 	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
 
-	mCameraComp = new FollowCamera(this);
-	mCameraComp->SnapToIdeal();
-
-	// Add a component for the mirror camera
-	MirrorCamera* mirror = new MirrorCamera(this);
-	mirror->SnapToIdeal();
-
 #if 0 
 	mMoveComp = new MoveComponent(this);
 #else
@@ -58,11 +51,18 @@ FollowActor::FollowActor(Game* game)
 
 	auto cc = mCharaCntrlComp->GetBtCharacterController();
 	if (cc) {
-		cc->setGravity(btVector3(0, 0, -1000.f));
+		cc->setGravity(btVector3(0, 0, -980.f));
 		cc->setFallSpeed(1000.f);
 	}
 
 #endif
+
+	mCameraComp = new FollowCamera(this);
+	mCameraComp->SnapToIdeal();
+
+	// Add a component for the mirror camera
+	MirrorCamera* mirror = new MirrorCamera(this);
+	mirror->SnapToIdeal();
 
 }
 
@@ -97,7 +97,6 @@ void FollowActor::ActorInput(const struct InputState& state)
 	if (!mMoving && !Math::NearZero(forwardSpeed))
 	{
 		mMoving = true;
-		//mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/CatRunSprint.gpanim"), 1.25f);
 		mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"), 1.5f);
 
 	}
@@ -105,25 +104,41 @@ void FollowActor::ActorInput(const struct InputState& state)
 	else if (mMoving && Math::NearZero(forwardSpeed))
 	{
 		mMoving = false;
-		//mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/CatActionIdle.gpanim"));
 		mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));
 	}
+
 #if 0
 	mMoveComp->SetForwardSpeed(forwardSpeed);
 	mMoveComp->SetAngularSpeed(angularSpeed);
-#endif
+#else
 	{
-		auto cc= mCharaCntrlComp->GetBtCharacterController();
+		auto cc = mCharaCntrlComp->GetBtCharacterController();
 		if (cc) {
 			cc->setAngularVelocity(btVector3(0, 0, btScalar(angularSpeed)));
 
-			auto dir = GetForward() * forwardSpeed * (1/60.f);
+			// 計算は 1/120　秒で ※これ、Bullet側でどうにかする予定。CharacterControllerのバグ？
+			auto dir = GetForward() * forwardSpeed * (1 / 120.f);
 			cc->setWalkDirection(btVector3(btScalar(dir.x), btScalar(dir.y), btScalar(dir.z)));
 		}
 	}
+#endif
 }
 
 void FollowActor::SetVisible(bool visible)
 {
 	mMeshComp->SetVisible(visible);
+}
+
+void FollowActor::OnCollisionEnter(const Collision& other)
+{
+	printf("FollowActor::OnCollisionEnter()\n");
+}
+
+void FollowActor::OnCollisionStay()
+{
+	//printf("FollowActor::OnCollisionStay()\n");
+}
+void FollowActor::OnCollisionExit(const Collision& other)
+{
+	printf("FollowActor::OnCollisionExit()\n");
 }
