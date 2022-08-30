@@ -14,7 +14,6 @@
 #include "Shader.h"
 #include "Game.h"
 #include "Renderer.h"
-#include "PhysWorld.h"
 #include "FollowActor.h"
 #include <algorithm>
 #include "GBuffer.h"
@@ -96,21 +95,11 @@ void HUD::UpdateCrosshair(float deltaTime)
 	const float cAimDist = 5000.0f;
 	Vector3 start, dir;
 	mGame->GetRenderer()->GetScreenDirection(start, dir);
+#if 0
 	LineSegment l(start, start + dir * cAimDist);
 	// Segment cast
 	PhysWorld::CollisionInfo info;
-	//if (mGame->GetPhysWorld()->SegmentCast(l, info))
-	//{
-	//	// Is this a target?
-	//	for (auto tc : mTargetComps)
-	//	{
-	//		if (tc->GetOwner() == info.mActor)
-	//		{
-	//			mTargetEnemy = true;
-	//			break;
-	//		}
-	//	}
-	//}
+#endif
 }
 
 void HUD::UpdateRadar(float deltaTime)
