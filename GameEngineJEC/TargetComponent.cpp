@@ -6,7 +6,6 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-#include "BoxComponent.h"
 #include "Actor.h"
 #include "Game.h"
 #include "TargetComponent.h"
