@@ -9,7 +9,6 @@
 #include "BoxComponent.h"
 #include "Actor.h"
 #include "Game.h"
-#include "PhysWorld.h"
 #include "TargetComponent.h"
 #include "Math.h"
 #include "Game.h"

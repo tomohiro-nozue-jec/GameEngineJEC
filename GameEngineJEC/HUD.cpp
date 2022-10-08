@@ -14,7 +14,6 @@
 #include "Shader.h"
 #include "Game.h"
 #include "Renderer.h"
-#include "PhysWorld.h"
 #include "FollowActor.h"
 #include <algorithm>
 #include "GBuffer.h"
@@ -90,10 +89,10 @@ void HUD::RemoveTargetComponent(TargetComponent* tc)
 
 void HUD::UpdateCrosshair(float deltaTime)
 {
+#if 0
 	// Reset to regular cursor
 	mTargetEnemy = false;
 	// Make a line segment
-#if 0
 	const float cAimDist = 5000.0f;
 	Vector3 start, dir;
 	mGame->GetRenderer()->GetScreenDirection(start, dir);
@@ -112,6 +111,7 @@ void HUD::UpdateCrosshair(float deltaTime)
 	//		}
 	//	}
 	//}
+#endif
 }
 
 void HUD::UpdateRadar(float deltaTime)

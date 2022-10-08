@@ -8,7 +8,7 @@
 
 #pragma once
 #include "Component.h"
-#include "Collision.h"
+#include "Mesh.h"
 
 class BoxComponent : public Component
 {
