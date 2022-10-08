@@ -65,5 +65,6 @@ void TitleScene::GenerateOutput()
 	if (frame++ >= 60 * 3) {
 		frame = 0;
 		mGame->SetScene(std::make_unique<SampleGame00Scene>(mGame));
+		//mGame->SetScene(std::make_unique<GameScene>(mGame));
 	}
 }
