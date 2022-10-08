@@ -10,9 +10,6 @@
     <ClCompile Include="BoneTransform.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Collision.cpp">
-      <Filter>ソースファイル</Filter>
-    </ClCompile>
     <ClCompile Include="EffectSystem.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
@@ -175,11 +172,11 @@
     <ClCompile Include="BarActor.cpp">
       <Filter>ソースファイル\Actor</Filter>
     </ClCompile>
+    <ClCompile Include="SelfKillTimerScriptComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Collision.h">
-      <Filter>ヘッダーファイル</Filter>
-    </ClInclude>
     <ClInclude Include="EffectSystem.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
@@ -353,6 +350,9 @@
     </ClInclude>
     <ClInclude Include="BarActor.h">
       <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="SelfKillTimerScriptComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

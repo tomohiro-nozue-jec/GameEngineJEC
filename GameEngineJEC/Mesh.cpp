@@ -16,6 +16,28 @@
 #include <SDL/SDL_log.h>
 #include "Math.h"
 
+#include <algorithm>
+#include <array>
+
+AABB::AABB(const Vector3& min, const Vector3& max)
+	: mMin(min)
+	, mMax(max)
+{
+}
+
+void AABB::UpdateMinMax(const Vector3& point)
+{
+	// Update each component separately
+	mMin.x = Math::Min(mMin.x, point.x);
+	mMin.y = Math::Min(mMin.y, point.y);
+	mMin.z = Math::Min(mMin.z, point.z);
+
+	mMax.x = Math::Max(mMax.x, point.x);
+	mMax.y = Math::Max(mMax.y, point.y);
+	mMax.z = Math::Max(mMax.z, point.z);
+}
+
+
 namespace
 {
 	union Vertex

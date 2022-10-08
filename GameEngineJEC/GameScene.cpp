@@ -47,6 +47,9 @@
 #include "Animation.h"
 #include "SkeletalMeshComponent.h"
 
+#include "InputSystem.h"
+#include "SelfKillTimerScriptComponent.h"
+
 GameScene::GameScene(Game* game) : Scene(game)
 , mFollowActor(nullptr)
 {
@@ -320,10 +323,36 @@ void GameScene::UnloadData()
 void GameScene::GenerateOutput()
 {
 	Scene::GenerateOutput();
+}
+
+void GameScene::UpdateGame()
+{
+	Scene::UpdateGame();
 
 	static int frame = 0;
-	if (frame++ >= 60 * 3) {
-		frame = 0;
-		mGame->SetScene(std::make_unique<TitleScene>(mGame));
+
+	if (mGame->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
+	{
+		auto vec= mFollowActor->GetForward();
+		auto pos = mFollowActor->GetPosition();
+		pos.z += 100.f;
+		{
+			auto a = new SphereActor(mGame);
+			auto stk = new SelfKillTimerScriptComponent(a);
+			a->SetPosition(pos + vec*100.f);
+			a->SetScale(50.f);
+			auto scm = new SphereColliderComponent(a, false);
+			scm->SetCollisionObject(Vector3::Zero, 25.f);
+			scm->SetFriction(0.9f);
+			auto rb = new RigidBodyComponent(a);
+			rb->SetRigitBody();
+			rb->ApplyForce(vec * 1000000.f, Vector3::Zero);
+		}
+
 	}
+
+	//if (frame++ >= 60 * 3) {
+	//	frame = 0;
+	//	mGame->SetScene(std::make_unique<TitleScene>(mGame));
+	//}
 }

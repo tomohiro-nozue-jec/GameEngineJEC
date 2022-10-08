@@ -23,6 +23,8 @@ public:
 	void UnloadData() override;
 	void GenerateOutput()override;
 
+	void UpdateGame() override;
+
 	class FollowActor* GetPlayer() { return mFollowActor; }
 
 };

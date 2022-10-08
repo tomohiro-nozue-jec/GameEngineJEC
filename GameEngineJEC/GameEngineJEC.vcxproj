@@ -177,7 +177,6 @@
     <ClCompile Include="CapsuleActor.cpp" />
     <ClCompile Include="CapsuleColliderComponent.cpp" />
     <ClCompile Include="CharacterControllerComponent.cpp" />
-    <ClCompile Include="Collision.cpp" />
     <ClCompile Include="ColliderComponent.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="CubeActor.cpp" />
@@ -209,6 +208,7 @@
     <ClCompile Include="RigitBodyComponent.cpp" />
     <ClCompile Include="SampleGame00Scene.cpp" />
     <ClCompile Include="Scene.cpp" />
+    <ClCompile Include="SelfKillTimerScriptComponent.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="SkeletalMeshComponent.cpp" />
     <ClCompile Include="Skeleton.cpp" />
@@ -237,7 +237,6 @@
     <ClInclude Include="CapsuleActor.h" />
     <ClInclude Include="CapsuleColliderComponent.h" />
     <ClInclude Include="CharacterControllerComponent.h" />
-    <ClInclude Include="Collision.h" />
     <ClInclude Include="ColliderComponent.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="CubeActor.h" />
@@ -269,6 +268,7 @@
     <ClInclude Include="RigitBodyComponent.h" />
     <ClInclude Include="SampleGame00Scene.h" />
     <ClInclude Include="Scene.h" />
+    <ClInclude Include="SelfKillTimerScriptComponent.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="SkeletalMeshComponent.h" />
     <ClInclude Include="Skeleton.h" />

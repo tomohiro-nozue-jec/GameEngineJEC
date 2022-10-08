@@ -393,7 +393,7 @@ static std::map<std::string, std::vector<_InputAxisMap>> axisMappings =
 ButtonState InputSystem::GetActionMapingState(const std::string& actionName)
 {
 	ButtonState state = ENone;
-	if (actionMappings.find(actionName) == actionMappings.end()) {
+	if (actionMappings.find(actionName) != actionMappings.end()) {
 		auto mapping = actionMappings[actionName];
 		for (auto itr = mapping.begin(); itr != mapping.end(); ++itr) {
 

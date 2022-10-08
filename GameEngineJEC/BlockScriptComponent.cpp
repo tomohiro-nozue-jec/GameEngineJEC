@@ -9,7 +9,6 @@
 #include "BlockScriptComponent.h"
 #include "Actor.h"
 #include "Game.h"
-#include "Collision.h"
 #include "MeshComponent.h"
 
 BlockScriptComponent::BlockScriptComponent(Actor* owner, int updateOrder)
