@@ -1,0 +1,136 @@
+\hypertarget{_input_system_8h_source}{}\doxysection{Input\+System.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// }}
+\DoxyCodeLine{8 \textcolor{comment}{// Add Mapping By Tomohiro Nozue}}
+\DoxyCodeLine{9 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{10 }
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include <SDL/SDL\_scancode.h>}}
+\DoxyCodeLine{13 \textcolor{preprocessor}{\#include <SDL/SDL\_gamecontroller.h>}}
+\DoxyCodeLine{14 \textcolor{preprocessor}{\#include <SDL/SDL\_mouse.h>}}
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 \textcolor{comment}{// The different button states}}
+\DoxyCodeLine{19 \textcolor{keyword}{enum} ButtonState}
+\DoxyCodeLine{20 \{}
+\DoxyCodeLine{21     ENone,}
+\DoxyCodeLine{22     EPressed,}
+\DoxyCodeLine{23     EReleased,}
+\DoxyCodeLine{24     EHeld}
+\DoxyCodeLine{25 \};}
+\DoxyCodeLine{26 }
+\DoxyCodeLine{27 \textcolor{comment}{// Helper for keyboard input}}
+\DoxyCodeLine{28 \textcolor{keyword}{class }\mbox{\hyperlink{class_keyboard_state}{KeyboardState}}}
+\DoxyCodeLine{29 \{}
+\DoxyCodeLine{30 \textcolor{keyword}{public}:}
+\DoxyCodeLine{31     \textcolor{comment}{// Friend so InputSystem can easily update it}}
+\DoxyCodeLine{32     \textcolor{keyword}{friend} \textcolor{keyword}{class }\mbox{\hyperlink{class_input_system}{InputSystem}};}
+\DoxyCodeLine{33     \textcolor{comment}{// Get just the boolean true/false value of key}}
+\DoxyCodeLine{34     \textcolor{keywordtype}{bool} GetKeyValue(SDL\_Scancode keyCode) \textcolor{keyword}{const};}
+\DoxyCodeLine{35     \textcolor{comment}{// Get a state based on current and previous frame}}
+\DoxyCodeLine{36     ButtonState GetKeyState(SDL\_Scancode keyCode) \textcolor{keyword}{const};}
+\DoxyCodeLine{37 \textcolor{keyword}{private}:}
+\DoxyCodeLine{38     \textcolor{keyword}{const} Uint8* mCurrState;}
+\DoxyCodeLine{39     Uint8 mPrevState[SDL\_NUM\_SCANCODES];}
+\DoxyCodeLine{40 \};}
+\DoxyCodeLine{41 }
+\DoxyCodeLine{42 \textcolor{comment}{// Helper for mouse input}}
+\DoxyCodeLine{43 \textcolor{keyword}{class }\mbox{\hyperlink{class_mouse_state}{MouseState}}}
+\DoxyCodeLine{44 \{}
+\DoxyCodeLine{45 \textcolor{keyword}{public}:}
+\DoxyCodeLine{46     \textcolor{keyword}{friend} \textcolor{keyword}{class }\mbox{\hyperlink{class_input_system}{InputSystem}};}
+\DoxyCodeLine{47 }
+\DoxyCodeLine{48     \textcolor{comment}{// For mouse position}}
+\DoxyCodeLine{49     \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& GetPosition()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mMousePos; \}}
+\DoxyCodeLine{50     \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& GetScrollWheel()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mScrollWheel; \}}
+\DoxyCodeLine{51     \textcolor{keywordtype}{bool} IsRelative()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mIsRelative; \}}
+\DoxyCodeLine{52 }
+\DoxyCodeLine{53     \textcolor{comment}{// For buttons}}
+\DoxyCodeLine{54     \textcolor{keywordtype}{bool} GetButtonValue(\textcolor{keywordtype}{int} button) \textcolor{keyword}{const};}
+\DoxyCodeLine{55     ButtonState GetButtonState(\textcolor{keywordtype}{int} button) \textcolor{keyword}{const};}
+\DoxyCodeLine{56 \textcolor{keyword}{private}:}
+\DoxyCodeLine{57     \textcolor{comment}{// Store current mouse position}}
+\DoxyCodeLine{58     \mbox{\hyperlink{class_vector2}{Vector2}} mMousePos;}
+\DoxyCodeLine{59     \textcolor{comment}{// Motion of scroll wheel}}
+\DoxyCodeLine{60     \mbox{\hyperlink{class_vector2}{Vector2}} mScrollWheel;}
+\DoxyCodeLine{61     \textcolor{comment}{// Store button data}}
+\DoxyCodeLine{62     Uint32 mCurrButtons;}
+\DoxyCodeLine{63     Uint32 mPrevButtons;}
+\DoxyCodeLine{64     \textcolor{comment}{// Are we in relative mouse mode}}
+\DoxyCodeLine{65     \textcolor{keywordtype}{bool} mIsRelative;}
+\DoxyCodeLine{66 \};}
+\DoxyCodeLine{67 }
+\DoxyCodeLine{68 \textcolor{comment}{// Helper for controller input}}
+\DoxyCodeLine{69 \textcolor{keyword}{class }\mbox{\hyperlink{class_controller_state}{ControllerState}}}
+\DoxyCodeLine{70 \{}
+\DoxyCodeLine{71 \textcolor{keyword}{public}:}
+\DoxyCodeLine{72     \textcolor{keyword}{friend} \textcolor{keyword}{class }\mbox{\hyperlink{class_input_system}{InputSystem}};}
+\DoxyCodeLine{73 }
+\DoxyCodeLine{74     \textcolor{comment}{// For buttons}}
+\DoxyCodeLine{75     \textcolor{keywordtype}{bool} GetButtonValue(SDL\_GameControllerButton button) \textcolor{keyword}{const};}
+\DoxyCodeLine{76     ButtonState GetButtonState(SDL\_GameControllerButton button) \textcolor{keyword}{const};}
+\DoxyCodeLine{77 }
+\DoxyCodeLine{78     \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& GetLeftStick()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mLeftStick; \}}
+\DoxyCodeLine{79     \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& GetRightStick()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mRightStick; \}}
+\DoxyCodeLine{80     \textcolor{keywordtype}{float} GetStick(SDL\_GameControllerAxis code);}
+\DoxyCodeLine{81     \textcolor{keywordtype}{float} GetLeftTrigger()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mLeftTrigger; \}}
+\DoxyCodeLine{82     \textcolor{keywordtype}{float} GetRightTrigger()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mRightTrigger; \}}
+\DoxyCodeLine{83 }
+\DoxyCodeLine{84     \textcolor{keywordtype}{bool} GetIsConnected()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mIsConnected; \}}
+\DoxyCodeLine{85 \textcolor{keyword}{private}:}
+\DoxyCodeLine{86     \textcolor{comment}{// Current/previous buttons}}
+\DoxyCodeLine{87     Uint8 mCurrButtons[SDL\_CONTROLLER\_BUTTON\_MAX];}
+\DoxyCodeLine{88     Uint8 mPrevButtons[SDL\_CONTROLLER\_BUTTON\_MAX];}
+\DoxyCodeLine{89     \textcolor{comment}{// Left/right sticks}}
+\DoxyCodeLine{90     \mbox{\hyperlink{class_vector2}{Vector2}} mLeftStick;}
+\DoxyCodeLine{91     \mbox{\hyperlink{class_vector2}{Vector2}} mRightStick;}
+\DoxyCodeLine{92     \textcolor{comment}{// Left/right trigger}}
+\DoxyCodeLine{93     \textcolor{keywordtype}{float} mLeftTrigger;}
+\DoxyCodeLine{94     \textcolor{keywordtype}{float} mRightTrigger;}
+\DoxyCodeLine{95     \textcolor{comment}{// Is this controller connected?}}
+\DoxyCodeLine{96     \textcolor{keywordtype}{bool} mIsConnected;}
+\DoxyCodeLine{97 \};}
+\DoxyCodeLine{98 }
+\DoxyCodeLine{99 \textcolor{comment}{// Wrapper that contains current state of input}}
+\DoxyCodeLine{100 \textcolor{keyword}{struct }\mbox{\hyperlink{struct_input_state}{InputState}}}
+\DoxyCodeLine{101 \{}
+\DoxyCodeLine{102     \mbox{\hyperlink{class_keyboard_state}{KeyboardState}} Keyboard;}
+\DoxyCodeLine{103     \mbox{\hyperlink{class_mouse_state}{MouseState}} Mouse;}
+\DoxyCodeLine{104     \mbox{\hyperlink{class_controller_state}{ControllerState}} Controller;}
+\DoxyCodeLine{105 \};}
+\DoxyCodeLine{106 }
+\DoxyCodeLine{107 \textcolor{keyword}{class }\mbox{\hyperlink{class_input_system}{InputSystem}}}
+\DoxyCodeLine{108 \{}
+\DoxyCodeLine{109 \textcolor{keyword}{public}:}
+\DoxyCodeLine{110     \textcolor{keywordtype}{bool} Initialize();}
+\DoxyCodeLine{111     \textcolor{keywordtype}{void} Shutdown();}
+\DoxyCodeLine{112 }
+\DoxyCodeLine{113     \textcolor{comment}{// Called right before SDL\_PollEvents loop}}
+\DoxyCodeLine{114     \textcolor{keywordtype}{void} PrepareForUpdate();}
+\DoxyCodeLine{115     \textcolor{comment}{// Called after SDL\_PollEvents loop}}
+\DoxyCodeLine{116     \textcolor{keywordtype}{void} Update();}
+\DoxyCodeLine{117     \textcolor{comment}{// Called to process an SDL event in input system}}
+\DoxyCodeLine{118     \textcolor{keywordtype}{void} ProcessEvent(\textcolor{keyword}{union} SDL\_Event\& event);}
+\DoxyCodeLine{119 }
+\DoxyCodeLine{120     \textcolor{keyword}{const} \mbox{\hyperlink{struct_input_state}{InputState}}\& GetState()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mState; \}}
+\DoxyCodeLine{121 }
+\DoxyCodeLine{122     \textcolor{keywordtype}{void} SetRelativeMouseMode(\textcolor{keywordtype}{bool} value);}
+\DoxyCodeLine{123 }
+\DoxyCodeLine{124     ButtonState GetActionMapingState(\textcolor{keyword}{const} std::string\& actionName);}
+\DoxyCodeLine{125     \textcolor{keywordtype}{float} GetAxisMapingValue(\textcolor{keyword}{const} std::string\& actionName);}
+\DoxyCodeLine{126 \textcolor{keyword}{private}:}
+\DoxyCodeLine{127     \textcolor{keywordtype}{float} Filter1D(\textcolor{keywordtype}{int} input);}
+\DoxyCodeLine{128     \mbox{\hyperlink{class_vector2}{Vector2}} Filter2D(\textcolor{keywordtype}{int} inputX, \textcolor{keywordtype}{int} inputY);}
+\DoxyCodeLine{129     \mbox{\hyperlink{struct_input_state}{InputState}} mState;}
+\DoxyCodeLine{130     SDL\_GameController* mController;}
+\DoxyCodeLine{131 \};}
+
+\end{DoxyCode}

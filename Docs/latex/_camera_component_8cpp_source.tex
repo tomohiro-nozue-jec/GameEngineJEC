@@ -1,0 +1,31 @@
+\hypertarget{_camera_component_8cpp_source}{}\doxysection{Camera\+Component.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}CameraComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}Renderer.h"{}}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00013}00013 \textcolor{preprocessor}{\#include "{}AudioSystem.h"{}}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00014}00014 }
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00015}00015 CameraComponent::CameraComponent(\mbox{\hyperlink{class_actor}{Actor}}* owner, \textcolor{keywordtype}{int} updateOrder)}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00016}00016     :\mbox{\hyperlink{class_component}{Component}}(owner, updateOrder)}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00017}00017 \{}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00018}00018 \}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00019}00019 }
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00020}00020 \textcolor{keywordtype}{void} CameraComponent::SetViewMatrix(\textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& view)}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00021}00021 \{}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00022}00022     \textcolor{comment}{// Pass view matrix to renderer and audio system}}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00023}00023     \mbox{\hyperlink{class_game}{Game}}* game = mOwner-\/>GetGame();}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00024}00024     game-\/>GetRenderer()-\/>SetViewMatrix(view);}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00025}00025     game-\/>GetAudioSystem()-\/>SetListener(view);}
+\DoxyCodeLine{\Hypertarget{_camera_component_8cpp_source_l00026}00026 \}}
+
+\end{DoxyCode}

@@ -1,0 +1,119 @@
+\hypertarget{_actor_8h_source}{}\doxysection{Actor.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{19 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{20 \textcolor{preprocessor}{\#include <unordered\_map>}}
+\DoxyCodeLine{21 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{22 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{23 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{24 \textcolor{preprocessor}{\#include <cstdint>}}
+\DoxyCodeLine{25 }
+\DoxyCodeLine{26 \textcolor{keyword}{class }\mbox{\hyperlink{class_actor}{Actor}}}
+\DoxyCodeLine{27 \{}
+\DoxyCodeLine{28 \textcolor{keyword}{public}:}
+\DoxyCodeLine{29 }
+\DoxyCodeLine{31     \textcolor{keyword}{enum} \mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}}}
+\DoxyCodeLine{32     \{}
+\DoxyCodeLine{33         \mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cfaf22171e94984c371d7b7f76358e5bb18}{EActive}}, }
+\DoxyCodeLine{34         \mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cfaf91d1952d5d4831d392c0fb9928ffec4}{EPaused}}, }
+\DoxyCodeLine{35         \mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cfa07ec3c05467c5e39c20720407193c39f}{EDead}}      }
+\DoxyCodeLine{36     \};}
+\DoxyCodeLine{37 }
+\DoxyCodeLine{43     \mbox{\hyperlink{class_actor}{Actor}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_game}{Game}}* game);}
+\DoxyCodeLine{44 }
+\DoxyCodeLine{49     \textcolor{keyword}{virtual} \mbox{\hyperlink{class_actor_ad807fe8f85e72ab263a0c05e3231cb39}{\string~Actor}}();}
+\DoxyCodeLine{50 }
+\DoxyCodeLine{51     \textcolor{comment}{// Start function called from Game (not overridable)}}
+\DoxyCodeLine{52     \textcolor{keywordtype}{void} StartComponents();}
+\DoxyCodeLine{53     \textcolor{comment}{// Update function called from Game (not overridable)}}
+\DoxyCodeLine{54     \textcolor{keywordtype}{void} Update(\textcolor{keywordtype}{float} deltaTime);}
+\DoxyCodeLine{55     \textcolor{comment}{// Updates all the components attached to the actor (not overridable)}}
+\DoxyCodeLine{56     \textcolor{keywordtype}{void} UpdateComponents(\textcolor{keywordtype}{float} deltaTime);}
+\DoxyCodeLine{57     \textcolor{comment}{// Any actor-\/specific update code (overridable)}}
+\DoxyCodeLine{58     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} UpdateActor(\textcolor{keywordtype}{float} deltaTime);}
+\DoxyCodeLine{59 }
+\DoxyCodeLine{60     \textcolor{comment}{// ProcessInput function called from Game (not overridable)}}
+\DoxyCodeLine{61     \textcolor{keywordtype}{void} ProcessInput(\textcolor{keyword}{const} \textcolor{keyword}{struct} \mbox{\hyperlink{struct_input_state}{InputState}}\& state);}
+\DoxyCodeLine{62     \textcolor{comment}{// Any actor-\/specific input code (overridable)}}
+\DoxyCodeLine{63     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} ActorInput(\textcolor{keyword}{const} \textcolor{keyword}{struct} \mbox{\hyperlink{struct_input_state}{InputState}}\& state);}
+\DoxyCodeLine{64 }
+\DoxyCodeLine{65     \textcolor{comment}{// Getters/setters}}
+\DoxyCodeLine{71 \textcolor{comment}{}    \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& \mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mPosition; \}}
+\DoxyCodeLine{77     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_actor_aaca8f25996659a0eff110c1402a774a6}{SetPosition}}(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& pos) \{ mPosition = pos; mRecomputeWorldTransform = \textcolor{keyword}{true}; \}}
+\DoxyCodeLine{78 }
+\DoxyCodeLine{84     \textcolor{keywordtype}{float} \mbox{\hyperlink{class_actor_ab23b00ed8ea5abd41d9bc596ffb337f7}{GetScaleLength}}()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mScale.Length(); \}}
+\DoxyCodeLine{90     \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& \mbox{\hyperlink{class_actor_acbeaba1d72ff3a13121df3d213cd4988}{GetScale}}()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mScale; \}}
+\DoxyCodeLine{91 }
+\DoxyCodeLine{98     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} \mbox{\hyperlink{class_actor_aa42a26afc6ebd77e565806aadad9c49d}{SetScale}}(\mbox{\hyperlink{class_vector3}{Vector3}} scale) \{ mScale = scale;  mRecomputeWorldTransform = \textcolor{keyword}{true}; \}}
+\DoxyCodeLine{105     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_actor_a4a0457a53942a4d07315aaaea9bffc8b}{SetScale}}(\textcolor{keywordtype}{float} scale) \{ mScale = \mbox{\hyperlink{class_vector3}{Vector3}}(scale, scale, scale);  mRecomputeWorldTransform = \textcolor{keyword}{true}; \}}
+\DoxyCodeLine{106     }
+\DoxyCodeLine{112     \textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& \mbox{\hyperlink{class_actor_a8e1f2fecc4c57627841bdda96f6f95d7}{GetRotation}}()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mRotation; \}}
+\DoxyCodeLine{118     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_actor_ad4505cd21ef25f0fad11287e3a01d38f}{SetRotation}}(\textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& rotation) \{ mRotation = rotation;  mRecomputeWorldTransform = \textcolor{keyword}{true}; \}}
+\DoxyCodeLine{119     }
+\DoxyCodeLine{125     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_actor_a67bca503d61c25b3a444febf4ea79f6d}{ComputeWorldTransform}}();}
+\DoxyCodeLine{131     \textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& \mbox{\hyperlink{class_actor_a3d0a66bf0591f88cef4de472034ef3f0}{GetWorldTransform}}()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mWorldTransform; \}}
+\DoxyCodeLine{132 }
+\DoxyCodeLine{133     \mbox{\hyperlink{class_vector3}{Vector3}} GetForward()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} Vector3::Transform(Vector3::UnitX, mRotation); \}}
+\DoxyCodeLine{134     \mbox{\hyperlink{class_vector3}{Vector3}} GetRight()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} Vector3::Transform(Vector3::UnitY, mRotation); \}}
+\DoxyCodeLine{135 }
+\DoxyCodeLine{136     \textcolor{keywordtype}{void} RotateToNewForward(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& forward);}
+\DoxyCodeLine{137 }
+\DoxyCodeLine{138     \mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}} GetState()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mState; \}}
+\DoxyCodeLine{139     \textcolor{keywordtype}{void} SetState(\mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}} state) \{ mState = state; \}}
+\DoxyCodeLine{140 }
+\DoxyCodeLine{141     \textcolor{keyword}{class }\mbox{\hyperlink{class_game}{Game}}* GetGame() \{ \textcolor{keywordflow}{return} mGame; \}}
+\DoxyCodeLine{142 }
+\DoxyCodeLine{143 }
+\DoxyCodeLine{144     \textcolor{comment}{// Add/remove components}}
+\DoxyCodeLine{145     \textcolor{keywordtype}{void} AddComponent(\textcolor{keyword}{class} \mbox{\hyperlink{class_component}{Component}}* component);}
+\DoxyCodeLine{146     \textcolor{keywordtype}{void} RemoveComponent(\textcolor{keyword}{class} \mbox{\hyperlink{class_component}{Component}}* component);}
+\DoxyCodeLine{147     \textcolor{keyword}{template} <\textcolor{keyword}{class} T> T* GetComponent(\textcolor{keywordtype}{void})\{}
+\DoxyCodeLine{148         T* component;}
+\DoxyCodeLine{149 }
+\DoxyCodeLine{150         \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{151         \{}
+\DoxyCodeLine{152             component = \textcolor{keyword}{dynamic\_cast<}T*\textcolor{keyword}{>}(comp);}
+\DoxyCodeLine{153             \textcolor{keywordflow}{if} (component != \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{154                 \textcolor{keywordflow}{return} component;}
+\DoxyCodeLine{155         \}}
+\DoxyCodeLine{156         \textcolor{keywordflow}{return} \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{157     \}}
+\DoxyCodeLine{158 }
+\DoxyCodeLine{159     std::string GetLayer() \{ \textcolor{keywordflow}{return} mLayer; \}}
+\DoxyCodeLine{160 }
+\DoxyCodeLine{161     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} OnCollisionEnter(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}} \&other);}
+\DoxyCodeLine{162     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} OnCollisionStay();}
+\DoxyCodeLine{163     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} OnCollisionExit(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}} \&other);}
+\DoxyCodeLine{164 }
+\DoxyCodeLine{165     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} OnTriggerEnter(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}}\& other);}
+\DoxyCodeLine{166     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} OnTriggerStay();}
+\DoxyCodeLine{167     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} OnTriggerExit(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}}\& other);}
+\DoxyCodeLine{168 }
+\DoxyCodeLine{169 \textcolor{keyword}{private}:}
+\DoxyCodeLine{170     \textcolor{comment}{// Actor's state}}
+\DoxyCodeLine{171     \mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}} mState;}
+\DoxyCodeLine{172 }
+\DoxyCodeLine{173     \textcolor{comment}{// Transform}}
+\DoxyCodeLine{174     \mbox{\hyperlink{class_matrix4}{Matrix4}} mWorldTransform;}
+\DoxyCodeLine{175     \mbox{\hyperlink{class_vector3}{Vector3}} mPosition;}
+\DoxyCodeLine{176     \mbox{\hyperlink{class_quaternion}{Quaternion}} mRotation;}
+\DoxyCodeLine{177     \mbox{\hyperlink{class_vector3}{Vector3}} mScale;}
+\DoxyCodeLine{178 }
+\DoxyCodeLine{179     std::string mLayer;}
+\DoxyCodeLine{180 }
+\DoxyCodeLine{181     std::vector<class Component*> mComponents;}
+\DoxyCodeLine{182     \textcolor{keyword}{class }\mbox{\hyperlink{class_game}{Game}}* mGame;}
+\DoxyCodeLine{183 }
+\DoxyCodeLine{184 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{185     \textcolor{keywordtype}{bool} mRecomputeWorldTransform;}
+\DoxyCodeLine{186 \};}
+
+\end{DoxyCode}

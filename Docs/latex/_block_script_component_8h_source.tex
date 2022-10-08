@@ -1,0 +1,26 @@
+\hypertarget{_block_script_component_8h_source}{}\doxysection{Block\+Script\+Component.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}Component.h"{}}}
+\DoxyCodeLine{11 }
+\DoxyCodeLine{12 \textcolor{keyword}{class }\mbox{\hyperlink{class_block_script_component}{BlockScriptComponent}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_component}{Component}}}
+\DoxyCodeLine{13 \{}
+\DoxyCodeLine{14 \textcolor{keyword}{public}:}
+\DoxyCodeLine{15     \textcolor{comment}{// Lower update order to update first}}
+\DoxyCodeLine{16     \mbox{\hyperlink{class_block_script_component}{BlockScriptComponent}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* owner, \textcolor{keywordtype}{int} updateOrder = 10);}
+\DoxyCodeLine{17     \textcolor{comment}{//void Update(float deltaTime) override;}}
+\DoxyCodeLine{18     \textcolor{keywordtype}{void} OnCollisionEnter(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}}\& other) \textcolor{keyword}{override};}
+\DoxyCodeLine{19     \textcolor{keywordtype}{void} OnTriggerEnter(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}}\& other) \textcolor{keyword}{override};}
+\DoxyCodeLine{20 }
+\DoxyCodeLine{21 \};}
+
+\end{DoxyCode}

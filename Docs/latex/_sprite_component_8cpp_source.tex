@@ -1,0 +1,67 @@
+\hypertarget{_sprite_component_8cpp_source}{}\doxysection{Sprite\+Component.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}SpriteComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}Texture.h"{}}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}Shader.h"{}}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00013}00013 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00014}00014 \textcolor{preprocessor}{\#include "{}Renderer.h"{}}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00015}00015 }
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00016}00016 SpriteComponent::SpriteComponent(\mbox{\hyperlink{class_actor}{Actor}}* owner, \textcolor{keywordtype}{int} drawOrder)}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00017}00017     :\mbox{\hyperlink{class_component}{Component}}(owner)}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00018}00018     ,mTexture(nullptr)}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00019}00019     ,mDrawOrder(drawOrder)}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00020}00020     ,mTexWidth(0)}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00021}00021     ,mTexHeight(0)}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00022}00022     ,mVisible(true)}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00023}00023 \{}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00024}00024     mOwner-\/>GetGame()-\/>GetRenderer()-\/>AddSprite(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00025}00025 \}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00026}00026 }
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00027}00027 SpriteComponent::\string~SpriteComponent()}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00028}00028 \{}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00029}00029     mOwner-\/>GetGame()-\/>GetRenderer()-\/>RemoveSprite(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00030}00030 \}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00031}00031 }
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00032}00032 \textcolor{keywordtype}{void} SpriteComponent::Draw(\mbox{\hyperlink{class_shader}{Shader}}* shader)}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00033}00033 \{}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00034}00034     \textcolor{keywordflow}{if} (mTexture)}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00035}00035     \{}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00036}00036         \textcolor{comment}{// Scale the quad by the width/height of texture}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00037}00037         \mbox{\hyperlink{class_matrix4}{Matrix4}} scaleMat = Matrix4::CreateScale(}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00038}00038             \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{float}\textcolor{keyword}{>}(mTexWidth),}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00039}00039             \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{float}\textcolor{keyword}{>}(mTexHeight),}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00040}00040             1.0f);}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00041}00041         }
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00042}00042         \mbox{\hyperlink{class_matrix4}{Matrix4}} world = scaleMat * mOwner-\/>GetWorldTransform();}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00043}00043         }
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00044}00044         \textcolor{comment}{// Since all sprites use the same shader/vertices,}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00045}00045         \textcolor{comment}{// the game first sets them active before any sprite draws}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00046}00046         }
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00047}00047         \textcolor{comment}{// Set world transform}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00048}00048         shader-\/>SetMatrixUniform(\textcolor{stringliteral}{"{}uWorldTransform"{}}, world);}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00049}00049         \textcolor{comment}{// Set current texture}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00050}00050         mTexture-\/>SetActive();}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00051}00051         \textcolor{comment}{// Draw quad}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00052}00052         glDrawElements(GL\_TRIANGLES, 6, GL\_UNSIGNED\_INT, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00053}00053     \}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00054}00054 \}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00055}00055 }
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00056}00056 \textcolor{keywordtype}{void} SpriteComponent::SetTexture(\mbox{\hyperlink{class_texture}{Texture}}* texture)}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00057}00057 \{}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00058}00058     mTexture = texture;}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00059}00059     \textcolor{comment}{// Set width/height}}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00060}00060     mTexWidth = texture-\/>GetWidth();}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00061}00061     mTexHeight = texture-\/>GetHeight();}
+\DoxyCodeLine{\Hypertarget{_sprite_component_8cpp_source_l00062}00062 \}}
+
+\end{DoxyCode}

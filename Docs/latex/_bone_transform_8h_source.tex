@@ -1,0 +1,27 @@
+\hypertarget{_bone_transform_8h_source}{}\doxysection{Bone\+Transform.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{11 }
+\DoxyCodeLine{12 \textcolor{keyword}{class }\mbox{\hyperlink{class_bone_transform}{BoneTransform}}}
+\DoxyCodeLine{13 \{}
+\DoxyCodeLine{14 \textcolor{keyword}{public}:}
+\DoxyCodeLine{15     \textcolor{comment}{// For now, just make this data public}}
+\DoxyCodeLine{16     \mbox{\hyperlink{class_quaternion}{Quaternion}} mRotation;}
+\DoxyCodeLine{17     \mbox{\hyperlink{class_vector3}{Vector3}} mTranslation;}
+\DoxyCodeLine{18 }
+\DoxyCodeLine{19     \mbox{\hyperlink{class_matrix4}{Matrix4}} ToMatrix() \textcolor{keyword}{const};}
+\DoxyCodeLine{20 }
+\DoxyCodeLine{21     \textcolor{keyword}{static} \mbox{\hyperlink{class_bone_transform}{BoneTransform}} Interpolate(\textcolor{keyword}{const} \mbox{\hyperlink{class_bone_transform}{BoneTransform}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_bone_transform}{BoneTransform}}\& b, \textcolor{keywordtype}{float} f);}
+\DoxyCodeLine{22 \};}
+
+\end{DoxyCode}

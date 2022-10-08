@@ -1,0 +1,28 @@
+\hypertarget{_bar_actor_8h_source}{}\doxysection{Bar\+Actor.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{11 }
+\DoxyCodeLine{12 \textcolor{keyword}{class }\mbox{\hyperlink{class_bar_actor}{BarActor}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_actor}{Actor}}}
+\DoxyCodeLine{13 \{}
+\DoxyCodeLine{14 \textcolor{keyword}{public}:}
+\DoxyCodeLine{15     \mbox{\hyperlink{class_bar_actor}{BarActor}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_game}{Game}}* game);}
+\DoxyCodeLine{16     \textcolor{keywordtype}{void} ActorInput(\textcolor{keyword}{const} \textcolor{keyword}{struct} \mbox{\hyperlink{struct_input_state}{InputState}}\& state) \textcolor{keyword}{override};}
+\DoxyCodeLine{17     \textcolor{keywordtype}{void} OnCollisionEnter(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}}\& other) \textcolor{keyword}{override};}
+\DoxyCodeLine{18     \textcolor{keywordtype}{void} OnCollisionStay() \textcolor{keyword}{override};}
+\DoxyCodeLine{19     \textcolor{keywordtype}{void} OnCollisionExit(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}}\& other) \textcolor{keyword}{override};}
+\DoxyCodeLine{20 }
+\DoxyCodeLine{21 \textcolor{keyword}{private}:}
+\DoxyCodeLine{22     \textcolor{keyword}{class }\mbox{\hyperlink{class_move_component}{MoveComponent}}* mMoveComp;}
+\DoxyCodeLine{23 \};}
+
+\end{DoxyCode}

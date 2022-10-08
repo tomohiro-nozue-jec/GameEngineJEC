@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GameEngineJEC: Actor.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">GameEngineJEC<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">GameEngineJEC</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 構築: Doxygen 1.9.5 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','検索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">読み取り中…</div>
+<div class="SRStatus" id="Searching">検索中…</div>
+<div class="SRStatus" id="NoMatches">一致する文字列を見つけられません</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Actor.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// ----------------------------------------------------------------</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// From Game Programming in C++ by Sanjay Madhav</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// Copyright (C) 2017 Sanjay Madhav. All rights reserved.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">// </span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">// Released under the BSD License</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">// See LICENSE in root directory for full details.</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">// ----------------------------------------------------------------</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &quot;Math.h&quot;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="class_actor.html">   26</a></span><span class="keyword">class </span><a class="code hl_class" href="class_actor.html">Actor</a></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>{</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cf">   31</a></span>    <span class="keyword">enum</span> <a class="code hl_enumeration" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cf">State</a></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cfaf22171e94984c371d7b7f76358e5bb18">   33</a></span>        <a class="code hl_enumvalue" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cfaf22171e94984c371d7b7f76358e5bb18">EActive</a>,    </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cfaf91d1952d5d4831d392c0fb9928ffec4">   34</a></span>        <a class="code hl_enumvalue" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cfaf91d1952d5d4831d392c0fb9928ffec4">EPaused</a>,    </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <a class="code hl_enumvalue" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cfa07ec3c05467c5e39c20720407193c39f">EDead</a>       </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cfa07ec3c05467c5e39c20720407193c39f">   36</a></span>    };</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_class" href="class_actor.html">Actor</a>(<span class="keyword">class</span> <a class="code hl_class" href="class_game.html">Game</a>* game);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">virtual</span> <a class="code hl_function" href="class_actor.html#ad807fe8f85e72ab263a0c05e3231cb39">~Actor</a>();</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="comment">// Start function called from Game (not overridable)</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">void</span> StartComponents();</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="comment">// Update function called from Game (not overridable)</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">void</span> Update(<span class="keywordtype">float</span> deltaTime);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="comment">// Updates all the components attached to the actor (not overridable)</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">void</span> UpdateComponents(<span class="keywordtype">float</span> deltaTime);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="comment">// Any actor-specific update code (overridable)</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> UpdateActor(<span class="keywordtype">float</span> deltaTime);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="comment">// ProcessInput function called from Game (not overridable)</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">void</span> ProcessInput(<span class="keyword">const</span> <span class="keyword">struct</span> <a class="code hl_struct" href="struct_input_state.html">InputState</a>&amp; state);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="comment">// Any actor-specific input code (overridable)</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> ActorInput(<span class="keyword">const</span> <span class="keyword">struct</span> <a class="code hl_struct" href="struct_input_state.html">InputState</a>&amp; state);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="comment">// Getters/setters</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="class_actor.html#ad3028fb11d24b877157824e63427c6ac">   71</a></span><span class="comment"></span>    <span class="keyword">const</span> <a class="code hl_class" href="class_vector3.html">Vector3</a>&amp; <a class="code hl_function" href="class_actor.html#ad3028fb11d24b877157824e63427c6ac">GetPosition</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mPosition; }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="class_actor.html#aaca8f25996659a0eff110c1402a774a6">   77</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_actor.html#aaca8f25996659a0eff110c1402a774a6">SetPosition</a>(<span class="keyword">const</span> <a class="code hl_class" href="class_vector3.html">Vector3</a>&amp; pos) { mPosition = pos; mRecomputeWorldTransform = <span class="keyword">true</span>; }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="class_actor.html#ab23b00ed8ea5abd41d9bc596ffb337f7">   84</a></span>    <span class="keywordtype">float</span> <a class="code hl_function" href="class_actor.html#ab23b00ed8ea5abd41d9bc596ffb337f7">GetScaleLength</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mScale.Length(); }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="class_actor.html#acbeaba1d72ff3a13121df3d213cd4988">   90</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="class_vector3.html">Vector3</a>&amp; <a class="code hl_function" href="class_actor.html#acbeaba1d72ff3a13121df3d213cd4988">GetScale</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mScale; }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="class_actor.html#aa42a26afc6ebd77e565806aadad9c49d">   98</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="class_actor.html#aa42a26afc6ebd77e565806aadad9c49d">SetScale</a>(<a class="code hl_class" href="class_vector3.html">Vector3</a> scale) { mScale = scale;  mRecomputeWorldTransform = <span class="keyword">true</span>; }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="class_actor.html#a4a0457a53942a4d07315aaaea9bffc8b">  105</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_actor.html#a4a0457a53942a4d07315aaaea9bffc8b">SetScale</a>(<span class="keywordtype">float</span> scale) { mScale = <a class="code hl_class" href="class_vector3.html">Vector3</a>(scale, scale, scale);  mRecomputeWorldTransform = <span class="keyword">true</span>; }</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="class_actor.html#a8e1f2fecc4c57627841bdda96f6f95d7">  112</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="class_quaternion.html">Quaternion</a>&amp; <a class="code hl_function" href="class_actor.html#a8e1f2fecc4c57627841bdda96f6f95d7">GetRotation</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mRotation; }</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="class_actor.html#ad4505cd21ef25f0fad11287e3a01d38f">  118</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_actor.html#ad4505cd21ef25f0fad11287e3a01d38f">SetRotation</a>(<span class="keyword">const</span> <a class="code hl_class" href="class_quaternion.html">Quaternion</a>&amp; rotation) { mRotation = rotation;  mRecomputeWorldTransform = <span class="keyword">true</span>; }</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_actor.html#a67bca503d61c25b3a444febf4ea79f6d">ComputeWorldTransform</a>();</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="class_actor.html#a3d0a66bf0591f88cef4de472034ef3f0">  131</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="class_matrix4.html">Matrix4</a>&amp; <a class="code hl_function" href="class_actor.html#a3d0a66bf0591f88cef4de472034ef3f0">GetWorldTransform</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mWorldTransform; }</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <a class="code hl_class" href="class_vector3.html">Vector3</a> GetForward()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> Vector3::Transform(Vector3::UnitX, mRotation); }</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <a class="code hl_class" href="class_vector3.html">Vector3</a> GetRight()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> Vector3::Transform(Vector3::UnitY, mRotation); }</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordtype">void</span> RotateToNewForward(<span class="keyword">const</span> <a class="code hl_class" href="class_vector3.html">Vector3</a>&amp; forward);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <a class="code hl_enumeration" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cf">State</a> GetState()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mState; }</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordtype">void</span> SetState(<a class="code hl_enumeration" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cf">State</a> state) { mState = state; }</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keyword">class </span><a class="code hl_class" href="class_game.html">Game</a>* GetGame() { <span class="keywordflow">return</span> mGame; }</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="comment">// Add/remove components</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordtype">void</span> AddComponent(<span class="keyword">class</span> <a class="code hl_class" href="class_component.html">Component</a>* component);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordtype">void</span> RemoveComponent(<span class="keyword">class</span> <a class="code hl_class" href="class_component.html">Component</a>* component);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keyword">template</span> &lt;<span class="keyword">class</span> T&gt; T* GetComponent(<span class="keywordtype">void</span>){</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        T* component;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> comp : mComponents)</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        {</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>            component = <span class="keyword">dynamic_cast&lt;</span>T*<span class="keyword">&gt;</span>(comp);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>            <span class="keywordflow">if</span> (component != <span class="keyword">nullptr</span>)</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                <span class="keywordflow">return</span> component;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        }</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    }</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    std::string GetLayer() { <span class="keywordflow">return</span> mLayer; }</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> OnCollisionEnter(<span class="keyword">const</span> <span class="keyword">class</span> <a class="code hl_class" href="class_collision.html">Collision</a> &amp;other);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> OnCollisionStay();</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> OnCollisionExit(<span class="keyword">const</span> <span class="keyword">class</span> <a class="code hl_class" href="class_collision.html">Collision</a> &amp;other);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> OnTriggerEnter(<span class="keyword">const</span> <span class="keyword">class</span> <a class="code hl_class" href="class_collision.html">Collision</a>&amp; other);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> OnTriggerStay();</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> OnTriggerExit(<span class="keyword">const</span> <span class="keyword">class</span> <a class="code hl_class" href="class_collision.html">Collision</a>&amp; other);</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="comment">// Actor&#39;s state</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <a class="code hl_enumeration" href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cf">State</a> mState;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="comment">// Transform</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <a class="code hl_class" href="class_matrix4.html">Matrix4</a> mWorldTransform;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <a class="code hl_class" href="class_vector3.html">Vector3</a> mPosition;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <a class="code hl_class" href="class_quaternion.html">Quaternion</a> mRotation;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <a class="code hl_class" href="class_vector3.html">Vector3</a> mScale;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    std::string mLayer;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    std::vector&lt;class Component*&gt; mComponents;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keyword">class </span><a class="code hl_class" href="class_game.html">Game</a>* mGame;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keywordtype">bool</span> mRecomputeWorldTransform;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>};</div>
+<div class="ttc" id="aclass_actor_html"><div class="ttname"><a href="class_actor.html">Actor</a></div><div class="ttdef"><b>Definition:</b> Actor.h:27</div></div>
+<div class="ttc" id="aclass_actor_html_a3d0a66bf0591f88cef4de472034ef3f0"><div class="ttname"><a href="class_actor.html#a3d0a66bf0591f88cef4de472034ef3f0">Actor::GetWorldTransform</a></div><div class="ttdeci">const Matrix4 &amp; GetWorldTransform() const</div><div class="ttdef"><b>Definition:</b> Actor.h:131</div></div>
+<div class="ttc" id="aclass_actor_html_a4a0457a53942a4d07315aaaea9bffc8b"><div class="ttname"><a href="class_actor.html#a4a0457a53942a4d07315aaaea9bffc8b">Actor::SetScale</a></div><div class="ttdeci">void SetScale(float scale)</div><div class="ttdef"><b>Definition:</b> Actor.h:105</div></div>
+<div class="ttc" id="aclass_actor_html_a67bca503d61c25b3a444febf4ea79f6d"><div class="ttname"><a href="class_actor.html#a67bca503d61c25b3a444febf4ea79f6d">Actor::ComputeWorldTransform</a></div><div class="ttdeci">void ComputeWorldTransform()</div><div class="ttdef"><b>Definition:</b> Actor.cpp:114</div></div>
+<div class="ttc" id="aclass_actor_html_a8e1f2fecc4c57627841bdda96f6f95d7"><div class="ttname"><a href="class_actor.html#a8e1f2fecc4c57627841bdda96f6f95d7">Actor::GetRotation</a></div><div class="ttdeci">const Quaternion &amp; GetRotation() const</div><div class="ttdef"><b>Definition:</b> Actor.h:112</div></div>
+<div class="ttc" id="aclass_actor_html_aa42a26afc6ebd77e565806aadad9c49d"><div class="ttname"><a href="class_actor.html#aa42a26afc6ebd77e565806aadad9c49d">Actor::SetScale</a></div><div class="ttdeci">virtual void SetScale(Vector3 scale)</div><div class="ttdef"><b>Definition:</b> Actor.h:98</div></div>
+<div class="ttc" id="aclass_actor_html_aaca8f25996659a0eff110c1402a774a6"><div class="ttname"><a href="class_actor.html#aaca8f25996659a0eff110c1402a774a6">Actor::SetPosition</a></div><div class="ttdeci">void SetPosition(const Vector3 &amp;pos)</div><div class="ttdef"><b>Definition:</b> Actor.h:77</div></div>
+<div class="ttc" id="aclass_actor_html_ab23b00ed8ea5abd41d9bc596ffb337f7"><div class="ttname"><a href="class_actor.html#ab23b00ed8ea5abd41d9bc596ffb337f7">Actor::GetScaleLength</a></div><div class="ttdeci">float GetScaleLength() const</div><div class="ttdef"><b>Definition:</b> Actor.h:84</div></div>
+<div class="ttc" id="aclass_actor_html_ac223671c6aae7c3ec2f4f87a0441f3cf"><div class="ttname"><a href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cf">Actor::State</a></div><div class="ttdeci">State</div><div class="ttdef"><b>Definition:</b> Actor.h:32</div></div>
+<div class="ttc" id="aclass_actor_html_ac223671c6aae7c3ec2f4f87a0441f3cfa07ec3c05467c5e39c20720407193c39f"><div class="ttname"><a href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cfa07ec3c05467c5e39c20720407193c39f">Actor::EDead</a></div><div class="ttdeci">@ EDead</div><div class="ttdef"><b>Definition:</b> Actor.h:35</div></div>
+<div class="ttc" id="aclass_actor_html_ac223671c6aae7c3ec2f4f87a0441f3cfaf22171e94984c371d7b7f76358e5bb18"><div class="ttname"><a href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cfaf22171e94984c371d7b7f76358e5bb18">Actor::EActive</a></div><div class="ttdeci">@ EActive</div><div class="ttdef"><b>Definition:</b> Actor.h:33</div></div>
+<div class="ttc" id="aclass_actor_html_ac223671c6aae7c3ec2f4f87a0441f3cfaf91d1952d5d4831d392c0fb9928ffec4"><div class="ttname"><a href="class_actor.html#ac223671c6aae7c3ec2f4f87a0441f3cfaf91d1952d5d4831d392c0fb9928ffec4">Actor::EPaused</a></div><div class="ttdeci">@ EPaused</div><div class="ttdef"><b>Definition:</b> Actor.h:34</div></div>
+<div class="ttc" id="aclass_actor_html_acbeaba1d72ff3a13121df3d213cd4988"><div class="ttname"><a href="class_actor.html#acbeaba1d72ff3a13121df3d213cd4988">Actor::GetScale</a></div><div class="ttdeci">const Vector3 &amp; GetScale() const</div><div class="ttdef"><b>Definition:</b> Actor.h:90</div></div>
+<div class="ttc" id="aclass_actor_html_ad3028fb11d24b877157824e63427c6ac"><div class="ttname"><a href="class_actor.html#ad3028fb11d24b877157824e63427c6ac">Actor::GetPosition</a></div><div class="ttdeci">const Vector3 &amp; GetPosition() const</div><div class="ttdef"><b>Definition:</b> Actor.h:71</div></div>
+<div class="ttc" id="aclass_actor_html_ad4505cd21ef25f0fad11287e3a01d38f"><div class="ttname"><a href="class_actor.html#ad4505cd21ef25f0fad11287e3a01d38f">Actor::SetRotation</a></div><div class="ttdeci">void SetRotation(const Quaternion &amp;rotation)</div><div class="ttdef"><b>Definition:</b> Actor.h:118</div></div>
+<div class="ttc" id="aclass_actor_html_ad807fe8f85e72ab263a0c05e3231cb39"><div class="ttname"><a href="class_actor.html#ad807fe8f85e72ab263a0c05e3231cb39">Actor::~Actor</a></div><div class="ttdeci">virtual ~Actor()</div><div class="ttdef"><b>Definition:</b> Actor.cpp:27</div></div>
+<div class="ttc" id="aclass_collision_html"><div class="ttname"><a href="class_collision.html">Collision</a></div><div class="ttdef"><b>Definition:</b> PhysWorldEx.h:62</div></div>
+<div class="ttc" id="aclass_component_html"><div class="ttname"><a href="class_component.html">Component</a></div><div class="ttdef"><b>Definition:</b> Component.h:13</div></div>
+<div class="ttc" id="aclass_game_html"><div class="ttname"><a href="class_game.html">Game</a></div><div class="ttdef"><b>Definition:</b> Game.h:22</div></div>
+<div class="ttc" id="aclass_matrix4_html"><div class="ttname"><a href="class_matrix4.html">Matrix4</a></div><div class="ttdef"><b>Definition:</b> Math.h:556</div></div>
+<div class="ttc" id="aclass_quaternion_html"><div class="ttname"><a href="class_quaternion.html">Quaternion</a></div><div class="ttdef"><b>Definition:</b> Math.h:868</div></div>
+<div class="ttc" id="aclass_vector3_html"><div class="ttname"><a href="class_vector3.html">Vector3</a></div><div class="ttdef"><b>Definition:</b> Math.h:256</div></div>
+<div class="ttc" id="astruct_input_state_html"><div class="ttname"><a href="struct_input_state.html">InputState</a></div><div class="ttdef"><b>Definition:</b> InputSystem.h:101</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+構築:&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

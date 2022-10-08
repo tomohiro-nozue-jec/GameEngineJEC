@@ -1,0 +1,97 @@
+\hypertarget{class_u_i_screen}{}\doxysection{UIScreen クラス}
+\label{class_u_i_screen}\index{UIScreen@{UIScreen}}
+UIScreen の継承関係図\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_u_i_screen}
+\end{center}
+\end{figure}
+\doxysubsection*{公開型}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a20ebccd99860890341aa411326ae957a}\label{class_u_i_screen_a20ebccd99860890341aa411326ae957a}} 
+enum {\bfseries UIState} \{ {\bfseries EActive}
+, {\bfseries EClosing}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_aabb444e9f9dbacab78ea7d71e2fc6046}\label{class_u_i_screen_aabb444e9f9dbacab78ea7d71e2fc6046}} 
+{\bfseries UIScreen} (class \mbox{\hyperlink{class_game}{Game}} $\ast$game)
+\item 
+\mbox{\Hypertarget{class_u_i_screen_ac63580c77d2a3d5d156b13f72dfc74fd}\label{class_u_i_screen_ac63580c77d2a3d5d156b13f72dfc74fd}} 
+virtual void {\bfseries Update} (float delta\+Time)
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a4d3d9bfffb93a6dd0d29822bb175d8c9}\label{class_u_i_screen_a4d3d9bfffb93a6dd0d29822bb175d8c9}} 
+virtual void {\bfseries Draw} (class \mbox{\hyperlink{class_shader}{Shader}} $\ast$shader)
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a692df17f875302d578408f7c5735df98}\label{class_u_i_screen_a692df17f875302d578408f7c5735df98}} 
+virtual void {\bfseries Process\+Input} (const struct \mbox{\hyperlink{struct_input_state}{Input\+State}} \&state)
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a8684ff458c54fc253d8095c5761570b2}\label{class_u_i_screen_a8684ff458c54fc253d8095c5761570b2}} 
+virtual void {\bfseries Handle\+Key\+Press} (int key)
+\item 
+\mbox{\Hypertarget{class_u_i_screen_ae7171df2d0b982c38aeb22898430f56c}\label{class_u_i_screen_ae7171df2d0b982c38aeb22898430f56c}} 
+void {\bfseries Close} ()
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a56ee22775db8cdace0dca23d981649db}\label{class_u_i_screen_a56ee22775db8cdace0dca23d981649db}} 
+UIState {\bfseries Get\+State} () const
+\item 
+\mbox{\Hypertarget{class_u_i_screen_adeb39367b21b83401f8d36205fd63c29}\label{class_u_i_screen_adeb39367b21b83401f8d36205fd63c29}} 
+void {\bfseries Set\+Title} (const std\+::string \&text, const \mbox{\hyperlink{class_vector3}{Vector3}} \&color=Color\+::\+White, int point\+Size=40)
+\item 
+\mbox{\Hypertarget{class_u_i_screen_acf48945c784cf2aca293d4ab10ec5f9e}\label{class_u_i_screen_acf48945c784cf2aca293d4ab10ec5f9e}} 
+void {\bfseries Add\+Button} (const std\+::string \&name, std\+::function$<$ void()$>$ on\+Click)
+\end{DoxyCompactItemize}
+\doxysubsection*{限定公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_afe442bcfeaa07fb154c4cd0fa0fbd065}\label{class_u_i_screen_afe442bcfeaa07fb154c4cd0fa0fbd065}} 
+void {\bfseries Draw\+Texture} (class \mbox{\hyperlink{class_shader}{Shader}} $\ast$shader, class \mbox{\hyperlink{class_texture}{Texture}} $\ast$texture, const \mbox{\hyperlink{class_vector2}{Vector2}} \&offset=Vector2\+::\+Zero, float scale=1.\+0f, bool flipY=false)
+\item 
+\mbox{\Hypertarget{class_u_i_screen_ae75ebd37bbc641789e93af701fe7cae8}\label{class_u_i_screen_ae75ebd37bbc641789e93af701fe7cae8}} 
+void {\bfseries Set\+Relative\+Mouse\+Mode} (bool relative)
+\end{DoxyCompactItemize}
+\doxysubsection*{限定公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a4d6c4d6a6adbae32bd32776f723f15a7}\label{class_u_i_screen_a4d6c4d6a6adbae32bd32776f723f15a7}} 
+class \mbox{\hyperlink{class_game}{Game}} $\ast$ {\bfseries m\+Game}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a3a19b03ed5b1c8091447f91de0c4e82d}\label{class_u_i_screen_a3a19b03ed5b1c8091447f91de0c4e82d}} 
+class \mbox{\hyperlink{class_font}{Font}} $\ast$ {\bfseries m\+Font}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a5ddd83e4658180a89343a9b73b0709cd}\label{class_u_i_screen_a5ddd83e4658180a89343a9b73b0709cd}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries m\+Title}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_aa57732cd7a693e2a1d859cac9b47f4f1}\label{class_u_i_screen_aa57732cd7a693e2a1d859cac9b47f4f1}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries m\+Background}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a8f86c8c9fd7ef6cc56668b5978b7a8c6}\label{class_u_i_screen_a8f86c8c9fd7ef6cc56668b5978b7a8c6}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries m\+Button\+On}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_abf4504cdf43f2d3a0918f796dd091d22}\label{class_u_i_screen_abf4504cdf43f2d3a0918f796dd091d22}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries m\+Button\+Off}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_ae03ba3b13106f5f34edee13c069f4238}\label{class_u_i_screen_ae03ba3b13106f5f34edee13c069f4238}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries m\+Title\+Pos}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a9b4be0d8719c7679591bffea44772168}\label{class_u_i_screen_a9b4be0d8719c7679591bffea44772168}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries m\+Next\+Button\+Pos}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_ab8e6882f52bf20f8c45610ff22ff39f1}\label{class_u_i_screen_ab8e6882f52bf20f8c45610ff22ff39f1}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries m\+BGPos}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a7241d77580f10925d5dc48c926e52bd1}\label{class_u_i_screen_a7241d77580f10925d5dc48c926e52bd1}} 
+UIState {\bfseries m\+State}
+\item 
+\mbox{\Hypertarget{class_u_i_screen_a9fe6d4dd2fff80d6c51c6450b9f94cd2}\label{class_u_i_screen_a9fe6d4dd2fff80d6c51c6450b9f94cd2}} 
+std\+::vector$<$ \mbox{\hyperlink{class_button}{Button}} $\ast$ $>$ {\bfseries m\+Buttons}
+\end{DoxyCompactItemize}
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+UIScreen.\+h\item 
+UIScreen.\+cpp\end{DoxyCompactItemize}

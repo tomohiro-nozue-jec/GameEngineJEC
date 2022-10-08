@@ -1,0 +1,71 @@
+\hypertarget{class_quaternion}{}\doxysection{Quaternion クラス}
+\label{class_quaternion}\index{Quaternion@{Quaternion}}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_quaternion_a273b428335893bdf05672f938afaec7b}\label{class_quaternion_a273b428335893bdf05672f938afaec7b}} 
+{\bfseries Quaternion} (float inX, float inY, float inZ, float inW)
+\item 
+\mbox{\Hypertarget{class_quaternion_af66e349bfbd316a070d5ed39a7901731}\label{class_quaternion_af66e349bfbd316a070d5ed39a7901731}} 
+{\bfseries Quaternion} (const \mbox{\hyperlink{class_vector3}{Vector3}} \&axis, float angle)
+\item 
+\mbox{\Hypertarget{class_quaternion_a9ca4450af10c8488dc7f88a913fb6784}\label{class_quaternion_a9ca4450af10c8488dc7f88a913fb6784}} 
+void {\bfseries Set} (float inX, float inY, float inZ, float inW)
+\item 
+\mbox{\Hypertarget{class_quaternion_a7192f51b7db5b80387e64d4430471d93}\label{class_quaternion_a7192f51b7db5b80387e64d4430471d93}} 
+void {\bfseries Conjugate} ()
+\item 
+\mbox{\Hypertarget{class_quaternion_a9db32d1ecd3a9aa1f51513229ca0fb98}\label{class_quaternion_a9db32d1ecd3a9aa1f51513229ca0fb98}} 
+float {\bfseries Length\+Sq} () const
+\item 
+\mbox{\Hypertarget{class_quaternion_ad515ab76ae7352889a1b13b3a4c5bb92}\label{class_quaternion_ad515ab76ae7352889a1b13b3a4c5bb92}} 
+float {\bfseries Length} () const
+\item 
+\mbox{\Hypertarget{class_quaternion_a5c08e0c7533e0c1a526a7401f4754910}\label{class_quaternion_a5c08e0c7533e0c1a526a7401f4754910}} 
+void {\bfseries Normalize} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{静的公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_quaternion_abbcfcfb9193f25acc499d85f063bf697}\label{class_quaternion_abbcfcfb9193f25acc499d85f063bf697}} 
+static \mbox{\hyperlink{class_quaternion}{Quaternion}} {\bfseries Normalize} (const \mbox{\hyperlink{class_quaternion}{Quaternion}} \&q)
+\item 
+\mbox{\Hypertarget{class_quaternion_ab10eb1bce872943a82e0645b616a1979}\label{class_quaternion_ab10eb1bce872943a82e0645b616a1979}} 
+static \mbox{\hyperlink{class_quaternion}{Quaternion}} {\bfseries Lerp} (const \mbox{\hyperlink{class_quaternion}{Quaternion}} \&a, const \mbox{\hyperlink{class_quaternion}{Quaternion}} \&b, float f)
+\item 
+\mbox{\Hypertarget{class_quaternion_a5eda6dd55d50fd705cffaf69d2b2c048}\label{class_quaternion_a5eda6dd55d50fd705cffaf69d2b2c048}} 
+static float {\bfseries Dot} (const \mbox{\hyperlink{class_quaternion}{Quaternion}} \&a, const \mbox{\hyperlink{class_quaternion}{Quaternion}} \&b)
+\item 
+\mbox{\Hypertarget{class_quaternion_aa40839eb656e84a670b1cc6ebf53b89b}\label{class_quaternion_aa40839eb656e84a670b1cc6ebf53b89b}} 
+static \mbox{\hyperlink{class_quaternion}{Quaternion}} {\bfseries Slerp} (const \mbox{\hyperlink{class_quaternion}{Quaternion}} \&a, const \mbox{\hyperlink{class_quaternion}{Quaternion}} \&b, float f)
+\item 
+\mbox{\Hypertarget{class_quaternion_a0f3811ab3f2e4d5c6bf4fa9b25489559}\label{class_quaternion_a0f3811ab3f2e4d5c6bf4fa9b25489559}} 
+static \mbox{\hyperlink{class_quaternion}{Quaternion}} {\bfseries Concatenate} (const \mbox{\hyperlink{class_quaternion}{Quaternion}} \&q, const \mbox{\hyperlink{class_quaternion}{Quaternion}} \&p)
+\end{DoxyCompactItemize}
+\doxysubsection*{公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_quaternion_a8b80f191a3155cc0158d2b4f4d50b2cb}\label{class_quaternion_a8b80f191a3155cc0158d2b4f4d50b2cb}} 
+float {\bfseries x}
+\item 
+\mbox{\Hypertarget{class_quaternion_a3bd3f270462944423611f44e19d2511b}\label{class_quaternion_a3bd3f270462944423611f44e19d2511b}} 
+float {\bfseries y}
+\item 
+\mbox{\Hypertarget{class_quaternion_a625cb732d8ff3083e7852b86b736ab29}\label{class_quaternion_a625cb732d8ff3083e7852b86b736ab29}} 
+float {\bfseries z}
+\item 
+\mbox{\Hypertarget{class_quaternion_aa44a65ab99e36f6ab8771030eed8a7ad}\label{class_quaternion_aa44a65ab99e36f6ab8771030eed8a7ad}} 
+float {\bfseries w}
+\end{DoxyCompactItemize}
+\doxysubsection*{静的公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_quaternion_ab7a215104becd1288cc3fc29aa9d6c8a}\label{class_quaternion_ab7a215104becd1288cc3fc29aa9d6c8a}} 
+static const \mbox{\hyperlink{class_quaternion}{Quaternion}} {\bfseries Identity}
+\end{DoxyCompactItemize}
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Math.\+h\item 
+Math.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,142 @@
+\hypertarget{_renderer_8h_source}{}\doxysection{Renderer.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE.txt for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include <unordered\_map>}}
+\DoxyCodeLine{13 \textcolor{preprocessor}{\#include <SDL/SDL.h>}}
+\DoxyCodeLine{14 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{15 }
+\DoxyCodeLine{16 \textcolor{keyword}{struct }\mbox{\hyperlink{struct_directional_light}{DirectionalLight}}}
+\DoxyCodeLine{17 \{}
+\DoxyCodeLine{18     \textcolor{comment}{// Direction of light}}
+\DoxyCodeLine{19     \mbox{\hyperlink{class_vector3}{Vector3}} mDirection;}
+\DoxyCodeLine{20     \textcolor{comment}{// Diffuse color}}
+\DoxyCodeLine{21     \mbox{\hyperlink{class_vector3}{Vector3}} mDiffuseColor;}
+\DoxyCodeLine{22     \textcolor{comment}{// Specular color}}
+\DoxyCodeLine{23     \mbox{\hyperlink{class_vector3}{Vector3}} mSpecColor;}
+\DoxyCodeLine{24 \};}
+\DoxyCodeLine{25 }
+\DoxyCodeLine{26 \textcolor{keyword}{class }\mbox{\hyperlink{class_renderer}{Renderer}}}
+\DoxyCodeLine{27 \{}
+\DoxyCodeLine{28 \textcolor{keyword}{public}:}
+\DoxyCodeLine{29     \mbox{\hyperlink{class_renderer}{Renderer}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_game}{Game}}* game);}
+\DoxyCodeLine{30     \mbox{\hyperlink{class_renderer}{\string~Renderer}}();}
+\DoxyCodeLine{31 }
+\DoxyCodeLine{32     \textcolor{keywordtype}{bool} Initialize(\textcolor{keywordtype}{float} screenWidth, \textcolor{keywordtype}{float} screenHeight);}
+\DoxyCodeLine{33     \textcolor{keywordtype}{void} Shutdown();}
+\DoxyCodeLine{34     \textcolor{keywordtype}{void} UnloadData();}
+\DoxyCodeLine{35     \textcolor{keywordtype}{void} UnloadTextureData(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{36     \textcolor{keywordtype}{void} UnloadMeshData(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{37 }
+\DoxyCodeLine{38     \textcolor{keywordtype}{void} Draw();}
+\DoxyCodeLine{39 }
+\DoxyCodeLine{40     \textcolor{keywordtype}{void} AddSprite(\textcolor{keyword}{class} \mbox{\hyperlink{class_sprite_component}{SpriteComponent}}* sprite);}
+\DoxyCodeLine{41     \textcolor{keywordtype}{void} RemoveSprite(\textcolor{keyword}{class} \mbox{\hyperlink{class_sprite_component}{SpriteComponent}}* sprite);}
+\DoxyCodeLine{42 }
+\DoxyCodeLine{43     \textcolor{keywordtype}{void} AddMeshComp(\textcolor{keyword}{class} \mbox{\hyperlink{class_mesh_component}{MeshComponent}}* mesh);}
+\DoxyCodeLine{44     \textcolor{keywordtype}{void} RemoveMeshComp(\textcolor{keyword}{class} \mbox{\hyperlink{class_mesh_component}{MeshComponent}}* mesh);}
+\DoxyCodeLine{45 }
+\DoxyCodeLine{46     \textcolor{keywordtype}{void} AddPointLight(\textcolor{keyword}{class} \mbox{\hyperlink{class_point_light_component}{PointLightComponent}}* light);}
+\DoxyCodeLine{47     \textcolor{keywordtype}{void} RemovePointLight(\textcolor{keyword}{class} \mbox{\hyperlink{class_point_light_component}{PointLightComponent}}* light);}
+\DoxyCodeLine{48 }
+\DoxyCodeLine{49     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* GetTexture(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{50     \textcolor{keyword}{class }\mbox{\hyperlink{class_mesh}{Mesh}}* GetMesh(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{51 }
+\DoxyCodeLine{52     \textcolor{keywordtype}{void} SetViewMatrix(\textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& view) \{ mView = view; \}}
+\DoxyCodeLine{53 }
+\DoxyCodeLine{54     \textcolor{keywordtype}{void} SetAmbientLight(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& ambient) \{ mAmbientLight = ambient; \}}
+\DoxyCodeLine{55     \mbox{\hyperlink{struct_directional_light}{DirectionalLight}}\& GetDirectionalLight() \{ \textcolor{keywordflow}{return} mDirLight; \}}
+\DoxyCodeLine{56 }
+\DoxyCodeLine{57     \textcolor{comment}{// Given a screen space point, unprojects it into world space,}}
+\DoxyCodeLine{58     \textcolor{comment}{// based on the current 3D view/projection matrices}}
+\DoxyCodeLine{59     \textcolor{comment}{// Expected ranges:}}
+\DoxyCodeLine{60     \textcolor{comment}{// x = [-\/screenWidth/2, +screenWidth/2]}}
+\DoxyCodeLine{61     \textcolor{comment}{// y = [-\/screenHeight/2, +screenHeight/2]}}
+\DoxyCodeLine{62     \textcolor{comment}{// z = [0, 1) -\/-\/ 0 is closer to camera, 1 is further}}
+\DoxyCodeLine{63     \mbox{\hyperlink{class_vector3}{Vector3}} Unproject(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& screenPoint) \textcolor{keyword}{const};}
+\DoxyCodeLine{64     }
+\DoxyCodeLine{65     \textcolor{comment}{// Gets start point and direction of screen vector}}
+\DoxyCodeLine{66     \textcolor{keywordtype}{void} GetScreenDirection(\mbox{\hyperlink{class_vector3}{Vector3}}\& outStart, \mbox{\hyperlink{class_vector3}{Vector3}}\& outDir) \textcolor{keyword}{const};}
+\DoxyCodeLine{67 }
+\DoxyCodeLine{68     \textcolor{keywordtype}{float} GetScreenWidth()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mScreenWidth; \}}
+\DoxyCodeLine{69     \textcolor{keywordtype}{float} GetScreenHeight()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mScreenHeight; \}}
+\DoxyCodeLine{70 }
+\DoxyCodeLine{71     \textcolor{keywordtype}{void} SetMirrorView(\textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& view) \{ mMirrorView = view; \}}
+\DoxyCodeLine{72     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* GetMirrorTexture();}
+\DoxyCodeLine{73     \textcolor{keyword}{class }\mbox{\hyperlink{class_g_buffer}{GBuffer}}* GetGBuffer();}
+\DoxyCodeLine{74 \textcolor{keyword}{private}:}
+\DoxyCodeLine{75     \textcolor{comment}{// Chapter 14 additions}}
+\DoxyCodeLine{76     \textcolor{keywordtype}{void} Draw3DScene(\textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int} framebuffer, \textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& view, \textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& proj, }
+\DoxyCodeLine{77         \textcolor{keywordtype}{float} viewPortScale = 1.0f, \textcolor{keywordtype}{bool} lit = \textcolor{keyword}{true});}
+\DoxyCodeLine{78     \textcolor{keywordtype}{bool} CreateMirrorTarget();}
+\DoxyCodeLine{79     \textcolor{keywordtype}{void} DrawFromGBuffer();}
+\DoxyCodeLine{80     \textcolor{comment}{//void DrawFromGBuffer();}}
+\DoxyCodeLine{81     \textcolor{comment}{// End chapter 14 additions}}
+\DoxyCodeLine{82     \textcolor{keywordtype}{bool} LoadShaders();}
+\DoxyCodeLine{83     \textcolor{keywordtype}{void} CreateSpriteVerts();}
+\DoxyCodeLine{84     \textcolor{keywordtype}{void} SetLightUniforms(\textcolor{keyword}{class} \mbox{\hyperlink{class_shader}{Shader}}* shader, \textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& view);}
+\DoxyCodeLine{85 }
+\DoxyCodeLine{86     \textcolor{comment}{// Map of textures loaded}}
+\DoxyCodeLine{87     std::unordered\_map<std::string, class Texture*> mTextures;}
+\DoxyCodeLine{88     \textcolor{comment}{// Map of meshes loaded}}
+\DoxyCodeLine{89     std::unordered\_map<std::string, class Mesh*> mMeshes;}
+\DoxyCodeLine{90 }
+\DoxyCodeLine{91     \textcolor{comment}{// All the sprite components drawn}}
+\DoxyCodeLine{92     std::vector<class SpriteComponent*> mSprites;}
+\DoxyCodeLine{93 }
+\DoxyCodeLine{94     \textcolor{comment}{// All (non-\/skeletal) mesh components drawn}}
+\DoxyCodeLine{95     std::vector<class MeshComponent*> mMeshComps;}
+\DoxyCodeLine{96     std::vector<class SkeletalMeshComponent*> mSkeletalMeshes;}
+\DoxyCodeLine{97 }
+\DoxyCodeLine{98     \textcolor{comment}{// Game}}
+\DoxyCodeLine{99     \textcolor{keyword}{class }\mbox{\hyperlink{class_game}{Game}}* mGame;}
+\DoxyCodeLine{100 }
+\DoxyCodeLine{101     \textcolor{comment}{// Sprite shader}}
+\DoxyCodeLine{102     \textcolor{keyword}{class }\mbox{\hyperlink{class_shader}{Shader}}* mSpriteShader;}
+\DoxyCodeLine{103     \textcolor{comment}{// Sprite vertex array}}
+\DoxyCodeLine{104     \textcolor{keyword}{class }\mbox{\hyperlink{class_vertex_array}{VertexArray}}* mSpriteVerts;}
+\DoxyCodeLine{105 }
+\DoxyCodeLine{106     \textcolor{comment}{// Mesh shader}}
+\DoxyCodeLine{107     \textcolor{keyword}{class }\mbox{\hyperlink{class_shader}{Shader}}* mMeshShader;}
+\DoxyCodeLine{108     \textcolor{comment}{// Skinned shader}}
+\DoxyCodeLine{109     \textcolor{keyword}{class }\mbox{\hyperlink{class_shader}{Shader}}* mSkinnedShader;}
+\DoxyCodeLine{110 }
+\DoxyCodeLine{111     \textcolor{comment}{// View/projection for 3D shaders}}
+\DoxyCodeLine{112     \mbox{\hyperlink{class_matrix4}{Matrix4}} mView;}
+\DoxyCodeLine{113     \mbox{\hyperlink{class_matrix4}{Matrix4}} mProjection;}
+\DoxyCodeLine{114 }
+\DoxyCodeLine{115     \textcolor{comment}{// Lighting data}}
+\DoxyCodeLine{116     \mbox{\hyperlink{class_vector3}{Vector3}} mAmbientLight;}
+\DoxyCodeLine{117     \mbox{\hyperlink{struct_directional_light}{DirectionalLight}} mDirLight;}
+\DoxyCodeLine{118 }
+\DoxyCodeLine{119     \textcolor{comment}{// Window}}
+\DoxyCodeLine{120     SDL\_Window* mWindow;}
+\DoxyCodeLine{121     \textcolor{comment}{// OpenGL context}}
+\DoxyCodeLine{122     SDL\_GLContext mContext;}
+\DoxyCodeLine{123     \textcolor{comment}{// Width/height}}
+\DoxyCodeLine{124     \textcolor{keywordtype}{float} mScreenWidth;}
+\DoxyCodeLine{125     \textcolor{keywordtype}{float} mScreenHeight;}
+\DoxyCodeLine{126 }
+\DoxyCodeLine{127     \textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int} mMirrorBuffer;}
+\DoxyCodeLine{128     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mMirrorTexture;}
+\DoxyCodeLine{129     \mbox{\hyperlink{class_matrix4}{Matrix4}} mMirrorView;}
+\DoxyCodeLine{130     }
+\DoxyCodeLine{131     \textcolor{keyword}{class }\mbox{\hyperlink{class_g_buffer}{GBuffer}}* mGBuffer;}
+\DoxyCodeLine{132     \textcolor{comment}{// GBuffer shader}}
+\DoxyCodeLine{133     \textcolor{keyword}{class }\mbox{\hyperlink{class_shader}{Shader}}* mGGlobalShader;}
+\DoxyCodeLine{134     \textcolor{keyword}{class }\mbox{\hyperlink{class_shader}{Shader}}* mGPointLightShader;}
+\DoxyCodeLine{135     std::vector<class PointLightComponent*> mPointLights;}
+\DoxyCodeLine{136     \textcolor{keyword}{class }\mbox{\hyperlink{class_mesh}{Mesh}}* mPointLightMesh;}
+\DoxyCodeLine{137 \};}
+
+\end{DoxyCode}

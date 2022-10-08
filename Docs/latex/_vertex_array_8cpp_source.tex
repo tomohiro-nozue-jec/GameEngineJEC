@@ -1,0 +1,91 @@
+\hypertarget{_vertex_array_8cpp_source}{}\doxysection{Vertex\+Array.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}VertexArray.h"{}}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include <GL/glew.h>}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00011}00011 }
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00012}00012 VertexArray::VertexArray(\textcolor{keyword}{const} \textcolor{keywordtype}{void}* verts, \textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int} numVerts, Layout layout,}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00013}00013     \textcolor{keyword}{const} \textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int}* indices, \textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int} numIndices)}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00014}00014     :mNumVerts(numVerts)}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00015}00015     ,mNumIndices(numIndices)}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00016}00016 \{}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00017}00017     \textcolor{comment}{// Create vertex array}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00018}00018     glGenVertexArrays(1, \&mVertexArray);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00019}00019     glBindVertexArray(mVertexArray);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00020}00020 }
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00021}00021     \textcolor{keywordtype}{unsigned} vertexSize = 8 * \textcolor{keyword}{sizeof}(float);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00022}00022     \textcolor{keywordflow}{if} (layout == PosNormSkinTex)}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00023}00023     \{}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00024}00024         vertexSize = 8 * \textcolor{keyword}{sizeof}(float) + 8 * \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{char});}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00025}00025     \}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00026}00026 }
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00027}00027     \textcolor{comment}{// Create vertex buffer}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00028}00028     glGenBuffers(1, \&mVertexBuffer);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00029}00029     glBindBuffer(GL\_ARRAY\_BUFFER, mVertexBuffer);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00030}00030     glBufferData(GL\_ARRAY\_BUFFER, numVerts * vertexSize, verts, GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00031}00031 }
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00032}00032     \textcolor{comment}{// Create index buffer}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00033}00033     glGenBuffers(1, \&mIndexBuffer);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00034}00034     glBindBuffer(GL\_ELEMENT\_ARRAY\_BUFFER, mIndexBuffer);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00035}00035     glBufferData(GL\_ELEMENT\_ARRAY\_BUFFER, numIndices * \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int}), indices, GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00036}00036 }
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00037}00037     \textcolor{comment}{// Specify the vertex attributes}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00038}00038     \textcolor{keywordflow}{if} (layout == PosNormTex)}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00039}00039     \{}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00040}00040         \textcolor{comment}{// Position is 3 floats}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00041}00041         glEnableVertexAttribArray(0);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00042}00042         glVertexAttribPointer(0, 3, GL\_FLOAT, GL\_FALSE, vertexSize, 0);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00043}00043         \textcolor{comment}{// Normal is 3 floats}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00044}00044         glEnableVertexAttribArray(1);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00045}00045         glVertexAttribPointer(1, 3, GL\_FLOAT, GL\_FALSE, vertexSize,}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00046}00046             \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{void}*\textcolor{keyword}{>}(\textcolor{keyword}{sizeof}(\textcolor{keywordtype}{float}) * 3));}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00047}00047         \textcolor{comment}{// Texture coordinates is 2 floats}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00048}00048         glEnableVertexAttribArray(2);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00049}00049         glVertexAttribPointer(2, 2, GL\_FLOAT, GL\_FALSE, vertexSize,}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00050}00050             \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{void}*\textcolor{keyword}{>}(\textcolor{keyword}{sizeof}(\textcolor{keywordtype}{float}) * 6));}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00051}00051     \}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00052}00052     \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (layout == PosNormSkinTex)}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00053}00053     \{}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00054}00054         \textcolor{comment}{// Position is 3 floats}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00055}00055         glEnableVertexAttribArray(0);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00056}00056         glVertexAttribPointer(0, 3, GL\_FLOAT, GL\_FALSE, vertexSize, 0);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00057}00057         \textcolor{comment}{// Normal is 3 floats}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00058}00058         glEnableVertexAttribArray(1);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00059}00059         glVertexAttribPointer(1, 3, GL\_FLOAT, GL\_FALSE, vertexSize,}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00060}00060             \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{void}*\textcolor{keyword}{>}(\textcolor{keyword}{sizeof}(\textcolor{keywordtype}{float}) * 3));}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00061}00061         \textcolor{comment}{// Skinning indices (keep as ints)}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00062}00062         glEnableVertexAttribArray(2);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00063}00063         glVertexAttribIPointer(2, 4, GL\_UNSIGNED\_BYTE, vertexSize,}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00064}00064             \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{void}*\textcolor{keyword}{>}(\textcolor{keyword}{sizeof}(\textcolor{keywordtype}{float}) * 6));}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00065}00065         \textcolor{comment}{// Skinning weights (convert to floats)}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00066}00066         glEnableVertexAttribArray(3);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00067}00067         glVertexAttribPointer(3, 4, GL\_UNSIGNED\_BYTE, GL\_TRUE, vertexSize,}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00068}00068             \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{void}*\textcolor{keyword}{>}(\textcolor{keyword}{sizeof}(\textcolor{keywordtype}{float}) * 6 + \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{char}) * 4));}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00069}00069         \textcolor{comment}{// Texture coordinates}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00070}00070         glEnableVertexAttribArray(4);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00071}00071         glVertexAttribPointer(4, 2, GL\_FLOAT, GL\_FALSE, vertexSize,}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00072}00072             \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{void}*\textcolor{keyword}{>}(\textcolor{keyword}{sizeof}(\textcolor{keywordtype}{float}) * 6 + \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{char}) * 8));}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00073}00073     \}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00074}00074 \}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00075}00075 }
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00076}00076 VertexArray::\string~VertexArray()}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00077}00077 \{}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00078}00078     glDeleteBuffers(1, \&mVertexBuffer);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00079}00079     glDeleteBuffers(1, \&mIndexBuffer);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00080}00080     glDeleteVertexArrays(1, \&mVertexArray);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00081}00081 \}}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00082}00082 }
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00083}00083 \textcolor{keywordtype}{void} VertexArray::SetActive()}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00084}00084 \{}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00085}00085     glBindVertexArray(mVertexArray);}
+\DoxyCodeLine{\Hypertarget{_vertex_array_8cpp_source_l00086}00086 \}}
+
+\end{DoxyCode}

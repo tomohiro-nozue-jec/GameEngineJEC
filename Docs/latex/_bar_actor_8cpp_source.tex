@@ -1,0 +1,88 @@
+\hypertarget{_bar_actor_8cpp_source}{}\doxysection{Bar\+Actor.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}BarActor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}SkeletalMeshComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}MoveComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00013}00013 \textcolor{preprocessor}{\#include "{}Renderer.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00014}00014 \textcolor{preprocessor}{\#include "{}Mesh.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00015}00015 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00016}00016 \textcolor{preprocessor}{\#include "{}Collision.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00017}00017 \textcolor{preprocessor}{\#include "{}BoxColliderComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00018}00018 \textcolor{preprocessor}{\#include "{}RigitBodyComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00019}00019 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00020}00020 \textcolor{preprocessor}{\#include "{}PhysWorldEx.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00021}00021 \textcolor{preprocessor}{\#include "{}btBulletDynamicsCommon.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00022}00022 \textcolor{preprocessor}{\#include "{}BulletCollision\(\backslash\)CollisionDispatch\(\backslash\)btGhostObject.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00023}00023 \textcolor{preprocessor}{\#include "{}BulletDynamics\(\backslash\)Character\(\backslash\)btKinematicCharacterController.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00024}00024 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00025}00025 \textcolor{preprocessor}{\#include "{}InputSystem.h"{}}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00026}00026 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00027}\mbox{\hyperlink{class_bar_actor_a112f9257b4784c885ceb983de79a4fc1}{00027}} \mbox{\hyperlink{class_bar_actor_a112f9257b4784c885ceb983de79a4fc1}{BarActor::BarActor}}(\mbox{\hyperlink{class_game}{Game}}* game)}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00028}00028     :\mbox{\hyperlink{class_actor}{Actor}}(game)}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00029}00029 \{}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00030}00030     \textcolor{keyword}{auto} mc = \textcolor{keyword}{new} \mbox{\hyperlink{class_mesh_component}{MeshComponent}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00031}00031     mc-\/>SetMesh(game-\/>GetRenderer()-\/>GetMesh(\textcolor{stringliteral}{"{}Assets/cube.gpmesh"{}}));}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00032}00032 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00033}00033     mMoveComp = \textcolor{keyword}{new} \mbox{\hyperlink{class_move_component}{MoveComponent}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00034}00034     mMoveComp-\/>SetStrafeSpeed(5.f);}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00035}00035 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00036}00036     SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.f, 0.f, 10.f));}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00037}00037     SetScale(\mbox{\hyperlink{class_vector3}{Vector3}}(20.f, 100.f, 20.f));}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00038}00038     \textcolor{keyword}{auto} bcm = \textcolor{keyword}{new} \mbox{\hyperlink{class_box_collider_component}{BoxColliderComponent}}(\textcolor{keyword}{this}, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00039}00039     bcm-\/>SetCollisionObject(Vector3::Zero, GetScale() * 0.5f);}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00040}00040     bcm-\/>SetFriction(0.f);}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00041}00041     bcm-\/>SetRestitution(1.f);}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00042}00042 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00043}00043     \{}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00045}00045         btTransform startTransform;}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00046}00046         startTransform.setIdentity();}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00047}00047         \textcolor{keyword}{auto} pos = \mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}();}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00048}00048         startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00049}00049         startTransform.setRotation(btQuaternion(GetRotation().x, GetRotation().y, GetRotation().z, GetRotation().w));}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00050}00050 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00051}00051         \textcolor{keyword}{auto} pGhostObject = bcm-\/>GetGhostObject();}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00052}00052         pGhostObject-\/>setCollisionFlags(pGhostObject-\/>getCollisionFlags() | btCollisionObject::CF\_CHARACTER\_OBJECT);}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00053}00053 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00054}00054         \textcolor{comment}{//フィルダーたけリセットがないようで、、、なので、いったんRemoveしするという}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00055}00055         GetGame()-\/>GetPhysWorldEx()-\/>RemoveCollisionObject(pGhostObject);}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00056}00056         GetGame()-\/>GetPhysWorldEx()-\/>AddCollisionObject(pGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::DefaultFilter);}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00057}00057 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00058}00058     \}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00059}00059 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00060}00060 \}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00061}00061 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00062}00062 \textcolor{keywordtype}{void} BarActor::ActorInput(\textcolor{keyword}{const} \textcolor{keyword}{struct} \mbox{\hyperlink{struct_input_state}{InputState}}\& state)}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00063}00063 \{}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00064}00064     \textcolor{keywordtype}{float} rightSpeed = 0.0f;}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00065}00065 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00066}00066     rightSpeed += Math::Pi * GetGame()-\/>GetInputSystem()-\/>GetAxisMapingValue(\textcolor{stringliteral}{"{}MoveRight"{}})* 100.f;}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00067}00067 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00068}00068     mMoveComp-\/>SetStrafeSpeed(rightSpeed);}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00069}00069 \}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00070}00070 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00071}00071 \textcolor{keywordtype}{void} BarActor::OnCollisionEnter(\textcolor{keyword}{const} \mbox{\hyperlink{class_collision}{Collision}}\& other)}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00072}00072 \{}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00073}00073     printf(\textcolor{stringliteral}{"{}BarActor::OnCollisionEnter()\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00074}00074 \}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00075}00075 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00076}00076 \textcolor{keywordtype}{void} BarActor::OnCollisionStay()}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00077}00077 \{}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00078}00078     \textcolor{comment}{//printf("{}BarActor::OnCollisionStay()\(\backslash\)n"{});}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00079}00079 \}}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00080}00080 }
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00081}00081 \textcolor{keywordtype}{void} BarActor::OnCollisionExit(\textcolor{keyword}{const} \mbox{\hyperlink{class_collision}{Collision}}\& other)}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00082}00082 \{}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00083}00083     printf(\textcolor{stringliteral}{"{}BarActor::OnCollisionExit()\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{_bar_actor_8cpp_source_l00084}00084 \}}
+
+\end{DoxyCode}

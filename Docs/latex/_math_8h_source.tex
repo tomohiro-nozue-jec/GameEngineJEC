@@ -1,0 +1,1043 @@
+\hypertarget{_math_8h_source}{}\doxysection{Math.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 }
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include <cmath>}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include <memory.h>}}
+\DoxyCodeLine{13 \textcolor{preprocessor}{\#include <limits>}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{keyword}{namespace }Math}
+\DoxyCodeLine{16 \{}
+\DoxyCodeLine{17     \textcolor{keyword}{const} \textcolor{keywordtype}{float} Pi = 3.1415926535f;}
+\DoxyCodeLine{18     \textcolor{keyword}{const} \textcolor{keywordtype}{float} TwoPi = Pi * 2.0f;}
+\DoxyCodeLine{19     \textcolor{keyword}{const} \textcolor{keywordtype}{float} PiOver2 = Pi / 2.0f;}
+\DoxyCodeLine{20     \textcolor{keyword}{const} \textcolor{keywordtype}{float} Infinity = std::numeric\_limits<float>::infinity();}
+\DoxyCodeLine{21     \textcolor{keyword}{const} \textcolor{keywordtype}{float} NegInfinity = -\/std::numeric\_limits<float>::infinity();}
+\DoxyCodeLine{22 }
+\DoxyCodeLine{23     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} ToRadians(\textcolor{keywordtype}{float} degrees)}
+\DoxyCodeLine{24     \{}
+\DoxyCodeLine{25         \textcolor{keywordflow}{return} degrees * Pi / 180.0f;}
+\DoxyCodeLine{26     \}}
+\DoxyCodeLine{27 }
+\DoxyCodeLine{28     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} ToDegrees(\textcolor{keywordtype}{float} radians)}
+\DoxyCodeLine{29     \{}
+\DoxyCodeLine{30         \textcolor{keywordflow}{return} radians * 180.0f / Pi;}
+\DoxyCodeLine{31     \}}
+\DoxyCodeLine{32 }
+\DoxyCodeLine{33     \textcolor{keyword}{inline} \textcolor{keywordtype}{bool} NearZero(\textcolor{keywordtype}{float} val, \textcolor{keywordtype}{float} epsilon = 0.001f)}
+\DoxyCodeLine{34     \{}
+\DoxyCodeLine{35         \textcolor{keywordflow}{if} (fabs(val) <= epsilon)}
+\DoxyCodeLine{36         \{}
+\DoxyCodeLine{37             \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{38         \}}
+\DoxyCodeLine{39         \textcolor{keywordflow}{else}}
+\DoxyCodeLine{40         \{}
+\DoxyCodeLine{41             \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{42         \}}
+\DoxyCodeLine{43     \}}
+\DoxyCodeLine{44 }
+\DoxyCodeLine{45     \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{46     T Max(\textcolor{keyword}{const} T\& a, \textcolor{keyword}{const} T\& b)}
+\DoxyCodeLine{47     \{}
+\DoxyCodeLine{48         \textcolor{keywordflow}{return} (a < b ? b : a);}
+\DoxyCodeLine{49     \}}
+\DoxyCodeLine{50 }
+\DoxyCodeLine{51     \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{52     T Min(\textcolor{keyword}{const} T\& a, \textcolor{keyword}{const} T\& b)}
+\DoxyCodeLine{53     \{}
+\DoxyCodeLine{54         \textcolor{keywordflow}{return} (a < b ? a : b);}
+\DoxyCodeLine{55     \}}
+\DoxyCodeLine{56 }
+\DoxyCodeLine{57     \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{58     T Clamp(\textcolor{keyword}{const} T\& value, \textcolor{keyword}{const} T\& lower, \textcolor{keyword}{const} T\& upper)}
+\DoxyCodeLine{59     \{}
+\DoxyCodeLine{60         \textcolor{keywordflow}{return} Min(upper, Max(lower, value));}
+\DoxyCodeLine{61     \}}
+\DoxyCodeLine{62 }
+\DoxyCodeLine{63     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} Abs(\textcolor{keywordtype}{float} value)}
+\DoxyCodeLine{64     \{}
+\DoxyCodeLine{65         \textcolor{keywordflow}{return} fabs(value);}
+\DoxyCodeLine{66     \}}
+\DoxyCodeLine{67 }
+\DoxyCodeLine{68     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} Cos(\textcolor{keywordtype}{float} angle)}
+\DoxyCodeLine{69     \{}
+\DoxyCodeLine{70         \textcolor{keywordflow}{return} cosf(angle);}
+\DoxyCodeLine{71     \}}
+\DoxyCodeLine{72 }
+\DoxyCodeLine{73     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} Sin(\textcolor{keywordtype}{float} angle)}
+\DoxyCodeLine{74     \{}
+\DoxyCodeLine{75         \textcolor{keywordflow}{return} sinf(angle);}
+\DoxyCodeLine{76     \}}
+\DoxyCodeLine{77 }
+\DoxyCodeLine{78     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} Tan(\textcolor{keywordtype}{float} angle)}
+\DoxyCodeLine{79     \{}
+\DoxyCodeLine{80         \textcolor{keywordflow}{return} tanf(angle);}
+\DoxyCodeLine{81     \}}
+\DoxyCodeLine{82 }
+\DoxyCodeLine{83     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} Acos(\textcolor{keywordtype}{float} value)}
+\DoxyCodeLine{84     \{}
+\DoxyCodeLine{85         \textcolor{keywordflow}{return} acosf(value);}
+\DoxyCodeLine{86     \}}
+\DoxyCodeLine{87     }
+\DoxyCodeLine{88     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} Atan2(\textcolor{keywordtype}{float} y, \textcolor{keywordtype}{float} x)}
+\DoxyCodeLine{89     \{}
+\DoxyCodeLine{90         \textcolor{keywordflow}{return} atan2f(y, x);}
+\DoxyCodeLine{91     \}}
+\DoxyCodeLine{92 }
+\DoxyCodeLine{93     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} Cot(\textcolor{keywordtype}{float} angle)}
+\DoxyCodeLine{94     \{}
+\DoxyCodeLine{95         \textcolor{keywordflow}{return} 1.0f / Tan(angle);}
+\DoxyCodeLine{96     \}}
+\DoxyCodeLine{97 }
+\DoxyCodeLine{98     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} Lerp(\textcolor{keywordtype}{float} a, \textcolor{keywordtype}{float} b, \textcolor{keywordtype}{float} f)}
+\DoxyCodeLine{99     \{}
+\DoxyCodeLine{100         \textcolor{keywordflow}{return} a + f * (b -\/ a);}
+\DoxyCodeLine{101     \}}
+\DoxyCodeLine{102 }
+\DoxyCodeLine{103     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} Sqrt(\textcolor{keywordtype}{float} value)}
+\DoxyCodeLine{104     \{}
+\DoxyCodeLine{105         \textcolor{keywordflow}{return} sqrtf(value);}
+\DoxyCodeLine{106     \}}
+\DoxyCodeLine{107     }
+\DoxyCodeLine{108     \textcolor{keyword}{inline} \textcolor{keywordtype}{float} Fmod(\textcolor{keywordtype}{float} numer, \textcolor{keywordtype}{float} denom)}
+\DoxyCodeLine{109     \{}
+\DoxyCodeLine{110         \textcolor{keywordflow}{return} fmod(numer, denom);}
+\DoxyCodeLine{111     \}}
+\DoxyCodeLine{112 \}}
+\DoxyCodeLine{113 }
+\DoxyCodeLine{114 \textcolor{comment}{// 2D Vector}}
+\DoxyCodeLine{115 \textcolor{keyword}{class }\mbox{\hyperlink{class_vector2}{Vector2}}}
+\DoxyCodeLine{116 \{}
+\DoxyCodeLine{117 \textcolor{keyword}{public}:}
+\DoxyCodeLine{118     \textcolor{keywordtype}{float} x;}
+\DoxyCodeLine{119     \textcolor{keywordtype}{float} y;}
+\DoxyCodeLine{120 }
+\DoxyCodeLine{121     \mbox{\hyperlink{class_vector2}{Vector2}}()}
+\DoxyCodeLine{122         :x(0.0f)}
+\DoxyCodeLine{123         ,y(0.0f)}
+\DoxyCodeLine{124     \{\}}
+\DoxyCodeLine{125 }
+\DoxyCodeLine{126     \textcolor{keyword}{explicit} \mbox{\hyperlink{class_vector2}{Vector2}}(\textcolor{keywordtype}{float} inX, \textcolor{keywordtype}{float} inY)}
+\DoxyCodeLine{127         :x(inX)}
+\DoxyCodeLine{128         ,y(inY)}
+\DoxyCodeLine{129     \{\}}
+\DoxyCodeLine{130 }
+\DoxyCodeLine{131     \textcolor{keyword}{const} \textcolor{keywordtype}{float}* GetAsFloatPtr()\textcolor{keyword}{ const}}
+\DoxyCodeLine{132 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{133         \textcolor{keywordflow}{return} \textcolor{keyword}{reinterpret\_cast<}\textcolor{keyword}{const }\textcolor{keywordtype}{float}*\textcolor{keyword}{>}(\&x);}
+\DoxyCodeLine{134     \}}
+\DoxyCodeLine{135 }
+\DoxyCodeLine{136     \textcolor{comment}{// Set both components in one line}}
+\DoxyCodeLine{137     \textcolor{keywordtype}{void} Set(\textcolor{keywordtype}{float} inX, \textcolor{keywordtype}{float} inY)}
+\DoxyCodeLine{138     \{}
+\DoxyCodeLine{139         x = inX;}
+\DoxyCodeLine{140         y = inY;}
+\DoxyCodeLine{141     \}}
+\DoxyCodeLine{142 }
+\DoxyCodeLine{143     \textcolor{comment}{// Vector addition (a + b)}}
+\DoxyCodeLine{144     \textcolor{keyword}{friend} \mbox{\hyperlink{class_vector2}{Vector2}} operator+(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& b)}
+\DoxyCodeLine{145     \{}
+\DoxyCodeLine{146         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector2}{Vector2}}(a.x + b.x, a.y + b.y);}
+\DoxyCodeLine{147     \}}
+\DoxyCodeLine{148 }
+\DoxyCodeLine{149     \textcolor{comment}{// Vector subtraction (a -\/ b)}}
+\DoxyCodeLine{150     \textcolor{keyword}{friend} \mbox{\hyperlink{class_vector2}{Vector2}} operator-\/(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& b)}
+\DoxyCodeLine{151     \{}
+\DoxyCodeLine{152         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector2}{Vector2}}(a.x -\/ b.x, a.y -\/ b.y);}
+\DoxyCodeLine{153     \}}
+\DoxyCodeLine{154 }
+\DoxyCodeLine{155     \textcolor{comment}{// Component-\/wise multiplication}}
+\DoxyCodeLine{156     \textcolor{comment}{// (a.x * b.x, ...)}}
+\DoxyCodeLine{157     \textcolor{keyword}{friend} \mbox{\hyperlink{class_vector2}{Vector2}} operator*(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& b)}
+\DoxyCodeLine{158     \{}
+\DoxyCodeLine{159         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector2}{Vector2}}(a.x * b.x, a.y * b.y);}
+\DoxyCodeLine{160     \}}
+\DoxyCodeLine{161 }
+\DoxyCodeLine{162     \textcolor{comment}{// Scalar multiplication}}
+\DoxyCodeLine{163     \textcolor{keyword}{friend} \mbox{\hyperlink{class_vector2}{Vector2}} operator*(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& vec, \textcolor{keywordtype}{float} scalar)}
+\DoxyCodeLine{164     \{}
+\DoxyCodeLine{165         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector2}{Vector2}}(vec.x * scalar, vec.y * scalar);}
+\DoxyCodeLine{166     \}}
+\DoxyCodeLine{167 }
+\DoxyCodeLine{168     \textcolor{comment}{// Scalar multiplication}}
+\DoxyCodeLine{169     \textcolor{keyword}{friend} \mbox{\hyperlink{class_vector2}{Vector2}} operator*(\textcolor{keywordtype}{float} scalar, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& vec)}
+\DoxyCodeLine{170     \{}
+\DoxyCodeLine{171         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector2}{Vector2}}(vec.x * scalar, vec.y * scalar);}
+\DoxyCodeLine{172     \}}
+\DoxyCodeLine{173 }
+\DoxyCodeLine{174     \textcolor{comment}{// Scalar *=}}
+\DoxyCodeLine{175     \mbox{\hyperlink{class_vector2}{Vector2}}\& operator*=(\textcolor{keywordtype}{float} scalar)}
+\DoxyCodeLine{176     \{}
+\DoxyCodeLine{177         x *= scalar;}
+\DoxyCodeLine{178         y *= scalar;}
+\DoxyCodeLine{179         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{180     \}}
+\DoxyCodeLine{181 }
+\DoxyCodeLine{182     \textcolor{comment}{// Vector +=}}
+\DoxyCodeLine{183     \mbox{\hyperlink{class_vector2}{Vector2}}\& operator+=(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& right)}
+\DoxyCodeLine{184     \{}
+\DoxyCodeLine{185         x += right.x;}
+\DoxyCodeLine{186         y += right.y;}
+\DoxyCodeLine{187         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{188     \}}
+\DoxyCodeLine{189 }
+\DoxyCodeLine{190     \textcolor{comment}{// Vector -\/=}}
+\DoxyCodeLine{191     \mbox{\hyperlink{class_vector2}{Vector2}}\& operator-\/=(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& right)}
+\DoxyCodeLine{192     \{}
+\DoxyCodeLine{193         x -\/= right.x;}
+\DoxyCodeLine{194         y -\/= right.y;}
+\DoxyCodeLine{195         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{196     \}}
+\DoxyCodeLine{197 }
+\DoxyCodeLine{198     \textcolor{comment}{// Length squared of vector}}
+\DoxyCodeLine{199     \textcolor{keywordtype}{float} LengthSq()\textcolor{keyword}{ const}}
+\DoxyCodeLine{200 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{201         \textcolor{keywordflow}{return} (x*x + y*y);}
+\DoxyCodeLine{202     \}}
+\DoxyCodeLine{203 }
+\DoxyCodeLine{204     \textcolor{comment}{// Length of vector}}
+\DoxyCodeLine{205     \textcolor{keywordtype}{float} Length()\textcolor{keyword}{ const}}
+\DoxyCodeLine{206 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{207         \textcolor{keywordflow}{return} (Math::Sqrt(LengthSq()));}
+\DoxyCodeLine{208     \}}
+\DoxyCodeLine{209 }
+\DoxyCodeLine{210     \textcolor{comment}{// Normalize this vector}}
+\DoxyCodeLine{211     \textcolor{keywordtype}{void} Normalize()}
+\DoxyCodeLine{212     \{}
+\DoxyCodeLine{213         \textcolor{keywordtype}{float} length = Length();}
+\DoxyCodeLine{214         x /= length;}
+\DoxyCodeLine{215         y /= length;}
+\DoxyCodeLine{216     \}}
+\DoxyCodeLine{217 }
+\DoxyCodeLine{218     \textcolor{comment}{// Normalize the provided vector}}
+\DoxyCodeLine{219     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector2}{Vector2}} Normalize(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& vec)}
+\DoxyCodeLine{220     \{}
+\DoxyCodeLine{221         \mbox{\hyperlink{class_vector2}{Vector2}} temp = vec;}
+\DoxyCodeLine{222         temp.Normalize();}
+\DoxyCodeLine{223         \textcolor{keywordflow}{return} temp;}
+\DoxyCodeLine{224     \}}
+\DoxyCodeLine{225 }
+\DoxyCodeLine{226     \textcolor{comment}{// Dot product between two vectors (a dot b)}}
+\DoxyCodeLine{227     \textcolor{keyword}{static} \textcolor{keywordtype}{float} Dot(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& b)}
+\DoxyCodeLine{228     \{}
+\DoxyCodeLine{229         \textcolor{keywordflow}{return} (a.x * b.x + a.y * b.y);}
+\DoxyCodeLine{230     \}}
+\DoxyCodeLine{231 }
+\DoxyCodeLine{232     \textcolor{comment}{// Lerp from A to B by f}}
+\DoxyCodeLine{233     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector2}{Vector2}} Lerp(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& b, \textcolor{keywordtype}{float} f)}
+\DoxyCodeLine{234     \{}
+\DoxyCodeLine{235         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector2}{Vector2}}(a + f * (b -\/ a));}
+\DoxyCodeLine{236     \}}
+\DoxyCodeLine{237     }
+\DoxyCodeLine{238     \textcolor{comment}{// Reflect V about (normalized) N}}
+\DoxyCodeLine{239     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector2}{Vector2}} Reflect(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& v, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& n)}
+\DoxyCodeLine{240     \{}
+\DoxyCodeLine{241         \textcolor{keywordflow}{return} v -\/ 2.0f * Vector2::Dot(v, n) * n;}
+\DoxyCodeLine{242     \}}
+\DoxyCodeLine{243 }
+\DoxyCodeLine{244     \textcolor{comment}{// Transform vector by matrix}}
+\DoxyCodeLine{245     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector2}{Vector2}} Transform(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& vec, \textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_matrix3}{Matrix3}}\& mat, \textcolor{keywordtype}{float} w = 1.0f);}
+\DoxyCodeLine{246 }
+\DoxyCodeLine{247     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}} Zero;}
+\DoxyCodeLine{248     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}} UnitX;}
+\DoxyCodeLine{249     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}} UnitY;}
+\DoxyCodeLine{250     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}} NegUnitX;}
+\DoxyCodeLine{251     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}} NegUnitY;}
+\DoxyCodeLine{252 \};}
+\DoxyCodeLine{253 }
+\DoxyCodeLine{254 \textcolor{comment}{// 3D Vector}}
+\DoxyCodeLine{255 \textcolor{keyword}{class }\mbox{\hyperlink{class_vector3}{Vector3}}}
+\DoxyCodeLine{256 \{}
+\DoxyCodeLine{257 \textcolor{keyword}{public}:}
+\DoxyCodeLine{258     \textcolor{keywordtype}{float} x;}
+\DoxyCodeLine{259     \textcolor{keywordtype}{float} y;}
+\DoxyCodeLine{260     \textcolor{keywordtype}{float} z;}
+\DoxyCodeLine{261 }
+\DoxyCodeLine{262     \mbox{\hyperlink{class_vector3}{Vector3}}()}
+\DoxyCodeLine{263         :x(0.0f)}
+\DoxyCodeLine{264         ,y(0.0f)}
+\DoxyCodeLine{265         ,z(0.0f)}
+\DoxyCodeLine{266     \{\}}
+\DoxyCodeLine{267 }
+\DoxyCodeLine{268     \textcolor{keyword}{explicit} \mbox{\hyperlink{class_vector3}{Vector3}}(\textcolor{keywordtype}{float} inX, \textcolor{keywordtype}{float} inY, \textcolor{keywordtype}{float} inZ)}
+\DoxyCodeLine{269         :x(inX)}
+\DoxyCodeLine{270         ,y(inY)}
+\DoxyCodeLine{271         ,z(inZ)}
+\DoxyCodeLine{272     \{\}}
+\DoxyCodeLine{273 }
+\DoxyCodeLine{274     \textcolor{comment}{// Cast to a const float pointer}}
+\DoxyCodeLine{275     \textcolor{keyword}{const} \textcolor{keywordtype}{float}* GetAsFloatPtr()\textcolor{keyword}{ const}}
+\DoxyCodeLine{276 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{277         \textcolor{keywordflow}{return} \textcolor{keyword}{reinterpret\_cast<}\textcolor{keyword}{const }\textcolor{keywordtype}{float}*\textcolor{keyword}{>}(\&x);}
+\DoxyCodeLine{278     \}}
+\DoxyCodeLine{279 }
+\DoxyCodeLine{280     \textcolor{comment}{// Set all three components in one line}}
+\DoxyCodeLine{281     \textcolor{keywordtype}{void} Set(\textcolor{keywordtype}{float} inX, \textcolor{keywordtype}{float} inY, \textcolor{keywordtype}{float} inZ)}
+\DoxyCodeLine{282     \{}
+\DoxyCodeLine{283         x = inX;}
+\DoxyCodeLine{284         y = inY;}
+\DoxyCodeLine{285         z = inZ;}
+\DoxyCodeLine{286     \}}
+\DoxyCodeLine{287 }
+\DoxyCodeLine{288     \textcolor{comment}{// Vector addition (a + b)}}
+\DoxyCodeLine{289     \textcolor{keyword}{friend} \mbox{\hyperlink{class_vector3}{Vector3}} operator+(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& b)}
+\DoxyCodeLine{290     \{}
+\DoxyCodeLine{291         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector3}{Vector3}}(a.x + b.x, a.y + b.y, a.z + b.z);}
+\DoxyCodeLine{292     \}}
+\DoxyCodeLine{293 }
+\DoxyCodeLine{294     \textcolor{comment}{// Vector subtraction (a -\/ b)}}
+\DoxyCodeLine{295     \textcolor{keyword}{friend} \mbox{\hyperlink{class_vector3}{Vector3}} operator-\/(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& b)}
+\DoxyCodeLine{296     \{}
+\DoxyCodeLine{297         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector3}{Vector3}}(a.x -\/ b.x, a.y -\/ b.y, a.z -\/ b.z);}
+\DoxyCodeLine{298     \}}
+\DoxyCodeLine{299 }
+\DoxyCodeLine{300     \textcolor{comment}{// Component-\/wise multiplication}}
+\DoxyCodeLine{301     \textcolor{keyword}{friend} \mbox{\hyperlink{class_vector3}{Vector3}} operator*(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& left, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& right)}
+\DoxyCodeLine{302     \{}
+\DoxyCodeLine{303         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector3}{Vector3}}(left.x * right.x, left.y * right.y, left.z * right.z);}
+\DoxyCodeLine{304     \}}
+\DoxyCodeLine{305 }
+\DoxyCodeLine{306     \textcolor{comment}{// Scalar multiplication}}
+\DoxyCodeLine{307     \textcolor{keyword}{friend} \mbox{\hyperlink{class_vector3}{Vector3}} operator*(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& vec, \textcolor{keywordtype}{float} scalar)}
+\DoxyCodeLine{308     \{}
+\DoxyCodeLine{309         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector3}{Vector3}}(vec.x * scalar, vec.y * scalar, vec.z * scalar);}
+\DoxyCodeLine{310     \}}
+\DoxyCodeLine{311 }
+\DoxyCodeLine{312     \textcolor{comment}{// Scalar multiplication}}
+\DoxyCodeLine{313     \textcolor{keyword}{friend} \mbox{\hyperlink{class_vector3}{Vector3}} operator*(\textcolor{keywordtype}{float} scalar, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& vec)}
+\DoxyCodeLine{314     \{}
+\DoxyCodeLine{315         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector3}{Vector3}}(vec.x * scalar, vec.y * scalar, vec.z * scalar);}
+\DoxyCodeLine{316     \}}
+\DoxyCodeLine{317 }
+\DoxyCodeLine{318     \textcolor{comment}{// Scalar *=}}
+\DoxyCodeLine{319     \mbox{\hyperlink{class_vector3}{Vector3}}\& operator*=(\textcolor{keywordtype}{float} scalar)}
+\DoxyCodeLine{320     \{}
+\DoxyCodeLine{321         x *= scalar;}
+\DoxyCodeLine{322         y *= scalar;}
+\DoxyCodeLine{323         z *= scalar;}
+\DoxyCodeLine{324         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{325     \}}
+\DoxyCodeLine{326 }
+\DoxyCodeLine{327     \textcolor{comment}{// Vector +=}}
+\DoxyCodeLine{328     \mbox{\hyperlink{class_vector3}{Vector3}}\& operator+=(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& right)}
+\DoxyCodeLine{329     \{}
+\DoxyCodeLine{330         x += right.x;}
+\DoxyCodeLine{331         y += right.y;}
+\DoxyCodeLine{332         z += right.z;}
+\DoxyCodeLine{333         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{334     \}}
+\DoxyCodeLine{335 }
+\DoxyCodeLine{336     \textcolor{comment}{// Vector -\/=}}
+\DoxyCodeLine{337     \mbox{\hyperlink{class_vector3}{Vector3}}\& operator-\/=(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& right)}
+\DoxyCodeLine{338     \{}
+\DoxyCodeLine{339         x -\/= right.x;}
+\DoxyCodeLine{340         y -\/= right.y;}
+\DoxyCodeLine{341         z -\/= right.z;}
+\DoxyCodeLine{342         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{343     \}}
+\DoxyCodeLine{344 }
+\DoxyCodeLine{345     \textcolor{comment}{// Length squared of vector}}
+\DoxyCodeLine{346     \textcolor{keywordtype}{float} LengthSq()\textcolor{keyword}{ const}}
+\DoxyCodeLine{347 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{348         \textcolor{keywordflow}{return} (x*x + y*y + z*z);}
+\DoxyCodeLine{349     \}}
+\DoxyCodeLine{350 }
+\DoxyCodeLine{351     \textcolor{comment}{// Length of vector}}
+\DoxyCodeLine{352     \textcolor{keywordtype}{float} Length()\textcolor{keyword}{ const}}
+\DoxyCodeLine{353 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{354         \textcolor{keywordflow}{return} (Math::Sqrt(LengthSq()));}
+\DoxyCodeLine{355     \}}
+\DoxyCodeLine{356 }
+\DoxyCodeLine{357     \textcolor{comment}{// Normalize this vector}}
+\DoxyCodeLine{358     \textcolor{keywordtype}{void} Normalize()}
+\DoxyCodeLine{359     \{}
+\DoxyCodeLine{360         \textcolor{keywordtype}{float} length = Length();}
+\DoxyCodeLine{361         x /= length;}
+\DoxyCodeLine{362         y /= length;}
+\DoxyCodeLine{363         z /= length;}
+\DoxyCodeLine{364     \}}
+\DoxyCodeLine{365 }
+\DoxyCodeLine{366     \textcolor{comment}{// Normalize the provided vector}}
+\DoxyCodeLine{367     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector3}{Vector3}} Normalize(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& vec)}
+\DoxyCodeLine{368     \{}
+\DoxyCodeLine{369         \mbox{\hyperlink{class_vector3}{Vector3}} temp = vec;}
+\DoxyCodeLine{370         temp.Normalize();}
+\DoxyCodeLine{371         \textcolor{keywordflow}{return} temp;}
+\DoxyCodeLine{372     \}}
+\DoxyCodeLine{373 }
+\DoxyCodeLine{374     \textcolor{comment}{// Dot product between two vectors (a dot b)}}
+\DoxyCodeLine{375     \textcolor{keyword}{static} \textcolor{keywordtype}{float} Dot(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& b)}
+\DoxyCodeLine{376     \{}
+\DoxyCodeLine{377         \textcolor{keywordflow}{return} (a.x * b.x + a.y * b.y + a.z * b.z);}
+\DoxyCodeLine{378     \}}
+\DoxyCodeLine{379 }
+\DoxyCodeLine{380     \textcolor{comment}{// Cross product between two vectors (a cross b)}}
+\DoxyCodeLine{381     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector3}{Vector3}} Cross(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& b)}
+\DoxyCodeLine{382     \{}
+\DoxyCodeLine{383         \mbox{\hyperlink{class_vector3}{Vector3}} temp;}
+\DoxyCodeLine{384         temp.x = a.y * b.z -\/ a.z * b.y;}
+\DoxyCodeLine{385         temp.y = a.z * b.x -\/ a.x * b.z;}
+\DoxyCodeLine{386         temp.z = a.x * b.y -\/ a.y * b.x;}
+\DoxyCodeLine{387         \textcolor{keywordflow}{return} temp;}
+\DoxyCodeLine{388     \}}
+\DoxyCodeLine{389 }
+\DoxyCodeLine{390     \textcolor{comment}{// Lerp from A to B by f}}
+\DoxyCodeLine{391     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector3}{Vector3}} Lerp(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& b, \textcolor{keywordtype}{float} f)}
+\DoxyCodeLine{392     \{}
+\DoxyCodeLine{393         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector3}{Vector3}}(a + f * (b -\/ a));}
+\DoxyCodeLine{394     \}}
+\DoxyCodeLine{395     }
+\DoxyCodeLine{396     \textcolor{comment}{// Reflect V about (normalized) N}}
+\DoxyCodeLine{397     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector3}{Vector3}} Reflect(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& v, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& n)}
+\DoxyCodeLine{398     \{}
+\DoxyCodeLine{399         \textcolor{keywordflow}{return} v -\/ 2.0f * Vector3::Dot(v, n) * n;}
+\DoxyCodeLine{400     \}}
+\DoxyCodeLine{401 }
+\DoxyCodeLine{402     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector3}{Vector3}} Transform(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& vec, \textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& mat, \textcolor{keywordtype}{float} w = 1.0f);}
+\DoxyCodeLine{403     \textcolor{comment}{// This will transform the vector and renormalize the w component}}
+\DoxyCodeLine{404     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector3}{Vector3}} TransformWithPerspDiv(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& vec, \textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& mat, \textcolor{keywordtype}{float} w = 1.0f);}
+\DoxyCodeLine{405 }
+\DoxyCodeLine{406     \textcolor{comment}{// Transform a Vector3 by a quaternion}}
+\DoxyCodeLine{407     \textcolor{keyword}{static} \mbox{\hyperlink{class_vector3}{Vector3}} Transform(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& v, \textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& q);}
+\DoxyCodeLine{408 }
+\DoxyCodeLine{409     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} Zero;}
+\DoxyCodeLine{410     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} UnitX;}
+\DoxyCodeLine{411     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} UnitY;}
+\DoxyCodeLine{412     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} UnitZ;}
+\DoxyCodeLine{413     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} NegUnitX;}
+\DoxyCodeLine{414     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} NegUnitY;}
+\DoxyCodeLine{415     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} NegUnitZ;}
+\DoxyCodeLine{416     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} Infinity;}
+\DoxyCodeLine{417     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} NegInfinity;}
+\DoxyCodeLine{418 \};}
+\DoxyCodeLine{419 }
+\DoxyCodeLine{420 \textcolor{comment}{// 3x3 Matrix}}
+\DoxyCodeLine{421 \textcolor{keyword}{class }\mbox{\hyperlink{class_matrix3}{Matrix3}}}
+\DoxyCodeLine{422 \{}
+\DoxyCodeLine{423 \textcolor{keyword}{public}:}
+\DoxyCodeLine{424     \textcolor{keywordtype}{float} mat[3][3];}
+\DoxyCodeLine{425 }
+\DoxyCodeLine{426     \mbox{\hyperlink{class_matrix3}{Matrix3}}()}
+\DoxyCodeLine{427     \{}
+\DoxyCodeLine{428         *\textcolor{keyword}{this} = Matrix3::Identity;}
+\DoxyCodeLine{429     \}}
+\DoxyCodeLine{430 }
+\DoxyCodeLine{431     \textcolor{keyword}{explicit} \mbox{\hyperlink{class_matrix3}{Matrix3}}(\textcolor{keywordtype}{float} inMat[3][3])}
+\DoxyCodeLine{432     \{}
+\DoxyCodeLine{433         memcpy(mat, inMat, 9 * \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{float}));}
+\DoxyCodeLine{434     \}}
+\DoxyCodeLine{435 }
+\DoxyCodeLine{436     \textcolor{comment}{// Cast to a const float pointer}}
+\DoxyCodeLine{437     \textcolor{keyword}{const} \textcolor{keywordtype}{float}* GetAsFloatPtr()\textcolor{keyword}{ const}}
+\DoxyCodeLine{438 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{439         \textcolor{keywordflow}{return} \textcolor{keyword}{reinterpret\_cast<}\textcolor{keyword}{const }\textcolor{keywordtype}{float}*\textcolor{keyword}{>}(\&mat[0][0]);}
+\DoxyCodeLine{440     \}}
+\DoxyCodeLine{441 }
+\DoxyCodeLine{442     \textcolor{comment}{// Matrix multiplication}}
+\DoxyCodeLine{443     \textcolor{keyword}{friend} \mbox{\hyperlink{class_matrix3}{Matrix3}} operator*(\textcolor{keyword}{const} \mbox{\hyperlink{class_matrix3}{Matrix3}}\& left, \textcolor{keyword}{const} \mbox{\hyperlink{class_matrix3}{Matrix3}}\& right)}
+\DoxyCodeLine{444     \{}
+\DoxyCodeLine{445         \mbox{\hyperlink{class_matrix3}{Matrix3}} retVal;}
+\DoxyCodeLine{446         \textcolor{comment}{// row 0}}
+\DoxyCodeLine{447         retVal.mat[0][0] = }
+\DoxyCodeLine{448             left.mat[0][0] * right.mat[0][0] +}
+\DoxyCodeLine{449             left.mat[0][1] * right.mat[1][0] +}
+\DoxyCodeLine{450             left.mat[0][2] * right.mat[2][0];}
+\DoxyCodeLine{451 }
+\DoxyCodeLine{452         retVal.mat[0][1] = }
+\DoxyCodeLine{453             left.mat[0][0] * right.mat[0][1] +}
+\DoxyCodeLine{454             left.mat[0][1] * right.mat[1][1] +}
+\DoxyCodeLine{455             left.mat[0][2] * right.mat[2][1];}
+\DoxyCodeLine{456 }
+\DoxyCodeLine{457         retVal.mat[0][2] = }
+\DoxyCodeLine{458             left.mat[0][0] * right.mat[0][2] +}
+\DoxyCodeLine{459             left.mat[0][1] * right.mat[1][2] +}
+\DoxyCodeLine{460             left.mat[0][2] * right.mat[2][2];}
+\DoxyCodeLine{461         }
+\DoxyCodeLine{462         \textcolor{comment}{// row 1}}
+\DoxyCodeLine{463         retVal.mat[1][0] = }
+\DoxyCodeLine{464             left.mat[1][0] * right.mat[0][0] +}
+\DoxyCodeLine{465             left.mat[1][1] * right.mat[1][0] +}
+\DoxyCodeLine{466             left.mat[1][2] * right.mat[2][0];}
+\DoxyCodeLine{467 }
+\DoxyCodeLine{468         retVal.mat[1][1] = }
+\DoxyCodeLine{469             left.mat[1][0] * right.mat[0][1] +}
+\DoxyCodeLine{470             left.mat[1][1] * right.mat[1][1] +}
+\DoxyCodeLine{471             left.mat[1][2] * right.mat[2][1];}
+\DoxyCodeLine{472 }
+\DoxyCodeLine{473         retVal.mat[1][2] = }
+\DoxyCodeLine{474             left.mat[1][0] * right.mat[0][2] +}
+\DoxyCodeLine{475             left.mat[1][1] * right.mat[1][2] +}
+\DoxyCodeLine{476             left.mat[1][2] * right.mat[2][2];}
+\DoxyCodeLine{477         }
+\DoxyCodeLine{478         \textcolor{comment}{// row 2}}
+\DoxyCodeLine{479         retVal.mat[2][0] = }
+\DoxyCodeLine{480             left.mat[2][0] * right.mat[0][0] +}
+\DoxyCodeLine{481             left.mat[2][1] * right.mat[1][0] +}
+\DoxyCodeLine{482             left.mat[2][2] * right.mat[2][0];}
+\DoxyCodeLine{483 }
+\DoxyCodeLine{484         retVal.mat[2][1] =}
+\DoxyCodeLine{485             left.mat[2][0] * right.mat[0][1] +}
+\DoxyCodeLine{486             left.mat[2][1] * right.mat[1][1] +}
+\DoxyCodeLine{487             left.mat[2][2] * right.mat[2][1];}
+\DoxyCodeLine{488 }
+\DoxyCodeLine{489         retVal.mat[2][2] = }
+\DoxyCodeLine{490             left.mat[2][0] * right.mat[0][2] +}
+\DoxyCodeLine{491             left.mat[2][1] * right.mat[1][2] +}
+\DoxyCodeLine{492             left.mat[2][2] * right.mat[2][2];}
+\DoxyCodeLine{493 }
+\DoxyCodeLine{494         \textcolor{keywordflow}{return} retVal;}
+\DoxyCodeLine{495     \}}
+\DoxyCodeLine{496 }
+\DoxyCodeLine{497     \mbox{\hyperlink{class_matrix3}{Matrix3}}\& operator*=(\textcolor{keyword}{const} \mbox{\hyperlink{class_matrix3}{Matrix3}}\& right)}
+\DoxyCodeLine{498     \{}
+\DoxyCodeLine{499         *\textcolor{keyword}{this} = *\textcolor{keyword}{this} * right;}
+\DoxyCodeLine{500         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{501     \}}
+\DoxyCodeLine{502 }
+\DoxyCodeLine{503     \textcolor{comment}{// Create a scale matrix with x and y scales}}
+\DoxyCodeLine{504     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix3}{Matrix3}} CreateScale(\textcolor{keywordtype}{float} xScale, \textcolor{keywordtype}{float} yScale)}
+\DoxyCodeLine{505     \{}
+\DoxyCodeLine{506         \textcolor{keywordtype}{float} temp[3][3] =}
+\DoxyCodeLine{507         \{}
+\DoxyCodeLine{508             \{ xScale, 0.0f, 0.0f \},}
+\DoxyCodeLine{509             \{ 0.0f, yScale, 0.0f \},}
+\DoxyCodeLine{510             \{ 0.0f, 0.0f, 1.0f \},}
+\DoxyCodeLine{511         \};}
+\DoxyCodeLine{512         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix3}{Matrix3}}(temp);}
+\DoxyCodeLine{513     \}}
+\DoxyCodeLine{514 }
+\DoxyCodeLine{515     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix3}{Matrix3}} CreateScale(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& scaleVector)}
+\DoxyCodeLine{516     \{}
+\DoxyCodeLine{517         \textcolor{keywordflow}{return} CreateScale(scaleVector.x, scaleVector.y);}
+\DoxyCodeLine{518     \}}
+\DoxyCodeLine{519 }
+\DoxyCodeLine{520     \textcolor{comment}{// Create a scale matrix with a uniform factor}}
+\DoxyCodeLine{521     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix3}{Matrix3}} CreateScale(\textcolor{keywordtype}{float} scale)}
+\DoxyCodeLine{522     \{}
+\DoxyCodeLine{523         \textcolor{keywordflow}{return} CreateScale(scale, scale);}
+\DoxyCodeLine{524     \}}
+\DoxyCodeLine{525 }
+\DoxyCodeLine{526     \textcolor{comment}{// Create a rotation matrix about the Z axis}}
+\DoxyCodeLine{527     \textcolor{comment}{// theta is in radians}}
+\DoxyCodeLine{528     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix3}{Matrix3}} CreateRotation(\textcolor{keywordtype}{float} theta)}
+\DoxyCodeLine{529     \{}
+\DoxyCodeLine{530         \textcolor{keywordtype}{float} temp[3][3] =}
+\DoxyCodeLine{531         \{}
+\DoxyCodeLine{532             \{ Math::Cos(theta), Math::Sin(theta), 0.0f \},}
+\DoxyCodeLine{533             \{ -\/Math::Sin(theta), Math::Cos(theta), 0.0f \},}
+\DoxyCodeLine{534             \{ 0.0f, 0.0f, 1.0f \},}
+\DoxyCodeLine{535         \};}
+\DoxyCodeLine{536         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix3}{Matrix3}}(temp);}
+\DoxyCodeLine{537     \}}
+\DoxyCodeLine{538 }
+\DoxyCodeLine{539     \textcolor{comment}{// Create a translation matrix (on the xy-\/plane)}}
+\DoxyCodeLine{540     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix3}{Matrix3}} CreateTranslation(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& trans)}
+\DoxyCodeLine{541     \{}
+\DoxyCodeLine{542         \textcolor{keywordtype}{float} temp[3][3] =}
+\DoxyCodeLine{543         \{}
+\DoxyCodeLine{544             \{ 1.0f, 0.0f, 0.0f \},}
+\DoxyCodeLine{545             \{ 0.0f, 1.0f, 0.0f \},}
+\DoxyCodeLine{546             \{ trans.x, trans.y, 1.0f \},}
+\DoxyCodeLine{547         \};}
+\DoxyCodeLine{548         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix3}{Matrix3}}(temp);}
+\DoxyCodeLine{549     \}}
+\DoxyCodeLine{550 }
+\DoxyCodeLine{551     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_matrix3}{Matrix3}} Identity;}
+\DoxyCodeLine{552 \};}
+\DoxyCodeLine{553 }
+\DoxyCodeLine{554 \textcolor{comment}{// 4x4 Matrix}}
+\DoxyCodeLine{555 \textcolor{keyword}{class }\mbox{\hyperlink{class_matrix4}{Matrix4}}}
+\DoxyCodeLine{556 \{}
+\DoxyCodeLine{557 \textcolor{keyword}{public}:}
+\DoxyCodeLine{558     \textcolor{keywordtype}{float} mat[4][4];}
+\DoxyCodeLine{559 }
+\DoxyCodeLine{560     \mbox{\hyperlink{class_matrix4}{Matrix4}}()}
+\DoxyCodeLine{561     \{}
+\DoxyCodeLine{562         *\textcolor{keyword}{this} = Matrix4::Identity;}
+\DoxyCodeLine{563     \}}
+\DoxyCodeLine{564 }
+\DoxyCodeLine{565     \textcolor{keyword}{explicit} \mbox{\hyperlink{class_matrix4}{Matrix4}}(\textcolor{keywordtype}{float} inMat[4][4])}
+\DoxyCodeLine{566     \{}
+\DoxyCodeLine{567         memcpy(mat, inMat, 16 * \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{float}));}
+\DoxyCodeLine{568     \}}
+\DoxyCodeLine{569 }
+\DoxyCodeLine{570     \textcolor{comment}{// Cast to a const float pointer}}
+\DoxyCodeLine{571     \textcolor{keyword}{const} \textcolor{keywordtype}{float}* GetAsFloatPtr()\textcolor{keyword}{ const}}
+\DoxyCodeLine{572 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{573         \textcolor{keywordflow}{return} \textcolor{keyword}{reinterpret\_cast<}\textcolor{keyword}{const }\textcolor{keywordtype}{float}*\textcolor{keyword}{>}(\&mat[0][0]);}
+\DoxyCodeLine{574     \}}
+\DoxyCodeLine{575 }
+\DoxyCodeLine{576     \textcolor{comment}{// Matrix multiplication (a * b)}}
+\DoxyCodeLine{577     \textcolor{keyword}{friend} \mbox{\hyperlink{class_matrix4}{Matrix4}} operator*(\textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& b)}
+\DoxyCodeLine{578     \{}
+\DoxyCodeLine{579         \mbox{\hyperlink{class_matrix4}{Matrix4}} retVal;}
+\DoxyCodeLine{580         \textcolor{comment}{// row 0}}
+\DoxyCodeLine{581         retVal.mat[0][0] = }
+\DoxyCodeLine{582             a.mat[0][0] * b.mat[0][0] + }
+\DoxyCodeLine{583             a.mat[0][1] * b.mat[1][0] + }
+\DoxyCodeLine{584             a.mat[0][2] * b.mat[2][0] +}
+\DoxyCodeLine{585             a.mat[0][3] * b.mat[3][0];}
+\DoxyCodeLine{586 }
+\DoxyCodeLine{587         retVal.mat[0][1] = }
+\DoxyCodeLine{588             a.mat[0][0] * b.mat[0][1] + }
+\DoxyCodeLine{589             a.mat[0][1] * b.mat[1][1] + }
+\DoxyCodeLine{590             a.mat[0][2] * b.mat[2][1] + }
+\DoxyCodeLine{591             a.mat[0][3] * b.mat[3][1];}
+\DoxyCodeLine{592 }
+\DoxyCodeLine{593         retVal.mat[0][2] = }
+\DoxyCodeLine{594             a.mat[0][0] * b.mat[0][2] + }
+\DoxyCodeLine{595             a.mat[0][1] * b.mat[1][2] + }
+\DoxyCodeLine{596             a.mat[0][2] * b.mat[2][2] + }
+\DoxyCodeLine{597             a.mat[0][3] * b.mat[3][2];}
+\DoxyCodeLine{598         }
+\DoxyCodeLine{599         retVal.mat[0][3] = }
+\DoxyCodeLine{600             a.mat[0][0] * b.mat[0][3] + }
+\DoxyCodeLine{601             a.mat[0][1] * b.mat[1][3] + }
+\DoxyCodeLine{602             a.mat[0][2] * b.mat[2][3] + }
+\DoxyCodeLine{603             a.mat[0][3] * b.mat[3][3];}
+\DoxyCodeLine{604 }
+\DoxyCodeLine{605         \textcolor{comment}{// row 1}}
+\DoxyCodeLine{606         retVal.mat[1][0] = }
+\DoxyCodeLine{607             a.mat[1][0] * b.mat[0][0] + }
+\DoxyCodeLine{608             a.mat[1][1] * b.mat[1][0] + }
+\DoxyCodeLine{609             a.mat[1][2] * b.mat[2][0] + }
+\DoxyCodeLine{610             a.mat[1][3] * b.mat[3][0];}
+\DoxyCodeLine{611 }
+\DoxyCodeLine{612         retVal.mat[1][1] = }
+\DoxyCodeLine{613             a.mat[1][0] * b.mat[0][1] + }
+\DoxyCodeLine{614             a.mat[1][1] * b.mat[1][1] + }
+\DoxyCodeLine{615             a.mat[1][2] * b.mat[2][1] + }
+\DoxyCodeLine{616             a.mat[1][3] * b.mat[3][1];}
+\DoxyCodeLine{617 }
+\DoxyCodeLine{618         retVal.mat[1][2] = }
+\DoxyCodeLine{619             a.mat[1][0] * b.mat[0][2] + }
+\DoxyCodeLine{620             a.mat[1][1] * b.mat[1][2] + }
+\DoxyCodeLine{621             a.mat[1][2] * b.mat[2][2] + }
+\DoxyCodeLine{622             a.mat[1][3] * b.mat[3][2];}
+\DoxyCodeLine{623 }
+\DoxyCodeLine{624         retVal.mat[1][3] = }
+\DoxyCodeLine{625             a.mat[1][0] * b.mat[0][3] +}
+\DoxyCodeLine{626             a.mat[1][1] * b.mat[1][3] +}
+\DoxyCodeLine{627             a.mat[1][2] * b.mat[2][3] +}
+\DoxyCodeLine{628             a.mat[1][3] * b.mat[3][3];}
+\DoxyCodeLine{629 }
+\DoxyCodeLine{630         \textcolor{comment}{// row 2}}
+\DoxyCodeLine{631         retVal.mat[2][0] = }
+\DoxyCodeLine{632             a.mat[2][0] * b.mat[0][0] +}
+\DoxyCodeLine{633             a.mat[2][1] * b.mat[1][0] +}
+\DoxyCodeLine{634             a.mat[2][2] * b.mat[2][0] +}
+\DoxyCodeLine{635             a.mat[2][3] * b.mat[3][0];}
+\DoxyCodeLine{636 }
+\DoxyCodeLine{637         retVal.mat[2][1] = }
+\DoxyCodeLine{638             a.mat[2][0] * b.mat[0][1] + }
+\DoxyCodeLine{639             a.mat[2][1] * b.mat[1][1] + }
+\DoxyCodeLine{640             a.mat[2][2] * b.mat[2][1] + }
+\DoxyCodeLine{641             a.mat[2][3] * b.mat[3][1];}
+\DoxyCodeLine{642 }
+\DoxyCodeLine{643         retVal.mat[2][2] = }
+\DoxyCodeLine{644             a.mat[2][0] * b.mat[0][2] +}
+\DoxyCodeLine{645             a.mat[2][1] * b.mat[1][2] + }
+\DoxyCodeLine{646             a.mat[2][2] * b.mat[2][2] + }
+\DoxyCodeLine{647             a.mat[2][3] * b.mat[3][2];}
+\DoxyCodeLine{648 }
+\DoxyCodeLine{649         retVal.mat[2][3] = }
+\DoxyCodeLine{650             a.mat[2][0] * b.mat[0][3] + }
+\DoxyCodeLine{651             a.mat[2][1] * b.mat[1][3] + }
+\DoxyCodeLine{652             a.mat[2][2] * b.mat[2][3] + }
+\DoxyCodeLine{653             a.mat[2][3] * b.mat[3][3];}
+\DoxyCodeLine{654 }
+\DoxyCodeLine{655         \textcolor{comment}{// row 3}}
+\DoxyCodeLine{656         retVal.mat[3][0] = }
+\DoxyCodeLine{657             a.mat[3][0] * b.mat[0][0] + }
+\DoxyCodeLine{658             a.mat[3][1] * b.mat[1][0] + }
+\DoxyCodeLine{659             a.mat[3][2] * b.mat[2][0] + }
+\DoxyCodeLine{660             a.mat[3][3] * b.mat[3][0];}
+\DoxyCodeLine{661 }
+\DoxyCodeLine{662         retVal.mat[3][1] = }
+\DoxyCodeLine{663             a.mat[3][0] * b.mat[0][1] + }
+\DoxyCodeLine{664             a.mat[3][1] * b.mat[1][1] + }
+\DoxyCodeLine{665             a.mat[3][2] * b.mat[2][1] + }
+\DoxyCodeLine{666             a.mat[3][3] * b.mat[3][1];}
+\DoxyCodeLine{667 }
+\DoxyCodeLine{668         retVal.mat[3][2] = }
+\DoxyCodeLine{669             a.mat[3][0] * b.mat[0][2] +}
+\DoxyCodeLine{670             a.mat[3][1] * b.mat[1][2] +}
+\DoxyCodeLine{671             a.mat[3][2] * b.mat[2][2] +}
+\DoxyCodeLine{672             a.mat[3][3] * b.mat[3][2];}
+\DoxyCodeLine{673 }
+\DoxyCodeLine{674         retVal.mat[3][3] = }
+\DoxyCodeLine{675             a.mat[3][0] * b.mat[0][3] +}
+\DoxyCodeLine{676             a.mat[3][1] * b.mat[1][3] +}
+\DoxyCodeLine{677             a.mat[3][2] * b.mat[2][3] +}
+\DoxyCodeLine{678             a.mat[3][3] * b.mat[3][3];}
+\DoxyCodeLine{679         }
+\DoxyCodeLine{680         \textcolor{keywordflow}{return} retVal;}
+\DoxyCodeLine{681     \}}
+\DoxyCodeLine{682 }
+\DoxyCodeLine{683     \mbox{\hyperlink{class_matrix4}{Matrix4}}\& operator*=(\textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& right)}
+\DoxyCodeLine{684     \{}
+\DoxyCodeLine{685         *\textcolor{keyword}{this} = *\textcolor{keyword}{this} * right;}
+\DoxyCodeLine{686         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{687     \}}
+\DoxyCodeLine{688 }
+\DoxyCodeLine{689     \textcolor{comment}{// Invert the matrix -\/ super slow}}
+\DoxyCodeLine{690     \textcolor{keywordtype}{void} Invert();}
+\DoxyCodeLine{691 }
+\DoxyCodeLine{692     \textcolor{comment}{// Get the translation component of the matrix}}
+\DoxyCodeLine{693     \mbox{\hyperlink{class_vector3}{Vector3}} GetTranslation()\textcolor{keyword}{ const}}
+\DoxyCodeLine{694 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{695         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_vector3}{Vector3}}(mat[3][0], mat[3][1], mat[3][2]);}
+\DoxyCodeLine{696     \}}
+\DoxyCodeLine{697     }
+\DoxyCodeLine{698     \textcolor{comment}{// Get the X axis of the matrix (forward)}}
+\DoxyCodeLine{699     \mbox{\hyperlink{class_vector3}{Vector3}} GetXAxis()\textcolor{keyword}{ const}}
+\DoxyCodeLine{700 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{701         \textcolor{keywordflow}{return} Vector3::Normalize(\mbox{\hyperlink{class_vector3}{Vector3}}(mat[0][0], mat[0][1], mat[0][2]));}
+\DoxyCodeLine{702     \}}
+\DoxyCodeLine{703 }
+\DoxyCodeLine{704     \textcolor{comment}{// Get the Y axis of the matrix (left)}}
+\DoxyCodeLine{705     \mbox{\hyperlink{class_vector3}{Vector3}} GetYAxis()\textcolor{keyword}{ const}}
+\DoxyCodeLine{706 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{707         \textcolor{keywordflow}{return} Vector3::Normalize(\mbox{\hyperlink{class_vector3}{Vector3}}(mat[1][0], mat[1][1], mat[1][2]));}
+\DoxyCodeLine{708     \}}
+\DoxyCodeLine{709 }
+\DoxyCodeLine{710     \textcolor{comment}{// Get the Z axis of the matrix (up)}}
+\DoxyCodeLine{711     \mbox{\hyperlink{class_vector3}{Vector3}} GetZAxis()\textcolor{keyword}{ const}}
+\DoxyCodeLine{712 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{713         \textcolor{keywordflow}{return} Vector3::Normalize(\mbox{\hyperlink{class_vector3}{Vector3}}(mat[2][0], mat[2][1], mat[2][2]));}
+\DoxyCodeLine{714     \}}
+\DoxyCodeLine{715 }
+\DoxyCodeLine{716     \textcolor{comment}{// Extract the scale component from the matrix}}
+\DoxyCodeLine{717     \mbox{\hyperlink{class_vector3}{Vector3}} GetScale()\textcolor{keyword}{ const}}
+\DoxyCodeLine{718 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{719         \mbox{\hyperlink{class_vector3}{Vector3}} retVal;}
+\DoxyCodeLine{720         retVal.x = \mbox{\hyperlink{class_vector3}{Vector3}}(mat[0][0], mat[0][1], mat[0][2]).Length();}
+\DoxyCodeLine{721         retVal.y = \mbox{\hyperlink{class_vector3}{Vector3}}(mat[1][0], mat[1][1], mat[1][2]).Length();}
+\DoxyCodeLine{722         retVal.z = \mbox{\hyperlink{class_vector3}{Vector3}}(mat[2][0], mat[2][1], mat[2][2]).Length();}
+\DoxyCodeLine{723         \textcolor{keywordflow}{return} retVal;}
+\DoxyCodeLine{724     \}}
+\DoxyCodeLine{725 }
+\DoxyCodeLine{726     \textcolor{comment}{// Create a scale matrix with x, y, and z scales}}
+\DoxyCodeLine{727     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateScale(\textcolor{keywordtype}{float} xScale, \textcolor{keywordtype}{float} yScale, \textcolor{keywordtype}{float} zScale)}
+\DoxyCodeLine{728     \{}
+\DoxyCodeLine{729         \textcolor{keywordtype}{float} temp[4][4] =}
+\DoxyCodeLine{730         \{}
+\DoxyCodeLine{731             \{ xScale, 0.0f, 0.0f, 0.0f \},}
+\DoxyCodeLine{732             \{ 0.0f, yScale, 0.0f, 0.0f \},}
+\DoxyCodeLine{733             \{ 0.0f, 0.0f, zScale, 0.0f \},}
+\DoxyCodeLine{734             \{ 0.0f, 0.0f, 0.0f, 1.0f \}}
+\DoxyCodeLine{735         \};}
+\DoxyCodeLine{736         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix4}{Matrix4}}(temp);}
+\DoxyCodeLine{737     \}}
+\DoxyCodeLine{738 }
+\DoxyCodeLine{739     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateScale(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& scaleVector)}
+\DoxyCodeLine{740     \{}
+\DoxyCodeLine{741         \textcolor{keywordflow}{return} CreateScale(scaleVector.x, scaleVector.y, scaleVector.z);}
+\DoxyCodeLine{742     \}}
+\DoxyCodeLine{743 }
+\DoxyCodeLine{744     \textcolor{comment}{// Create a scale matrix with a uniform factor}}
+\DoxyCodeLine{745     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateScale(\textcolor{keywordtype}{float} scale)}
+\DoxyCodeLine{746     \{}
+\DoxyCodeLine{747         \textcolor{keywordflow}{return} CreateScale(scale, scale, scale);}
+\DoxyCodeLine{748     \}}
+\DoxyCodeLine{749 }
+\DoxyCodeLine{750     \textcolor{comment}{// Rotation about x-\/axis}}
+\DoxyCodeLine{751     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateRotationX(\textcolor{keywordtype}{float} theta)}
+\DoxyCodeLine{752     \{}
+\DoxyCodeLine{753         \textcolor{keywordtype}{float} temp[4][4] =}
+\DoxyCodeLine{754         \{}
+\DoxyCodeLine{755             \{ 1.0f, 0.0f, 0.0f , 0.0f \},}
+\DoxyCodeLine{756             \{ 0.0f, Math::Cos(theta), Math::Sin(theta), 0.0f \},}
+\DoxyCodeLine{757             \{ 0.0f, -\/Math::Sin(theta), Math::Cos(theta), 0.0f \},}
+\DoxyCodeLine{758             \{ 0.0f, 0.0f, 0.0f, 1.0f \},}
+\DoxyCodeLine{759         \};}
+\DoxyCodeLine{760         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix4}{Matrix4}}(temp);}
+\DoxyCodeLine{761     \}}
+\DoxyCodeLine{762 }
+\DoxyCodeLine{763     \textcolor{comment}{// Rotation about y-\/axis}}
+\DoxyCodeLine{764     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateRotationY(\textcolor{keywordtype}{float} theta)}
+\DoxyCodeLine{765     \{}
+\DoxyCodeLine{766         \textcolor{keywordtype}{float} temp[4][4] =}
+\DoxyCodeLine{767         \{}
+\DoxyCodeLine{768             \{ Math::Cos(theta), 0.0f, -\/Math::Sin(theta), 0.0f \},}
+\DoxyCodeLine{769             \{ 0.0f, 1.0f, 0.0f, 0.0f \},}
+\DoxyCodeLine{770             \{ Math::Sin(theta), 0.0f, Math::Cos(theta), 0.0f \},}
+\DoxyCodeLine{771             \{ 0.0f, 0.0f, 0.0f, 1.0f \},}
+\DoxyCodeLine{772         \};}
+\DoxyCodeLine{773         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix4}{Matrix4}}(temp);}
+\DoxyCodeLine{774     \}}
+\DoxyCodeLine{775 }
+\DoxyCodeLine{776     \textcolor{comment}{// Rotation about z-\/axis}}
+\DoxyCodeLine{777     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateRotationZ(\textcolor{keywordtype}{float} theta)}
+\DoxyCodeLine{778     \{}
+\DoxyCodeLine{779         \textcolor{keywordtype}{float} temp[4][4] =}
+\DoxyCodeLine{780         \{}
+\DoxyCodeLine{781             \{ Math::Cos(theta), Math::Sin(theta), 0.0f, 0.0f \},}
+\DoxyCodeLine{782             \{ -\/Math::Sin(theta), Math::Cos(theta), 0.0f, 0.0f \},}
+\DoxyCodeLine{783             \{ 0.0f, 0.0f, 1.0f, 0.0f \},}
+\DoxyCodeLine{784             \{ 0.0f, 0.0f, 0.0f, 1.0f \},}
+\DoxyCodeLine{785         \};}
+\DoxyCodeLine{786         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix4}{Matrix4}}(temp);}
+\DoxyCodeLine{787     \}}
+\DoxyCodeLine{788 }
+\DoxyCodeLine{789     \textcolor{comment}{// Create a rotation matrix from a quaternion}}
+\DoxyCodeLine{790     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateFromQuaternion(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& q);}
+\DoxyCodeLine{791 }
+\DoxyCodeLine{792     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateTranslation(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& trans)}
+\DoxyCodeLine{793     \{}
+\DoxyCodeLine{794         \textcolor{keywordtype}{float} temp[4][4] =}
+\DoxyCodeLine{795         \{}
+\DoxyCodeLine{796             \{ 1.0f, 0.0f, 0.0f, 0.0f \},}
+\DoxyCodeLine{797             \{ 0.0f, 1.0f, 0.0f, 0.0f \},}
+\DoxyCodeLine{798             \{ 0.0f, 0.0f, 1.0f, 0.0f \},}
+\DoxyCodeLine{799             \{ trans.x, trans.y, trans.z, 1.0f \}}
+\DoxyCodeLine{800         \};}
+\DoxyCodeLine{801         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix4}{Matrix4}}(temp);}
+\DoxyCodeLine{802     \}}
+\DoxyCodeLine{803 }
+\DoxyCodeLine{804     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateLookAt(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& eye, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& target, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& up)}
+\DoxyCodeLine{805     \{}
+\DoxyCodeLine{806         \mbox{\hyperlink{class_vector3}{Vector3}} zaxis = Vector3::Normalize(target -\/ eye);}
+\DoxyCodeLine{807         \mbox{\hyperlink{class_vector3}{Vector3}} xaxis = Vector3::Normalize(Vector3::Cross(up, zaxis));}
+\DoxyCodeLine{808         \mbox{\hyperlink{class_vector3}{Vector3}} yaxis = Vector3::Normalize(Vector3::Cross(zaxis, xaxis));}
+\DoxyCodeLine{809         \mbox{\hyperlink{class_vector3}{Vector3}} trans;}
+\DoxyCodeLine{810         trans.x = -\/Vector3::Dot(xaxis, eye);}
+\DoxyCodeLine{811         trans.y = -\/Vector3::Dot(yaxis, eye);}
+\DoxyCodeLine{812         trans.z = -\/Vector3::Dot(zaxis, eye);}
+\DoxyCodeLine{813 }
+\DoxyCodeLine{814         \textcolor{keywordtype}{float} temp[4][4] =}
+\DoxyCodeLine{815         \{}
+\DoxyCodeLine{816             \{ xaxis.x, yaxis.x, zaxis.x, 0.0f \},}
+\DoxyCodeLine{817             \{ xaxis.y, yaxis.y, zaxis.y, 0.0f \},}
+\DoxyCodeLine{818             \{ xaxis.z, yaxis.z, zaxis.z, 0.0f \},}
+\DoxyCodeLine{819             \{ trans.x, trans.y, trans.z, 1.0f \}}
+\DoxyCodeLine{820         \};}
+\DoxyCodeLine{821         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix4}{Matrix4}}(temp);}
+\DoxyCodeLine{822     \}}
+\DoxyCodeLine{823 }
+\DoxyCodeLine{824     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateOrtho(\textcolor{keywordtype}{float} \_width, \textcolor{keywordtype}{float} \_height, \textcolor{keywordtype}{float} \_near, \textcolor{keywordtype}{float} \_far)}
+\DoxyCodeLine{825     \{}
+\DoxyCodeLine{826         \textcolor{keywordtype}{float} temp[4][4] =}
+\DoxyCodeLine{827         \{}
+\DoxyCodeLine{828             \{ 2.0f / \_width, 0.0f, 0.0f, 0.0f \},}
+\DoxyCodeLine{829             \{ 0.0f, 2.0f / \_height, 0.0f, 0.0f \},}
+\DoxyCodeLine{830             \{ 0.0f, 0.0f, 1.0f / (\_far -\/ \_near), 0.0f \},}
+\DoxyCodeLine{831             \{ 0.0f, 0.0f, \_near / (\_near -\/ \_far), 1.0f \}}
+\DoxyCodeLine{832         \};}
+\DoxyCodeLine{833         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix4}{Matrix4}}(temp);}
+\DoxyCodeLine{834     \}}
+\DoxyCodeLine{835 }
+\DoxyCodeLine{836     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreatePerspectiveFOV(\textcolor{keywordtype}{float} \_fovY, \textcolor{keywordtype}{float} \_width, \textcolor{keywordtype}{float} \_height, \textcolor{keywordtype}{float} \_near, \textcolor{keywordtype}{float} \_far)}
+\DoxyCodeLine{837     \{}
+\DoxyCodeLine{838         \textcolor{keywordtype}{float} yScale = Math::Cot(\_fovY / 2.0f);}
+\DoxyCodeLine{839         \textcolor{keywordtype}{float} xScale = yScale * \_height / \_width;}
+\DoxyCodeLine{840         \textcolor{keywordtype}{float} temp[4][4] =}
+\DoxyCodeLine{841         \{}
+\DoxyCodeLine{842             \{ xScale, 0.0f, 0.0f, 0.0f \},}
+\DoxyCodeLine{843             \{ 0.0f, yScale, 0.0f, 0.0f \},}
+\DoxyCodeLine{844             \{ 0.0f, 0.0f, \_far / (\_far -\/ \_near), 1.0f \},}
+\DoxyCodeLine{845             \{ 0.0f, 0.0f, -\/\_near * \_far / (\_far -\/ \_near), 0.0f \}}
+\DoxyCodeLine{846         \};}
+\DoxyCodeLine{847         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix4}{Matrix4}}(temp);}
+\DoxyCodeLine{848     \}}
+\DoxyCodeLine{849 }
+\DoxyCodeLine{850     \textcolor{comment}{// Create "{}Simple"{} View-\/Projection Matrix from Chapter 6}}
+\DoxyCodeLine{851     \textcolor{keyword}{static} \mbox{\hyperlink{class_matrix4}{Matrix4}} CreateSimpleViewProj(\textcolor{keywordtype}{float} width, \textcolor{keywordtype}{float} height)}
+\DoxyCodeLine{852     \{}
+\DoxyCodeLine{853         \textcolor{keywordtype}{float} temp[4][4] =}
+\DoxyCodeLine{854         \{}
+\DoxyCodeLine{855             \{ 2.0f/width, 0.0f, 0.0f, 0.0f \},}
+\DoxyCodeLine{856             \{ 0.0f, 2.0f/height, 0.0f, 0.0f \},}
+\DoxyCodeLine{857             \{ 0.0f, 0.0f, 1.0f, 0.0f \},}
+\DoxyCodeLine{858             \{ 0.0f, 0.0f, 1.0f, 1.0f \}}
+\DoxyCodeLine{859         \};}
+\DoxyCodeLine{860         \textcolor{keywordflow}{return} \mbox{\hyperlink{class_matrix4}{Matrix4}}(temp);}
+\DoxyCodeLine{861     \}}
+\DoxyCodeLine{862     }
+\DoxyCodeLine{863     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}} Identity;}
+\DoxyCodeLine{864 \};}
+\DoxyCodeLine{865 }
+\DoxyCodeLine{866 \textcolor{comment}{// (Unit) Quaternion}}
+\DoxyCodeLine{867 \textcolor{keyword}{class }\mbox{\hyperlink{class_quaternion}{Quaternion}}}
+\DoxyCodeLine{868 \{}
+\DoxyCodeLine{869 \textcolor{keyword}{public}:}
+\DoxyCodeLine{870     \textcolor{keywordtype}{float} x;}
+\DoxyCodeLine{871     \textcolor{keywordtype}{float} y;}
+\DoxyCodeLine{872     \textcolor{keywordtype}{float} z;}
+\DoxyCodeLine{873     \textcolor{keywordtype}{float} w;}
+\DoxyCodeLine{874 }
+\DoxyCodeLine{875     \mbox{\hyperlink{class_quaternion}{Quaternion}}()}
+\DoxyCodeLine{876     \{}
+\DoxyCodeLine{877         *\textcolor{keyword}{this} = Quaternion::Identity;}
+\DoxyCodeLine{878     \}}
+\DoxyCodeLine{879 }
+\DoxyCodeLine{880     \textcolor{comment}{// This directly sets the quaternion components -\/-\/}}
+\DoxyCodeLine{881     \textcolor{comment}{// don't use for axis/angle}}
+\DoxyCodeLine{882     \textcolor{keyword}{explicit} \mbox{\hyperlink{class_quaternion}{Quaternion}}(\textcolor{keywordtype}{float} inX, \textcolor{keywordtype}{float} inY, \textcolor{keywordtype}{float} inZ, \textcolor{keywordtype}{float} inW)}
+\DoxyCodeLine{883     \{}
+\DoxyCodeLine{884         Set(inX, inY, inZ, inW);}
+\DoxyCodeLine{885     \}}
+\DoxyCodeLine{886 }
+\DoxyCodeLine{887     \textcolor{comment}{// Construct the quaternion from an axis and angle}}
+\DoxyCodeLine{888     \textcolor{comment}{// It is assumed that axis is already normalized,}}
+\DoxyCodeLine{889     \textcolor{comment}{// and the angle is in radians}}
+\DoxyCodeLine{890     \textcolor{keyword}{explicit} \mbox{\hyperlink{class_quaternion}{Quaternion}}(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& axis, \textcolor{keywordtype}{float} angle)}
+\DoxyCodeLine{891     \{}
+\DoxyCodeLine{892         \textcolor{keywordtype}{float} scalar = Math::Sin(angle / 2.0f);}
+\DoxyCodeLine{893         x = axis.x * scalar;}
+\DoxyCodeLine{894         y = axis.y * scalar;}
+\DoxyCodeLine{895         z = axis.z * scalar;}
+\DoxyCodeLine{896         w = Math::Cos(angle / 2.0f);}
+\DoxyCodeLine{897     \}}
+\DoxyCodeLine{898 }
+\DoxyCodeLine{899     \textcolor{comment}{// Directly set the internal components}}
+\DoxyCodeLine{900     \textcolor{keywordtype}{void} Set(\textcolor{keywordtype}{float} inX, \textcolor{keywordtype}{float} inY, \textcolor{keywordtype}{float} inZ, \textcolor{keywordtype}{float} inW)}
+\DoxyCodeLine{901     \{}
+\DoxyCodeLine{902         x = inX;}
+\DoxyCodeLine{903         y = inY;}
+\DoxyCodeLine{904         z = inZ;}
+\DoxyCodeLine{905         w = inW;}
+\DoxyCodeLine{906     \}}
+\DoxyCodeLine{907 }
+\DoxyCodeLine{908     \textcolor{keywordtype}{void} Conjugate()}
+\DoxyCodeLine{909     \{}
+\DoxyCodeLine{910         x *= -\/1.0f;}
+\DoxyCodeLine{911         y *= -\/1.0f;}
+\DoxyCodeLine{912         z *= -\/1.0f;}
+\DoxyCodeLine{913     \}}
+\DoxyCodeLine{914 }
+\DoxyCodeLine{915     \textcolor{keywordtype}{float} LengthSq()\textcolor{keyword}{ const}}
+\DoxyCodeLine{916 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{917         \textcolor{keywordflow}{return} (x*x + y*y + z*z + w*w);}
+\DoxyCodeLine{918     \}}
+\DoxyCodeLine{919 }
+\DoxyCodeLine{920     \textcolor{keywordtype}{float} Length()\textcolor{keyword}{ const}}
+\DoxyCodeLine{921 \textcolor{keyword}{    }\{}
+\DoxyCodeLine{922         \textcolor{keywordflow}{return} Math::Sqrt(LengthSq());}
+\DoxyCodeLine{923     \}}
+\DoxyCodeLine{924 }
+\DoxyCodeLine{925     \textcolor{keywordtype}{void} Normalize()}
+\DoxyCodeLine{926     \{}
+\DoxyCodeLine{927         \textcolor{keywordtype}{float} length = Length();}
+\DoxyCodeLine{928         x /= length;}
+\DoxyCodeLine{929         y /= length;}
+\DoxyCodeLine{930         z /= length;}
+\DoxyCodeLine{931         w /= length;}
+\DoxyCodeLine{932     \}}
+\DoxyCodeLine{933 }
+\DoxyCodeLine{934     \textcolor{comment}{// Normalize the provided quaternion}}
+\DoxyCodeLine{935     \textcolor{keyword}{static} \mbox{\hyperlink{class_quaternion}{Quaternion}} Normalize(\textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& q)}
+\DoxyCodeLine{936     \{}
+\DoxyCodeLine{937         \mbox{\hyperlink{class_quaternion}{Quaternion}} retVal = q;}
+\DoxyCodeLine{938         retVal.Normalize();}
+\DoxyCodeLine{939         \textcolor{keywordflow}{return} retVal;}
+\DoxyCodeLine{940     \}}
+\DoxyCodeLine{941 }
+\DoxyCodeLine{942     \textcolor{comment}{// Linear interpolation}}
+\DoxyCodeLine{943     \textcolor{keyword}{static} \mbox{\hyperlink{class_quaternion}{Quaternion}} Lerp(\textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& b, \textcolor{keywordtype}{float} f)}
+\DoxyCodeLine{944     \{}
+\DoxyCodeLine{945         \mbox{\hyperlink{class_quaternion}{Quaternion}} retVal;}
+\DoxyCodeLine{946         retVal.x = Math::Lerp(a.x, b.x, f);}
+\DoxyCodeLine{947         retVal.y = Math::Lerp(a.y, b.y, f);}
+\DoxyCodeLine{948         retVal.z = Math::Lerp(a.z, b.z, f);}
+\DoxyCodeLine{949         retVal.w = Math::Lerp(a.w, b.w, f);}
+\DoxyCodeLine{950         retVal.Normalize();}
+\DoxyCodeLine{951         \textcolor{keywordflow}{return} retVal;}
+\DoxyCodeLine{952     \}}
+\DoxyCodeLine{953 }
+\DoxyCodeLine{954     \textcolor{keyword}{static} \textcolor{keywordtype}{float} Dot(\textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& b)}
+\DoxyCodeLine{955     \{}
+\DoxyCodeLine{956         \textcolor{keywordflow}{return} a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;}
+\DoxyCodeLine{957     \}}
+\DoxyCodeLine{958 }
+\DoxyCodeLine{959     \textcolor{comment}{// Spherical Linear Interpolation}}
+\DoxyCodeLine{960     \textcolor{keyword}{static} \mbox{\hyperlink{class_quaternion}{Quaternion}} Slerp(\textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& a, \textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& b, \textcolor{keywordtype}{float} f)}
+\DoxyCodeLine{961     \{}
+\DoxyCodeLine{962         \textcolor{keywordtype}{float} rawCosm = Quaternion::Dot(a, b);}
+\DoxyCodeLine{963 }
+\DoxyCodeLine{964         \textcolor{keywordtype}{float} cosom = -\/rawCosm;}
+\DoxyCodeLine{965         \textcolor{keywordflow}{if} (rawCosm >= 0.0f)}
+\DoxyCodeLine{966         \{}
+\DoxyCodeLine{967             cosom = rawCosm;}
+\DoxyCodeLine{968         \}}
+\DoxyCodeLine{969 }
+\DoxyCodeLine{970         \textcolor{keywordtype}{float} scale0, scale1;}
+\DoxyCodeLine{971 }
+\DoxyCodeLine{972         \textcolor{keywordflow}{if} (cosom < 0.9999f)}
+\DoxyCodeLine{973         \{}
+\DoxyCodeLine{974             \textcolor{keyword}{const} \textcolor{keywordtype}{float} omega = Math::Acos(cosom);}
+\DoxyCodeLine{975             \textcolor{keyword}{const} \textcolor{keywordtype}{float} invSin = 1.f / Math::Sin(omega);}
+\DoxyCodeLine{976             scale0 = Math::Sin((1.f -\/ f) * omega) * invSin;}
+\DoxyCodeLine{977             scale1 = Math::Sin(f * omega) * invSin;}
+\DoxyCodeLine{978         \}}
+\DoxyCodeLine{979         \textcolor{keywordflow}{else}}
+\DoxyCodeLine{980         \{}
+\DoxyCodeLine{981             \textcolor{comment}{// Use linear interpolation if the quaternions}}
+\DoxyCodeLine{982             \textcolor{comment}{// are collinear}}
+\DoxyCodeLine{983             scale0 = 1.0f -\/ f;}
+\DoxyCodeLine{984             scale1 = f;}
+\DoxyCodeLine{985         \}}
+\DoxyCodeLine{986 }
+\DoxyCodeLine{987         \textcolor{keywordflow}{if} (rawCosm < 0.0f)}
+\DoxyCodeLine{988         \{}
+\DoxyCodeLine{989             scale1 = -\/scale1;}
+\DoxyCodeLine{990         \}}
+\DoxyCodeLine{991 }
+\DoxyCodeLine{992         \mbox{\hyperlink{class_quaternion}{Quaternion}} retVal;}
+\DoxyCodeLine{993         retVal.x = scale0 * a.x + scale1 * b.x;}
+\DoxyCodeLine{994         retVal.y = scale0 * a.y + scale1 * b.y;}
+\DoxyCodeLine{995         retVal.z = scale0 * a.z + scale1 * b.z;}
+\DoxyCodeLine{996         retVal.w = scale0 * a.w + scale1 * b.w;}
+\DoxyCodeLine{997         retVal.Normalize();}
+\DoxyCodeLine{998         \textcolor{keywordflow}{return} retVal;}
+\DoxyCodeLine{999     \}}
+\DoxyCodeLine{1000 }
+\DoxyCodeLine{1001     \textcolor{comment}{// Concatenate}}
+\DoxyCodeLine{1002     \textcolor{comment}{// Rotate by q FOLLOWED BY p}}
+\DoxyCodeLine{1003     \textcolor{keyword}{static} \mbox{\hyperlink{class_quaternion}{Quaternion}} Concatenate(\textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& q, \textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}}\& p)}
+\DoxyCodeLine{1004     \{}
+\DoxyCodeLine{1005         \mbox{\hyperlink{class_quaternion}{Quaternion}} retVal;}
+\DoxyCodeLine{1006 }
+\DoxyCodeLine{1007         \textcolor{comment}{// Vector component is:}}
+\DoxyCodeLine{1008         \textcolor{comment}{// ps * qv + qs * pv + pv x qv}}
+\DoxyCodeLine{1009         \mbox{\hyperlink{class_vector3}{Vector3}} qv(q.x, q.y, q.z);}
+\DoxyCodeLine{1010         \mbox{\hyperlink{class_vector3}{Vector3}} pv(p.x, p.y, p.z);}
+\DoxyCodeLine{1011         \mbox{\hyperlink{class_vector3}{Vector3}} newVec = p.w * qv + q.w * pv + Vector3::Cross(pv, qv);}
+\DoxyCodeLine{1012         retVal.x = newVec.x;}
+\DoxyCodeLine{1013         retVal.y = newVec.y;}
+\DoxyCodeLine{1014         retVal.z = newVec.z;}
+\DoxyCodeLine{1015 }
+\DoxyCodeLine{1016         \textcolor{comment}{// Scalar component is:}}
+\DoxyCodeLine{1017         \textcolor{comment}{// ps * qs -\/ pv . qv}}
+\DoxyCodeLine{1018         retVal.w = p.w * q.w -\/ Vector3::Dot(pv, qv);}
+\DoxyCodeLine{1019 }
+\DoxyCodeLine{1020         \textcolor{keywordflow}{return} retVal;}
+\DoxyCodeLine{1021     \}}
+\DoxyCodeLine{1022 }
+\DoxyCodeLine{1023     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_quaternion}{Quaternion}} Identity;}
+\DoxyCodeLine{1024 \};}
+\DoxyCodeLine{1025 }
+\DoxyCodeLine{1026 \textcolor{keyword}{namespace }Color}
+\DoxyCodeLine{1027 \{}
+\DoxyCodeLine{1028     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} Black(0.0f, 0.0f, 0.0f);}
+\DoxyCodeLine{1029     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} White(1.0f, 1.0f, 1.0f);}
+\DoxyCodeLine{1030     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} Red(1.0f, 0.0f, 0.0f);}
+\DoxyCodeLine{1031     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} Green(0.0f, 1.0f, 0.0f);}
+\DoxyCodeLine{1032     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} Blue(0.0f, 0.0f, 1.0f);}
+\DoxyCodeLine{1033     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} Yellow(1.0f, 1.0f, 0.0f);}
+\DoxyCodeLine{1034     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} LightYellow(1.0f, 1.0f, 0.88f);}
+\DoxyCodeLine{1035     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} LightBlue(0.68f, 0.85f, 0.9f);}
+\DoxyCodeLine{1036     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} LightPink(1.0f, 0.71f, 0.76f);}
+\DoxyCodeLine{1037     \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} LightGreen(0.56f, 0.93f, 0.56f);}
+\DoxyCodeLine{1038 \}}
+
+\end{DoxyCode}

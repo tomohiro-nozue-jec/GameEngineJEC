@@ -1,0 +1,122 @@
+\hypertarget{class_collider_component}{}\doxysection{Collider\+Component クラス}
+\label{class_collider_component}\index{ColliderComponent@{ColliderComponent}}
+Collider\+Component の継承関係図\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=1.224490cm]{class_collider_component}
+\end{center}
+\end{figure}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_collider_component_a4d548ea7e95c60347aa4a4af98672823}\label{class_collider_component_a4d548ea7e95c60347aa4a4af98672823}} 
+{\bfseries Collider\+Component} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$owner, bool is\+Trigge)
+\item 
+\mbox{\Hypertarget{class_collider_component_ada6c0642519acb5809d3b7c1460d2b8c}\label{class_collider_component_ada6c0642519acb5809d3b7c1460d2b8c}} 
+class bt\+Pair\+Caching\+Ghost\+Object $\ast$ {\bfseries Get\+Ghost\+Object} ()
+\item 
+\mbox{\Hypertarget{class_collider_component_a8d2e9c6ab792c7ddc445e7aed99f2ced}\label{class_collider_component_a8d2e9c6ab792c7ddc445e7aed99f2ced}} 
+class bt\+Collision\+Shape $\ast$ {\bfseries Get\+Collision\+Shape} ()
+\item 
+void \mbox{\hyperlink{class_collider_component_a6ee36360ffbe4231ca6e7285d8ed4ce8}{Update}} (float delta\+Time)
+\item 
+\mbox{\Hypertarget{class_collider_component_afdf2429f39e90936206c297dbb82ef5d}\label{class_collider_component_afdf2429f39e90936206c297dbb82ef5d}} 
+bool {\bfseries Is\+Trigger} ()
+\item 
+\mbox{\Hypertarget{class_collider_component_a654186cc4e51406fa17256fa6c4f2d27}\label{class_collider_component_a654186cc4e51406fa17256fa6c4f2d27}} 
+bool {\bfseries Is\+Stay\+Ex} (class bt\+Collision\+Object $\ast$pco)
+\item 
+\mbox{\Hypertarget{class_collider_component_a8cc8f3acf8a35f507fb8c5962793a410}\label{class_collider_component_a8cc8f3acf8a35f507fb8c5962793a410}} 
+void {\bfseries Set\+Is\+Stay\+Ex} (class bt\+Collision\+Object $\ast$pco, bool is\+Stay)
+\item 
+\mbox{\Hypertarget{class_collider_component_aea29fa17c84d139464177700b103962f}\label{class_collider_component_aea29fa17c84d139464177700b103962f}} 
+bool {\bfseries Is\+Enter} (class bt\+Collision\+Object $\ast$pco)
+\item 
+\mbox{\Hypertarget{class_collider_component_ab207eaca33d538bcd82798db52bf3c45}\label{class_collider_component_ab207eaca33d538bcd82798db52bf3c45}} 
+bool {\bfseries Is\+Stay} (class bt\+Collision\+Object $\ast$pco)
+\item 
+\mbox{\Hypertarget{class_collider_component_a678b919d489c4180dbd3c16f5b3d4bb9}\label{class_collider_component_a678b919d489c4180dbd3c16f5b3d4bb9}} 
+bool {\bfseries Is\+Exit} (class bt\+Collision\+Object $\ast$pco)
+\item 
+\mbox{\Hypertarget{class_collider_component_a636553ebfc4aeb0ca06b0755a3eaf67b}\label{class_collider_component_a636553ebfc4aeb0ca06b0755a3eaf67b}} 
+void {\bfseries Inc\+Count} (class bt\+Collision\+Object $\ast$pco)
+\item 
+\mbox{\Hypertarget{class_collider_component_afc7507efbf59362526f42048648f82fb}\label{class_collider_component_afc7507efbf59362526f42048648f82fb}} 
+void {\bfseries Clear\+Count} (class bt\+Collision\+Object $\ast$pco)
+\item 
+\mbox{\Hypertarget{class_collider_component_adf2809058cc2b2bf8716f03d52f06300}\label{class_collider_component_adf2809058cc2b2bf8716f03d52f06300}} 
+void {\bfseries Set\+Friction} (float f)
+\item 
+\mbox{\Hypertarget{class_collider_component_a6770a583735f1f64dbc57fbb03078cc8}\label{class_collider_component_a6770a583735f1f64dbc57fbb03078cc8}} 
+float {\bfseries Get\+Friction} ()
+\item 
+\mbox{\Hypertarget{class_collider_component_a958f8911b311a90dd7f136de84aa3fb7}\label{class_collider_component_a958f8911b311a90dd7f136de84aa3fb7}} 
+void {\bfseries Set\+Restitution} (float f)
+\item 
+\mbox{\Hypertarget{class_collider_component_a4fb8bc23778a65782e5c8b3b7b00c3f0}\label{class_collider_component_a4fb8bc23778a65782e5c8b3b7b00c3f0}} 
+float {\bfseries Get\+Restitution} ()
+\item 
+\mbox{\Hypertarget{class_collider_component_a5cddd6bfd9f6ff45d56b5b26c3f7ad81}\label{class_collider_component_a5cddd6bfd9f6ff45d56b5b26c3f7ad81}} 
+\mbox{\hyperlink{class_vector3}{Vector3}} {\bfseries Get\+Center} ()
+\item 
+\mbox{\Hypertarget{class_collider_component_aaf5dda8a856f332c4d6e77b3cee909e5}\label{class_collider_component_aaf5dda8a856f332c4d6e77b3cee909e5}} 
+virtual void {\bfseries Set\+Collision\+Object} (class \mbox{\hyperlink{class_vector3}{Vector3}} center)
+\item 
+\mbox{\Hypertarget{class_collider_component_acbbf1f7e517ad6e7d16931a5fbc3c938}\label{class_collider_component_acbbf1f7e517ad6e7d16931a5fbc3c938}} 
+virtual void {\bfseries Set\+Collision\+Object} (class \mbox{\hyperlink{class_vector3}{Vector3}} center, class \mbox{\hyperlink{class_vector3}{Vector3}} size)
+\item 
+\mbox{\Hypertarget{class_collider_component_a6a2a45e075bb3a631d8bda21cac5cb7a}\label{class_collider_component_a6a2a45e075bb3a631d8bda21cac5cb7a}} 
+virtual void {\bfseries Set\+Collision\+Object} (class \mbox{\hyperlink{class_vector3}{Vector3}} center, class \mbox{\hyperlink{class_vector2}{Vector2}} size)
+\item 
+\mbox{\Hypertarget{class_collider_component_a05864fa84bd1a58fb40c9e2ec349b8a5}\label{class_collider_component_a05864fa84bd1a58fb40c9e2ec349b8a5}} 
+virtual void {\bfseries Set\+Collision\+Object} (class \mbox{\hyperlink{class_vector3}{Vector3}} center, float radius)
+\item 
+\mbox{\Hypertarget{class_collider_component_a60ea1e3bab9391bf4ad0b0411fc3b6cc}\label{class_collider_component_a60ea1e3bab9391bf4ad0b0411fc3b6cc}} 
+virtual void {\bfseries Set\+Collision\+Object} (class \mbox{\hyperlink{class_vector3}{Vector3}} center, float radius, float height)
+\item 
+\mbox{\Hypertarget{class_collider_component_aad58d65afa4a96f4471a24623463b476}\label{class_collider_component_aad58d65afa4a96f4471a24623463b476}} 
+virtual void {\bfseries Set\+Collision\+Object} (\mbox{\hyperlink{class_vector3}{Vector3}} center, float radius, float height, float step\+Height, float slope\+Radians)
+\item 
+\mbox{\Hypertarget{class_collider_component_a281c9f90dc26a64141eae7e077d3ef7e}\label{class_collider_component_a281c9f90dc26a64141eae7e077d3ef7e}} 
+virtual void {\bfseries Set\+Collision\+Object} (class \mbox{\hyperlink{class_vector3}{Vector3}} center, class \mbox{\hyperlink{class_vector3}{Vector3}} normal, float constant)
+\end{DoxyCompactItemize}
+\doxysubsection*{限定公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_collider_component_a9874a975670e8794473bfef8bb72f810}\label{class_collider_component_a9874a975670e8794473bfef8bb72f810}} 
+class bt\+Pair\+Caching\+Ghost\+Object $\ast$ {\bfseries mp\+Ghost\+Object}
+\item 
+\mbox{\Hypertarget{class_collider_component_a9d016616a20a2347e0193a5107df5ecc}\label{class_collider_component_a9d016616a20a2347e0193a5107df5ecc}} 
+class bt\+Collision\+Shape $\ast$ {\bfseries mp\+Col\+Shape}
+\item 
+\mbox{\Hypertarget{class_collider_component_a6cc04e8e59a8927ba5ade16b3df4b150}\label{class_collider_component_a6cc04e8e59a8927ba5ade16b3df4b150}} 
+\mbox{\hyperlink{class_vector3}{Vector3}} {\bfseries m\+Center}
+\item 
+\mbox{\Hypertarget{class_collider_component_a0fd85423ec9b7d3c295af57a13c51426}\label{class_collider_component_a0fd85423ec9b7d3c295af57a13c51426}} 
+bool {\bfseries m\+Is\+Trigger}
+\item 
+\mbox{\Hypertarget{class_collider_component_a0dd56760afa1fb116507aa181f862cba}\label{class_collider_component_a0dd56760afa1fb116507aa181f862cba}} 
+std\+::map$<$ class bt\+Collision\+Object $\ast$, bool $>$ {\bfseries m\+Is\+Stay\+Ex}
+\item 
+\mbox{\Hypertarget{class_collider_component_a22fd3b48c02e882e31eeab11e7a5c07e}\label{class_collider_component_a22fd3b48c02e882e31eeab11e7a5c07e}} 
+std\+::map$<$ class bt\+Collision\+Object $\ast$, int $>$ {\bfseries m\+Count}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{関数詳解}
+\mbox{\Hypertarget{class_collider_component_a6ee36360ffbe4231ca6e7285d8ed4ce8}\label{class_collider_component_a6ee36360ffbe4231ca6e7285d8ed4ce8}} 
+\index{ColliderComponent@{ColliderComponent}!Update@{Update}}
+\index{Update@{Update}!ColliderComponent@{ColliderComponent}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily void Collider\+Component\+::\+Update (\begin{DoxyParamCaption}\item[{float}]{delta\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{class_component}{Component}}を再実装しています。
+
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Collider\+Component.\+h\item 
+Collider\+Component.\+cpp\end{DoxyCompactItemize}

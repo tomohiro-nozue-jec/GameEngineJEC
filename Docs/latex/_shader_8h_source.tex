@@ -1,0 +1,54 @@
+\hypertarget{_shader_8h_source}{}\doxysection{Shader.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include <GL/glew.h>}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{13 }
+\DoxyCodeLine{14 \textcolor{keyword}{class }\mbox{\hyperlink{class_shader}{Shader}}}
+\DoxyCodeLine{15 \{}
+\DoxyCodeLine{16 \textcolor{keyword}{public}:}
+\DoxyCodeLine{17     \mbox{\hyperlink{class_shader}{Shader}}();}
+\DoxyCodeLine{18     \mbox{\hyperlink{class_shader}{\string~Shader}}();}
+\DoxyCodeLine{19     \textcolor{keywordtype}{bool} Load(\textcolor{keyword}{const} std::string\& vertName, \textcolor{keyword}{const} std::string\& fragName);}
+\DoxyCodeLine{20     \textcolor{keywordtype}{void} Unload();}
+\DoxyCodeLine{21     \textcolor{comment}{// Set this as the active shader program}}
+\DoxyCodeLine{22     \textcolor{keywordtype}{void} SetActive();}
+\DoxyCodeLine{23     \textcolor{comment}{// Sets a Matrix uniform}}
+\DoxyCodeLine{24     \textcolor{keywordtype}{void} SetMatrixUniform(\textcolor{keyword}{const} \textcolor{keywordtype}{char}* name, \textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& matrix);}
+\DoxyCodeLine{25     \textcolor{comment}{// Sets an array of matrix uniforms}}
+\DoxyCodeLine{26     \textcolor{keywordtype}{void} SetMatrixUniforms(\textcolor{keyword}{const} \textcolor{keywordtype}{char}* name, \mbox{\hyperlink{class_matrix4}{Matrix4}}* matrices, \textcolor{keywordtype}{unsigned} count);}
+\DoxyCodeLine{27     \textcolor{comment}{// Sets a Vector3 uniform}}
+\DoxyCodeLine{28     \textcolor{keywordtype}{void} SetVectorUniform(\textcolor{keyword}{const} \textcolor{keywordtype}{char}* name, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& vector);}
+\DoxyCodeLine{29     \textcolor{keywordtype}{void} SetVector2Uniform(\textcolor{keyword}{const} \textcolor{keywordtype}{char}* name, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& vector);}
+\DoxyCodeLine{30     \textcolor{comment}{// Sets a float uniform}}
+\DoxyCodeLine{31     \textcolor{keywordtype}{void} SetFloatUniform(\textcolor{keyword}{const} \textcolor{keywordtype}{char}* name, \textcolor{keywordtype}{float} value);}
+\DoxyCodeLine{32     \textcolor{comment}{// Sets an integer uniform}}
+\DoxyCodeLine{33     \textcolor{keywordtype}{void} SetIntUniform(\textcolor{keyword}{const} \textcolor{keywordtype}{char}* name, \textcolor{keywordtype}{int} value);}
+\DoxyCodeLine{34 \textcolor{keyword}{private}:}
+\DoxyCodeLine{35     \textcolor{comment}{// Tries to compile the specified shader}}
+\DoxyCodeLine{36     \textcolor{keywordtype}{bool} CompileShader(\textcolor{keyword}{const} std::string\& fileName,}
+\DoxyCodeLine{37                        GLenum shaderType,}
+\DoxyCodeLine{38                        GLuint\& outShader);}
+\DoxyCodeLine{39     }
+\DoxyCodeLine{40     \textcolor{comment}{// Tests whether shader compiled successfully}}
+\DoxyCodeLine{41     \textcolor{keywordtype}{bool} IsCompiled(GLuint shader);}
+\DoxyCodeLine{42     \textcolor{comment}{// Tests whether vertex/fragment programs link}}
+\DoxyCodeLine{43     \textcolor{keywordtype}{bool} IsValidProgram();}
+\DoxyCodeLine{44 \textcolor{keyword}{private}:}
+\DoxyCodeLine{45     \textcolor{comment}{// Store the shader object IDs}}
+\DoxyCodeLine{46     GLuint mVertexShader;}
+\DoxyCodeLine{47     GLuint mFragShader;}
+\DoxyCodeLine{48     GLuint mShaderProgram;}
+\DoxyCodeLine{49 \};}
+
+\end{DoxyCode}

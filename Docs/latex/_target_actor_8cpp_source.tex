@@ -1,0 +1,35 @@
+\hypertarget{_target_actor_8cpp_source}{}\doxysection{Target\+Actor.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}TargetActor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}Renderer.h"{}}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}MeshComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00013}00013 \textcolor{preprocessor}{\#include "{}BoxComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00014}00014 \textcolor{preprocessor}{\#include "{}Mesh.h"{}}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00015}00015 \textcolor{preprocessor}{\#include "{}TargetComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00016}00016 }
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00017}00017 TargetActor::TargetActor(\mbox{\hyperlink{class_game}{Game}}* game)}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00018}00018     :\mbox{\hyperlink{class_actor}{Actor}}(game)}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00019}00019 \{}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00020}00020     \textcolor{comment}{//SetScale(10.0f);}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00021}00021     SetRotation(\mbox{\hyperlink{class_quaternion}{Quaternion}}(Vector3::UnitZ, Math::Pi));}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00022}00022     \mbox{\hyperlink{class_mesh_component}{MeshComponent}}* mc = \textcolor{keyword}{new} \mbox{\hyperlink{class_mesh_component}{MeshComponent}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00023}00023     \mbox{\hyperlink{class_mesh}{Mesh}}* mesh = GetGame()-\/>GetRenderer()-\/>GetMesh(\textcolor{stringliteral}{"{}Assets/Target.gpmesh"{}});}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00024}00024     mc-\/>SetMesh(mesh);}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00025}00025     \textcolor{comment}{// Add collision box}}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00026}00026     BoxComponent* bc = \textcolor{keyword}{new} BoxComponent(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00027}00027     bc-\/>SetObjectBox(mesh-\/>GetBox());}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00028}00028     \textcolor{keyword}{new} \mbox{\hyperlink{class_target_component}{TargetComponent}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00029}00029 }
+\DoxyCodeLine{\Hypertarget{_target_actor_8cpp_source_l00030}00030 \}}
+
+\end{DoxyCode}

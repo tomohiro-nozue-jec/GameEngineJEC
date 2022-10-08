@@ -1,0 +1,105 @@
+\hypertarget{_skeletal_mesh_component_8cpp_source}{}\doxysection{Skeletal\+Mesh\+Component.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}SkeletalMeshComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}Shader.h"{}}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}Mesh.h"{}}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00013}00013 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00014}00014 \textcolor{preprocessor}{\#include "{}Renderer.h"{}}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00015}00015 \textcolor{preprocessor}{\#include "{}Texture.h"{}}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00016}00016 \textcolor{preprocessor}{\#include "{}VertexArray.h"{}}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00017}00017 \textcolor{preprocessor}{\#include "{}Animation.h"{}}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00018}00018 \textcolor{preprocessor}{\#include "{}Skeleton.h"{}}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00019}00019 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00020}00020 SkeletalMeshComponent::SkeletalMeshComponent(\mbox{\hyperlink{class_actor}{Actor}}* owner)}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00021}00021     :\mbox{\hyperlink{class_mesh_component}{MeshComponent}}(owner, true)}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00022}00022     ,mSkeleton(nullptr)}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00023}00023 \{}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00024}00024 \}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00025}00025 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00026}00026 \textcolor{keywordtype}{void} SkeletalMeshComponent::Draw(\mbox{\hyperlink{class_shader}{Shader}}* shader)}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00027}00027 \{}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00028}00028     \textcolor{keywordflow}{if} (mMesh)}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00029}00029     \{}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00030}00030         \textcolor{comment}{// Set the world transform}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00031}00031 \textcolor{preprocessor}{\#if 0}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00032}00032         shader-\/>SetMatrixUniform(\textcolor{stringliteral}{"{}uWorldTransform"{}}, mOwner-\/>GetWorldTransform());}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00033}00033 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00034}00034         mWorldTransform = Matrix4::CreateScale(mScale);}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00035}00035         mWorldTransform *= Matrix4::CreateFromQuaternion(mRotation);}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00036}00036         mWorldTransform *= Matrix4::CreateTranslation(mPosition);}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00037}00037 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00038}00038         \textcolor{comment}{// Set the world transform}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00039}00039         shader-\/>SetMatrixUniform(\textcolor{stringliteral}{"{}uWorldTransform"{}}, mWorldTransform * mOwner-\/>GetWorldTransform());}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00040}00040 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00041}00041         \textcolor{comment}{// Set the matrix palette}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00042}00042         shader-\/>SetMatrixUniforms(\textcolor{stringliteral}{"{}uMatrixPalette"{}}, \&mPalette.mEntry[0], MAX\_SKELETON\_BONES);}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00043}00043         \textcolor{comment}{// Set specular power}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00044}00044         shader-\/>SetFloatUniform(\textcolor{stringliteral}{"{}uSpecPower"{}}, mMesh-\/>GetSpecPower());}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00045}00045         \textcolor{comment}{// Set the active texture}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00046}00046         \mbox{\hyperlink{class_texture}{Texture}}* t = mMesh-\/>GetTexture(mTextureIndex);}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00047}00047         \textcolor{keywordflow}{if} (t)}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00048}00048         \{}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00049}00049             t-\/>SetActive();}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00050}00050         \}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00051}00051         \textcolor{comment}{// Set the mesh's vertex array as active}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00052}00052         \mbox{\hyperlink{class_vertex_array}{VertexArray}}* va = mMesh-\/>GetVertexArray();}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00053}00053         va-\/>SetActive();}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00054}00054         \textcolor{comment}{// Draw}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00055}00055         glDrawElements(GL\_TRIANGLES, va-\/>GetNumIndices(), GL\_UNSIGNED\_INT, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00056}00056     \}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00057}00057 \}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00058}00058 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00059}00059 \textcolor{keywordtype}{void} SkeletalMeshComponent::Update(\textcolor{keywordtype}{float} deltaTime)}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00060}00060 \{}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00061}00061     \textcolor{keywordflow}{if} (mAnimation \&\& mSkeleton)}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00062}00062     \{}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00063}00063         mAnimTime += deltaTime * mAnimPlayRate;}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00064}00064         \textcolor{comment}{// Wrap around anim time if past duration}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00065}00065         \textcolor{keywordflow}{while} (mAnimTime > mAnimation-\/>GetDuration())}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00066}00066         \{}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00067}00067             mAnimTime -\/= mAnimation-\/>GetDuration();}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00068}00068         \}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00069}00069 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00070}00070         \textcolor{comment}{// Recompute matrix palette}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00071}00071         ComputeMatrixPalette();}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00072}00072     \}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00073}00073 \}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00074}00074 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00075}00075 \textcolor{keywordtype}{float} SkeletalMeshComponent::PlayAnimation(\textcolor{keyword}{const} \mbox{\hyperlink{class_animation}{Animation}}* anim, \textcolor{keywordtype}{float} playRate)}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00076}00076 \{}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00077}00077     mAnimation = anim;}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00078}00078     mAnimTime = 0.0f;}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00079}00079     mAnimPlayRate = playRate;}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00080}00080 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00081}00081     \textcolor{keywordflow}{if} (!mAnimation) \{ \textcolor{keywordflow}{return} 0.0f; \}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00082}00082 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00083}00083     ComputeMatrixPalette();}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00084}00084 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00085}00085     \textcolor{keywordflow}{return} mAnimation-\/>GetDuration();}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00086}00086 \}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00087}00087 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00088}00088 \textcolor{keywordtype}{void} SkeletalMeshComponent::ComputeMatrixPalette()}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00089}00089 \{}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00090}00090     \textcolor{keyword}{const} std::vector<Matrix4>\& globalInvBindPoses = mSkeleton-\/>GetGlobalInvBindPoses();}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00091}00091     std::vector<Matrix4> currentPoses;}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00092}00092     mAnimation-\/>GetGlobalPoseAtTime(currentPoses, mSkeleton, mAnimTime);}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00093}00093 }
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00094}00094     \textcolor{comment}{// Setup the palette for each bone}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00095}00095     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i < mSkeleton-\/>GetNumBones(); i++)}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00096}00096     \{}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00097}00097         \textcolor{comment}{// Global inverse bind pose matrix times current pose matrix}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00098}00098         mPalette.mEntry[i] = globalInvBindPoses[i] * currentPoses[i];}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00099}00099     \}}
+\DoxyCodeLine{\Hypertarget{_skeletal_mesh_component_8cpp_source_l00100}00100 \}}
+
+\end{DoxyCode}

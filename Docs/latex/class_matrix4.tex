@@ -1,0 +1,95 @@
+\hypertarget{class_matrix4}{}\doxysection{Matrix4 クラス}
+\label{class_matrix4}\index{Matrix4@{Matrix4}}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_matrix4_a94d36fc9c7093631d870a82999b10a16}\label{class_matrix4_a94d36fc9c7093631d870a82999b10a16}} 
+{\bfseries Matrix4} (float in\+Mat\mbox{[}4\mbox{]}\mbox{[}4\mbox{]})
+\item 
+\mbox{\Hypertarget{class_matrix4_a471b2af9a74353d6fb820d16399c080c}\label{class_matrix4_a471b2af9a74353d6fb820d16399c080c}} 
+const float $\ast$ {\bfseries Get\+As\+Float\+Ptr} () const
+\item 
+\mbox{\Hypertarget{class_matrix4_a85c91629dde436c69b16aa6a36efc956}\label{class_matrix4_a85c91629dde436c69b16aa6a36efc956}} 
+\mbox{\hyperlink{class_matrix4}{Matrix4}} \& {\bfseries operator$\ast$=} (const \mbox{\hyperlink{class_matrix4}{Matrix4}} \&right)
+\item 
+\mbox{\Hypertarget{class_matrix4_abce98078e82d0bb9dffbb0fdfba00f49}\label{class_matrix4_abce98078e82d0bb9dffbb0fdfba00f49}} 
+void {\bfseries Invert} ()
+\item 
+\mbox{\Hypertarget{class_matrix4_a04656815aa9e94a479e64bd5901ffc3c}\label{class_matrix4_a04656815aa9e94a479e64bd5901ffc3c}} 
+\mbox{\hyperlink{class_vector3}{Vector3}} {\bfseries Get\+Translation} () const
+\item 
+\mbox{\Hypertarget{class_matrix4_a72bc7620daac10273d0eac3bf5330f74}\label{class_matrix4_a72bc7620daac10273d0eac3bf5330f74}} 
+\mbox{\hyperlink{class_vector3}{Vector3}} {\bfseries Get\+XAxis} () const
+\item 
+\mbox{\Hypertarget{class_matrix4_a6172b362581ad22c99c05075f48babfe}\label{class_matrix4_a6172b362581ad22c99c05075f48babfe}} 
+\mbox{\hyperlink{class_vector3}{Vector3}} {\bfseries Get\+YAxis} () const
+\item 
+\mbox{\Hypertarget{class_matrix4_a799c744a30332fb53b0e05e564c9a9d2}\label{class_matrix4_a799c744a30332fb53b0e05e564c9a9d2}} 
+\mbox{\hyperlink{class_vector3}{Vector3}} {\bfseries Get\+ZAxis} () const
+\item 
+\mbox{\Hypertarget{class_matrix4_a80179f74d80874183975e6fe340285a3}\label{class_matrix4_a80179f74d80874183975e6fe340285a3}} 
+\mbox{\hyperlink{class_vector3}{Vector3}} {\bfseries Get\+Scale} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{静的公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_matrix4_a56ceeab659010ff29e36b9bf886afecc}\label{class_matrix4_a56ceeab659010ff29e36b9bf886afecc}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+Scale} (float x\+Scale, float y\+Scale, float z\+Scale)
+\item 
+\mbox{\Hypertarget{class_matrix4_a19d4ab4b469ea3c9d9ea105adbeae0fa}\label{class_matrix4_a19d4ab4b469ea3c9d9ea105adbeae0fa}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+Scale} (const \mbox{\hyperlink{class_vector3}{Vector3}} \&scale\+Vector)
+\item 
+\mbox{\Hypertarget{class_matrix4_a740c0fc5cca08797f78995c33d2e4713}\label{class_matrix4_a740c0fc5cca08797f78995c33d2e4713}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+Scale} (float scale)
+\item 
+\mbox{\Hypertarget{class_matrix4_afda925aae07f6162ae741a732e986d9a}\label{class_matrix4_afda925aae07f6162ae741a732e986d9a}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+RotationX} (float theta)
+\item 
+\mbox{\Hypertarget{class_matrix4_a3ec52711d490cbd6da566952f5a7fcc2}\label{class_matrix4_a3ec52711d490cbd6da566952f5a7fcc2}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+RotationY} (float theta)
+\item 
+\mbox{\Hypertarget{class_matrix4_aee89ebddc135f9013c0c9a2c4a017ae9}\label{class_matrix4_aee89ebddc135f9013c0c9a2c4a017ae9}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+RotationZ} (float theta)
+\item 
+\mbox{\Hypertarget{class_matrix4_a63fe7478b94e338d9a0cf9054cc81cc1}\label{class_matrix4_a63fe7478b94e338d9a0cf9054cc81cc1}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+From\+Quaternion} (const class \mbox{\hyperlink{class_quaternion}{Quaternion}} \&q)
+\item 
+\mbox{\Hypertarget{class_matrix4_a09c49f860132de711e8d3c1a6e9e819a}\label{class_matrix4_a09c49f860132de711e8d3c1a6e9e819a}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+Translation} (const \mbox{\hyperlink{class_vector3}{Vector3}} \&trans)
+\item 
+\mbox{\Hypertarget{class_matrix4_a9351aedf8afa4e16525050b397281557}\label{class_matrix4_a9351aedf8afa4e16525050b397281557}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+Look\+At} (const \mbox{\hyperlink{class_vector3}{Vector3}} \&eye, const \mbox{\hyperlink{class_vector3}{Vector3}} \&target, const \mbox{\hyperlink{class_vector3}{Vector3}} \&up)
+\item 
+\mbox{\Hypertarget{class_matrix4_abe75d6087cba47ae531847d4ef13f6cf}\label{class_matrix4_abe75d6087cba47ae531847d4ef13f6cf}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+Ortho} (float \+\_\+width, float \+\_\+height, float \+\_\+near, float \+\_\+far)
+\item 
+\mbox{\Hypertarget{class_matrix4_a587112bb612b369347f0cd6642f4c14c}\label{class_matrix4_a587112bb612b369347f0cd6642f4c14c}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+Perspective\+FOV} (float \+\_\+fovY, float \+\_\+width, float \+\_\+height, float \+\_\+near, float \+\_\+far)
+\item 
+\mbox{\Hypertarget{class_matrix4_aa232e040406bf57735315e3ba20fbd98}\label{class_matrix4_aa232e040406bf57735315e3ba20fbd98}} 
+static \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Create\+Simple\+View\+Proj} (float width, float height)
+\end{DoxyCompactItemize}
+\doxysubsection*{公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_matrix4_a683d9314a28d7c1992e236525ff42472}\label{class_matrix4_a683d9314a28d7c1992e236525ff42472}} 
+float {\bfseries mat} \mbox{[}4\mbox{]}\mbox{[}4\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsection*{静的公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_matrix4_af8b893b95a7e049e1a3e0acd10814726}\label{class_matrix4_af8b893b95a7e049e1a3e0acd10814726}} 
+static const \mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries Identity}
+\end{DoxyCompactItemize}
+\doxysubsection*{フレンド}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_matrix4_a0d9f12a80ee6f0d0d62df49346d002fb}\label{class_matrix4_a0d9f12a80ee6f0d0d62df49346d002fb}} 
+\mbox{\hyperlink{class_matrix4}{Matrix4}} {\bfseries operator$\ast$} (const \mbox{\hyperlink{class_matrix4}{Matrix4}} \&a, const \mbox{\hyperlink{class_matrix4}{Matrix4}} \&b)
+\end{DoxyCompactItemize}
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Math.\+h\item 
+Math.\+cpp\end{DoxyCompactItemize}

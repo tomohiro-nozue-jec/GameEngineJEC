@@ -1,0 +1,76 @@
+\hypertarget{_phys_world_ex_8h_source}{}\doxysection{Phys\+World\+Ex.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Tomohiro Nozue}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include <functional>}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{13 }
+\DoxyCodeLine{14 \textcolor{keyword}{class }\mbox{\hyperlink{class_phys_world_ex}{PhysWorldEx}}}
+\DoxyCodeLine{15 \{}
+\DoxyCodeLine{16 \textcolor{keyword}{public}:}
+\DoxyCodeLine{17     \mbox{\hyperlink{class_phys_world_ex}{PhysWorldEx}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_game}{Game}}* game);}
+\DoxyCodeLine{18 }
+\DoxyCodeLine{19     \textcolor{comment}{// Used to give helpful information about collision results}}
+\DoxyCodeLine{20     \textcolor{keyword}{struct }\mbox{\hyperlink{struct_phys_world_ex_1_1_collision_info}{CollisionInfo}}}
+\DoxyCodeLine{21     \{}
+\DoxyCodeLine{22         \textcolor{comment}{// Point of collision}}
+\DoxyCodeLine{23         \mbox{\hyperlink{class_vector3}{Vector3}} mPoint;}
+\DoxyCodeLine{24         \textcolor{comment}{// Normal at collision}}
+\DoxyCodeLine{25         \mbox{\hyperlink{class_vector3}{Vector3}} mNormal;}
+\DoxyCodeLine{26         \textcolor{comment}{// Component collided with}}
+\DoxyCodeLine{27         \textcolor{keyword}{class }\mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}* mRigitBody;}
+\DoxyCodeLine{28         \textcolor{comment}{// Owning actor of componnet}}
+\DoxyCodeLine{29         \textcolor{keyword}{class }\mbox{\hyperlink{class_actor}{Actor}}* mActor;}
+\DoxyCodeLine{30     \};}
+\DoxyCodeLine{31 }
+\DoxyCodeLine{32     \textcolor{keywordtype}{bool} Initialize();}
+\DoxyCodeLine{33     \textcolor{keywordtype}{void} Shutdown();}
+\DoxyCodeLine{34     \textcolor{keywordtype}{void} Update(\textcolor{keywordtype}{float} deltaTime);}
+\DoxyCodeLine{35 }
+\DoxyCodeLine{36     \textcolor{comment}{// Add/remove box components from world}}
+\DoxyCodeLine{37     \textcolor{keywordtype}{void} AddRigitBodyComponent(\textcolor{keyword}{class} \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}* pRigitBodyComponent);}
+\DoxyCodeLine{38     \textcolor{keywordtype}{void} RemoveRigitBodyComponent(\textcolor{keyword}{class} \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}* pRigitBodyComponent);}
+\DoxyCodeLine{39     \textcolor{keywordtype}{void} AddRigitBody(\textcolor{keyword}{class} btRigidBody* pRigitBody);}
+\DoxyCodeLine{40     \textcolor{keywordtype}{void} RemoveRigitBody(\textcolor{keyword}{class} btRigidBody* pRigitBody);}
+\DoxyCodeLine{41 }
+\DoxyCodeLine{42     \textcolor{keywordtype}{void} AddColliderComponent(\textcolor{keyword}{class} \mbox{\hyperlink{class_collider_component}{ColliderComponent}}* pColliderComponent);}
+\DoxyCodeLine{43     \textcolor{keywordtype}{void} RemoveColliderComponent(\textcolor{keyword}{class} \mbox{\hyperlink{class_collider_component}{ColliderComponent}}* pColliderComponent);}
+\DoxyCodeLine{44     \textcolor{keywordtype}{void} AddCollisionObject(\textcolor{keyword}{class} btCollisionObject* pCollisionObject);}
+\DoxyCodeLine{45     \textcolor{keywordtype}{void} AddCollisionObject(\textcolor{keyword}{class} btCollisionObject* pCollisionObject, \textcolor{keywordtype}{int} collisionFilterGroup, \textcolor{keywordtype}{int} collisionFilterMask);}
+\DoxyCodeLine{46     \textcolor{keywordtype}{void} RemoveCollisionObject(\textcolor{keyword}{class} btCollisionObject* pCollisionObject);}
+\DoxyCodeLine{47     \textcolor{keywordtype}{void} AddAction(\textcolor{keyword}{class} btKinematicCharacterController *controller);}
+\DoxyCodeLine{48     \textcolor{keywordtype}{void} RemoveAction(\textcolor{keyword}{class} btKinematicCharacterController* controller);}
+\DoxyCodeLine{49 \textcolor{keyword}{private}:}
+\DoxyCodeLine{50     \textcolor{keyword}{class }\mbox{\hyperlink{class_game}{Game}}* mGame;}
+\DoxyCodeLine{51     std::vector<class RigidBodyComponent*> mpRigitBodyComponents;}
+\DoxyCodeLine{52     std::vector<class ColliderComponent*> mpColliderComponents;}
+\DoxyCodeLine{53 }
+\DoxyCodeLine{54     \textcolor{keyword}{class }btBroadphaseInterface* mpBroadphase;}
+\DoxyCodeLine{55     \textcolor{keyword}{class }btDefaultCollisionConfiguration* mpCollisionConfiguration;}
+\DoxyCodeLine{56     \textcolor{keyword}{class }btCollisionDispatcher* mpDispatcher;}
+\DoxyCodeLine{57     \textcolor{keyword}{class }btSequentialImpulseConstraintSolver* mpSolver;}
+\DoxyCodeLine{58     \textcolor{keyword}{class }btDiscreteDynamicsWorld* mpWorld;}
+\DoxyCodeLine{59 }
+\DoxyCodeLine{60 \};}
+\DoxyCodeLine{61 }
+\DoxyCodeLine{62 \textcolor{keyword}{class }\mbox{\hyperlink{class_collision}{Collision}} \{}
+\DoxyCodeLine{63 \textcolor{keyword}{public}:}
+\DoxyCodeLine{64     \textcolor{keyword}{class }btCollisionShape* mCollider;}
+\DoxyCodeLine{65     \mbox{\hyperlink{class_vector3}{Vector3}} mPoint;}
+\DoxyCodeLine{66     \mbox{\hyperlink{class_vector3}{Vector3}} mNormal;}
+\DoxyCodeLine{67     \textcolor{keywordtype}{float}   mImpulse;}
+\DoxyCodeLine{68     \textcolor{keyword}{class }\mbox{\hyperlink{class_actor}{Actor}}* mActor;}
+\DoxyCodeLine{69     \textcolor{keyword}{class }\mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}* mRBComponet;}
+\DoxyCodeLine{70     \mbox{\hyperlink{class_matrix4}{Matrix4}} mTransform;}
+\DoxyCodeLine{71 \};}
+
+\end{DoxyCode}

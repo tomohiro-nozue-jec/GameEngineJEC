@@ -1,0 +1,32 @@
+\hypertarget{_point_light_component_8h_source}{}\doxysection{Point\+Light\+Component.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include "{}Component.h"{}}}
+\DoxyCodeLine{12 }
+\DoxyCodeLine{13 \textcolor{keyword}{class }\mbox{\hyperlink{class_point_light_component}{PointLightComponent}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_component}{Component}}}
+\DoxyCodeLine{14 \{}
+\DoxyCodeLine{15 \textcolor{keyword}{public}:}
+\DoxyCodeLine{16     \mbox{\hyperlink{class_point_light_component}{PointLightComponent}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* owner);}
+\DoxyCodeLine{17     \mbox{\hyperlink{class_point_light_component}{\string~PointLightComponent}}();}
+\DoxyCodeLine{18 }
+\DoxyCodeLine{19     \textcolor{comment}{// Draw this point light as geometry}}
+\DoxyCodeLine{20     \textcolor{keywordtype}{void} Draw(\textcolor{keyword}{class} \mbox{\hyperlink{class_shader}{Shader}}* shader, \textcolor{keyword}{class} \mbox{\hyperlink{class_mesh}{Mesh}}* mesh);}
+\DoxyCodeLine{21 }
+\DoxyCodeLine{22     \textcolor{comment}{// Diffuse color}}
+\DoxyCodeLine{23     \mbox{\hyperlink{class_vector3}{Vector3}} mDiffuseColor;}
+\DoxyCodeLine{24     \textcolor{comment}{// Radius of light}}
+\DoxyCodeLine{25     \textcolor{keywordtype}{float} mInnerRadius;}
+\DoxyCodeLine{26     \textcolor{keywordtype}{float} mOuterRadius;}
+\DoxyCodeLine{27 \};}
+
+\end{DoxyCode}

@@ -1,0 +1,120 @@
+\hypertarget{_game_8h_source}{}\doxysection{Game.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// }}
+\DoxyCodeLine{8 \textcolor{comment}{// Add SceneManager By Tomohiro Nozue}}
+\DoxyCodeLine{9 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{10 }
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include <unordered\_map>}}
+\DoxyCodeLine{13 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{14 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#include <memory>}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{17 \textcolor{preprocessor}{\#include "{}SoundEvent.h"{}}}
+\DoxyCodeLine{18 \textcolor{preprocessor}{\#include <SDL/SDL\_types.h>}}
+\DoxyCodeLine{19 \textcolor{preprocessor}{\#include "{}Scene.h"{}}}
+\DoxyCodeLine{20 }
+\DoxyCodeLine{21 \textcolor{keyword}{class }\mbox{\hyperlink{class_game}{Game}}}
+\DoxyCodeLine{22 \{}
+\DoxyCodeLine{23 \textcolor{keyword}{public}:}
+\DoxyCodeLine{24     \mbox{\hyperlink{class_game}{Game}}();}
+\DoxyCodeLine{25     \textcolor{keywordtype}{bool} Initialize();}
+\DoxyCodeLine{26     \textcolor{keywordtype}{void} RunLoop();}
+\DoxyCodeLine{27     \textcolor{keywordtype}{void} Shutdown();}
+\DoxyCodeLine{28 }
+\DoxyCodeLine{29     \textcolor{keywordtype}{void} AddActor(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* actor);}
+\DoxyCodeLine{30     \textcolor{keywordtype}{void} RemoveActor(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* actor);}
+\DoxyCodeLine{31 }
+\DoxyCodeLine{32     \textcolor{keyword}{class }\mbox{\hyperlink{class_renderer}{Renderer}}* GetRenderer() \{ \textcolor{keywordflow}{return} mRenderer; \}}
+\DoxyCodeLine{33     \textcolor{keyword}{class }\mbox{\hyperlink{class_audio_system}{AudioSystem}}* GetAudioSystem() \{ \textcolor{keywordflow}{return} mAudioSystem; \}}
+\DoxyCodeLine{34     \textcolor{keyword}{class }\mbox{\hyperlink{class_effect_system}{EffectSystem}}* GetEffectSystem() \{ \textcolor{keywordflow}{return} mEffectSystem; \}}
+\DoxyCodeLine{35     \textcolor{keyword}{class }\mbox{\hyperlink{class_phys_world_ex}{PhysWorldEx}}* GetPhysWorldEx() \{ \textcolor{keywordflow}{return} mPhysWorldEx; \}}
+\DoxyCodeLine{36     std::unordered\_map<std::string, std::vector<Actor*>>* GetLayer() \{ \textcolor{keywordflow}{return} mLayer; \}}
+\DoxyCodeLine{37     std::vector<class Actor*> GetActors() \{ \textcolor{keywordflow}{return} mActors; \}}
+\DoxyCodeLine{38     std::vector<class Actor*> GetPendingActors() \{ \textcolor{keywordflow}{return} mPendingActors; \}}
+\DoxyCodeLine{39     \textcolor{keywordtype}{bool} GetUpdatingActors() \{ \textcolor{keywordflow}{return} mUpdatingActors; \}}
+\DoxyCodeLine{40     \textcolor{keyword}{class }\mbox{\hyperlink{class_input_system}{InputSystem}}* GetInputSystem() \{ \textcolor{keywordflow}{return} mInputSystem; \}}
+\DoxyCodeLine{41 }
+\DoxyCodeLine{42     \textcolor{comment}{// Manage UI stack}}
+\DoxyCodeLine{43     std::vector<class UIScreen*>\& GetUIStack() \{ \textcolor{keywordflow}{return} mUIStack; \}}
+\DoxyCodeLine{44     \textcolor{keywordtype}{void} PushUI(\textcolor{keyword}{class} \mbox{\hyperlink{class_u_i_screen}{UIScreen}}* screen);}
+\DoxyCodeLine{45     }
+\DoxyCodeLine{46     \textcolor{keyword}{class }\mbox{\hyperlink{class_h_u_d}{HUD}}* GetHUD() \{ \textcolor{keywordflow}{return} mHUD; \}}
+\DoxyCodeLine{47     \textcolor{keywordtype}{void} SetHUD(\textcolor{keyword}{class} \mbox{\hyperlink{class_h_u_d}{HUD}}* hud) \{ mHUD = hud; \}}
+\DoxyCodeLine{48 }
+\DoxyCodeLine{49     \textcolor{keyword}{enum} GameState}
+\DoxyCodeLine{50     \{}
+\DoxyCodeLine{51         EGameplay,}
+\DoxyCodeLine{52         EPaused,}
+\DoxyCodeLine{53         EQuit}
+\DoxyCodeLine{54     \};}
+\DoxyCodeLine{55     }
+\DoxyCodeLine{56     GameState GetState()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mGameState; \}}
+\DoxyCodeLine{57     \textcolor{keywordtype}{void} SetState(GameState state) \{ mGameState = state; \}}
+\DoxyCodeLine{58 }
+\DoxyCodeLine{59     \textcolor{keywordtype}{void} SetUpdatingActors(\textcolor{keywordtype}{bool} flag) \{ mUpdatingActors = flag; \}}
+\DoxyCodeLine{60     \textcolor{keywordtype}{void} SetScene(std::unique\_ptr<Scene> scene) \{}
+\DoxyCodeLine{61         \textcolor{keywordflow}{if} (mNowScene) \{}
+\DoxyCodeLine{62             mNowScene-\/>UnloadData();}
+\DoxyCodeLine{63             mNowScene.reset();}
+\DoxyCodeLine{64         \}}
+\DoxyCodeLine{65         mNowScene = move(scene);}
+\DoxyCodeLine{66         mNowScene-\/>LoadData();}
+\DoxyCodeLine{67     \}}
+\DoxyCodeLine{68 }
+\DoxyCodeLine{69     \textcolor{keyword}{class }\mbox{\hyperlink{class_font}{Font}}* GetFont(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{70 }
+\DoxyCodeLine{71     \textcolor{keywordtype}{void} LoadText(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{72     \textcolor{keyword}{const} std::string\& GetText(\textcolor{keyword}{const} std::string\& key);}
+\DoxyCodeLine{73 }
+\DoxyCodeLine{74     \textcolor{keyword}{class }\mbox{\hyperlink{class_skeleton}{Skeleton}}* GetSkeleton(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{75     \textcolor{keyword}{class }\mbox{\hyperlink{class_animation}{Animation}}* GetAnimation(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{76     \textcolor{keywordtype}{void} UnloadSkeletonData(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{77     \textcolor{keywordtype}{void} UnloadAnimationData(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{78 }
+\DoxyCodeLine{79 \textcolor{keyword}{private}:}
+\DoxyCodeLine{80     \textcolor{keywordtype}{void} ProcessInput();}
+\DoxyCodeLine{81     \textcolor{keywordtype}{void} HandleKeyPress(\textcolor{keywordtype}{int} key);}
+\DoxyCodeLine{82 }
+\DoxyCodeLine{83     \textcolor{comment}{// All the actors in the game}}
+\DoxyCodeLine{84     std::vector<class Actor*> mActors;}
+\DoxyCodeLine{85     std::vector<class UIScreen*> mUIStack;}
+\DoxyCodeLine{86     \textcolor{comment}{// Map for fonts}}
+\DoxyCodeLine{87     std::unordered\_map<std::string, class Font*> mFonts;}
+\DoxyCodeLine{88     \textcolor{comment}{// Map of loaded skeletons}}
+\DoxyCodeLine{89     std::unordered\_map<std::string, class Skeleton*> mSkeletons;}
+\DoxyCodeLine{90     \textcolor{comment}{// Map of loaded animations}}
+\DoxyCodeLine{91     std::unordered\_map<std::string, class Animation*> mAnims;}
+\DoxyCodeLine{92 }
+\DoxyCodeLine{93     \textcolor{comment}{// Map for text localization}}
+\DoxyCodeLine{94     std::unordered\_map<std::string, std::string> mText;}
+\DoxyCodeLine{95     \textcolor{comment}{// Any pending actors}}
+\DoxyCodeLine{96     std::vector<class Actor*> mPendingActors;}
+\DoxyCodeLine{97 }
+\DoxyCodeLine{98     \textcolor{keyword}{class }\mbox{\hyperlink{class_renderer}{Renderer}}* mRenderer;}
+\DoxyCodeLine{99     \textcolor{keyword}{class }\mbox{\hyperlink{class_audio_system}{AudioSystem}}* mAudioSystem;}
+\DoxyCodeLine{100     \textcolor{keyword}{class }\mbox{\hyperlink{class_effect_system}{EffectSystem}}* mEffectSystem;}
+\DoxyCodeLine{101     \textcolor{keyword}{class }\mbox{\hyperlink{class_phys_world_ex}{PhysWorldEx}}* mPhysWorldEx;}
+\DoxyCodeLine{102     \textcolor{keyword}{class }\mbox{\hyperlink{class_h_u_d}{HUD}}* mHUD;}
+\DoxyCodeLine{103 }
+\DoxyCodeLine{104     \textcolor{keyword}{class }\mbox{\hyperlink{class_input_system}{InputSystem}}* mInputSystem;}
+\DoxyCodeLine{105 }
+\DoxyCodeLine{106     Uint32 mTicksCount;}
+\DoxyCodeLine{107     GameState mGameState;}
+\DoxyCodeLine{108     \textcolor{comment}{// Track if we're updating actors right now}}
+\DoxyCodeLine{109     \textcolor{keywordtype}{bool} mUpdatingActors;}
+\DoxyCodeLine{110 }
+\DoxyCodeLine{111     \textcolor{comment}{// Layer}}
+\DoxyCodeLine{112     std::unordered\_map<std::string, std::vector<Actor*>>* mLayer;}
+\DoxyCodeLine{113 }
+\DoxyCodeLine{114     std::unique\_ptr<Scene> mNowScene;}
+\DoxyCodeLine{115 \};}
+
+\end{DoxyCode}

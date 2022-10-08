@@ -1,0 +1,103 @@
+\hypertarget{_u_i_screen_8h_source}{}\doxysection{UIScreen.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include <cstdint>}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{13 \textcolor{preprocessor}{\#include <functional>}}
+\DoxyCodeLine{14 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{15 }
+\DoxyCodeLine{16 \textcolor{keyword}{class }\mbox{\hyperlink{class_button}{Button}}}
+\DoxyCodeLine{17 \{}
+\DoxyCodeLine{18 \textcolor{keyword}{public}:}
+\DoxyCodeLine{19     \mbox{\hyperlink{class_button}{Button}}(\textcolor{keyword}{const} std::string\& name, \textcolor{keyword}{class} \mbox{\hyperlink{class_font}{Font}}* font,}
+\DoxyCodeLine{20         std::function<\textcolor{keywordtype}{void}()> onClick,}
+\DoxyCodeLine{21         \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& pos, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& dims);}
+\DoxyCodeLine{22     \mbox{\hyperlink{class_button}{\string~Button}}();}
+\DoxyCodeLine{23 }
+\DoxyCodeLine{24     \textcolor{comment}{// Set the name of the button}}
+\DoxyCodeLine{25     \textcolor{keywordtype}{void} SetName(\textcolor{keyword}{const} std::string\& name);}
+\DoxyCodeLine{26     }
+\DoxyCodeLine{27     \textcolor{comment}{// Getters/setters}}
+\DoxyCodeLine{28     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* GetNameTex() \{ \textcolor{keywordflow}{return} mNameTex; \}}
+\DoxyCodeLine{29     \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& GetPosition()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mPosition; \}}
+\DoxyCodeLine{30     \textcolor{keywordtype}{void} SetHighlighted(\textcolor{keywordtype}{bool} sel) \{ mHighlighted = sel; \}}
+\DoxyCodeLine{31     \textcolor{keywordtype}{bool} GetHighlighted()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mHighlighted; \}}
+\DoxyCodeLine{32 }
+\DoxyCodeLine{33     \textcolor{comment}{// Returns true if the point is within the button's bounds}}
+\DoxyCodeLine{34     \textcolor{keywordtype}{bool} ContainsPoint(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& pt) \textcolor{keyword}{const};}
+\DoxyCodeLine{35     \textcolor{comment}{// Called when button is clicked}}
+\DoxyCodeLine{36     \textcolor{keywordtype}{void} OnClick();}
+\DoxyCodeLine{37 \textcolor{keyword}{private}:}
+\DoxyCodeLine{38     std::function<void()> mOnClick;}
+\DoxyCodeLine{39     std::string mName;}
+\DoxyCodeLine{40     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mNameTex;}
+\DoxyCodeLine{41     \textcolor{keyword}{class }\mbox{\hyperlink{class_font}{Font}}* mFont;}
+\DoxyCodeLine{42     \mbox{\hyperlink{class_vector2}{Vector2}} mPosition;}
+\DoxyCodeLine{43     \mbox{\hyperlink{class_vector2}{Vector2}} mDimensions;}
+\DoxyCodeLine{44     \textcolor{keywordtype}{bool} mHighlighted;}
+\DoxyCodeLine{45 \};}
+\DoxyCodeLine{46 }
+\DoxyCodeLine{47 \textcolor{keyword}{class }\mbox{\hyperlink{class_u_i_screen}{UIScreen}}}
+\DoxyCodeLine{48 \{}
+\DoxyCodeLine{49 \textcolor{keyword}{public}:}
+\DoxyCodeLine{50     \mbox{\hyperlink{class_u_i_screen}{UIScreen}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_game}{Game}}* game);}
+\DoxyCodeLine{51     \textcolor{keyword}{virtual} \mbox{\hyperlink{class_u_i_screen}{\string~UIScreen}}();}
+\DoxyCodeLine{52     \textcolor{comment}{// UIScreen subclasses can override these}}
+\DoxyCodeLine{53     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} Update(\textcolor{keywordtype}{float} deltaTime);}
+\DoxyCodeLine{54     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} Draw(\textcolor{keyword}{class} \mbox{\hyperlink{class_shader}{Shader}}* shader);}
+\DoxyCodeLine{55     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} ProcessInput(\textcolor{keyword}{const} \textcolor{keyword}{struct} \mbox{\hyperlink{struct_input_state}{InputState}}\& state);}
+\DoxyCodeLine{56     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} HandleKeyPress(\textcolor{keywordtype}{int} key);}
+\DoxyCodeLine{57     \textcolor{comment}{// Tracks if the UI is active or closing}}
+\DoxyCodeLine{58     \textcolor{keyword}{enum} UIState}
+\DoxyCodeLine{59     \{}
+\DoxyCodeLine{60         EActive,}
+\DoxyCodeLine{61         EClosing}
+\DoxyCodeLine{62     \};}
+\DoxyCodeLine{63     \textcolor{comment}{// Set state to closing}}
+\DoxyCodeLine{64     \textcolor{keywordtype}{void} Close();}
+\DoxyCodeLine{65     \textcolor{comment}{// Get state of UI screen}}
+\DoxyCodeLine{66     UIState GetState()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mState; \}}
+\DoxyCodeLine{67     \textcolor{comment}{// Change the title text}}
+\DoxyCodeLine{68     \textcolor{keywordtype}{void} SetTitle(\textcolor{keyword}{const} std::string\& text,}
+\DoxyCodeLine{69                   \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& color = Color::White,}
+\DoxyCodeLine{70                   \textcolor{keywordtype}{int} pointSize = 40);}
+\DoxyCodeLine{71     \textcolor{comment}{// Add a button to this screen}}
+\DoxyCodeLine{72     \textcolor{keywordtype}{void} AddButton(\textcolor{keyword}{const} std::string\& name, std::function<\textcolor{keywordtype}{void}()> onClick);}
+\DoxyCodeLine{73 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{74     \textcolor{comment}{// Helper to draw a texture}}
+\DoxyCodeLine{75     \textcolor{keywordtype}{void} DrawTexture(\textcolor{keyword}{class} \mbox{\hyperlink{class_shader}{Shader}}* shader, \textcolor{keyword}{class} \mbox{\hyperlink{class_texture}{Texture}}* texture,}
+\DoxyCodeLine{76                      \textcolor{keyword}{const} \mbox{\hyperlink{class_vector2}{Vector2}}\& offset = Vector2::Zero,}
+\DoxyCodeLine{77                      \textcolor{keywordtype}{float} scale = 1.0f,}
+\DoxyCodeLine{78                      \textcolor{keywordtype}{bool} flipY = \textcolor{keyword}{false});}
+\DoxyCodeLine{79     \textcolor{comment}{// Sets the mouse mode to relative or not}}
+\DoxyCodeLine{80     \textcolor{keywordtype}{void} SetRelativeMouseMode(\textcolor{keywordtype}{bool} relative);}
+\DoxyCodeLine{81     \textcolor{keyword}{class }\mbox{\hyperlink{class_game}{Game}}* mGame;}
+\DoxyCodeLine{82     }
+\DoxyCodeLine{83     \textcolor{keyword}{class }\mbox{\hyperlink{class_font}{Font}}* mFont;}
+\DoxyCodeLine{84     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mTitle;}
+\DoxyCodeLine{85     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mBackground;}
+\DoxyCodeLine{86     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mButtonOn;}
+\DoxyCodeLine{87     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mButtonOff;}
+\DoxyCodeLine{88 }
+\DoxyCodeLine{89     \textcolor{comment}{// Configure positions}}
+\DoxyCodeLine{90     \mbox{\hyperlink{class_vector2}{Vector2}} mTitlePos;}
+\DoxyCodeLine{91     \mbox{\hyperlink{class_vector2}{Vector2}} mNextButtonPos;}
+\DoxyCodeLine{92     \mbox{\hyperlink{class_vector2}{Vector2}} mBGPos;}
+\DoxyCodeLine{93 }
+\DoxyCodeLine{94     \textcolor{comment}{// State}}
+\DoxyCodeLine{95     UIState mState;}
+\DoxyCodeLine{96     \textcolor{comment}{// List of buttons}}
+\DoxyCodeLine{97     std::vector<Button*> mButtons;}
+\DoxyCodeLine{98 \};}
+
+\end{DoxyCode}

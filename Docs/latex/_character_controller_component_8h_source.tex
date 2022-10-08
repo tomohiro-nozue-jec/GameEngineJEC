@@ -1,0 +1,32 @@
+\hypertarget{_character_controller_component_8h_source}{}\doxysection{Character\+Controller\+Component.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Tomohiro Nozue}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}ColliderComponent.h"{}}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{12 }
+\DoxyCodeLine{13 \textcolor{keyword}{class }\mbox{\hyperlink{class_character_controller_component}{CharacterControllerComponent}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_collider_component}{ColliderComponent}}}
+\DoxyCodeLine{14 \{}
+\DoxyCodeLine{15 \textcolor{keyword}{public}:}
+\DoxyCodeLine{16     \mbox{\hyperlink{class_character_controller_component}{CharacterControllerComponent}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* owner, \textcolor{keywordtype}{bool} isTrigger);}
+\DoxyCodeLine{17     \mbox{\hyperlink{class_character_controller_component}{\string~CharacterControllerComponent}}();}
+\DoxyCodeLine{18 }
+\DoxyCodeLine{19     \textcolor{comment}{//とりあえず仮実装なので、mpCharacterControllerをかえすが、いずれは直接アクセスすず、関数経由にする予定。}}
+\DoxyCodeLine{20     \textcolor{keyword}{class }btKinematicCharacterController* GetBtCharacterController() \{ \textcolor{keywordflow}{return}(mpCharacterController); \}}
+\DoxyCodeLine{21 }
+\DoxyCodeLine{22     \textcolor{keywordtype}{void} SetCollisionObject(\mbox{\hyperlink{class_vector3}{Vector3}} center, \textcolor{keywordtype}{float} radius, \textcolor{keywordtype}{float} height, \textcolor{keywordtype}{float} stepHeight= 0.5, \textcolor{keywordtype}{float} slopeRadians= Math::ToRadians(45.0)) \textcolor{keyword}{override};}
+\DoxyCodeLine{23 }
+\DoxyCodeLine{24     \textcolor{keywordtype}{void} Update(\textcolor{keywordtype}{float} deltaTime) \textcolor{keyword}{override};}
+\DoxyCodeLine{25 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{26     \textcolor{keyword}{class }btKinematicCharacterController* mpCharacterController;}
+\DoxyCodeLine{27 \};}
+
+\end{DoxyCode}

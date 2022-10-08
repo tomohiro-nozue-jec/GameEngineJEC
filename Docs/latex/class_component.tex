@@ -1,0 +1,65 @@
+\hypertarget{class_component}{}\doxysection{Component クラス}
+\label{class_component}\index{Component@{Component}}
+Component の継承関係図\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=12.000000cm]{class_component}
+\end{center}
+\end{figure}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_component_a7b900b6d084c916509f94e4ea73b6248}\label{class_component_a7b900b6d084c916509f94e4ea73b6248}} 
+{\bfseries Component} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$owner, int update\+Order=100)
+\item 
+\mbox{\Hypertarget{class_component_a3f57807787e0015833ccffd83fb63d14}\label{class_component_a3f57807787e0015833ccffd83fb63d14}} 
+virtual void {\bfseries Start} ()
+\item 
+\mbox{\Hypertarget{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}\label{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}} 
+virtual void {\bfseries Update} (float delta\+Time)
+\item 
+\mbox{\Hypertarget{class_component_a223d9d3bf17e0b9e6b2a00d8ee2b8ca5}\label{class_component_a223d9d3bf17e0b9e6b2a00d8ee2b8ca5}} 
+virtual void {\bfseries Process\+Input} (const struct \mbox{\hyperlink{struct_input_state}{Input\+State}} \&state)
+\item 
+\mbox{\Hypertarget{class_component_a6851a1ada04d1c3bb3dcf2e0f2ee86a6}\label{class_component_a6851a1ada04d1c3bb3dcf2e0f2ee86a6}} 
+virtual void {\bfseries On\+Update\+World\+Transform} ()
+\item 
+\mbox{\Hypertarget{class_component_a61b9d97f9114d3fa2b247e42db3b061c}\label{class_component_a61b9d97f9114d3fa2b247e42db3b061c}} 
+virtual void {\bfseries On\+Collision\+Enter} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+\item 
+\mbox{\Hypertarget{class_component_ab2f668066fe7ac74b2b51d8c75bda32d}\label{class_component_ab2f668066fe7ac74b2b51d8c75bda32d}} 
+virtual void {\bfseries On\+Collision\+Stay} ()
+\item 
+\mbox{\Hypertarget{class_component_a64dc45bae76d29e856dc52d5a5441043}\label{class_component_a64dc45bae76d29e856dc52d5a5441043}} 
+virtual void {\bfseries On\+Collision\+Exit} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+\item 
+\mbox{\Hypertarget{class_component_a2b2d22a7a4f5f802a45f37e82cbfb42e}\label{class_component_a2b2d22a7a4f5f802a45f37e82cbfb42e}} 
+virtual void {\bfseries On\+Trigger\+Enter} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+\item 
+\mbox{\Hypertarget{class_component_a4fee46eb6c3b4a34e2614db80be4f716}\label{class_component_a4fee46eb6c3b4a34e2614db80be4f716}} 
+virtual void {\bfseries On\+Trigger\+Stay} ()
+\item 
+\mbox{\Hypertarget{class_component_a6bb708524918469014e6510d638d9e25}\label{class_component_a6bb708524918469014e6510d638d9e25}} 
+virtual void {\bfseries On\+Trigger\+Exit} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+\item 
+\mbox{\Hypertarget{class_component_a8e554645d834b96f944a615842523c65}\label{class_component_a8e554645d834b96f944a615842523c65}} 
+class \mbox{\hyperlink{class_actor}{Actor}} $\ast$ {\bfseries Get\+Owner} ()
+\item 
+\mbox{\Hypertarget{class_component_a2878d4446e38f9cf939d7d02b6b45a7f}\label{class_component_a2878d4446e38f9cf939d7d02b6b45a7f}} 
+int {\bfseries Get\+Update\+Order} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{限定公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_component_a9a0930978714796afcab98293daed26d}\label{class_component_a9a0930978714796afcab98293daed26d}} 
+class \mbox{\hyperlink{class_actor}{Actor}} $\ast$ {\bfseries m\+Owner}
+\item 
+\mbox{\Hypertarget{class_component_af6bf73bf032074bc44815d9e51927b40}\label{class_component_af6bf73bf032074bc44815d9e51927b40}} 
+int {\bfseries m\+Update\+Order}
+\end{DoxyCompactItemize}
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Component.\+h\item 
+Component.\+cpp\end{DoxyCompactItemize}

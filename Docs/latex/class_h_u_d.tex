@@ -1,0 +1,105 @@
+\hypertarget{class_h_u_d}{}\doxysection{HUD クラス}
+\label{class_h_u_d}\index{HUD@{HUD}}
+HUD の継承関係図\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_h_u_d}
+\end{center}
+\end{figure}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_h_u_d_ad273fe43dc79f5e314c490b0d9b8efe3}\label{class_h_u_d_ad273fe43dc79f5e314c490b0d9b8efe3}} 
+{\bfseries HUD} (class \mbox{\hyperlink{class_game}{Game}} $\ast$game)
+\item 
+void \mbox{\hyperlink{class_h_u_d_a35aa342f729ef41eaddd180cab826425}{Update}} (float delta\+Time) override
+\item 
+void \mbox{\hyperlink{class_h_u_d_a5b02150a2824e175ec7ac30384b9d3d7}{Draw}} (class \mbox{\hyperlink{class_shader}{Shader}} $\ast$shader) override
+\item 
+\mbox{\Hypertarget{class_h_u_d_ae935ccb6b08e4ea9670f66295f00afa7}\label{class_h_u_d_ae935ccb6b08e4ea9670f66295f00afa7}} 
+void {\bfseries Add\+Target\+Component} (class \mbox{\hyperlink{class_target_component}{Target\+Component}} $\ast$tc)
+\item 
+\mbox{\Hypertarget{class_h_u_d_a5c7f47ff960839959ba47fe94f5ad752}\label{class_h_u_d_a5c7f47ff960839959ba47fe94f5ad752}} 
+void {\bfseries Remove\+Target\+Component} (class \mbox{\hyperlink{class_target_component}{Target\+Component}} $\ast$tc)
+\item 
+\mbox{\Hypertarget{class_h_u_d_a71bc7832ac2cf950bfb7b8a62e789060}\label{class_h_u_d_a71bc7832ac2cf950bfb7b8a62e789060}} 
+void {\bfseries Set\+Player} (class \mbox{\hyperlink{class_follow_actor}{Follow\+Actor}} $\ast$follow\+Actor)
+\end{DoxyCompactItemize}
+\doxysubsection*{限定公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_h_u_d_adb31d096e8d2450f7f35de26d235f2a9}\label{class_h_u_d_adb31d096e8d2450f7f35de26d235f2a9}} 
+void {\bfseries Update\+Crosshair} (float delta\+Time)
+\item 
+\mbox{\Hypertarget{class_h_u_d_a99d0e1b14fa7b2c36c6ffae1b77d2694}\label{class_h_u_d_a99d0e1b14fa7b2c36c6ffae1b77d2694}} 
+void {\bfseries Update\+Radar} (float delta\+Time)
+\end{DoxyCompactItemize}
+\doxysubsection*{限定公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_h_u_d_ad58385f414aa1cc82c1ac0216cb2c38f}\label{class_h_u_d_ad58385f414aa1cc82c1ac0216cb2c38f}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries m\+Health\+Bar}
+\item 
+\mbox{\Hypertarget{class_h_u_d_a6d046cdcdac50e38fbcb5f93a09d2065}\label{class_h_u_d_a6d046cdcdac50e38fbcb5f93a09d2065}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries m\+Radar}
+\item 
+\mbox{\Hypertarget{class_h_u_d_a0baa5d038a5e549082a9c4c61b891b95}\label{class_h_u_d_a0baa5d038a5e549082a9c4c61b891b95}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries m\+Crosshair}
+\item 
+\mbox{\Hypertarget{class_h_u_d_a8849980d2dbb9a08b7ca64f9f447690b}\label{class_h_u_d_a8849980d2dbb9a08b7ca64f9f447690b}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries m\+Crosshair\+Enemy}
+\item 
+\mbox{\Hypertarget{class_h_u_d_a1735d4dd3774390ccddb8d33a2ef1d7f}\label{class_h_u_d_a1735d4dd3774390ccddb8d33a2ef1d7f}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries m\+Blip\+Tex}
+\item 
+\mbox{\Hypertarget{class_h_u_d_ab4c377b59656456f8fd33b4745c07767}\label{class_h_u_d_ab4c377b59656456f8fd33b4745c07767}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries m\+Radar\+Arrow}
+\item 
+\mbox{\Hypertarget{class_h_u_d_a50d27d18db428aa0f93bf6656116744f}\label{class_h_u_d_a50d27d18db428aa0f93bf6656116744f}} 
+std\+::vector$<$ class \mbox{\hyperlink{class_target_component}{Target\+Component}} $\ast$ $>$ {\bfseries m\+Target\+Comps}
+\item 
+\mbox{\Hypertarget{class_h_u_d_aa0e77fc49f1303bb4654768d71a44a25}\label{class_h_u_d_aa0e77fc49f1303bb4654768d71a44a25}} 
+std\+::vector$<$ \mbox{\hyperlink{class_vector2}{Vector2}} $>$ {\bfseries m\+Blips}
+\item 
+\mbox{\Hypertarget{class_h_u_d_a4895afd334d4eb3bc57af1145dc9c669}\label{class_h_u_d_a4895afd334d4eb3bc57af1145dc9c669}} 
+float {\bfseries m\+Radar\+Range}
+\item 
+\mbox{\Hypertarget{class_h_u_d_a2540d3b8809791d5d8472221c20a1ebc}\label{class_h_u_d_a2540d3b8809791d5d8472221c20a1ebc}} 
+float {\bfseries m\+Radar\+Radius}
+\item 
+\mbox{\Hypertarget{class_h_u_d_a1ee5a27b1b17c5a77c48c8249e7613f6}\label{class_h_u_d_a1ee5a27b1b17c5a77c48c8249e7613f6}} 
+bool {\bfseries m\+Target\+Enemy}
+\item 
+\mbox{\Hypertarget{class_h_u_d_a0bd2541817cffc1f9bbafdc62c38f688}\label{class_h_u_d_a0bd2541817cffc1f9bbafdc62c38f688}} 
+class \mbox{\hyperlink{class_follow_actor}{Follow\+Actor}} $\ast$ {\bfseries m\+Follow\+Actor}
+\end{DoxyCompactItemize}
+\doxysubsection*{その他の継承メンバ}
+
+
+\doxysubsection{関数詳解}
+\mbox{\Hypertarget{class_h_u_d_a5b02150a2824e175ec7ac30384b9d3d7}\label{class_h_u_d_a5b02150a2824e175ec7ac30384b9d3d7}} 
+\index{HUD@{HUD}!Draw@{Draw}}
+\index{Draw@{Draw}!HUD@{HUD}}
+\doxysubsubsection{\texorpdfstring{Draw()}{Draw()}}
+{\footnotesize\ttfamily void HUD\+::\+Draw (\begin{DoxyParamCaption}\item[{class \mbox{\hyperlink{class_shader}{Shader}} $\ast$}]{shader }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{class_u_i_screen}{UIScreen}}を再実装しています。
+
+\mbox{\Hypertarget{class_h_u_d_a35aa342f729ef41eaddd180cab826425}\label{class_h_u_d_a35aa342f729ef41eaddd180cab826425}} 
+\index{HUD@{HUD}!Update@{Update}}
+\index{Update@{Update}!HUD@{HUD}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily void HUD\+::\+Update (\begin{DoxyParamCaption}\item[{float}]{delta\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{class_u_i_screen}{UIScreen}}を再実装しています。
+
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+HUD.\+h\item 
+HUD.\+cpp\end{DoxyCompactItemize}

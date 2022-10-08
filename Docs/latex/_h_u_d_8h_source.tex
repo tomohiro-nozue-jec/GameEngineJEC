@@ -1,0 +1,55 @@
+\hypertarget{_h_u_d_8h_source}{}\doxysection{HUD.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// }}
+\DoxyCodeLine{8 \textcolor{comment}{// Add Scene By Tomohiro Nozue}}
+\DoxyCodeLine{9 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{10 }
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include "{}UIScreen.h"{}}}
+\DoxyCodeLine{13 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{keyword}{class }\mbox{\hyperlink{class_h_u_d}{HUD}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_u_i_screen}{UIScreen}}}
+\DoxyCodeLine{16 \{}
+\DoxyCodeLine{17 \textcolor{keyword}{public}:}
+\DoxyCodeLine{18     \textcolor{comment}{// (Lower draw order corresponds with further back)}}
+\DoxyCodeLine{19     \mbox{\hyperlink{class_h_u_d}{HUD}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_game}{Game}}* game);}
+\DoxyCodeLine{20     \mbox{\hyperlink{class_h_u_d}{\string~HUD}}();}
+\DoxyCodeLine{21 }
+\DoxyCodeLine{22     \textcolor{keywordtype}{void} Update(\textcolor{keywordtype}{float} deltaTime) \textcolor{keyword}{override};}
+\DoxyCodeLine{23     \textcolor{keywordtype}{void} Draw(\textcolor{keyword}{class} \mbox{\hyperlink{class_shader}{Shader}}* shader) \textcolor{keyword}{override};}
+\DoxyCodeLine{24     }
+\DoxyCodeLine{25     \textcolor{keywordtype}{void} AddTargetComponent(\textcolor{keyword}{class} \mbox{\hyperlink{class_target_component}{TargetComponent}}* tc);}
+\DoxyCodeLine{26     \textcolor{keywordtype}{void} RemoveTargetComponent(\textcolor{keyword}{class} \mbox{\hyperlink{class_target_component}{TargetComponent}}* tc);}
+\DoxyCodeLine{27     \textcolor{keywordtype}{void} SetPlayer(\textcolor{keyword}{class} \mbox{\hyperlink{class_follow_actor}{FollowActor}}* followActor) \{ mFollowActor = followActor;\}}
+\DoxyCodeLine{28 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{29     \textcolor{keywordtype}{void} UpdateCrosshair(\textcolor{keywordtype}{float} deltaTime);}
+\DoxyCodeLine{30     \textcolor{keywordtype}{void} UpdateRadar(\textcolor{keywordtype}{float} deltaTime);}
+\DoxyCodeLine{31     }
+\DoxyCodeLine{32     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mHealthBar;}
+\DoxyCodeLine{33     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mRadar;}
+\DoxyCodeLine{34     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mCrosshair;}
+\DoxyCodeLine{35     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mCrosshairEnemy;}
+\DoxyCodeLine{36     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mBlipTex;}
+\DoxyCodeLine{37     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* mRadarArrow;}
+\DoxyCodeLine{38     }
+\DoxyCodeLine{39     \textcolor{comment}{// All the target components in the game}}
+\DoxyCodeLine{40     std::vector<class TargetComponent*> mTargetComps;}
+\DoxyCodeLine{41     \textcolor{comment}{// 2D offsets of blips relative to radar}}
+\DoxyCodeLine{42     std::vector<Vector2> mBlips;}
+\DoxyCodeLine{43     \textcolor{comment}{// Adjust range of radar and radius}}
+\DoxyCodeLine{44     \textcolor{keywordtype}{float} mRadarRange;}
+\DoxyCodeLine{45     \textcolor{keywordtype}{float} mRadarRadius;}
+\DoxyCodeLine{46     \textcolor{comment}{// Whether the crosshair targets an enemy}}
+\DoxyCodeLine{47     \textcolor{keywordtype}{bool} mTargetEnemy;}
+\DoxyCodeLine{48 }
+\DoxyCodeLine{49     \textcolor{keyword}{class }\mbox{\hyperlink{class_follow_actor}{FollowActor}}* mFollowActor;}
+\DoxyCodeLine{50 \};}
+
+\end{DoxyCode}

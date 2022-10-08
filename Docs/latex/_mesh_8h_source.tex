@@ -1,0 +1,52 @@
+\hypertarget{_mesh_8h_source}{}\doxysection{Mesh.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include "{}Collision.h"{}}}
+\DoxyCodeLine{13 }
+\DoxyCodeLine{14 \textcolor{keyword}{class }\mbox{\hyperlink{class_mesh}{Mesh}}}
+\DoxyCodeLine{15 \{}
+\DoxyCodeLine{16 \textcolor{keyword}{public}:}
+\DoxyCodeLine{17     \mbox{\hyperlink{class_mesh}{Mesh}}();}
+\DoxyCodeLine{18     \mbox{\hyperlink{class_mesh}{\string~Mesh}}();}
+\DoxyCodeLine{19     \textcolor{comment}{// Load/unload mesh}}
+\DoxyCodeLine{20     \textcolor{keywordtype}{bool} Load(\textcolor{keyword}{const} std::string\& fileName, \textcolor{keyword}{class} \mbox{\hyperlink{class_renderer}{Renderer}}* renderer);}
+\DoxyCodeLine{21     \textcolor{keywordtype}{void} Unload();}
+\DoxyCodeLine{22     \textcolor{comment}{// Get the vertex array associated with this mesh}}
+\DoxyCodeLine{23     \textcolor{keyword}{class }\mbox{\hyperlink{class_vertex_array}{VertexArray}}* GetVertexArray() \{ \textcolor{keywordflow}{return} mVertexArray; \}}
+\DoxyCodeLine{24     \textcolor{comment}{// Get a texture from specified index}}
+\DoxyCodeLine{25     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* GetTexture(\textcolor{keywordtype}{size\_t} index);}
+\DoxyCodeLine{26     \textcolor{comment}{// Get name of shader}}
+\DoxyCodeLine{27     \textcolor{keyword}{const} std::string\& GetShaderName()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mShaderName; \}}
+\DoxyCodeLine{28     \textcolor{comment}{// Get object space bounding sphere radius}}
+\DoxyCodeLine{29     \textcolor{keywordtype}{float} GetRadius()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mRadius; \}}
+\DoxyCodeLine{30     \textcolor{comment}{// Get object space bounding box}}
+\DoxyCodeLine{31     \textcolor{keyword}{const} \mbox{\hyperlink{struct_a_a_b_b}{AABB}}\& GetBox()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mBox; \}}
+\DoxyCodeLine{32     \textcolor{comment}{// Get specular power of mesh}}
+\DoxyCodeLine{33     \textcolor{keywordtype}{float} GetSpecPower()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mSpecPower; \}}
+\DoxyCodeLine{34 \textcolor{keyword}{private}:}
+\DoxyCodeLine{35     \textcolor{comment}{// AABB collision}}
+\DoxyCodeLine{36     \mbox{\hyperlink{struct_a_a_b_b}{AABB}} mBox;}
+\DoxyCodeLine{37     \textcolor{comment}{// Textures associated with this mesh}}
+\DoxyCodeLine{38     std::vector<class Texture*> mTextures;}
+\DoxyCodeLine{39     \textcolor{comment}{// Vertex array associated with this mesh}}
+\DoxyCodeLine{40     \textcolor{keyword}{class }\mbox{\hyperlink{class_vertex_array}{VertexArray}}* mVertexArray;}
+\DoxyCodeLine{41     \textcolor{comment}{// Name of shader specified by mesh}}
+\DoxyCodeLine{42     std::string mShaderName;}
+\DoxyCodeLine{43     \textcolor{comment}{// Stores object space bounding sphere radius}}
+\DoxyCodeLine{44     \textcolor{keywordtype}{float} mRadius;}
+\DoxyCodeLine{45     \textcolor{comment}{// Specular power of surface}}
+\DoxyCodeLine{46     \textcolor{keywordtype}{float} mSpecPower;}
+\DoxyCodeLine{47 \};}
+
+\end{DoxyCode}

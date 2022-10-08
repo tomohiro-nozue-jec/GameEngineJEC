@@ -1,0 +1,77 @@
+\hypertarget{class_skeletal_mesh_component}{}\doxysection{Skeletal\+Mesh\+Component クラス}
+\label{class_skeletal_mesh_component}\index{SkeletalMeshComponent@{SkeletalMeshComponent}}
+Skeletal\+Mesh\+Component の継承関係図\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_skeletal_mesh_component}
+\end{center}
+\end{figure}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_skeletal_mesh_component_ab85ec41ea4acf9a201cfe2b73836f0aa}\label{class_skeletal_mesh_component_ab85ec41ea4acf9a201cfe2b73836f0aa}} 
+{\bfseries Skeletal\+Mesh\+Component} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$owner)
+\item 
+void \mbox{\hyperlink{class_skeletal_mesh_component_a3142d3eff4693031cc30e285d979e00c}{Draw}} (class \mbox{\hyperlink{class_shader}{Shader}} $\ast$shader) override
+\item 
+void \mbox{\hyperlink{class_skeletal_mesh_component_a23083192794001ac1d7611aac3ac5f13}{Update}} (float delta\+Time) override
+\item 
+\mbox{\Hypertarget{class_skeletal_mesh_component_af68438fd85e8bfc78aaeccb07f5faf7d}\label{class_skeletal_mesh_component_af68438fd85e8bfc78aaeccb07f5faf7d}} 
+void {\bfseries Set\+Skeleton} (const class \mbox{\hyperlink{class_skeleton}{Skeleton}} $\ast$sk)
+\item 
+\mbox{\Hypertarget{class_skeletal_mesh_component_af616bb65cab82b1e5da3a2b121f15cd9}\label{class_skeletal_mesh_component_af616bb65cab82b1e5da3a2b121f15cd9}} 
+float {\bfseries Play\+Animation} (const class \mbox{\hyperlink{class_animation}{Animation}} $\ast$anim, float play\+Rate=1.\+0f)
+\end{DoxyCompactItemize}
+\doxysubsection*{限定公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_skeletal_mesh_component_a687398551b96d213d39dd3d9b699ea51}\label{class_skeletal_mesh_component_a687398551b96d213d39dd3d9b699ea51}} 
+void {\bfseries Compute\+Matrix\+Palette} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{限定公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_skeletal_mesh_component_a84f75669892b2562a7194468c6774f4f}\label{class_skeletal_mesh_component_a84f75669892b2562a7194468c6774f4f}} 
+\mbox{\hyperlink{struct_matrix_palette}{Matrix\+Palette}} {\bfseries m\+Palette}
+\item 
+\mbox{\Hypertarget{class_skeletal_mesh_component_aef2d7927a7d5d595883231ee23e19016}\label{class_skeletal_mesh_component_aef2d7927a7d5d595883231ee23e19016}} 
+const class \mbox{\hyperlink{class_skeleton}{Skeleton}} $\ast$ {\bfseries m\+Skeleton}
+\item 
+\mbox{\Hypertarget{class_skeletal_mesh_component_a0dceecd7cb5df9cd23c7a6da63158e77}\label{class_skeletal_mesh_component_a0dceecd7cb5df9cd23c7a6da63158e77}} 
+const class \mbox{\hyperlink{class_animation}{Animation}} $\ast$ {\bfseries m\+Animation}
+\item 
+\mbox{\Hypertarget{class_skeletal_mesh_component_a9f12ec2a13e3b385e444026aee584865}\label{class_skeletal_mesh_component_a9f12ec2a13e3b385e444026aee584865}} 
+float {\bfseries m\+Anim\+Play\+Rate}
+\item 
+\mbox{\Hypertarget{class_skeletal_mesh_component_a554b0a961558d7dbe4540064e6633306}\label{class_skeletal_mesh_component_a554b0a961558d7dbe4540064e6633306}} 
+float {\bfseries m\+Anim\+Time}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{関数詳解}
+\mbox{\Hypertarget{class_skeletal_mesh_component_a3142d3eff4693031cc30e285d979e00c}\label{class_skeletal_mesh_component_a3142d3eff4693031cc30e285d979e00c}} 
+\index{SkeletalMeshComponent@{SkeletalMeshComponent}!Draw@{Draw}}
+\index{Draw@{Draw}!SkeletalMeshComponent@{SkeletalMeshComponent}}
+\doxysubsubsection{\texorpdfstring{Draw()}{Draw()}}
+{\footnotesize\ttfamily void Skeletal\+Mesh\+Component\+::\+Draw (\begin{DoxyParamCaption}\item[{class \mbox{\hyperlink{class_shader}{Shader}} $\ast$}]{shader }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{class_mesh_component}{Mesh\+Component}}を再実装しています。
+
+\mbox{\Hypertarget{class_skeletal_mesh_component_a23083192794001ac1d7611aac3ac5f13}\label{class_skeletal_mesh_component_a23083192794001ac1d7611aac3ac5f13}} 
+\index{SkeletalMeshComponent@{SkeletalMeshComponent}!Update@{Update}}
+\index{Update@{Update}!SkeletalMeshComponent@{SkeletalMeshComponent}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily void Skeletal\+Mesh\+Component\+::\+Update (\begin{DoxyParamCaption}\item[{float}]{delta\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{class_component}{Component}}を再実装しています。
+
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Skeletal\+Mesh\+Component.\+h\item 
+Skeletal\+Mesh\+Component.\+cpp\end{DoxyCompactItemize}
