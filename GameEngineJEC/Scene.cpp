@@ -14,7 +14,6 @@
 #include "EffectSystem.h"
 #include <Effekseer.h>
 #include "AudioSystem.h"
-#include "PhysWorld.h"
 #include "PhysWorldEx.h"
 #include <SDL/SDL.h>
 #include <SDL/SDL_ttf.h>
