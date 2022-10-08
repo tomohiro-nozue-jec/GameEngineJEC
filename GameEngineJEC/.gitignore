@@ -1,0 +1,50 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+/x64/Debug
+/GameEngineJEC/x64/Debug
+/.vs/GameEngineJEC/v17
+
+# Make External a git managed target
+!/External/*.lib
+!/External/*/*.lib
+!/External/*/*/*.lib
+!/External/*/*/*/*.lib
+!/External/*/*/*/*/*.lib
+!/External/*/*/*/*/*/*.lib
+!/External/*.dll
+!/External/*/*.dll
+!/External/*/*/*.dll
+!/External/*/*/*/*.dll
+!/External/*/*/*/*/*.dll
+!/External/*/*/*/*/*/*.dll
+/.vs/GameEngineJEC/FileContentIndex
