@@ -17,8 +17,6 @@ public:
 	Component(class Actor* owner, int updateOrder = 100);
 	// Destructor
 	virtual ~Component();
-	// Start this component
-	virtual void Start() {}
 	// Update this component by delta time
 	virtual void Update(float deltaTime);
 	// Process input for this component

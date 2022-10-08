@@ -35,14 +35,6 @@ Actor::~Actor()
 	}
 }
 
-void Actor::StartComponents()
-{
-	for (auto comp : mComponents)
-	{
-		comp->Start();
-	}
-}
-
 void Actor::Update(float deltaTime)
 {
 	if (mState == EActive)
