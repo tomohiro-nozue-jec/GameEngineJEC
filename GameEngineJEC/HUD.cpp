@@ -93,6 +93,7 @@ void HUD::UpdateCrosshair(float deltaTime)
 	// Reset to regular cursor
 	mTargetEnemy = false;
 	// Make a line segment
+#if 0
 	const float cAimDist = 5000.0f;
 	Vector3 start, dir;
 	mGame->GetRenderer()->GetScreenDirection(start, dir);
