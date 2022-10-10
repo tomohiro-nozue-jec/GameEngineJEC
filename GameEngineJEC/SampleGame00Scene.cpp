@@ -75,7 +75,6 @@ void SampleGame00Scene::LoadData()
 		dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
 	}
 
-
 	//Wall
 	{
 		//Left

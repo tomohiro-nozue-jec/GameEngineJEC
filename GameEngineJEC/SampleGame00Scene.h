@@ -21,8 +21,4 @@ public:
 	void LoadData()override;
 	void UnloadData() override;
 	void GenerateOutput()override;
-
-	void AddPlane(class PlaneActor* plane);
-	void RemovePlane(class PlaneActor* plane);
-
 };
