@@ -1,11 +1,12 @@
 var indexSectionsWithContent =
 {
-  0: "_abcdefghiklmopqrstuv~",
-  1: "_abcdefghiklmopqrstuv",
-  2: "a",
-  3: "abcgs~",
+  0: "_abcdefghikmopqrstuv~",
+  1: "_abcdefghikmpqrstuv",
+  2: "ac",
+  3: "acgoprsu~",
   4: "s",
-  5: "e"
+  5: "e",
+  6: "r"
 };
 
 var indexSectionNames =
@@ -15,7 +16,8 @@ var indexSectionNames =
   2: "files",
   3: "functions",
   4: "enums",
-  5: "enumvalues"
+  5: "enumvalues",
+  6: "pages"
 };
 
 var indexSectionLabels =
@@ -25,6 +27,7 @@ var indexSectionLabels =
   2: "ファイル",
   3: "関数",
   4: "列挙型",
-  5: "列挙値"
+  5: "列挙値",
+  6: "ページ"
 };
 

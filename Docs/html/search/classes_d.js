@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['obb_0',['OBB',['../struct_o_b_b.html',1,'']]]
+  ['quaternion_0',['Quaternion',['../class_quaternion.html',1,'']]]
 ];

@@ -1,4 +1,5 @@
 \hypertarget{_collider_component_8h_source}{}\doxysection{Collider\+Component.\+h}
+\label{_collider_component_8h_source}\index{GameEngineJEC/ColliderComponent.h@{GameEngineJEC/ColliderComponent.h}}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
@@ -10,8 +11,8 @@
 \DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
 \DoxyCodeLine{8 }
 \DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
-\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}Component.h"{}}}
-\DoxyCodeLine{11 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{_component_8h}{Component.h}}"{}}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include "{}JecMath.h"{}}}
 \DoxyCodeLine{12 \textcolor{preprocessor}{\#include <map>}}
 \DoxyCodeLine{13 }
 \DoxyCodeLine{14 \textcolor{keyword}{class }\mbox{\hyperlink{class_collider_component}{ColliderComponent}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_component}{Component}}}
@@ -22,7 +23,7 @@
 \DoxyCodeLine{19 }
 \DoxyCodeLine{20     \textcolor{keyword}{class }btPairCachingGhostObject* GetGhostObject() \{ \textcolor{keywordflow}{return} mpGhostObject; \}}
 \DoxyCodeLine{21     \textcolor{keyword}{class }btCollisionShape* GetCollisionShape() \{ \textcolor{keywordflow}{return} mpColShape; \}}
-\DoxyCodeLine{22     \textcolor{keywordtype}{void} Update(\textcolor{keywordtype}{float} deltaTime);}
+\DoxyCodeLine{22     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_collider_component_a6ee36360ffbe4231ca6e7285d8ed4ce8}{Update}}(\textcolor{keywordtype}{float} deltaTime);}
 \DoxyCodeLine{23     \textcolor{keywordtype}{bool} IsTrigger() \{ \textcolor{keywordflow}{return} mIsTrigger; \}}
 \DoxyCodeLine{24 }
 \DoxyCodeLine{25     \textcolor{keywordtype}{bool} IsStayEx(\textcolor{keyword}{class} btCollisionObject* pco) \{ \textcolor{keywordflow}{return} mIsStayEx[pco]; \}}

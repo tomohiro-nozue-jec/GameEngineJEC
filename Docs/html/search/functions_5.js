@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['_7eactor_0',['~Actor',['../class_actor.html#ad807fe8f85e72ab263a0c05e3231cb39',1,'Actor']]]
+  ['removecomponent_0',['RemoveComponent',['../class_actor.html#aa9cb7a43043fb5410a7ff3c8b9c6d2cd',1,'Actor']]],
+  ['rotatetonewforward_1',['RotateToNewForward',['../class_actor.html#aa70444ee6aac240ad87d2ed30302e207',1,'Actor']]]
 ];

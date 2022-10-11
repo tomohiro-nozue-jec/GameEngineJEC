@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.5"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>GameEngineJEC: AudioComponent.h ソースファイル</title>
+<title>GameEngineJEC: GameEngineJEC/AudioComponent.h ソースファイル</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -23,7 +23,6 @@
   <td id="projectalign">
    <div id="projectname">GameEngineJEC<span id="projectnumber">&#160;1.0.0</span>
    </div>
-   <div id="projectbrief">GameEngineJEC</div>
   </td>
  </tr>
  </tbody>
@@ -47,7 +46,6 @@ $(function() {
 /* @license-end */
 </script>
 <div id="main-nav"></div>
-</div><!-- top -->
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -69,6 +67,11 @@ $(function() {
 </div>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_4508b49e175911b2a96f0ad6337e35ff.html">GameEngineJEC</a></li>  </ul>
+</div>
+</div><!-- top -->
 <div class="header">
   <div class="headertitle"><div class="title">AudioComponent.h</div></div>
 </div><!--header-->
@@ -82,7 +85,7 @@ $(function() {
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">// ----------------------------------------------------------------</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;Component.h&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="_component_8h.html">Component.h</a>&quot;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;SoundEvent.h&quot;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;string&gt;</span></div>
@@ -93,8 +96,8 @@ $(function() {
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <a class="code hl_class" href="class_audio_component.html">AudioComponent</a>(<span class="keyword">class</span> <a class="code hl_class" href="class_actor.html">Actor</a>* owner, <span class="keywordtype">int</span> updateOrder = 200);</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <a class="code hl_class" href="class_audio_component.html">~AudioComponent</a>();</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordtype">void</span> Update(<span class="keywordtype">float</span> deltaTime) <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordtype">void</span> OnUpdateWorldTransform() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_audio_component.html#ac9fafdff688c5316ebe794020fa3db5d">Update</a>(<span class="keywordtype">float</span> deltaTime) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_audio_component.html#a04e9a6281c50d584ad3a1a69c4d2fd82">OnUpdateWorldTransform</a>() <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_class" href="class_sound_event.html">SoundEvent</a> PlayEvent(<span class="keyword">const</span> std::string&amp; name);</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordtype">void</span> StopAllEvents();</div>
@@ -102,9 +105,12 @@ $(function() {
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    std::vector&lt;SoundEvent&gt; mEvents2D;</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    std::vector&lt;SoundEvent&gt; mEvents3D;</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>};</div>
-<div class="ttc" id="aclass_actor_html"><div class="ttname"><a href="class_actor.html">Actor</a></div><div class="ttdef"><b>Definition:</b> Actor.h:27</div></div>
+<div class="ttc" id="a_component_8h_html"><div class="ttname"><a href="_component_8h.html">Component.h</a></div><div class="ttdoc">コンポーネント</div></div>
+<div class="ttc" id="aclass_actor_html"><div class="ttname"><a href="class_actor.html">Actor</a></div><div class="ttdef"><b>Definition:</b> Actor.h:23</div></div>
 <div class="ttc" id="aclass_audio_component_html"><div class="ttname"><a href="class_audio_component.html">AudioComponent</a></div><div class="ttdef"><b>Definition:</b> AudioComponent.h:16</div></div>
-<div class="ttc" id="aclass_component_html"><div class="ttname"><a href="class_component.html">Component</a></div><div class="ttdef"><b>Definition:</b> Component.h:13</div></div>
+<div class="ttc" id="aclass_audio_component_html_a04e9a6281c50d584ad3a1a69c4d2fd82"><div class="ttname"><a href="class_audio_component.html#a04e9a6281c50d584ad3a1a69c4d2fd82">AudioComponent::OnUpdateWorldTransform</a></div><div class="ttdeci">void OnUpdateWorldTransform() override</div><div class="ttdef"><b>Definition:</b> AudioComponent.cpp:57</div></div>
+<div class="ttc" id="aclass_audio_component_html_ac9fafdff688c5316ebe794020fa3db5d"><div class="ttname"><a href="class_audio_component.html#ac9fafdff688c5316ebe794020fa3db5d">AudioComponent::Update</a></div><div class="ttdeci">void Update(float deltaTime) override</div><div class="ttdef"><b>Definition:</b> AudioComponent.cpp:24</div></div>
+<div class="ttc" id="aclass_component_html"><div class="ttname"><a href="class_component.html">Component</a></div><div class="ttdef"><b>Definition:</b> Component.h:19</div></div>
 <div class="ttc" id="aclass_sound_event_html"><div class="ttname"><a href="class_sound_event.html">SoundEvent</a></div><div class="ttdef"><b>Definition:</b> SoundEvent.h:14</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->

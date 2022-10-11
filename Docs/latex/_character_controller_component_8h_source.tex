@@ -1,4 +1,5 @@
 \hypertarget{_character_controller_component_8h_source}{}\doxysection{Character\+Controller\+Component.\+h}
+\label{_character_controller_component_8h_source}\index{GameEngineJEC/CharacterControllerComponent.h@{GameEngineJEC/CharacterControllerComponent.h}}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
@@ -11,7 +12,7 @@
 \DoxyCodeLine{8 }
 \DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
 \DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}ColliderComponent.h"{}}}
-\DoxyCodeLine{11 \textcolor{preprocessor}{\#include "{}Math.h"{}}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include "{}JecMath.h"{}}}
 \DoxyCodeLine{12 }
 \DoxyCodeLine{13 \textcolor{keyword}{class }\mbox{\hyperlink{class_character_controller_component}{CharacterControllerComponent}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_collider_component}{ColliderComponent}}}
 \DoxyCodeLine{14 \{}
@@ -24,7 +25,7 @@
 \DoxyCodeLine{21 }
 \DoxyCodeLine{22     \textcolor{keywordtype}{void} SetCollisionObject(\mbox{\hyperlink{class_vector3}{Vector3}} center, \textcolor{keywordtype}{float} radius, \textcolor{keywordtype}{float} height, \textcolor{keywordtype}{float} stepHeight= 0.5, \textcolor{keywordtype}{float} slopeRadians= Math::ToRadians(45.0)) \textcolor{keyword}{override};}
 \DoxyCodeLine{23 }
-\DoxyCodeLine{24     \textcolor{keywordtype}{void} Update(\textcolor{keywordtype}{float} deltaTime) \textcolor{keyword}{override};}
+\DoxyCodeLine{24     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_character_controller_component_ac1c93079491bb2975aed0a2014d26af0}{Update}}(\textcolor{keywordtype}{float} deltaTime) \textcolor{keyword}{override};}
 \DoxyCodeLine{25 \textcolor{keyword}{protected}:}
 \DoxyCodeLine{26     \textcolor{keyword}{class }btKinematicCharacterController* mpCharacterController;}
 \DoxyCodeLine{27 \};}

@@ -1,4 +1,5 @@
 \hypertarget{_mesh_8h_source}{}\doxysection{Mesh.\+h}
+\label{_mesh_8h_source}\index{GameEngineJEC/Mesh.h@{GameEngineJEC/Mesh.h}}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
@@ -12,41 +13,54 @@
 \DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
 \DoxyCodeLine{10 \textcolor{preprocessor}{\#include <vector>}}
 \DoxyCodeLine{11 \textcolor{preprocessor}{\#include <string>}}
-\DoxyCodeLine{12 \textcolor{preprocessor}{\#include "{}Collision.h"{}}}
-\DoxyCodeLine{13 }
-\DoxyCodeLine{14 \textcolor{keyword}{class }\mbox{\hyperlink{class_mesh}{Mesh}}}
-\DoxyCodeLine{15 \{}
-\DoxyCodeLine{16 \textcolor{keyword}{public}:}
-\DoxyCodeLine{17     \mbox{\hyperlink{class_mesh}{Mesh}}();}
-\DoxyCodeLine{18     \mbox{\hyperlink{class_mesh}{\string~Mesh}}();}
-\DoxyCodeLine{19     \textcolor{comment}{// Load/unload mesh}}
-\DoxyCodeLine{20     \textcolor{keywordtype}{bool} Load(\textcolor{keyword}{const} std::string\& fileName, \textcolor{keyword}{class} \mbox{\hyperlink{class_renderer}{Renderer}}* renderer);}
-\DoxyCodeLine{21     \textcolor{keywordtype}{void} Unload();}
-\DoxyCodeLine{22     \textcolor{comment}{// Get the vertex array associated with this mesh}}
-\DoxyCodeLine{23     \textcolor{keyword}{class }\mbox{\hyperlink{class_vertex_array}{VertexArray}}* GetVertexArray() \{ \textcolor{keywordflow}{return} mVertexArray; \}}
-\DoxyCodeLine{24     \textcolor{comment}{// Get a texture from specified index}}
-\DoxyCodeLine{25     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* GetTexture(\textcolor{keywordtype}{size\_t} index);}
-\DoxyCodeLine{26     \textcolor{comment}{// Get name of shader}}
-\DoxyCodeLine{27     \textcolor{keyword}{const} std::string\& GetShaderName()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mShaderName; \}}
-\DoxyCodeLine{28     \textcolor{comment}{// Get object space bounding sphere radius}}
-\DoxyCodeLine{29     \textcolor{keywordtype}{float} GetRadius()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mRadius; \}}
-\DoxyCodeLine{30     \textcolor{comment}{// Get object space bounding box}}
-\DoxyCodeLine{31     \textcolor{keyword}{const} \mbox{\hyperlink{struct_a_a_b_b}{AABB}}\& GetBox()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mBox; \}}
-\DoxyCodeLine{32     \textcolor{comment}{// Get specular power of mesh}}
-\DoxyCodeLine{33     \textcolor{keywordtype}{float} GetSpecPower()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mSpecPower; \}}
-\DoxyCodeLine{34 \textcolor{keyword}{private}:}
-\DoxyCodeLine{35     \textcolor{comment}{// AABB collision}}
-\DoxyCodeLine{36     \mbox{\hyperlink{struct_a_a_b_b}{AABB}} mBox;}
-\DoxyCodeLine{37     \textcolor{comment}{// Textures associated with this mesh}}
-\DoxyCodeLine{38     std::vector<class Texture*> mTextures;}
-\DoxyCodeLine{39     \textcolor{comment}{// Vertex array associated with this mesh}}
-\DoxyCodeLine{40     \textcolor{keyword}{class }\mbox{\hyperlink{class_vertex_array}{VertexArray}}* mVertexArray;}
-\DoxyCodeLine{41     \textcolor{comment}{// Name of shader specified by mesh}}
-\DoxyCodeLine{42     std::string mShaderName;}
-\DoxyCodeLine{43     \textcolor{comment}{// Stores object space bounding sphere radius}}
-\DoxyCodeLine{44     \textcolor{keywordtype}{float} mRadius;}
-\DoxyCodeLine{45     \textcolor{comment}{// Specular power of surface}}
-\DoxyCodeLine{46     \textcolor{keywordtype}{float} mSpecPower;}
-\DoxyCodeLine{47 \};}
+\DoxyCodeLine{12 }
+\DoxyCodeLine{13 \textcolor{preprocessor}{\#include "{}JecMath.h"{}}}
+\DoxyCodeLine{14 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{15 }
+\DoxyCodeLine{16 \textcolor{keyword}{struct }\mbox{\hyperlink{struct_a_a_b_b}{AABB}}}
+\DoxyCodeLine{17 \{}
+\DoxyCodeLine{18     \mbox{\hyperlink{struct_a_a_b_b}{AABB}}(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& min, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& max);}
+\DoxyCodeLine{19     \textcolor{comment}{// Update min and max accounting for this point}}
+\DoxyCodeLine{20     \textcolor{comment}{// (used when loading a model)}}
+\DoxyCodeLine{21     \textcolor{keywordtype}{void} UpdateMinMax(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& point);}
+\DoxyCodeLine{22 }
+\DoxyCodeLine{23     \mbox{\hyperlink{class_vector3}{Vector3}} mMin;}
+\DoxyCodeLine{24     \mbox{\hyperlink{class_vector3}{Vector3}} mMax;}
+\DoxyCodeLine{25 \};}
+\DoxyCodeLine{26 }
+\DoxyCodeLine{27 \textcolor{keyword}{class }\mbox{\hyperlink{class_mesh}{Mesh}}}
+\DoxyCodeLine{28 \{}
+\DoxyCodeLine{29 \textcolor{keyword}{public}:}
+\DoxyCodeLine{30     \mbox{\hyperlink{class_mesh}{Mesh}}();}
+\DoxyCodeLine{31     \mbox{\hyperlink{class_mesh}{\string~Mesh}}();}
+\DoxyCodeLine{32     \textcolor{comment}{// Load/unload mesh}}
+\DoxyCodeLine{33     \textcolor{keywordtype}{bool} Load(\textcolor{keyword}{const} std::string\& fileName, \textcolor{keyword}{class} \mbox{\hyperlink{class_renderer}{Renderer}}* renderer);}
+\DoxyCodeLine{34     \textcolor{keywordtype}{void} Unload();}
+\DoxyCodeLine{35     \textcolor{comment}{// Get the vertex array associated with this mesh}}
+\DoxyCodeLine{36     \textcolor{keyword}{class }\mbox{\hyperlink{class_vertex_array}{VertexArray}}* GetVertexArray() \{ \textcolor{keywordflow}{return} mVertexArray; \}}
+\DoxyCodeLine{37     \textcolor{comment}{// Get a texture from specified index}}
+\DoxyCodeLine{38     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* GetTexture(\textcolor{keywordtype}{size\_t} index);}
+\DoxyCodeLine{39     \textcolor{comment}{// Get name of shader}}
+\DoxyCodeLine{40     \textcolor{keyword}{const} std::string\& GetShaderName()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mShaderName; \}}
+\DoxyCodeLine{41     \textcolor{comment}{// Get object space bounding sphere radius}}
+\DoxyCodeLine{42     \textcolor{keywordtype}{float} GetRadius()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mRadius; \}}
+\DoxyCodeLine{43     \textcolor{comment}{// Get object space bounding box}}
+\DoxyCodeLine{44     \textcolor{keyword}{const} \mbox{\hyperlink{struct_a_a_b_b}{AABB}}\& GetBox()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mBox; \}}
+\DoxyCodeLine{45     \textcolor{comment}{// Get specular power of mesh}}
+\DoxyCodeLine{46     \textcolor{keywordtype}{float} GetSpecPower()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mSpecPower; \}}
+\DoxyCodeLine{47 \textcolor{keyword}{private}:}
+\DoxyCodeLine{48     \textcolor{comment}{// AABB collision}}
+\DoxyCodeLine{49     \mbox{\hyperlink{struct_a_a_b_b}{AABB}} mBox;}
+\DoxyCodeLine{50     \textcolor{comment}{// Textures associated with this mesh}}
+\DoxyCodeLine{51     std::vector<class Texture*> mTextures;}
+\DoxyCodeLine{52     \textcolor{comment}{// Vertex array associated with this mesh}}
+\DoxyCodeLine{53     \textcolor{keyword}{class }\mbox{\hyperlink{class_vertex_array}{VertexArray}}* mVertexArray;}
+\DoxyCodeLine{54     \textcolor{comment}{// Name of shader specified by mesh}}
+\DoxyCodeLine{55     std::string mShaderName;}
+\DoxyCodeLine{56     \textcolor{comment}{// Stores object space bounding sphere radius}}
+\DoxyCodeLine{57     \textcolor{keywordtype}{float} mRadius;}
+\DoxyCodeLine{58     \textcolor{comment}{// Specular power of surface}}
+\DoxyCodeLine{59     \textcolor{keywordtype}{float} mSpecPower;}
+\DoxyCodeLine{60 \};}
 
 \end{DoxyCode}

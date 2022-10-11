@@ -3,7 +3,7 @@
 Actor の継承関係図\begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[height=10.000000cm]{class_actor}
+\includegraphics[height=1.616162cm]{class_actor}
 \end{center}
 \end{figure}
 \doxysubsection*{公開型}
@@ -20,9 +20,6 @@ enum \mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}} \{ 
 \mbox{\hyperlink{class_actor_a6f66467c58b114484ae269bc06b3e5bf}{Actor}} (class \mbox{\hyperlink{class_game}{Game}} $\ast$game)
 \item 
 virtual \mbox{\hyperlink{class_actor_ad807fe8f85e72ab263a0c05e3231cb39}{$\sim$\+Actor}} ()
-\item 
-\mbox{\Hypertarget{class_actor_a76aeaa20ae93f1e3fb0ba42b21787b25}\label{class_actor_a76aeaa20ae93f1e3fb0ba42b21787b25}} 
-void {\bfseries Start\+Components} ()
 \item 
 \mbox{\Hypertarget{class_actor_a29909551bc87e403c307f962336985eb}\label{class_actor_a29909551bc87e403c307f962336985eb}} 
 void {\bfseries Update} (float delta\+Time)
@@ -59,53 +56,37 @@ void \mbox{\hyperlink{class_actor_a67bca503d61c25b3a444febf4ea79f6d}{Compute\+Wo
 \item 
 const \mbox{\hyperlink{class_matrix4}{Matrix4}} \& \mbox{\hyperlink{class_actor_a3d0a66bf0591f88cef4de472034ef3f0}{Get\+World\+Transform}} () const
 \item 
-\mbox{\Hypertarget{class_actor_a9bcdffabbdd44056c4d9b7eacc57b84d}\label{class_actor_a9bcdffabbdd44056c4d9b7eacc57b84d}} 
-\mbox{\hyperlink{class_vector3}{Vector3}} {\bfseries Get\+Forward} () const
+\mbox{\hyperlink{class_vector3}{Vector3}} \mbox{\hyperlink{class_actor_a9bcdffabbdd44056c4d9b7eacc57b84d}{Get\+Forward}} () const
 \item 
-\mbox{\Hypertarget{class_actor_aef4670d70cbc34f03dfe6b9f89b4f5b0}\label{class_actor_aef4670d70cbc34f03dfe6b9f89b4f5b0}} 
-\mbox{\hyperlink{class_vector3}{Vector3}} {\bfseries Get\+Right} () const
+\mbox{\hyperlink{class_vector3}{Vector3}} \mbox{\hyperlink{class_actor_aef4670d70cbc34f03dfe6b9f89b4f5b0}{Get\+Right}} () const
 \item 
-\mbox{\Hypertarget{class_actor_aa70444ee6aac240ad87d2ed30302e207}\label{class_actor_aa70444ee6aac240ad87d2ed30302e207}} 
-void {\bfseries Rotate\+To\+New\+Forward} (const \mbox{\hyperlink{class_vector3}{Vector3}} \&forward)
+void \mbox{\hyperlink{class_actor_aa70444ee6aac240ad87d2ed30302e207}{Rotate\+To\+New\+Forward}} (const \mbox{\hyperlink{class_vector3}{Vector3}} \&forward)
 \item 
-\mbox{\Hypertarget{class_actor_a7c67eef311af8f4212bb1b210aac145a}\label{class_actor_a7c67eef311af8f4212bb1b210aac145a}} 
-\mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}} {\bfseries Get\+State} () const
+\mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}} \mbox{\hyperlink{class_actor_a7c67eef311af8f4212bb1b210aac145a}{Get\+State}} () const
 \item 
-\mbox{\Hypertarget{class_actor_afe3ac3a93d37c55a3cc1556f23827aa0}\label{class_actor_afe3ac3a93d37c55a3cc1556f23827aa0}} 
-void {\bfseries Set\+State} (\mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}} state)
+void \mbox{\hyperlink{class_actor_afe3ac3a93d37c55a3cc1556f23827aa0}{Set\+State}} (\mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}} state)
 \item 
-\mbox{\Hypertarget{class_actor_a60fd44f7226cb1cef7491b1fa74ee8aa}\label{class_actor_a60fd44f7226cb1cef7491b1fa74ee8aa}} 
-class \mbox{\hyperlink{class_game}{Game}} $\ast$ {\bfseries Get\+Game} ()
+class \mbox{\hyperlink{class_game}{Game}} $\ast$ \mbox{\hyperlink{class_actor_a60fd44f7226cb1cef7491b1fa74ee8aa}{Get\+Game}} ()
 \item 
-\mbox{\Hypertarget{class_actor_ad5d3e9b473d957a76d4df76379e7679d}\label{class_actor_ad5d3e9b473d957a76d4df76379e7679d}} 
-void {\bfseries Add\+Component} (class \mbox{\hyperlink{class_component}{Component}} $\ast$component)
+void \mbox{\hyperlink{class_actor_ad5d3e9b473d957a76d4df76379e7679d}{Add\+Component}} (class \mbox{\hyperlink{class_component}{Component}} $\ast$component)
 \item 
-\mbox{\Hypertarget{class_actor_aa9cb7a43043fb5410a7ff3c8b9c6d2cd}\label{class_actor_aa9cb7a43043fb5410a7ff3c8b9c6d2cd}} 
-void {\bfseries Remove\+Component} (class \mbox{\hyperlink{class_component}{Component}} $\ast$component)
+void \mbox{\hyperlink{class_actor_aa9cb7a43043fb5410a7ff3c8b9c6d2cd}{Remove\+Component}} (class \mbox{\hyperlink{class_component}{Component}} $\ast$component)
 \item 
-\mbox{\Hypertarget{class_actor_aa72fcb315b167cc33401f89d579b53d3}\label{class_actor_aa72fcb315b167cc33401f89d579b53d3}} 
-{\footnotesize template$<$class T $>$ }\\T $\ast$ {\bfseries Get\+Component} (void)
+{\footnotesize template$<$class T $>$ }\\T $\ast$ \mbox{\hyperlink{class_actor_aa72fcb315b167cc33401f89d579b53d3}{Get\+Component}} (void)
 \item 
-\mbox{\Hypertarget{class_actor_a068ba28f0710e6710f6242e3c6b6db77}\label{class_actor_a068ba28f0710e6710f6242e3c6b6db77}} 
-std\+::string {\bfseries Get\+Layer} ()
+std\+::string \mbox{\hyperlink{class_actor_a068ba28f0710e6710f6242e3c6b6db77}{Get\+Layer}} ()
 \item 
-\mbox{\Hypertarget{class_actor_ac77b1a42dd4569cb8a57eaf19f82545d}\label{class_actor_ac77b1a42dd4569cb8a57eaf19f82545d}} 
-virtual void {\bfseries On\+Collision\+Enter} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+virtual void \mbox{\hyperlink{class_actor_ac77b1a42dd4569cb8a57eaf19f82545d}{On\+Collision\+Enter}} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
 \item 
-\mbox{\Hypertarget{class_actor_ad9e92914c6062e3f76bbe4c8bf255f03}\label{class_actor_ad9e92914c6062e3f76bbe4c8bf255f03}} 
-virtual void {\bfseries On\+Collision\+Stay} ()
+virtual void \mbox{\hyperlink{class_actor_ad9e92914c6062e3f76bbe4c8bf255f03}{On\+Collision\+Stay}} ()
 \item 
-\mbox{\Hypertarget{class_actor_aa289c8d06535ccd8525845be7a447f5d}\label{class_actor_aa289c8d06535ccd8525845be7a447f5d}} 
-virtual void {\bfseries On\+Collision\+Exit} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+virtual void \mbox{\hyperlink{class_actor_aa289c8d06535ccd8525845be7a447f5d}{On\+Collision\+Exit}} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
 \item 
-\mbox{\Hypertarget{class_actor_aa43f7e188e1cbebe4567ccf5cfbf1ec2}\label{class_actor_aa43f7e188e1cbebe4567ccf5cfbf1ec2}} 
-virtual void {\bfseries On\+Trigger\+Enter} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+virtual void \mbox{\hyperlink{class_actor_aa43f7e188e1cbebe4567ccf5cfbf1ec2}{On\+Trigger\+Enter}} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
 \item 
-\mbox{\Hypertarget{class_actor_ab76d619d4f8fc1cc207a8db0e5f11a3f}\label{class_actor_ab76d619d4f8fc1cc207a8db0e5f11a3f}} 
-virtual void {\bfseries On\+Trigger\+Stay} ()
+virtual void \mbox{\hyperlink{class_actor_ab76d619d4f8fc1cc207a8db0e5f11a3f}{On\+Trigger\+Stay}} ()
 \item 
-\mbox{\Hypertarget{class_actor_afc574b7d8afb09dc27c56fadb788c637}\label{class_actor_afc574b7d8afb09dc27c56fadb788c637}} 
-virtual void {\bfseries On\+Trigger\+Exit} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+virtual void \mbox{\hyperlink{class_actor_afc574b7d8afb09dc27c56fadb788c637}{On\+Trigger\+Exit}} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
 \end{DoxyCompactItemize}
 \doxysubsection*{限定公開変数類}
 \begin{DoxyCompactItemize}
@@ -149,7 +130,7 @@ EDead&消滅 \\
 
 
 \begin{DoxyParams}[1]{引数}
-\mbox{\texttt{ out}}  & {\em game} & Gameのインスタンス \\
+\mbox{\texttt{ out}}  & {\em game} & Gameインスタンスのポインタ \\
 \hline
 \end{DoxyParams}
 \mbox{\Hypertarget{class_actor_ad807fe8f85e72ab263a0c05e3231cb39}\label{class_actor_ad807fe8f85e72ab263a0c05e3231cb39}} 
@@ -161,6 +142,19 @@ EDead&消滅 \\
 デストラクタ 
 
 \doxysubsection{関数詳解}
+\mbox{\Hypertarget{class_actor_ad5d3e9b473d957a76d4df76379e7679d}\label{class_actor_ad5d3e9b473d957a76d4df76379e7679d}} 
+\index{Actor@{Actor}!AddComponent@{AddComponent}}
+\index{AddComponent@{AddComponent}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{AddComponent()}{AddComponent()}}
+{\footnotesize\ttfamily void Actor\+::\+Add\+Component (\begin{DoxyParamCaption}\item[{class \mbox{\hyperlink{class_component}{Component}} $\ast$}]{component }\end{DoxyParamCaption})}
+
+コンポーネントを追加
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em component} & 追加するコンポーネントのポインタ \\
+\hline
+\end{DoxyParams}
 \mbox{\Hypertarget{class_actor_a67bca503d61c25b3a444febf4ea79f6d}\label{class_actor_a67bca503d61c25b3a444febf4ea79f6d}} 
 \index{Actor@{Actor}!ComputeWorldTransform@{ComputeWorldTransform}}
 \index{ComputeWorldTransform@{ComputeWorldTransform}!Actor@{Actor}}
@@ -172,6 +166,51 @@ EDead&消滅 \\
 \begin{DoxyReturn}{戻り値}
 
 \end{DoxyReturn}
+\mbox{\Hypertarget{class_actor_aa72fcb315b167cc33401f89d579b53d3}\label{class_actor_aa72fcb315b167cc33401f89d579b53d3}} 
+\index{Actor@{Actor}!GetComponent@{GetComponent}}
+\index{GetComponent@{GetComponent}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{GetComponent()}{GetComponent()}}
+{\footnotesize\ttfamily template$<$class T $>$ \\
+T $\ast$ Actor\+::\+Get\+Component (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+指定のコンポーネントを取得
+
+\begin{DoxyReturn}{戻り値}
+T$\ast$ 指定のコンポーネントのポインタ 
+\end{DoxyReturn}
+\mbox{\Hypertarget{class_actor_a9bcdffabbdd44056c4d9b7eacc57b84d}\label{class_actor_a9bcdffabbdd44056c4d9b7eacc57b84d}} 
+\index{Actor@{Actor}!GetForward@{GetForward}}
+\index{GetForward@{GetForward}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{GetForward()}{GetForward()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{class_vector3}{Vector3}} Actor\+::\+Get\+Forward (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+前方向のベクトルを取得
+
+\begin{DoxyReturn}{戻り値}
+\mbox{\hyperlink{class_vector3}{Vector3}} 前方向のベクトル 
+\end{DoxyReturn}
+\mbox{\Hypertarget{class_actor_a60fd44f7226cb1cef7491b1fa74ee8aa}\label{class_actor_a60fd44f7226cb1cef7491b1fa74ee8aa}} 
+\index{Actor@{Actor}!GetGame@{GetGame}}
+\index{GetGame@{GetGame}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{GetGame()}{GetGame()}}
+{\footnotesize\ttfamily class \mbox{\hyperlink{class_game}{Game}} $\ast$ Actor\+::\+Get\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Gameのインスタンスを取得
+
+\begin{DoxyReturn}{戻り値}
+\mbox{\hyperlink{class_game}{Game}} Gameインスタンスのポインタ 
+\end{DoxyReturn}
+\mbox{\Hypertarget{class_actor_a068ba28f0710e6710f6242e3c6b6db77}\label{class_actor_a068ba28f0710e6710f6242e3c6b6db77}} 
+\index{Actor@{Actor}!GetLayer@{GetLayer}}
+\index{GetLayer@{GetLayer}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{GetLayer()}{GetLayer()}}
+{\footnotesize\ttfamily std\+::string Actor\+::\+Get\+Layer (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+レイヤーを取得
+
+\begin{DoxyReturn}{戻り値}
+string レイヤーを取得 
+\end{DoxyReturn}
 \mbox{\Hypertarget{class_actor_ad3028fb11d24b877157824e63427c6ac}\label{class_actor_ad3028fb11d24b877157824e63427c6ac}} 
 \index{Actor@{Actor}!GetPosition@{GetPosition}}
 \index{GetPosition@{GetPosition}!Actor@{Actor}}
@@ -182,6 +221,17 @@ EDead&消滅 \\
 
 \begin{DoxyReturn}{戻り値}
 \mbox{\hyperlink{class_vector3}{Vector3}} アクターの位置情報 
+\end{DoxyReturn}
+\mbox{\Hypertarget{class_actor_aef4670d70cbc34f03dfe6b9f89b4f5b0}\label{class_actor_aef4670d70cbc34f03dfe6b9f89b4f5b0}} 
+\index{Actor@{Actor}!GetRight@{GetRight}}
+\index{GetRight@{GetRight}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{GetRight()}{GetRight()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{class_vector3}{Vector3}} Actor\+::\+Get\+Right (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+右方向のベクトルを取得
+
+\begin{DoxyReturn}{戻り値}
+Vector 右方向のベクトル 
 \end{DoxyReturn}
 \mbox{\Hypertarget{class_actor_a8e1f2fecc4c57627841bdda96f6f95d7}\label{class_actor_a8e1f2fecc4c57627841bdda96f6f95d7}} 
 \index{Actor@{Actor}!GetRotation@{GetRotation}}
@@ -216,17 +266,118 @@ EDead&消滅 \\
 \begin{DoxyReturn}{戻り値}
 float スケールの長さ 
 \end{DoxyReturn}
+\mbox{\Hypertarget{class_actor_a7c67eef311af8f4212bb1b210aac145a}\label{class_actor_a7c67eef311af8f4212bb1b210aac145a}} 
+\index{Actor@{Actor}!GetState@{GetState}}
+\index{GetState@{GetState}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{GetState()}{GetState()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}} Actor\+::\+Get\+State (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+状態を取得
+
+\begin{DoxyReturn}{戻り値}
+State 状態 
+\end{DoxyReturn}
 \mbox{\Hypertarget{class_actor_a3d0a66bf0591f88cef4de472034ef3f0}\label{class_actor_a3d0a66bf0591f88cef4de472034ef3f0}} 
 \index{Actor@{Actor}!GetWorldTransform@{GetWorldTransform}}
 \index{GetWorldTransform@{GetWorldTransform}!Actor@{Actor}}
 \doxysubsubsection{\texorpdfstring{GetWorldTransform()}{GetWorldTransform()}}
 {\footnotesize\ttfamily const \mbox{\hyperlink{class_matrix4}{Matrix4}} \& Actor\+::\+Get\+World\+Transform (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
 
-ワールド行列を習得
+ワールド行列を取得
 
 \begin{DoxyReturn}{戻り値}
 \mbox{\hyperlink{class_matrix4}{Matrix4}} ワールド行列 
 \end{DoxyReturn}
+\mbox{\Hypertarget{class_actor_ac77b1a42dd4569cb8a57eaf19f82545d}\label{class_actor_ac77b1a42dd4569cb8a57eaf19f82545d}} 
+\index{Actor@{Actor}!OnCollisionEnter@{OnCollisionEnter}}
+\index{OnCollisionEnter@{OnCollisionEnter}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{OnCollisionEnter()}{OnCollisionEnter()}}
+{\footnotesize\ttfamily void Actor\+::\+On\+Collision\+Enter (\begin{DoxyParamCaption}\item[{const class \mbox{\hyperlink{class_collision}{Collision}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の コライダ と接触したときに呼び出される
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em other} & 衝突イベントと関連する \mbox{\hyperlink{class_collision}{Collision}} データ \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_actor_aa289c8d06535ccd8525845be7a447f5d}\label{class_actor_aa289c8d06535ccd8525845be7a447f5d}} 
+\index{Actor@{Actor}!OnCollisionExit@{OnCollisionExit}}
+\index{OnCollisionExit@{OnCollisionExit}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{OnCollisionExit()}{OnCollisionExit()}}
+{\footnotesize\ttfamily void Actor\+::\+On\+Collision\+Exit (\begin{DoxyParamCaption}\item[{const class \mbox{\hyperlink{class_collision}{Collision}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の コライダ と離れたときに呼び出される
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em other} & 衝突イベントと関連する \mbox{\hyperlink{class_collision}{Collision}} データ \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_actor_ad9e92914c6062e3f76bbe4c8bf255f03}\label{class_actor_ad9e92914c6062e3f76bbe4c8bf255f03}} 
+\index{Actor@{Actor}!OnCollisionStay@{OnCollisionStay}}
+\index{OnCollisionStay@{OnCollisionStay}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{OnCollisionStay()}{OnCollisionStay()}}
+{\footnotesize\ttfamily void Actor\+::\+On\+Collision\+Stay (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の コライダ と接触中のときに呼び出される \mbox{\Hypertarget{class_actor_aa43f7e188e1cbebe4567ccf5cfbf1ec2}\label{class_actor_aa43f7e188e1cbebe4567ccf5cfbf1ec2}} 
+\index{Actor@{Actor}!OnTriggerEnter@{OnTriggerEnter}}
+\index{OnTriggerEnter@{OnTriggerEnter}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{OnTriggerEnter()}{OnTriggerEnter()}}
+{\footnotesize\ttfamily void Actor\+::\+On\+Trigger\+Enter (\begin{DoxyParamCaption}\item[{const class \mbox{\hyperlink{class_collision}{Collision}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の トリガーコリジョン と接触したときに呼び出される
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em other} & 衝突イベントと関連する \mbox{\hyperlink{class_collision}{Collision}} データ \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_actor_afc574b7d8afb09dc27c56fadb788c637}\label{class_actor_afc574b7d8afb09dc27c56fadb788c637}} 
+\index{Actor@{Actor}!OnTriggerExit@{OnTriggerExit}}
+\index{OnTriggerExit@{OnTriggerExit}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{OnTriggerExit()}{OnTriggerExit()}}
+{\footnotesize\ttfamily void Actor\+::\+On\+Trigger\+Exit (\begin{DoxyParamCaption}\item[{const class \mbox{\hyperlink{class_collision}{Collision}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の トリガーコリジョン と離れたときに呼び出される
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em other} & 衝突イベントと関連する \mbox{\hyperlink{class_collision}{Collision}} データ \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_actor_ab76d619d4f8fc1cc207a8db0e5f11a3f}\label{class_actor_ab76d619d4f8fc1cc207a8db0e5f11a3f}} 
+\index{Actor@{Actor}!OnTriggerStay@{OnTriggerStay}}
+\index{OnTriggerStay@{OnTriggerStay}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{OnTriggerStay()}{OnTriggerStay()}}
+{\footnotesize\ttfamily void Actor\+::\+On\+Trigger\+Stay (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の トリガーコリジョン と接触中のときに呼び出される \mbox{\Hypertarget{class_actor_aa9cb7a43043fb5410a7ff3c8b9c6d2cd}\label{class_actor_aa9cb7a43043fb5410a7ff3c8b9c6d2cd}} 
+\index{Actor@{Actor}!RemoveComponent@{RemoveComponent}}
+\index{RemoveComponent@{RemoveComponent}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{RemoveComponent()}{RemoveComponent()}}
+{\footnotesize\ttfamily void Actor\+::\+Remove\+Component (\begin{DoxyParamCaption}\item[{class \mbox{\hyperlink{class_component}{Component}} $\ast$}]{component }\end{DoxyParamCaption})}
+
+コンポーネントを削除
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em component} & 削除するするコンポーネントのポインタ \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_actor_aa70444ee6aac240ad87d2ed30302e207}\label{class_actor_aa70444ee6aac240ad87d2ed30302e207}} 
+\index{Actor@{Actor}!RotateToNewForward@{RotateToNewForward}}
+\index{RotateToNewForward@{RotateToNewForward}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{RotateToNewForward()}{RotateToNewForward()}}
+{\footnotesize\ttfamily void Actor\+::\+Rotate\+To\+New\+Forward (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_vector3}{Vector3}} \&}]{forward }\end{DoxyParamCaption})}
+
+指定方向に回転
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ in}}  & {\em forwad} & 向きたい方向 \\
+\hline
+\end{DoxyParams}
 \mbox{\Hypertarget{class_actor_aaca8f25996659a0eff110c1402a774a6}\label{class_actor_aaca8f25996659a0eff110c1402a774a6}} 
 \index{Actor@{Actor}!SetPosition@{SetPosition}}
 \index{SetPosition@{SetPosition}!Actor@{Actor}}
@@ -251,7 +402,7 @@ float スケールの長さ
 
 
 \begin{DoxyParams}{引数}
-{\em \mbox{\hyperlink{class_quaternion}{Quaternion}}} & クォータニオン \\
+{\em rotation} & クォータニオン \\
 \hline
 \end{DoxyParams}
 \mbox{\Hypertarget{class_actor_a4a0457a53942a4d07315aaaea9bffc8b}\label{class_actor_a4a0457a53942a4d07315aaaea9bffc8b}} 
@@ -264,7 +415,7 @@ float スケールの長さ
 
 
 \begin{DoxyParams}[1]{引数}
-\mbox{\texttt{ in}}  & {\em スケール} & \\
+\mbox{\texttt{ in}}  & {\em scale} & スケール \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{戻り値}
@@ -290,9 +441,22 @@ float スケールの長さ
 
 \mbox{\hyperlink{class_capsule_actor_a19ace653bb25aa47d25017db28cc0bb5}{Capsule\+Actor}}で再実装されています。
 
+\mbox{\Hypertarget{class_actor_afe3ac3a93d37c55a3cc1556f23827aa0}\label{class_actor_afe3ac3a93d37c55a3cc1556f23827aa0}} 
+\index{Actor@{Actor}!SetState@{SetState}}
+\index{SetState@{SetState}!Actor@{Actor}}
+\doxysubsubsection{\texorpdfstring{SetState()}{SetState()}}
+{\footnotesize\ttfamily void Actor\+::\+Set\+State (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_actor_ac223671c6aae7c3ec2f4f87a0441f3cf}{State}}}]{state }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+状態を設定
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ in}}  & {\em state} & 状態 \\
+\hline
+\end{DoxyParams}
 
 
 このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
 \item 
-Actor.\+h\item 
-\mbox{\hyperlink{_actor_8cpp}{Actor.\+cpp}}\end{DoxyCompactItemize}
+Game\+Engine\+JEC/\mbox{\hyperlink{_actor_8h}{Actor.\+h}}\item 
+Game\+Engine\+JEC/Actor.\+cpp\end{DoxyCompactItemize}

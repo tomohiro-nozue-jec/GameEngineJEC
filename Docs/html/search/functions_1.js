@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['baractor_0',['BarActor',['../class_bar_actor.html#a112f9257b4784c885ceb983de79a4fc1',1,'BarActor']]]
+  ['component_0',['Component',['../class_component.html#a7b900b6d084c916509f94e4ea73b6248',1,'Component']]],
+  ['computeworldtransform_1',['ComputeWorldTransform',['../class_actor.html#a67bca503d61c25b3a444febf4ea79f6d',1,'Actor']]]
 ];

@@ -9,44 +9,31 @@ Component の継承関係図\begin{figure}[H]
 \doxysubsection*{公開メンバ関数}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\Hypertarget{class_component_a7b900b6d084c916509f94e4ea73b6248}\label{class_component_a7b900b6d084c916509f94e4ea73b6248}} 
-{\bfseries Component} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$owner, int update\+Order=100)
+\mbox{\hyperlink{class_component_a7b900b6d084c916509f94e4ea73b6248}{Component}} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$owner, int update\+Order=100)
 \item 
-\mbox{\Hypertarget{class_component_a3f57807787e0015833ccffd83fb63d14}\label{class_component_a3f57807787e0015833ccffd83fb63d14}} 
-virtual void {\bfseries Start} ()
+virtual \mbox{\hyperlink{class_component_ab8378fa275af98e568a7e91d33d867af}{$\sim$\+Component}} ()
 \item 
-\mbox{\Hypertarget{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}\label{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}} 
-virtual void {\bfseries Update} (float delta\+Time)
+virtual void \mbox{\hyperlink{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}{Update}} (float delta\+Time)
 \item 
-\mbox{\Hypertarget{class_component_a223d9d3bf17e0b9e6b2a00d8ee2b8ca5}\label{class_component_a223d9d3bf17e0b9e6b2a00d8ee2b8ca5}} 
-virtual void {\bfseries Process\+Input} (const struct \mbox{\hyperlink{struct_input_state}{Input\+State}} \&state)
+virtual void \mbox{\hyperlink{class_component_a223d9d3bf17e0b9e6b2a00d8ee2b8ca5}{Process\+Input}} (const struct \mbox{\hyperlink{struct_input_state}{Input\+State}} \&state)
 \item 
-\mbox{\Hypertarget{class_component_a6851a1ada04d1c3bb3dcf2e0f2ee86a6}\label{class_component_a6851a1ada04d1c3bb3dcf2e0f2ee86a6}} 
-virtual void {\bfseries On\+Update\+World\+Transform} ()
+virtual void \mbox{\hyperlink{class_component_a6851a1ada04d1c3bb3dcf2e0f2ee86a6}{On\+Update\+World\+Transform}} ()
 \item 
-\mbox{\Hypertarget{class_component_a61b9d97f9114d3fa2b247e42db3b061c}\label{class_component_a61b9d97f9114d3fa2b247e42db3b061c}} 
-virtual void {\bfseries On\+Collision\+Enter} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+virtual void \mbox{\hyperlink{class_component_a61b9d97f9114d3fa2b247e42db3b061c}{On\+Collision\+Enter}} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
 \item 
-\mbox{\Hypertarget{class_component_ab2f668066fe7ac74b2b51d8c75bda32d}\label{class_component_ab2f668066fe7ac74b2b51d8c75bda32d}} 
-virtual void {\bfseries On\+Collision\+Stay} ()
+virtual void \mbox{\hyperlink{class_component_ab2f668066fe7ac74b2b51d8c75bda32d}{On\+Collision\+Stay}} ()
 \item 
-\mbox{\Hypertarget{class_component_a64dc45bae76d29e856dc52d5a5441043}\label{class_component_a64dc45bae76d29e856dc52d5a5441043}} 
-virtual void {\bfseries On\+Collision\+Exit} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+virtual void \mbox{\hyperlink{class_component_a64dc45bae76d29e856dc52d5a5441043}{On\+Collision\+Exit}} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
 \item 
-\mbox{\Hypertarget{class_component_a2b2d22a7a4f5f802a45f37e82cbfb42e}\label{class_component_a2b2d22a7a4f5f802a45f37e82cbfb42e}} 
-virtual void {\bfseries On\+Trigger\+Enter} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+virtual void \mbox{\hyperlink{class_component_a2b2d22a7a4f5f802a45f37e82cbfb42e}{On\+Trigger\+Enter}} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
 \item 
-\mbox{\Hypertarget{class_component_a4fee46eb6c3b4a34e2614db80be4f716}\label{class_component_a4fee46eb6c3b4a34e2614db80be4f716}} 
-virtual void {\bfseries On\+Trigger\+Stay} ()
+virtual void \mbox{\hyperlink{class_component_a4fee46eb6c3b4a34e2614db80be4f716}{On\+Trigger\+Stay}} ()
 \item 
-\mbox{\Hypertarget{class_component_a6bb708524918469014e6510d638d9e25}\label{class_component_a6bb708524918469014e6510d638d9e25}} 
-virtual void {\bfseries On\+Trigger\+Exit} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
+virtual void \mbox{\hyperlink{class_component_a6bb708524918469014e6510d638d9e25}{On\+Trigger\+Exit}} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other)
 \item 
-\mbox{\Hypertarget{class_component_a8e554645d834b96f944a615842523c65}\label{class_component_a8e554645d834b96f944a615842523c65}} 
-class \mbox{\hyperlink{class_actor}{Actor}} $\ast$ {\bfseries Get\+Owner} ()
+class \mbox{\hyperlink{class_actor}{Actor}} $\ast$ \mbox{\hyperlink{class_component_a8e554645d834b96f944a615842523c65}{Get\+Owner}} ()
 \item 
-\mbox{\Hypertarget{class_component_a2878d4446e38f9cf939d7d02b6b45a7f}\label{class_component_a2878d4446e38f9cf939d7d02b6b45a7f}} 
-int {\bfseries Get\+Update\+Order} () const
+int \mbox{\hyperlink{class_component_a2878d4446e38f9cf939d7d02b6b45a7f}{Get\+Update\+Order}} () const
 \end{DoxyCompactItemize}
 \doxysubsection*{限定公開変数類}
 \begin{DoxyCompactItemize}
@@ -59,7 +46,167 @@ int {\bfseries m\+Update\+Order}
 \end{DoxyCompactItemize}
 
 
+\doxysubsection{構築子と解体子}
+\mbox{\Hypertarget{class_component_a7b900b6d084c916509f94e4ea73b6248}\label{class_component_a7b900b6d084c916509f94e4ea73b6248}} 
+\index{Component@{Component}!Component@{Component}}
+\index{Component@{Component}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{Component()}{Component()}}
+{\footnotesize\ttfamily Component\+::\+Component (\begin{DoxyParamCaption}\item[{class \mbox{\hyperlink{class_actor}{Actor}} $\ast$}]{owner,  }\item[{int}]{update\+Order = {\ttfamily 100} }\end{DoxyParamCaption})}
+
+コンストラクタ
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em owner} & アクターインスタンスのポインタ \\
+\hline
+\mbox{\texttt{ in}}  & {\em update\+Order} & 更新処理の優先順位 \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_component_ab8378fa275af98e568a7e91d33d867af}\label{class_component_ab8378fa275af98e568a7e91d33d867af}} 
+\index{Component@{Component}!````~Component@{$\sim$Component}}
+\index{````~Component@{$\sim$Component}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{$\sim$Component()}{~Component()}}
+{\footnotesize\ttfamily Component\+::$\sim$\+Component (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+デストラクタ
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em game} & Gameインスタンスのポインタ \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{関数詳解}
+\mbox{\Hypertarget{class_component_a8e554645d834b96f944a615842523c65}\label{class_component_a8e554645d834b96f944a615842523c65}} 
+\index{Component@{Component}!GetOwner@{GetOwner}}
+\index{GetOwner@{GetOwner}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{GetOwner()}{GetOwner()}}
+{\footnotesize\ttfamily class \mbox{\hyperlink{class_actor}{Actor}} $\ast$ Component\+::\+Get\+Owner (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+保持者であるアクターのポインターを取得
+
+\begin{DoxyReturn}{戻り値}
+Actor$\ast$ 保持者であるアクターのポインター 
+\end{DoxyReturn}
+\mbox{\Hypertarget{class_component_a2878d4446e38f9cf939d7d02b6b45a7f}\label{class_component_a2878d4446e38f9cf939d7d02b6b45a7f}} 
+\index{Component@{Component}!GetUpdateOrder@{GetUpdateOrder}}
+\index{GetUpdateOrder@{GetUpdateOrder}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{GetUpdateOrder()}{GetUpdateOrder()}}
+{\footnotesize\ttfamily int Component\+::\+Get\+Update\+Order (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+保持者であるアクターのポインターを取得
+
+\begin{DoxyReturn}{戻り値}
+int 更新処理の優先順位 
+\end{DoxyReturn}
+\mbox{\Hypertarget{class_component_a61b9d97f9114d3fa2b247e42db3b061c}\label{class_component_a61b9d97f9114d3fa2b247e42db3b061c}} 
+\index{Component@{Component}!OnCollisionEnter@{OnCollisionEnter}}
+\index{OnCollisionEnter@{OnCollisionEnter}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{OnCollisionEnter()}{OnCollisionEnter()}}
+{\footnotesize\ttfamily void Component\+::\+On\+Collision\+Enter (\begin{DoxyParamCaption}\item[{const class \mbox{\hyperlink{class_collision}{Collision}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の コライダ と接触したときに呼び出される
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em other} & 衝突イベントと関連する \mbox{\hyperlink{class_collision}{Collision}} データ \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_component_a64dc45bae76d29e856dc52d5a5441043}\label{class_component_a64dc45bae76d29e856dc52d5a5441043}} 
+\index{Component@{Component}!OnCollisionExit@{OnCollisionExit}}
+\index{OnCollisionExit@{OnCollisionExit}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{OnCollisionExit()}{OnCollisionExit()}}
+{\footnotesize\ttfamily void Component\+::\+On\+Collision\+Exit (\begin{DoxyParamCaption}\item[{const class \mbox{\hyperlink{class_collision}{Collision}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の コライダ と離れたときに呼び出される
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em other} & 衝突イベントと関連する \mbox{\hyperlink{class_collision}{Collision}} データ \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_component_ab2f668066fe7ac74b2b51d8c75bda32d}\label{class_component_ab2f668066fe7ac74b2b51d8c75bda32d}} 
+\index{Component@{Component}!OnCollisionStay@{OnCollisionStay}}
+\index{OnCollisionStay@{OnCollisionStay}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{OnCollisionStay()}{OnCollisionStay()}}
+{\footnotesize\ttfamily void Component\+::\+On\+Collision\+Stay (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の コライダ と接触中のときに呼び出される \mbox{\Hypertarget{class_component_a2b2d22a7a4f5f802a45f37e82cbfb42e}\label{class_component_a2b2d22a7a4f5f802a45f37e82cbfb42e}} 
+\index{Component@{Component}!OnTriggerEnter@{OnTriggerEnter}}
+\index{OnTriggerEnter@{OnTriggerEnter}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{OnTriggerEnter()}{OnTriggerEnter()}}
+{\footnotesize\ttfamily void Component\+::\+On\+Trigger\+Enter (\begin{DoxyParamCaption}\item[{const class \mbox{\hyperlink{class_collision}{Collision}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の トリガーコリジョン と接触したときに呼び出される
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em other} & 衝突イベントと関連する \mbox{\hyperlink{class_collision}{Collision}} データ \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_component_a6bb708524918469014e6510d638d9e25}\label{class_component_a6bb708524918469014e6510d638d9e25}} 
+\index{Component@{Component}!OnTriggerExit@{OnTriggerExit}}
+\index{OnTriggerExit@{OnTriggerExit}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{OnTriggerExit()}{OnTriggerExit()}}
+{\footnotesize\ttfamily void Component\+::\+On\+Trigger\+Exit (\begin{DoxyParamCaption}\item[{const class \mbox{\hyperlink{class_collision}{Collision}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の トリガーコリジョン と離れたときに呼び出される
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em other} & 衝突イベントと関連する \mbox{\hyperlink{class_collision}{Collision}} データ \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_component_a4fee46eb6c3b4a34e2614db80be4f716}\label{class_component_a4fee46eb6c3b4a34e2614db80be4f716}} 
+\index{Component@{Component}!OnTriggerStay@{OnTriggerStay}}
+\index{OnTriggerStay@{OnTriggerStay}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{OnTriggerStay()}{OnTriggerStay()}}
+{\footnotesize\ttfamily void Component\+::\+On\+Trigger\+Stay (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+他の トリガーコリジョン と接触中のときに呼び出される \mbox{\Hypertarget{class_component_a6851a1ada04d1c3bb3dcf2e0f2ee86a6}\label{class_component_a6851a1ada04d1c3bb3dcf2e0f2ee86a6}} 
+\index{Component@{Component}!OnUpdateWorldTransform@{OnUpdateWorldTransform}}
+\index{OnUpdateWorldTransform@{OnUpdateWorldTransform}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{OnUpdateWorldTransform()}{OnUpdateWorldTransform()}}
+{\footnotesize\ttfamily virtual void Component\+::\+On\+Update\+World\+Transform (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+ワールド行列更新時に呼ばれる 
+
+\mbox{\hyperlink{class_audio_component_a04e9a6281c50d584ad3a1a69c4d2fd82}{Audio\+Component}}, \mbox{\hyperlink{class_effect_component_a231ea76e0d584cf6e354d9b3b432521a}{Effect\+Component}}で再実装されています。
+
+\mbox{\Hypertarget{class_component_a223d9d3bf17e0b9e6b2a00d8ee2b8ca5}\label{class_component_a223d9d3bf17e0b9e6b2a00d8ee2b8ca5}} 
+\index{Component@{Component}!ProcessInput@{ProcessInput}}
+\index{ProcessInput@{ProcessInput}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{ProcessInput()}{ProcessInput()}}
+{\footnotesize\ttfamily virtual void Component\+::\+Process\+Input (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_input_state}{Input\+State}} \&}]{state }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+インプット情報
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ in}}  & {\em state} & インプット情報 \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}\label{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}} 
+\index{Component@{Component}!Update@{Update}}
+\index{Update@{Update}!Component@{Component}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily void Component\+::\+Update (\begin{DoxyParamCaption}\item[{float}]{delta\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+更新処理
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em delta\+Time} & 1フレームあたりの時間経過（秒） \\
+\hline
+\end{DoxyParams}
+
+
+\mbox{\hyperlink{class_collider_component_a6ee36360ffbe4231ca6e7285d8ed4ce8}{Collider\+Component}}, \mbox{\hyperlink{class_rigid_body_component_a98dd850cb896b48a69093b4a9807f7f1}{Rigid\+Body\+Component}}, \mbox{\hyperlink{class_audio_component_ac9fafdff688c5316ebe794020fa3db5d}{Audio\+Component}}, \mbox{\hyperlink{class_character_controller_component_ac1c93079491bb2975aed0a2014d26af0}{Character\+Controller\+Component}}, \mbox{\hyperlink{class_effect_component_aa52f5da977cf3731320261c9c7475280}{Effect\+Component}}, \mbox{\hyperlink{class_follow_camera_a7d735b002c29d38a3baefa0f54b0847c}{Follow\+Camera}}, \mbox{\hyperlink{class_mirror_camera_a312b8c0902e159c3fe10ce399e33a4f8}{Mirror\+Camera}}, \mbox{\hyperlink{class_move_component_ae9501bed9b61b77489fe0c28d418e260}{Move\+Component}}, \mbox{\hyperlink{class_self_kill_timer_script_component_afa9aa605a2e72a022faf41b6ebdfadfd}{Self\+Kill\+Timer\+Script\+Component}}, \mbox{\hyperlink{class_skeletal_mesh_component_a23083192794001ac1d7611aac3ac5f13}{Skeletal\+Mesh\+Component}}で再実装されています。
+
+
+
 このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
 \item 
-Component.\+h\item 
-Component.\+cpp\end{DoxyCompactItemize}
+Game\+Engine\+JEC/\mbox{\hyperlink{_component_8h}{Component.\+h}}\item 
+Game\+Engine\+JEC/Component.\+cpp\end{DoxyCompactItemize}
