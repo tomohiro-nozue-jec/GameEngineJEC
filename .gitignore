@@ -31,10 +31,11 @@
 *.out
 *.app
 
-/x64/Debug
-/GameEngineJEC/x64/Debug
-/Chapter00/x64/Debug
-/.vs/GameEngineJEC/v17
+# Dir
+/x64/
+/*/x64/
+/.vs/
+/*/.vs/
 
 # Make External a git managed target
 !/External/*.lib
@@ -49,5 +50,4 @@
 !/External/*/*/*/*.dll
 !/External/*/*/*/*/*.dll
 !/External/*/*/*/*/*/*.dll
-/.vs/GameEngineJEC/FileContentIndex
 /Doxyfile
