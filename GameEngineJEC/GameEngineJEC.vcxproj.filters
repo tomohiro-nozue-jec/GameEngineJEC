@@ -73,9 +73,6 @@
     <ClCompile Include="TargetComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
-    <ClCompile Include="FollowActor.cpp">
-      <Filter>ソースファイル\Actor</Filter>
-    </ClCompile>
     <ClCompile Include="Scene.cpp">
       <Filter>ソースファイル\Scene</Filter>
     </ClCompile>
@@ -148,12 +145,6 @@
     <ClCompile Include="InputSystem.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="BlockScriptComponent.cpp">
-      <Filter>ソースファイル\Component</Filter>
-    </ClCompile>
-    <ClCompile Include="BarActor.cpp">
-      <Filter>ソースファイル\Actor</Filter>
-    </ClCompile>
     <ClCompile Include="SelfKillTimerScriptComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
@@ -221,9 +212,6 @@
     </ClInclude>
     <ClInclude Include="EffectComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
-    </ClInclude>
-    <ClInclude Include="FollowActor.h">
-      <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
     <ClInclude Include="FollowCamera.h">
       <Filter>ヘッダーファイル\Component</Filter>
@@ -329,12 +317,6 @@
     </ClInclude>
     <ClInclude Include="SampleGame00Scene.h">
       <Filter>ヘッダーファイル\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="BlockScriptComponent.h">
-      <Filter>ヘッダーファイル\Component</Filter>
-    </ClInclude>
-    <ClInclude Include="BarActor.h">
-      <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
     <ClInclude Include="SelfKillTimerScriptComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>

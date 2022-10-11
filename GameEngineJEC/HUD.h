@@ -26,8 +26,6 @@ public:
 	void RemoveTargetComponent(class TargetComponent* tc);
 	void SetPlayer(class FollowActor* followActor) { mFollowActor = followActor;}
 protected:
-	void UpdateCrosshair(float deltaTime);
-	void UpdateRadar(float deltaTime);
 	
 	class Texture* mHealthBar;
 	class Texture* mRadar;

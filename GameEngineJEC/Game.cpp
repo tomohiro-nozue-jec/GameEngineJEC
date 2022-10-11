@@ -17,7 +17,6 @@
 #include "Actor.h"
 #include "UIScreen.h"
 #include "MeshComponent.h"
-#include "FollowActor.h"
 #include "HUD.h"
 #include "PlaneActor.h"
 #include "TargetActor.h"

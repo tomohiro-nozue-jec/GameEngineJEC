@@ -14,7 +14,6 @@
 #include "Shader.h"
 #include "Game.h"
 #include "Renderer.h"
-#include "FollowActor.h"
 #include <algorithm>
 #include "GBuffer.h"
 #include "TargetComponent.h"
@@ -44,9 +43,6 @@ HUD::~HUD()
 void HUD::Update(float deltaTime)
 {
 	UIScreen::Update(deltaTime);
-	
-	UpdateCrosshair(deltaTime);
-	UpdateRadar(deltaTime);
 }
 
 void HUD::Draw(Shader* shader)
@@ -85,76 +81,4 @@ void HUD::RemoveTargetComponent(TargetComponent* tc)
 	auto iter = std::find(mTargetComps.begin(), mTargetComps.end(),
 		tc);
 	mTargetComps.erase(iter);
-}
-
-void HUD::UpdateCrosshair(float deltaTime)
-{
-#if 0
-	// Reset to regular cursor
-	mTargetEnemy = false;
-	// Make a line segment
-	const float cAimDist = 5000.0f;
-	Vector3 start, dir;
-	mGame->GetRenderer()->GetScreenDirection(start, dir);
-	LineSegment l(start, start + dir * cAimDist);
-	// Segment cast
-	PhysWorld::CollisionInfo info;
-	//if (mGame->GetPhysWorld()->SegmentCast(l, info))
-	//{
-	//	// Is this a target?
-	//	for (auto tc : mTargetComps)
-	//	{
-	//		if (tc->GetOwner() == info.mActor)
-	//		{
-	//			mTargetEnemy = true;
-	//			break;
-	//		}
-	//	}
-	//}
-#endif
-}
-
-void HUD::UpdateRadar(float deltaTime)
-{
-#if 1
-	if (mFollowActor) {
-		// Clear blip positions from last frame
-		mBlips.clear();
-
-		// Convert player position to radar coordinates (x forward, z up)
-		Vector3 playerPos = mFollowActor->GetPosition();
-		Vector2 playerPos2D(playerPos.y, playerPos.x);
-		// Ditto for player forward
-		Vector3 playerForward = mFollowActor->GetForward();
-		Vector2 playerForward2D(playerForward.x, playerForward.y);
-
-		// Use atan2 to get rotation of radar
-		float angle = Math::Atan2(playerForward2D.y, playerForward2D.x);
-		// Make a 2D rotation matrix
-		Matrix3 rotMat = Matrix3::CreateRotation(angle);
-
-		// Get positions of blips
-		for (auto tc : mTargetComps)
-		{
-			Vector3 targetPos = tc->GetOwner()->GetPosition();
-			Vector2 actorPos2D(targetPos.y, targetPos.x);
-
-			// Calculate vector between player and target
-			Vector2 playerToTarget = actorPos2D - playerPos2D;
-
-			// See if within range
-			if (playerToTarget.LengthSq() <= (mRadarRange * mRadarRange))
-			{
-				// Convert playerToTarget into an offset from
-				// the center of the on-screen radar
-				Vector2 blipPos = playerToTarget;
-				blipPos *= mRadarRadius / mRadarRange;
-
-				// Rotate blipPos
-				blipPos = Vector2::Transform(blipPos, rotMat);
-				mBlips.emplace_back(blipPos);
-			}
-		}
-	}
-#endif
 }
