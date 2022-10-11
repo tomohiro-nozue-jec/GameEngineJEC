@@ -41,7 +41,7 @@
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
@@ -130,8 +130,16 @@
     <PostBuildEvent>
       <Command> xcopy /y /d "$(SolutionDir)External\SDL\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
  xcopy /y /d "$(SolutionDir)External\GL\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
- xcopy /y /d "$(SolutionDir)External\FMOD\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"</Command>
+ xcopy /y /d "$(SolutionDir)External\FMOD\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
+ xcopy /y /d "$(SolutionDir)$(PlatformTarget)\$(Configuration)\*.lib" "$(SolutionDir)External\GameEngineJec\lib\$(PlatformTarget)"
+ xcopy /y /d "$(ProjectDir)*.h" "$(SolutionDir)External\GameEngineJec\include"
+
+
+</Command>
     </PostBuildEvent>
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)_debug.lib</OutputFile>
+    </Lib>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -189,12 +197,10 @@
     <ClCompile Include="FollowCamera.cpp" />
     <ClCompile Include="Font.cpp" />
     <ClCompile Include="Game.cpp" />
-    <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="GBuffer.cpp" />
     <ClCompile Include="HUD.cpp" />
     <ClCompile Include="InputSystem.cpp" />
-    <ClCompile Include="Main.cpp" />
-    <ClCompile Include="Math.cpp" />
+    <ClCompile Include="JecMath.cpp" />
     <ClCompile Include="Mesh.cpp" />
     <ClCompile Include="MeshComponent.cpp" />
     <ClCompile Include="MirrorCamera.cpp" />
@@ -206,7 +212,6 @@
     <ClCompile Include="PointLightComponent.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="RigitBodyComponent.cpp" />
-    <ClCompile Include="SampleGame00Scene.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SelfKillTimerScriptComponent.cpp" />
     <ClCompile Include="Shader.cpp" />
@@ -219,7 +224,6 @@
     <ClCompile Include="StaticPlaneColliderComponent.cpp" />
     <ClCompile Include="TargetComponent.cpp" />
     <ClCompile Include="Texture.cpp" />
-    <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="UIScreen.cpp" />
     <ClCompile Include="VertexArray.cpp" />
   </ItemGroup>
@@ -249,11 +253,10 @@
     <ClInclude Include="FollowCamera.h" />
     <ClInclude Include="Font.h" />
     <ClInclude Include="Game.h" />
-    <ClInclude Include="GameScene.h" />
     <ClInclude Include="GBuffer.h" />
     <ClInclude Include="HUD.h" />
     <ClInclude Include="InputSystem.h" />
-    <ClInclude Include="Math.h" />
+    <ClInclude Include="JecMath.h" />
     <ClInclude Include="MatrixPalette.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="MeshComponent.h" />

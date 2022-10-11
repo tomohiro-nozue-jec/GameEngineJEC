@@ -16,7 +16,7 @@
 #include <unordered_map>
 #include <string>
 #include <vector>
-#include "Math.h"
+#include "JecMath.h"
 #include <cstdint>
 
 class Actor

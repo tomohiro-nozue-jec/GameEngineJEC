@@ -8,7 +8,7 @@
 
 #pragma once
 #include <string>
-#include "Math.h"
+#include "JecMath.h"
 
 class SoundEvent
 {

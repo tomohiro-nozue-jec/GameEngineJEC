@@ -9,7 +9,7 @@
 #include "EffectSystem.h"
 #include <SDL/SDL_log.h>
 #include <vector>
-#include "Math.h"
+#include "JecMath.h"
 #include "Game.h"
 #include "EffectComponent.h"
 

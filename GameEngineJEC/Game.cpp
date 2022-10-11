@@ -33,7 +33,6 @@
 #include "PointLightComponent.h"
 #include "EffectComponent.h"
 #include "TitleScene.h"
-#include "GameScene.h"
 #include "InputSystem.h"
 
 
@@ -123,7 +122,6 @@ bool Game::Initialize()
 	// Layer
 	mLayer = new std::unordered_map<std::string, std::vector<Actor*>>;
 
-	//SetScene(std::make_unique<GameScene>(this));
 	SetScene(std::make_unique<TitleScene>(this));
 
 	mTicksCount = SDL_GetTicks();

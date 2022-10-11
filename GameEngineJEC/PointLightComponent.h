@@ -7,7 +7,7 @@
 // ----------------------------------------------------------------
 
 #pragma once
-#include "Math.h"
+#include "JecMath.h"
 #include "Component.h"
 
 class PointLightComponent : public Component
