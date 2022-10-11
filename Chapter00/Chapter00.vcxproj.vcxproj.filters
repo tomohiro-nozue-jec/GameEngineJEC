@@ -13,6 +13,15 @@
     <ClCompile Include="Main.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
+    <ClCompile Include="BarActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="FollowActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="BlockScriptComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ソースファイル">
@@ -33,6 +42,12 @@
     <Filter Include="ヘッダーファイル\Scene">
       <UniqueIdentifier>{988742ed-4ff7-43d0-b282-29f8d07160a4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソースファイル\Actor">
+      <UniqueIdentifier>{f9f68272-faa1-4669-9422-e4b8536f6f8e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\Actor">
+      <UniqueIdentifier>{d262d004-e295-427a-b517-056942a6b753}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameScene.h">
@@ -43,6 +58,18 @@
     </ClInclude>
     <ClInclude Include="TitleScene.h">
       <Filter>ヘッダーファイル\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="BarActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="FollowActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="BlockScriptComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="GameEngineJEC.h">
+      <Filter>ヘッダーファイル</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

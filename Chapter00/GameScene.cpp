@@ -6,49 +6,11 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-#include "Game.h"
+#include "GameEngineJEC.h"
+
 #include "GameScene.h"
 #include "TitleScene.h"
-#include "Renderer.h"
-#include "EffectSystem.h"
-#include "AudioSystem.h"
-#include "HUD.h"
-
-#include "Actor.h"
 #include "FollowActor.h"
-#include "CubeActor.h"
-#include "SphereActor.h"
-#include "CylinderActor.h"
-#include "CapsuleActor.h"
-#include "PlaneActor.h"
-
-#include "MeshComponent.h"
-#include "EffectComponent.h"
-#include "MoveComponent.h"
-#include "SpriteComponent.h"
-#include "RigitBodyComponent.h"
-
-#include "SphereColliderComponent.h"
-#include "BoxColliderComponent.h"
-#include "CylinderColliderComponent.h"
-#include "CapsuleColliderComponent.h"
-#include "StaticPlaneColliderComponent.h"
-#include "PlaneColliderComponent.h"
-
-#include "CameraComponent.h"
-
-#include "CharacterControllerComponent.h"
-#include "PointLightComponent.h"
-#include "Mesh.h"
-#include "Texture.h"
-#include "HUD.h"
-
-#include "Skeleton.h"
-#include "Animation.h"
-#include "SkeletalMeshComponent.h"
-
-#include "InputSystem.h"
-#include "SelfKillTimerScriptComponent.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
 , mFollowActor(nullptr)

@@ -7,32 +7,12 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-#include "Game.h"
+#include "GameEngineJEC.h"
+
 #include "SampleGame00Scene.h"
 #include "GameScene.h"
-
-#include "Renderer.h"
-
-#include "Actor.h"
-#include "CubeActor.h"
-#include "SphereActor.h"
 #include "BarActor.h"
-
-#include "MeshComponent.h"
-#include "SpriteComponent.h"
-#include "CameraComponent.h"
-#include "PointLightComponent.h"
-#include "BoxColliderComponent.h"
-#include "SphereColliderComponent.h"
-#include "RigitBodyComponent.h"
-#include "MoveComponent.h"
 #include "BlockScriptComponent.h"
-
-#include "Mesh.h"
-#include "Texture.h"
-
-#include "btBulletDynamicsCommon.h"
-
 
 
 SampleGame00Scene::SampleGame00Scene(Game* game) : Scene(game)

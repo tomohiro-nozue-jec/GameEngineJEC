@@ -1,4 +1,4 @@
-#include "Game.h"
+#include "GameEngineJEC.h"
 
 int main(int argc, char** argv)
 {

@@ -7,8 +7,7 @@
 // ----------------------------------------------------------------
 
 #pragma once
-
-#include "Scene.h"
+#include "GameEngineJEC.h"
 
 // タイトルシーン内での処理を行うクラス.
 class SampleGame00Scene : public Scene {
@@ -16,7 +15,6 @@ private:
 	// Game-specific code
 
 public:
-
 	SampleGame00Scene(class Game* game);
 	void LoadData()override;
 	void UnloadData() override;

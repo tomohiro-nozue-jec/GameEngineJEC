@@ -119,6 +119,7 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)External\GameEngineJEC\include\;$(SolutionDir)External\bullet\include\bullet;$(SolutionDir)External\SDL\include;$(SolutionDir)External\GL\include;$(SolutionDir)External\SOIL\include;$(SolutionDir)External\rapidjson\include;$(SolutionDir)External\FMOD\include;$(SolutionDir)External\Effekseer\include\Effekseer;$(SolutionDir)External\Effekseer\include\EffekseerRendererGL</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <DisableSpecificWarnings>4099</DisableSpecificWarnings>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -126,6 +127,7 @@
       <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
       <AdditionalLibraryDirectories>$(SolutionDir)External\SDL\lib\win\$(PlatformTarget);$(SolutionDir)External\GL\lib\win\$(PlatformTarget);$(SolutionDir)External\SOIL\lib\win\$(PlatformTarget);$(SolutionDir)External\FMOD\lib\win\$(PlatformTarget);$(SolutionDir)External\Effekseer\lib\win\$(PlatformTarget);$(SolutionDir)External\bullet\lib\x64;$(SolutionDir)\$(PlatformTarget)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>SDL2.lib;SDL2main.lib;SDL2_image.lib;SDL2_ttf.lib;opengl32.lib;Effekseerd.lib;EffekseerRendererGLd.lib;glew32.lib;glew32s.lib;SOIL.lib;fmod64_vc.lib;fmodL64_vc.lib;fmodstudio64_vc.lib;fmodstudioL64_vc.lib;BulletCollision_vs2010_x64_debug.lib;BulletDynamics_vs2010_x64_debug.lib;LinearMath_vs2010_x64_debug.lib;GameEngineJEC_debug.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>libcmtd.lib</IgnoreSpecificDefaultLibraries>
     </Link>
     <PostBuildEvent>
       <Command>
@@ -153,6 +155,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BarActor.cpp" />
+    <ClCompile Include="BlockScriptComponent.cpp" />
+    <ClCompile Include="FollowActor.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="Main.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_DEBUG;_CONSOLE;BT_THREADSAFE=1;BT_USE_DOUBLE_PRECISION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -161,6 +166,10 @@
     <ClCompile Include="TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BarActor.h" />
+    <ClInclude Include="BlockScriptComponent.h" />
+    <ClInclude Include="FollowActor.h" />
+    <ClInclude Include="GameEngineJEC.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="SampleGame00Scene.h" />
     <ClInclude Include="TitleScene.h" />

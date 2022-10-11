@@ -1,4 +1,3 @@
-
 // ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
@@ -7,28 +6,15 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-#include "Game.h"
+#include "GameEngineJEC.h"
+
 #include "TitleScene.h"
 #include "GameScene.h"
 #include "SampleGame00Scene.h"
-#include "Renderer.h"
-#include "EffectSystem.h"
-#include "HUD.h"
-#include "Actor.h"
-#include "PlaneActor.h"
-#include "FollowActor.h"
-#include "TargetActor.h"
-#include "MeshComponent.h"
-#include "SpriteComponent.h"
-#include "PointLightComponent.h"
-#include "Mesh.h"
-#include "Texture.h"
-#include "HUD.h"
 
 TitleScene::TitleScene(Game* game) : Scene(game)
 {
 }
-
 
 void TitleScene::LoadData()
 {
@@ -64,7 +50,6 @@ void TitleScene::GenerateOutput()
 	static int frame = 0;
 	if (frame++ >= 60 * 3) {
 		frame = 0;
-		mGame->SetScene(std::make_unique<SampleGame00Scene>(mGame));
-		//mGame->SetScene(std::make_unique<GameScene>(mGame));
+		mGame->SetScene(std::make_unique<GameScene>(mGame));
 	}
 }
