@@ -30,8 +30,10 @@
 *.exe
 *.out
 *.app
+
 /x64/Debug
 /GameEngineJEC/x64/Debug
+/Chapter00/x64/Debug
 /.vs/GameEngineJEC/v17
 
 # Make External a git managed target
