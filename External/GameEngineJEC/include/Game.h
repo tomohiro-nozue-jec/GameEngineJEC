@@ -1,0 +1,115 @@
+// ----------------------------------------------------------------
+// From Game Programming in C++ by Sanjay Madhav
+// Copyright (C) 2017 Sanjay Madhav. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// 
+// Add SceneManager By Tomohiro Nozue
+// ----------------------------------------------------------------
+
+#pragma once
+#include <unordered_map>
+#include <string>
+#include <vector>
+#include <memory>
+#include "JecMath.h"
+#include "SoundEvent.h"
+#include <SDL/SDL_types.h>
+#include "Scene.h"
+
+class Game
+{
+public:
+	Game();
+	bool Initialize();
+	void RunLoop();
+	void Shutdown();
+
+	void AddActor(class Actor* actor);
+	void RemoveActor(class Actor* actor);
+
+	class Renderer* GetRenderer() { return mRenderer; }
+	class AudioSystem* GetAudioSystem() { return mAudioSystem; }
+	class EffectSystem* GetEffectSystem() { return mEffectSystem; }
+	class PhysWorldEx* GetPhysWorldEx() { return mPhysWorldEx; }
+	std::unordered_map<std::string, std::vector<Actor*>>* GetLayer() { return mLayer; }
+	std::vector<class Actor*> GetActors() { return mActors; }
+	std::vector<class Actor*> GetPendingActors() { return mPendingActors; }
+	bool GetUpdatingActors() { return mUpdatingActors; }
+	class InputSystem* GetInputSystem() { return mInputSystem; }
+
+	// Manage UI stack
+	std::vector<class UIScreen*>& GetUIStack() { return mUIStack; }
+	void PushUI(class UIScreen* screen);
+	
+	class HUD* GetHUD() { return mHUD; }
+	void SetHUD(class HUD* hud) { mHUD = hud; }
+
+	enum GameState
+	{
+		EGameplay,
+		EPaused,
+		EQuit
+	};
+	
+	GameState GetState() const { return mGameState; }
+	void SetState(GameState state) { mGameState = state; }
+
+	void SetUpdatingActors(bool flag) { mUpdatingActors = flag; }
+	void SetScene(std::unique_ptr<Scene> scene) {
+		if (mNowScene) {
+			mNowScene->UnloadData();
+			mNowScene.reset();
+		}
+		mNowScene = move(scene);
+		mNowScene->LoadData();
+	}
+
+	class Font* GetFont(const std::string& fileName);
+
+	void LoadText(const std::string& fileName);
+	const std::string& GetText(const std::string& key);
+
+	class Skeleton* GetSkeleton(const std::string& fileName);
+	class Animation* GetAnimation(const std::string& fileName);
+	void UnloadSkeletonData(const std::string& fileName);
+	void UnloadAnimationData(const std::string& fileName);
+
+private:
+	void ProcessInput();
+	void HandleKeyPress(int key);
+
+	// All the actors in the game
+	std::vector<class Actor*> mActors;
+	std::vector<class UIScreen*> mUIStack;
+	// Map for fonts
+	std::unordered_map<std::string, class Font*> mFonts;
+	// Map of loaded skeletons
+	std::unordered_map<std::string, class Skeleton*> mSkeletons;
+	// Map of loaded animations
+	std::unordered_map<std::string, class Animation*> mAnims;
+
+	// Map for text localization
+	std::unordered_map<std::string, std::string> mText;
+	// Any pending actors
+	std::vector<class Actor*> mPendingActors;
+
+	class Renderer* mRenderer;
+	class AudioSystem* mAudioSystem;
+	class EffectSystem* mEffectSystem;
+	class PhysWorldEx* mPhysWorldEx;
+	class HUD* mHUD;
+
+	class InputSystem* mInputSystem;
+
+	Uint32 mTicksCount;
+	GameState mGameState;
+	// Track if we're updating actors right now
+	bool mUpdatingActors;
+
+	// Layer
+	std::unordered_map<std::string, std::vector<Actor*>>* mLayer;
+
+	std::unique_ptr<Scene> mNowScene;
+};

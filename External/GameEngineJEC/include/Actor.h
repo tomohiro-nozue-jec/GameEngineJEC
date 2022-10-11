@@ -1,0 +1,259 @@
+// ----------------------------------------------------------------
+// From Game Programming in C++ by Sanjay Madhav
+// Copyright (C) 2017 Sanjay Madhav. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// ----------------------------------------------------------------
+
+/**
+* @file Actor.h
+* @brief アクター
+* @author  Sanjay Madhav
+*/
+
+#pragma once
+#include <unordered_map>
+#include <string>
+#include <vector>
+#include "JecMath.h"
+#include <cstdint>
+
+class Actor
+{
+public:
+
+	/** アクターの状態 */
+	enum State
+	{
+		EActive,	/**< 動作中 */
+		EPaused,	/**< 一時停止 */
+		EDead		/**< 消滅 */
+	};
+
+	/**
+	* コンストラクタ
+	*
+	* @param[out] game Gameインスタンスのポインタ
+	*/
+	Actor(class Game* game);
+
+	/**
+	* デストラクタ
+	*
+	*/
+	virtual ~Actor();
+
+	// Update function called from Game (not overridable)
+	void Update(float deltaTime);
+	// Updates all the components attached to the actor (not overridable)
+	void UpdateComponents(float deltaTime);
+	// Any actor-specific update code (overridable)
+	virtual void UpdateActor(float deltaTime);
+
+	// ProcessInput function called from Game (not overridable)
+	void ProcessInput(const struct InputState& state);
+	// Any actor-specific input code (overridable)
+	virtual void ActorInput(const struct InputState& state);
+
+	// Getters/setters
+	/**
+	* 位置情報を取得
+	*
+	* @return Vector3 アクターの位置情報
+	*/
+	const Vector3& GetPosition() const { return mPosition; }
+	/**
+	* 位置情報を設定
+	* @param[in] pos 位置情報
+	* @return
+	*/
+	void SetPosition(const Vector3& pos) { mPosition = pos; mRecomputeWorldTransform = true; }
+
+	/**
+	* スケールの長さを習得
+	* 
+	* @return float スケールの長さ
+	*/
+	float GetScaleLength() const { return mScale.Length(); }
+	/**
+	* スケールを習得
+	*
+	* @return Vector3 スケール
+	*/
+	const Vector3& GetScale() const { return mScale; }
+
+	/**
+	* スケールを設定
+	* 
+	* @param[in] スケール
+	* @return
+	*/
+	virtual void SetScale(Vector3 scale) { mScale = scale;  mRecomputeWorldTransform = true; }
+	/**
+	* スケールを設定
+	*
+	* @param[in] scale スケール
+	* @return
+	*/
+	void SetScale(float scale) { mScale = Vector3(scale, scale, scale);  mRecomputeWorldTransform = true; }
+	
+	/**
+	* 回転（クォータニオン）を習得
+	*
+	* @return Quaternion クォータニオン
+	*/
+	const Quaternion& GetRotation() const { return mRotation; }
+	/**
+	* 回転（クォータニオン）を設定
+	*
+	* @param rotation クォータニオン
+	*/
+	void SetRotation(const Quaternion& rotation) { mRotation = rotation;  mRecomputeWorldTransform = true; }
+	
+	/**
+	* ワールド行列を計算
+	*
+	* @return
+	*/
+	void ComputeWorldTransform();
+	/**
+	* ワールド行列を取得
+	*
+	* @return Matrix4 ワールド行列
+	*/
+	const Matrix4& GetWorldTransform() const { return mWorldTransform; }
+
+	/**
+	* 前方向のベクトルを取得
+	*
+	* @return Vector3 前方向のベクトル
+	*/
+	Vector3 GetForward() const { return Vector3::Transform(Vector3::UnitX, mRotation); }
+	/**
+	* 右方向のベクトルを取得
+	*
+	* @return Vector 右方向のベクトル
+	*/
+	Vector3 GetRight() const { return Vector3::Transform(Vector3::UnitY, mRotation); }
+
+	/**
+	* 指定方向に回転
+	*
+	* @param[in] forwad 向きたい方向
+	*/
+	void RotateToNewForward(const Vector3& forward);
+
+	/**
+	* 状態を取得
+	*
+	* @return State 状態
+	*/
+	State GetState() const { return mState; }
+	/**
+	* 状態を設定
+	*
+	* @param[in] state 状態
+	*/
+	void SetState(State state) { mState = state; }
+
+	/**
+	* Gameのインスタンスを取得
+	*
+	* @return Game Gameインスタンスのポインタ
+	*/
+	class Game* GetGame() { return mGame; }
+
+
+	// Add/remove components
+	/**
+	* コンポーネントを追加
+	*
+	* @param[out] component 追加するコンポーネントのポインタ
+	*/
+	void AddComponent(class Component* component);
+	/**
+	* コンポーネントを削除
+	*
+	* @param[out] component 削除するするコンポーネントのポインタ
+	*/
+	void RemoveComponent(class Component* component);
+
+	/**
+	* 指定のコンポーネントを取得
+	*
+	* @return T* 指定のコンポーネントのポインタ 
+	*/
+	template <class T> T* GetComponent(void){
+		T* component;
+
+		for (auto comp : mComponents)
+		{
+			component = dynamic_cast<T*>(comp);
+			if (component != nullptr)
+				return component;
+		}
+		return nullptr;
+	}
+
+	/**
+	* レイヤーを取得
+	*
+	* @return string レイヤーを取得
+	*/
+	std::string GetLayer() { return mLayer; }
+
+	/**
+	* 他の コライダ と接触したときに呼び出される
+	* 
+	* @param[out] other 衝突イベントと関連する Collision データ
+	*/
+	virtual void OnCollisionEnter(const class Collision &other);
+	/**
+	* 他の コライダ と接触中のときに呼び出される
+	*
+	*/
+	virtual void OnCollisionStay();
+	/**
+	* 他の コライダ と離れたときに呼び出される
+	*
+	* @param[out] other 衝突イベントと関連する Collision データ
+	*/
+	virtual void OnCollisionExit(const class Collision &other);
+
+	/**
+	* 他の トリガーコリジョン と接触したときに呼び出される
+	*
+	* @param[out] other 衝突イベントと関連する Collision データ
+	*/
+	virtual void OnTriggerEnter(const class Collision& other);
+	/**
+	* 他の トリガーコリジョン と接触中のときに呼び出される
+	*
+	*/
+	virtual void OnTriggerStay();
+	/**
+	* 他の トリガーコリジョン と離れたときに呼び出される
+	*
+	* @param[out] other 衝突イベントと関連する Collision データ
+	*/
+	virtual void OnTriggerExit(const class Collision& other);
+
+private:
+	// Actor's state
+	State mState;
+
+	// Transform
+	Matrix4 mWorldTransform;
+	Vector3 mPosition;
+	Quaternion mRotation;
+	Vector3 mScale;
+
+	std::string mLayer;
+
+	std::vector<class Component*> mComponents;
+	class Game* mGame;
+
+protected:
+	bool mRecomputeWorldTransform;
+};
