@@ -365,6 +365,12 @@ static std::map<std::string, std::vector<_InputActionMap>> actionMappings =
 			{ EMouse,_MouseButton::E_Right},
 			{ EController0,SDL_CONTROLLER_BUTTON_B },
 		}
+	},
+	{
+		"SceneNext",
+		{
+			{ EKeyboard,SDL_SCANCODE_S}
+		}
 	}
 };
 
