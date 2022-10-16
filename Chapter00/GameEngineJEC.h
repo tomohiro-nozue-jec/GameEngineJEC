@@ -52,3 +52,9 @@
 #include "Texture.h"
 #include "UIScreen.h"
 #include "VertexArray.h"
+#include <SDL/SDL.h>
+#include <SDL/SDL_ttf.h>
+#include "Font.h"
+#include <fstream>
+#include <sstream>
+#include <rapidjson/document.h>

@@ -4,23 +4,11 @@
     <ClCompile Include="GameScene.cpp">
       <Filter>ソースファイル\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="SampleGame00Scene.cpp">
-      <Filter>ソースファイル\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="TitleScene.cpp">
-      <Filter>ソースファイル\Scene</Filter>
-    </ClCompile>
     <ClCompile Include="Main.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="BarActor.cpp">
-      <Filter>ソースファイル\Actor</Filter>
-    </ClCompile>
-    <ClCompile Include="FollowActor.cpp">
-      <Filter>ソースファイル\Actor</Filter>
-    </ClCompile>
-    <ClCompile Include="BlockScriptComponent.cpp">
-      <Filter>ソースファイル\Component</Filter>
+    <ClCompile Include="Game.cpp">
+      <Filter>ソースファイル</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -52,18 +40,6 @@
   <ItemGroup>
     <ClInclude Include="GameScene.h">
       <Filter>ヘッダーファイル\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="SampleGame00Scene.h">
-      <Filter>ヘッダーファイル\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="TitleScene.h">
-      <Filter>ヘッダーファイル\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="BarActor.h">
-      <Filter>ヘッダーファイル\Actor</Filter>
-    </ClInclude>
-    <ClInclude Include="FollowActor.h">
-      <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
     <ClInclude Include="BlockScriptComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>

@@ -158,6 +158,7 @@
     <ClCompile Include="BarActor.cpp" />
     <ClCompile Include="BlockScriptComponent.cpp" />
     <ClCompile Include="FollowActor.cpp" />
+    <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="Main.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_DEBUG;_CONSOLE;BT_THREADSAFE=1;BT_USE_DOUBLE_PRECISION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
