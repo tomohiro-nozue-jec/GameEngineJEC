@@ -22,7 +22,7 @@
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{9641A23B-F838-4F35-9E7E-DFEC8A343F21}</ProjectGuid>
-    <RootNamespace>Chapter13</RootNamespace>
+    <RootNamespace>GameEngineJEC</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectName>Chapter01</ProjectName>
   </PropertyGroup>

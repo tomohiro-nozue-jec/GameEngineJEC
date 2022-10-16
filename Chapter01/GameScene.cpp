@@ -51,21 +51,6 @@ void GameScene::LoadData()
 		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
 		mc->SetMesh(mesh);
 	}
-
-	// キューブプリミティブ
-	{
-		for (int i = 0; i < 5; i++) {
-			pACubes[i] = new Actor(mGame);
-			pACubes[i]->SetPosition(Vector3(0.0f, 120.f * i, 0.0f));
-			auto mc = new MeshComponent(pACubes[i]);
-			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
-			mc->SetMesh(mesh);
-		}
-
-		pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
-
-	}
-
 }
 
 void GameScene::UnloadData()
@@ -74,12 +59,12 @@ void GameScene::UnloadData()
 
 	//Meshデータ削除
 	mGame->GetRenderer()->UnloadMeshData("Assets/xyz_arrow_100.gpmesh");
-	auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
 }
 
 void GameScene::GenerateOutput()
 {
 	Scene::GenerateOutput();
+
 	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
 		mGame->SetScene(std::make_unique<GameScene>(mGame));
 	}
@@ -89,7 +74,4 @@ void GameScene::GenerateOutput()
 void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
-
-	mAngle += 90.f * this->GetDeltaTime();
-	pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
 }
