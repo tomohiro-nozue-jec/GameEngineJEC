@@ -8,32 +8,8 @@
 // Add SceneManager By Tomohiro Nozue
 // ----------------------------------------------------------------
 
-#include "Game.h"
-#include <algorithm>
-#include "Renderer.h"
-#include "AudioSystem.h"
-#include "EffectSystem.h"
-#include "PhysWorldEx.h"
-#include "Actor.h"
-#include "UIScreen.h"
-#include "MeshComponent.h"
-#include "HUD.h"
-#include "PlaneActor.h"
-#include "TargetActor.h"
-#include "PauseMenu.h"
-#include <SDL/SDL.h>
-#include <SDL/SDL_ttf.h>
-#include "Font.h"
-#include <fstream>
-#include <sstream>
-#include <rapidjson/document.h>
-#include "Skeleton.h"
-#include "Animation.h"
-#include "PointLightComponent.h"
-#include "EffectComponent.h"
-#include "TitleScene.h"
-#include "InputSystem.h"
-
+#include "GameEngineJEC.h"
+#include "GameScene.h"
 
 Game::Game()
 :mRenderer(nullptr)
@@ -60,7 +36,7 @@ bool Game::Initialize()
 
 	// Create the renderer
 	mRenderer = new Renderer(this);
-	if (!mRenderer->Initialize(1024.0f, 768.0f))
+	if (!mRenderer->Initialize(960, 540.0f))
 	{
 		SDL_Log("Failed to initialize renderer");
 		delete mRenderer;
@@ -121,7 +97,7 @@ bool Game::Initialize()
 	// Layer
 	mLayer = new std::unordered_map<std::string, std::vector<Actor*>>;
 
-	SetScene(std::make_unique<TitleScene>(this));
+	SetScene(std::make_unique<GameScene>(this));
 
 	mTicksCount = SDL_GetTicks();
 	

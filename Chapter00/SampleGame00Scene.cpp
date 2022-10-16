@@ -46,14 +46,7 @@ void SampleGame00Scene::LoadData()
 		cm->SetViewMatrix(view);
 	}
 
-	// Setup lights
-	{
-		mGame->GetRenderer()->SetAmbientLight(Vector3(0.4f, 0.4f, 0.4f));
-		DirectionalLight& dir = mGame->GetRenderer()->GetDirectionalLight();
-		dir.mDirection = Vector3(0.0f, -0.707f, -0.707f);
-		dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
-		dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
-	}
+
 
 	//Wall
 	{

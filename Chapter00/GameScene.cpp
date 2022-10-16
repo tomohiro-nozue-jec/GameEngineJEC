@@ -285,13 +285,19 @@ void GameScene::UnloadData()
 void GameScene::GenerateOutput()
 {
 	Scene::GenerateOutput();
+
+#if 0
+	static int frame = 0;
+	if (frame++ >= 60 * 3) {
+		frame = 0;
+		mGame->SetScene(std::make_unique<TitleScene>(mGame));
+	}
+#endif
 }
 
 void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
-
-	static int frame = 0;
 
 	if (mGame->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
 	{
@@ -312,9 +318,4 @@ void GameScene::UpdateGame()
 		}
 
 	}
-
-	//if (frame++ >= 60 * 3) {
-	//	frame = 0;
-	//	mGame->SetScene(std::make_unique<TitleScene>(mGame));
-	//}
 }

@@ -31,5 +31,6 @@ public:
 	virtual void GenerateOutput();
 	virtual void LoadData();
 	virtual void UnloadData();
+	float GetDeltaTime() { return mDeltaTime; }
 
 };

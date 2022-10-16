@@ -148,9 +148,6 @@
     <ClCompile Include="SelfKillTimerScriptComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
-    <ClCompile Include="Game.cpp">
-      <Filter>ソースファイル</Filter>
-    </ClCompile>
     <ClCompile Include="JecMath.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
