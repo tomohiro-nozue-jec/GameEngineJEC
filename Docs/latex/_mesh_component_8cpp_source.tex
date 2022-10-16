@@ -1,0 +1,77 @@
+\hypertarget{_mesh_component_8cpp_source}{}\doxysection{Mesh\+Component.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}MeshComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}Shader.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}Mesh.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00013}00013 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00014}00014 \textcolor{preprocessor}{\#include "{}Renderer.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00015}00015 \textcolor{preprocessor}{\#include "{}Texture.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00016}00016 \textcolor{preprocessor}{\#include "{}VertexArray.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00017}00017 }
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00018}00018 MeshComponent::MeshComponent(\mbox{\hyperlink{class_actor}{Actor}}* owner, \textcolor{keywordtype}{bool} isSkeletal)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00019}00019     :\mbox{\hyperlink{class_component}{Component}}(owner)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00020}00020     ,mMesh(nullptr)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00021}00021     ,mTextureIndex(0)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00022}00022     ,mVisible(true)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00023}00023     ,mIsSkeletal(isSkeletal)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00024}00024     ,mPosition(\mbox{\hyperlink{class_vector3}{Vector3}}::Zero)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00025}00025     ,mRotation(\mbox{\hyperlink{class_quaternion}{Quaternion}}::Identity)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00026}00026     ,mScale(\mbox{\hyperlink{class_vector3}{Vector3}}(1, 1, 1))}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00027}00027 }
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00028}00028 \{}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00029}00029     mOwner-\/>GetGame()-\/>GetRenderer()-\/>AddMeshComp(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00030}00030 \}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00031}00031 }
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00032}00032 MeshComponent::\string~MeshComponent()}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00033}00033 \{}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00034}00034     mOwner-\/>GetGame()-\/>GetRenderer()-\/>RemoveMeshComp(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00035}00035 \}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00036}00036 }
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00037}00037 \textcolor{keywordtype}{void} MeshComponent::SetMesh(\textcolor{keyword}{class} \mbox{\hyperlink{class_mesh}{Mesh}}* mesh)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00038}00038 \{}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00039}00039     mMesh = mesh;}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00040}00040 \}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00041}00041 }
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00042}00042 }
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00043}00043 \textcolor{keywordtype}{void} MeshComponent::Draw(\mbox{\hyperlink{class_shader}{Shader}}* shader)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00044}00044 \{}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00045}00045     \textcolor{keywordflow}{if} (mMesh)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00046}00046     \{}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00047}00047 \textcolor{preprocessor}{\#if 0}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00048}00048         \textcolor{comment}{// Set the world transform}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00049}00049         shader-\/>SetMatrixUniform(\textcolor{stringliteral}{"{}uWorldTransform"{}}, mOwner-\/>GetWorldTransform());}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00050}00050 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00051}00051         mWorldTransform = Matrix4::CreateScale(mScale);}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00052}00052         mWorldTransform *= Matrix4::CreateFromQuaternion(mRotation);}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00053}00053         mWorldTransform *= Matrix4::CreateTranslation(mPosition);}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00054}00054 }
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00055}00055         \textcolor{comment}{// Set the world transform}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00056}00056         shader-\/>SetMatrixUniform(\textcolor{stringliteral}{"{}uWorldTransform"{}}, mWorldTransform * mOwner-\/>GetWorldTransform());}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00057}00057 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00058}00058         \textcolor{comment}{// Set specular power}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00059}00059         shader-\/>SetFloatUniform(\textcolor{stringliteral}{"{}uSpecPower"{}}, mMesh-\/>GetSpecPower());}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00060}00060         \textcolor{comment}{// Set the active texture}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00061}00061         \mbox{\hyperlink{class_texture}{Texture}}* t = mMesh-\/>GetTexture(mTextureIndex);}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00062}00062         \textcolor{keywordflow}{if} (t)}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00063}00063         \{}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00064}00064             t-\/>SetActive();}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00065}00065         \}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00066}00066         \textcolor{comment}{// Set the mesh's vertex array as active}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00067}00067         \mbox{\hyperlink{class_vertex_array}{VertexArray}}* va = mMesh-\/>GetVertexArray();}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00068}00068         va-\/>SetActive();}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00069}00069         \textcolor{comment}{// Draw}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00070}00070         glDrawElements(GL\_TRIANGLES, va-\/>GetNumIndices(), GL\_UNSIGNED\_INT, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00071}00071     \}}
+\DoxyCodeLine{\Hypertarget{_mesh_component_8cpp_source_l00072}00072 \}}
+
+\end{DoxyCode}

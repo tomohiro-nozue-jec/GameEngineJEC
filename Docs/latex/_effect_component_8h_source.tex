@@ -1,0 +1,35 @@
+\hypertarget{_effect_component_8h_source}{}\doxysection{Effect\+Component.\+h}
+\label{_effect_component_8h_source}\index{GameEngineJEC/EffectComponent.h@{GameEngineJEC/EffectComponent.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Tomohiro Nozue}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2021 Tomohiro Nozue. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{_component_8h}{Component.h}}"{}}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include <Effekseer.h>}}
+\DoxyCodeLine{12 }
+\DoxyCodeLine{13 \textcolor{keyword}{class }\mbox{\hyperlink{class_effect_component}{EffectComponent}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_component}{Component}}}
+\DoxyCodeLine{14 \{}
+\DoxyCodeLine{15 \textcolor{keyword}{public}:}
+\DoxyCodeLine{16     \mbox{\hyperlink{class_effect_component}{EffectComponent}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* owner);}
+\DoxyCodeLine{17     \mbox{\hyperlink{class_effect_component}{\string~EffectComponent}}();}
+\DoxyCodeLine{18 }
+\DoxyCodeLine{19     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_effect_component_aa52f5da977cf3731320261c9c7475280}{Update}}(\textcolor{keywordtype}{float} deltaTime) \textcolor{keyword}{override};}
+\DoxyCodeLine{20     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_effect_component_a231ea76e0d584cf6e354d9b3b432521a}{OnUpdateWorldTransform}}() \textcolor{keyword}{override};}
+\DoxyCodeLine{21 }
+\DoxyCodeLine{22     \textcolor{comment}{// Set the effect index used by mesh component}}
+\DoxyCodeLine{23     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} SetEffect(Effekseer::Handle effect) \{ }
+\DoxyCodeLine{24         mEffect = effect;}
+\DoxyCodeLine{25     \}}
+\DoxyCodeLine{26     Effekseer::Handle GetEffect() \{ \textcolor{keywordflow}{return} mEffect; \}}
+\DoxyCodeLine{27 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{28     Effekseer::Handle mEffect;}
+\DoxyCodeLine{29 \};}
+
+\end{DoxyCode}

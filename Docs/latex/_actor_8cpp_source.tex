@@ -1,0 +1,216 @@
+\hypertarget{_actor_8cpp_source}{}\doxysection{Actor.\+cpp}
+\mbox{\hyperlink{_actor_8cpp}{\mbox{[}詳解\mbox{]}}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}Component.h"{}}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}InputSystem.h"{}}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00013}00013 \textcolor{preprocessor}{\#include <algorithm>}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00014}00014 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00015}\mbox{\hyperlink{class_actor_a6f66467c58b114484ae269bc06b3e5bf}{00015}} \mbox{\hyperlink{class_actor_a6f66467c58b114484ae269bc06b3e5bf}{Actor::Actor}}(\mbox{\hyperlink{class_game}{Game}}* game)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00016}00016     :mState(EActive)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00017}00017     ,mPosition(\mbox{\hyperlink{class_vector3}{Vector3}}::Zero)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00018}00018     ,mRotation(\mbox{\hyperlink{class_quaternion}{Quaternion}}::Identity)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00019}00019     ,mScale(\mbox{\hyperlink{class_vector3}{Vector3}}(1,1,1))}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00020}00020     ,mGame(game)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00021}00021     ,mRecomputeWorldTransform(true)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00022}00022     ,mLayer(\textcolor{stringliteral}{"{}Defult"{}})}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00023}00023 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00024}00024     mGame-\/>AddActor(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00025}00025 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00026}00026 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00027}\mbox{\hyperlink{class_actor_ad807fe8f85e72ab263a0c05e3231cb39}{00027}} \mbox{\hyperlink{class_actor_ad807fe8f85e72ab263a0c05e3231cb39}{Actor::\string~Actor}}()}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00028}00028 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00029}00029     mGame-\/>RemoveActor(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00030}00030     \textcolor{comment}{// Need to delete components}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00031}00031     \textcolor{comment}{// Because \string~Component calls RemoveComponent, need a different style loop}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00032}00032     \textcolor{keywordflow}{while} (!mComponents.empty())}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00033}00033     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00034}00034         \textcolor{keyword}{delete} mComponents.back();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00035}00035     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00036}00036 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00037}00037 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00038}00038 \textcolor{keywordtype}{void} Actor::StartComponents()}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00039}00039 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00040}00040     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00041}00041     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00042}00042         comp-\/>Start();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00043}00043     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00044}00044 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00045}00045 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00046}00046 \textcolor{keywordtype}{void} Actor::Update(\textcolor{keywordtype}{float} deltaTime)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00047}00047 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00048}00048     \textcolor{keywordflow}{if} (mState == EActive)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00049}00049     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00050}00050         ComputeWorldTransform();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00051}00051 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00052}00052         UpdateComponents(deltaTime);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00053}00053         UpdateActor(deltaTime);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00054}00054 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00055}00055         ComputeWorldTransform();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00056}00056     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00057}00057 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00058}00058 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00059}00059 \textcolor{keywordtype}{void} Actor::UpdateComponents(\textcolor{keywordtype}{float} deltaTime)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00060}00060 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00061}00061     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00062}00062     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00063}00063         comp-\/>Update(deltaTime);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00064}00064     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00065}00065 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00066}00066 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00067}00067 \textcolor{keywordtype}{void} Actor::UpdateActor(\textcolor{keywordtype}{float} deltaTime)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00068}00068 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00069}00069 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00070}00070 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00071}00071 \textcolor{keywordtype}{void} Actor::ProcessInput(\textcolor{keyword}{const} \textcolor{keyword}{struct} \mbox{\hyperlink{struct_input_state}{InputState}}\& state)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00072}00072 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00073}00073     \textcolor{keywordflow}{if} (mState == EActive)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00074}00074     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00075}00075         \textcolor{comment}{// First process input for components}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00076}00076         \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00077}00077         \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00078}00078             comp-\/>ProcessInput(state);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00079}00079         \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00080}00080 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00081}00081         ActorInput(state);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00082}00082     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00083}00083 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00084}00084 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00085}00085 \textcolor{keywordtype}{void} Actor::ActorInput(\textcolor{keyword}{const} \textcolor{keyword}{struct} \mbox{\hyperlink{struct_input_state}{InputState}}\& state)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00086}00086 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00087}00087 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00088}00088 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00089}00089 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00090}00090 \textcolor{keywordtype}{void} Actor::RotateToNewForward(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& forward)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00091}00091 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00092}00092     \textcolor{comment}{// Figure out difference between original (unit x) and new}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00093}00093     \textcolor{keywordtype}{float} dot = Vector3::Dot(Vector3::UnitX, forward);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00094}00094     \textcolor{keywordtype}{float} angle = Math::Acos(dot);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00095}00095     \textcolor{comment}{// Facing down X}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00096}00096     \textcolor{keywordflow}{if} (dot > 0.9999f)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00097}00097     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00098}00098         SetRotation(Quaternion::Identity);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00099}00099     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00100}00100     \textcolor{comment}{// Facing down -\/X}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00101}00101     \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (dot < -\/0.9999f)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00102}00102     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00103}00103         SetRotation(\mbox{\hyperlink{class_quaternion}{Quaternion}}(Vector3::UnitZ, Math::Pi));}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00104}00104     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00105}00105     \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00106}00106     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00107}00107         \textcolor{comment}{// Rotate about axis from cross product}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00108}00108         \mbox{\hyperlink{class_vector3}{Vector3}} axis = Vector3::Cross(Vector3::UnitX, forward);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00109}00109         axis.Normalize();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00110}00110         SetRotation(\mbox{\hyperlink{class_quaternion}{Quaternion}}(axis, angle));}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00111}00111     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00112}00112 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00113}00113 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00114}00114 \textcolor{keywordtype}{void} Actor::ComputeWorldTransform()}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00115}00115 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00116}00116     \textcolor{keywordflow}{if} (mRecomputeWorldTransform)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00117}00117     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00118}00118         mRecomputeWorldTransform = \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00119}00119         \textcolor{comment}{// Scale, then rotate, then translate}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00120}00120         mWorldTransform = Matrix4::CreateScale(mScale);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00121}00121         mWorldTransform *= Matrix4::CreateFromQuaternion(mRotation);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00122}00122         mWorldTransform *= Matrix4::CreateTranslation(mPosition);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00123}00123 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00124}00124         \textcolor{comment}{// Inform components world transform updated}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00125}00125         \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00126}00126         \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00127}00127             comp-\/>OnUpdateWorldTransform();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00128}00128         \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00129}00129     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00130}00130 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00131}00131 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00132}00132 \textcolor{keywordtype}{void} Actor::AddComponent(\mbox{\hyperlink{class_component}{Component}}* component)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00133}00133 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00134}00134     \textcolor{comment}{// Find the insertion point in the sorted vector}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00135}00135     \textcolor{comment}{// (The first element with a order higher than me)}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00136}00136     \textcolor{keywordtype}{int} myOrder = component-\/>GetUpdateOrder();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00137}00137     \textcolor{keyword}{auto} iter = mComponents.begin();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00138}00138     \textcolor{keywordflow}{for} (;}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00139}00139         iter != mComponents.end();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00140}00140         ++iter)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00141}00141     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00142}00142         \textcolor{keywordflow}{if} (myOrder < (*iter)-\/>GetUpdateOrder())}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00143}00143         \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00144}00144             \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00145}00145         \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00146}00146     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00147}00147 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00148}00148     \textcolor{comment}{// Inserts element before position of iterator}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00149}00149     mComponents.insert(iter, component);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00150}00150 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00151}00151 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00152}00152 \textcolor{keywordtype}{void} Actor::RemoveComponent(\mbox{\hyperlink{class_component}{Component}}* component)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00153}00153 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00154}00154     \textcolor{keyword}{auto} iter = std::find(mComponents.begin(), mComponents.end(), component);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00155}00155     \textcolor{keywordflow}{if} (iter != mComponents.end())}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00156}00156     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00157}00157         mComponents.erase(iter);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00158}00158     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00159}00159 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00160}00160 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00161}00161 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00162}00162 \textcolor{keywordtype}{void} Actor::OnCollisionEnter( \textcolor{keyword}{const} \mbox{\hyperlink{class_collision}{Collision}}\& other)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00163}00163 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00164}00164     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00165}00165     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00166}00166         comp-\/>OnCollisionEnter( other);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00167}00167     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00168}00168 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00169}00169 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00170}00170 \textcolor{keywordtype}{void} Actor::OnCollisionStay()}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00171}00171 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00172}00172     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00173}00173     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00174}00174         comp-\/>OnCollisionStay();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00175}00175     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00176}00176 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00177}00177 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00178}00178 \textcolor{keywordtype}{void} Actor::OnCollisionExit(\textcolor{keyword}{const} \mbox{\hyperlink{class_collision}{Collision}}\& other)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00179}00179 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00180}00180     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00181}00181     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00182}00182         comp-\/>OnCollisionExit( other);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00183}00183     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00184}00184 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00185}00185 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00186}00186 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00187}00187 \textcolor{keywordtype}{void} Actor::OnTriggerEnter(\textcolor{keyword}{const} \mbox{\hyperlink{class_collision}{Collision}}\& other)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00188}00188 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00189}00189     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00190}00190     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00191}00191         comp-\/>OnTriggerEnter(other);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00192}00192     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00193}00193 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00194}00194 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00195}00195 \textcolor{keywordtype}{void} Actor::OnTriggerStay()}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00196}00196 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00197}00197     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00198}00198     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00199}00199         comp-\/>OnTriggerStay();}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00200}00200     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00201}00201 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00202}00202 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00203}00203 \textcolor{keywordtype}{void} Actor::OnTriggerExit(\textcolor{keyword}{const} \mbox{\hyperlink{class_collision}{Collision}}\& other)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00204}00204 \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00205}00205     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto} comp : mComponents)}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00206}00206     \{}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00207}00207         comp-\/>OnTriggerExit( other);}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00208}00208     \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00209}00209 \}}
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00210}00210 }
+\DoxyCodeLine{\Hypertarget{_actor_8cpp_source_l00211}00211 }
+
+\end{DoxyCode}

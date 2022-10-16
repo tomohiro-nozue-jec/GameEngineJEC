@@ -41,7 +41,7 @@
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
@@ -130,8 +130,16 @@
     <PostBuildEvent>
       <Command> xcopy /y /d "$(SolutionDir)External\SDL\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
  xcopy /y /d "$(SolutionDir)External\GL\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
- xcopy /y /d "$(SolutionDir)External\FMOD\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"</Command>
+ xcopy /y /d "$(SolutionDir)External\FMOD\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
+ xcopy /y /d "$(SolutionDir)$(PlatformTarget)\$(Configuration)\*.lib" "$(SolutionDir)External\GameEngineJec\lib\$(PlatformTarget)"
+ xcopy /y /d "$(ProjectDir)*.h" "$(SolutionDir)External\GameEngineJec\include"
+
+
+</Command>
     </PostBuildEvent>
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)_debug.lib</OutputFile>
+    </Lib>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -169,15 +177,12 @@
     <ClCompile Include="ArrowActor.cpp" />
     <ClCompile Include="AudioComponent.cpp" />
     <ClCompile Include="AudioSystem.cpp" />
-    <ClCompile Include="BarActor.cpp" />
-    <ClCompile Include="BlockScriptComponent.cpp" />
     <ClCompile Include="BoneTransform.cpp" />
     <ClCompile Include="BoxColliderComponent.cpp" />
     <ClCompile Include="CameraComponent.cpp" />
     <ClCompile Include="CapsuleActor.cpp" />
     <ClCompile Include="CapsuleColliderComponent.cpp" />
     <ClCompile Include="CharacterControllerComponent.cpp" />
-    <ClCompile Include="Collision.cpp" />
     <ClCompile Include="ColliderComponent.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="CubeActor.cpp" />
@@ -186,16 +191,13 @@
     <ClCompile Include="DialogBox.cpp" />
     <ClCompile Include="EffectComponent.cpp" />
     <ClCompile Include="EffectSystem.cpp" />
-    <ClCompile Include="FollowActor.cpp" />
     <ClCompile Include="FollowCamera.cpp" />
     <ClCompile Include="Font.cpp" />
     <ClCompile Include="Game.cpp" />
-    <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="GBuffer.cpp" />
     <ClCompile Include="HUD.cpp" />
     <ClCompile Include="InputSystem.cpp" />
-    <ClCompile Include="Main.cpp" />
-    <ClCompile Include="Math.cpp" />
+    <ClCompile Include="JecMath.cpp" />
     <ClCompile Include="Mesh.cpp" />
     <ClCompile Include="MeshComponent.cpp" />
     <ClCompile Include="MirrorCamera.cpp" />
@@ -207,8 +209,8 @@
     <ClCompile Include="PointLightComponent.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="RigitBodyComponent.cpp" />
-    <ClCompile Include="SampleGame00Scene.cpp" />
     <ClCompile Include="Scene.cpp" />
+    <ClCompile Include="SelfKillTimerScriptComponent.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="SkeletalMeshComponent.cpp" />
     <ClCompile Include="Skeleton.cpp" />
@@ -219,7 +221,6 @@
     <ClCompile Include="StaticPlaneColliderComponent.cpp" />
     <ClCompile Include="TargetComponent.cpp" />
     <ClCompile Include="Texture.cpp" />
-    <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="UIScreen.cpp" />
     <ClCompile Include="VertexArray.cpp" />
   </ItemGroup>
@@ -229,15 +230,12 @@
     <ClInclude Include="ArrowActor.h" />
     <ClInclude Include="AudioComponent.h" />
     <ClInclude Include="AudioSystem.h" />
-    <ClInclude Include="BarActor.h" />
-    <ClInclude Include="BlockScriptComponent.h" />
     <ClInclude Include="BoneTransform.h" />
     <ClInclude Include="BoxColliderComponent.h" />
     <ClInclude Include="CameraComponent.h" />
     <ClInclude Include="CapsuleActor.h" />
     <ClInclude Include="CapsuleColliderComponent.h" />
     <ClInclude Include="CharacterControllerComponent.h" />
-    <ClInclude Include="Collision.h" />
     <ClInclude Include="ColliderComponent.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="CubeActor.h" />
@@ -246,15 +244,13 @@
     <ClInclude Include="DialogBox.h" />
     <ClInclude Include="EffectComponent.h" />
     <ClInclude Include="EffectSystem.h" />
-    <ClInclude Include="FollowActor.h" />
     <ClInclude Include="FollowCamera.h" />
     <ClInclude Include="Font.h" />
     <ClInclude Include="Game.h" />
-    <ClInclude Include="GameScene.h" />
     <ClInclude Include="GBuffer.h" />
     <ClInclude Include="HUD.h" />
     <ClInclude Include="InputSystem.h" />
-    <ClInclude Include="Math.h" />
+    <ClInclude Include="JecMath.h" />
     <ClInclude Include="MatrixPalette.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="MeshComponent.h" />
@@ -269,6 +265,7 @@
     <ClInclude Include="RigitBodyComponent.h" />
     <ClInclude Include="SampleGame00Scene.h" />
     <ClInclude Include="Scene.h" />
+    <ClInclude Include="SelfKillTimerScriptComponent.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="SkeletalMeshComponent.h" />
     <ClInclude Include="Skeleton.h" />

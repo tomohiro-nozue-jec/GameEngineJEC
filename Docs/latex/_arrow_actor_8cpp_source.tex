@@ -1,0 +1,24 @@
+\hypertarget{_arrow_actor_8cpp_source}{}\doxysection{Arrow\+Actor.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}ArrowActor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}MeshComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}Renderer.h"{}}}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00013}00013 }
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00014}00014 ArrowActor::ArrowActor(\mbox{\hyperlink{class_game}{Game}}* game)}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00015}00015     :\mbox{\hyperlink{class_actor}{Actor}}(game)}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00016}00016 \{}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00017}00017     mMeshComp = \textcolor{keyword}{new} \mbox{\hyperlink{class_mesh_component}{MeshComponent}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00018}00018     mMeshComp-\/>SetMesh(game-\/>GetRenderer()-\/>GetMesh(\textcolor{stringliteral}{"{}Assets/xyz\_arrow\_100.gpmesh"{}}));}
+\DoxyCodeLine{\Hypertarget{_arrow_actor_8cpp_source_l00019}00019 \}}
+
+\end{DoxyCode}

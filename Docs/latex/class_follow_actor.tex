@@ -1,0 +1,75 @@
+\hypertarget{class_follow_actor}{}\doxysection{Follow\+Actor クラス}
+\label{class_follow_actor}\index{FollowActor@{FollowActor}}
+Follow\+Actor の継承関係図\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_follow_actor}
+\end{center}
+\end{figure}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_follow_actor_a665a400839532d0a5f15b632cbc8fbc4}\label{class_follow_actor_a665a400839532d0a5f15b632cbc8fbc4}} 
+{\bfseries Follow\+Actor} (class \mbox{\hyperlink{class_game}{Game}} $\ast$game)
+\item 
+void \mbox{\hyperlink{class_follow_actor_ab392a206a49a9ff05f6f62aeb8ea0734}{Actor\+Input}} (const struct \mbox{\hyperlink{struct_input_state}{Input\+State}} \&state) override
+\item 
+\mbox{\Hypertarget{class_follow_actor_a2d67aa4e4d7d76829d7cb06df8e0610f}\label{class_follow_actor_a2d67aa4e4d7d76829d7cb06df8e0610f}} 
+void {\bfseries Set\+Visible} (bool visible)
+\item 
+void \mbox{\hyperlink{class_follow_actor_a69ca62e87b530f1127f28e979b4f42bb}{On\+Collision\+Enter}} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other) override
+\item 
+void \mbox{\hyperlink{class_follow_actor_aaf785f87a00fdbf351bf00064bd4d10c}{On\+Collision\+Stay}} () override
+\item 
+void \mbox{\hyperlink{class_follow_actor_acba16e0ecbe6336ce42d92c435e60ad6}{On\+Collision\+Exit}} (const class \mbox{\hyperlink{class_collision}{Collision}} \&other) override
+\end{DoxyCompactItemize}
+\doxysubsection*{その他の継承メンバ}
+
+
+\doxysubsection{関数詳解}
+\mbox{\Hypertarget{class_follow_actor_ab392a206a49a9ff05f6f62aeb8ea0734}\label{class_follow_actor_ab392a206a49a9ff05f6f62aeb8ea0734}} 
+\index{FollowActor@{FollowActor}!ActorInput@{ActorInput}}
+\index{ActorInput@{ActorInput}!FollowActor@{FollowActor}}
+\doxysubsubsection{\texorpdfstring{ActorInput()}{ActorInput()}}
+{\footnotesize\ttfamily void Follow\+Actor\+::\+Actor\+Input (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_input_state}{Input\+State}} \&}]{state }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{class_actor}{Actor}}を再実装しています。
+
+\mbox{\Hypertarget{class_follow_actor_a69ca62e87b530f1127f28e979b4f42bb}\label{class_follow_actor_a69ca62e87b530f1127f28e979b4f42bb}} 
+\index{FollowActor@{FollowActor}!OnCollisionEnter@{OnCollisionEnter}}
+\index{OnCollisionEnter@{OnCollisionEnter}!FollowActor@{FollowActor}}
+\doxysubsubsection{\texorpdfstring{OnCollisionEnter()}{OnCollisionEnter()}}
+{\footnotesize\ttfamily void Follow\+Actor\+::\+On\+Collision\+Enter (\begin{DoxyParamCaption}\item[{const class \mbox{\hyperlink{class_collision}{Collision}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{class_actor}{Actor}}を再実装しています。
+
+\mbox{\Hypertarget{class_follow_actor_acba16e0ecbe6336ce42d92c435e60ad6}\label{class_follow_actor_acba16e0ecbe6336ce42d92c435e60ad6}} 
+\index{FollowActor@{FollowActor}!OnCollisionExit@{OnCollisionExit}}
+\index{OnCollisionExit@{OnCollisionExit}!FollowActor@{FollowActor}}
+\doxysubsubsection{\texorpdfstring{OnCollisionExit()}{OnCollisionExit()}}
+{\footnotesize\ttfamily void Follow\+Actor\+::\+On\+Collision\+Exit (\begin{DoxyParamCaption}\item[{const class \mbox{\hyperlink{class_collision}{Collision}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{class_actor}{Actor}}を再実装しています。
+
+\mbox{\Hypertarget{class_follow_actor_aaf785f87a00fdbf351bf00064bd4d10c}\label{class_follow_actor_aaf785f87a00fdbf351bf00064bd4d10c}} 
+\index{FollowActor@{FollowActor}!OnCollisionStay@{OnCollisionStay}}
+\index{OnCollisionStay@{OnCollisionStay}!FollowActor@{FollowActor}}
+\doxysubsubsection{\texorpdfstring{OnCollisionStay()}{OnCollisionStay()}}
+{\footnotesize\ttfamily void Follow\+Actor\+::\+On\+Collision\+Stay (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{class_actor}{Actor}}を再実装しています。
+
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Follow\+Actor.\+h\item 
+Follow\+Actor.\+cpp\end{DoxyCompactItemize}

@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 #include <memory>
-#include "Math.h"
+#include "JecMath.h"
 #include "SoundEvent.h"
 #include <SDL/SDL_types.h>
 #include "Scene.h"

@@ -1,0 +1,101 @@
+\hypertarget{class_vector2}{}\doxysection{Vector2 クラス}
+\label{class_vector2}\index{Vector2@{Vector2}}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_vector2_a7268c7351418a0108edcc133342a151e}\label{class_vector2_a7268c7351418a0108edcc133342a151e}} 
+{\bfseries Vector2} (float inX, float inY)
+\item 
+\mbox{\Hypertarget{class_vector2_addedeb7262a0d3347a1641ca5cd00b0b}\label{class_vector2_addedeb7262a0d3347a1641ca5cd00b0b}} 
+const float $\ast$ {\bfseries Get\+As\+Float\+Ptr} () const
+\item 
+\mbox{\Hypertarget{class_vector2_af5df4f74c8123e46309151f67dc055c4}\label{class_vector2_af5df4f74c8123e46309151f67dc055c4}} 
+void {\bfseries Set} (float inX, float inY)
+\item 
+\mbox{\Hypertarget{class_vector2_ab2b6204c86379424c696efc6df4ab42d}\label{class_vector2_ab2b6204c86379424c696efc6df4ab42d}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} \& {\bfseries operator$\ast$=} (float scalar)
+\item 
+\mbox{\Hypertarget{class_vector2_a42ae6c30e82aba2d07a39b2c2a68f847}\label{class_vector2_a42ae6c30e82aba2d07a39b2c2a68f847}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} \& {\bfseries operator+=} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&right)
+\item 
+\mbox{\Hypertarget{class_vector2_a7a041caea8334d8c7415c11e2cf8695b}\label{class_vector2_a7a041caea8334d8c7415c11e2cf8695b}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} \& {\bfseries operator-\/=} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&right)
+\item 
+\mbox{\Hypertarget{class_vector2_a124ed5576a8b5c92a124b536d2c2c8c9}\label{class_vector2_a124ed5576a8b5c92a124b536d2c2c8c9}} 
+float {\bfseries Length\+Sq} () const
+\item 
+\mbox{\Hypertarget{class_vector2_acaef8b4a4aca3c292adeb99970d5c55f}\label{class_vector2_acaef8b4a4aca3c292adeb99970d5c55f}} 
+float {\bfseries Length} () const
+\item 
+\mbox{\Hypertarget{class_vector2_a3b597b3bfeb114dd9e157b86330e087d}\label{class_vector2_a3b597b3bfeb114dd9e157b86330e087d}} 
+void {\bfseries Normalize} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{静的公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_vector2_ad354c1123d75353afc2485c7ca234b03}\label{class_vector2_ad354c1123d75353afc2485c7ca234b03}} 
+static \mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries Normalize} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&vec)
+\item 
+\mbox{\Hypertarget{class_vector2_a0cb5c8e659076a24e60c37a11baca9dc}\label{class_vector2_a0cb5c8e659076a24e60c37a11baca9dc}} 
+static float {\bfseries Dot} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&a, const \mbox{\hyperlink{class_vector2}{Vector2}} \&b)
+\item 
+\mbox{\Hypertarget{class_vector2_a5a38f4a8c421ddc6790f47aa04763742}\label{class_vector2_a5a38f4a8c421ddc6790f47aa04763742}} 
+static \mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries Lerp} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&a, const \mbox{\hyperlink{class_vector2}{Vector2}} \&b, float f)
+\item 
+\mbox{\Hypertarget{class_vector2_a3446eb51a7a32a9718d7b730aa1cd5e4}\label{class_vector2_a3446eb51a7a32a9718d7b730aa1cd5e4}} 
+static \mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries Reflect} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&v, const \mbox{\hyperlink{class_vector2}{Vector2}} \&n)
+\item 
+\mbox{\Hypertarget{class_vector2_af6f869ac56d271bb37ab830b344bbd4b}\label{class_vector2_af6f869ac56d271bb37ab830b344bbd4b}} 
+static \mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries Transform} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&vec, const class \mbox{\hyperlink{class_matrix3}{Matrix3}} \&mat, float w=1.\+0f)
+\end{DoxyCompactItemize}
+\doxysubsection*{公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_vector2_a046bb8d17a876acc49415128dc0502f2}\label{class_vector2_a046bb8d17a876acc49415128dc0502f2}} 
+float {\bfseries x}
+\item 
+\mbox{\Hypertarget{class_vector2_a0e07bad05f01ed811b909a2eef97f9e2}\label{class_vector2_a0e07bad05f01ed811b909a2eef97f9e2}} 
+float {\bfseries y}
+\end{DoxyCompactItemize}
+\doxysubsection*{静的公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_vector2_ad6039b208cf18bbb89eace91dab27126}\label{class_vector2_ad6039b208cf18bbb89eace91dab27126}} 
+static const \mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries Zero}
+\item 
+\mbox{\Hypertarget{class_vector2_ab85e1a2c31429a8db803b6110185da61}\label{class_vector2_ab85e1a2c31429a8db803b6110185da61}} 
+static const \mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries UnitX}
+\item 
+\mbox{\Hypertarget{class_vector2_a1c7257442f38cc095fd5366b8181ab59}\label{class_vector2_a1c7257442f38cc095fd5366b8181ab59}} 
+static const \mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries UnitY}
+\item 
+\mbox{\Hypertarget{class_vector2_a0d909a0092cfd35b7469fa3d97b24e89}\label{class_vector2_a0d909a0092cfd35b7469fa3d97b24e89}} 
+static const \mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries Neg\+UnitX}
+\item 
+\mbox{\Hypertarget{class_vector2_afa2e695f7b919e5b5cf1ad0382d143b1}\label{class_vector2_afa2e695f7b919e5b5cf1ad0382d143b1}} 
+static const \mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries Neg\+UnitY}
+\end{DoxyCompactItemize}
+\doxysubsection*{フレンド}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_vector2_a43adb85199fdc6ae1f9ba0397660ad9a}\label{class_vector2_a43adb85199fdc6ae1f9ba0397660ad9a}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries operator+} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&a, const \mbox{\hyperlink{class_vector2}{Vector2}} \&b)
+\item 
+\mbox{\Hypertarget{class_vector2_a6132994fe4bbe4bd94b3bd1dbb83d5cf}\label{class_vector2_a6132994fe4bbe4bd94b3bd1dbb83d5cf}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries operator-\/} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&a, const \mbox{\hyperlink{class_vector2}{Vector2}} \&b)
+\item 
+\mbox{\Hypertarget{class_vector2_a4d016d3397380914221150519f12db5a}\label{class_vector2_a4d016d3397380914221150519f12db5a}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries operator$\ast$} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&a, const \mbox{\hyperlink{class_vector2}{Vector2}} \&b)
+\item 
+\mbox{\Hypertarget{class_vector2_a5549297df20df692ca5454e039ed3ea2}\label{class_vector2_a5549297df20df692ca5454e039ed3ea2}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries operator$\ast$} (const \mbox{\hyperlink{class_vector2}{Vector2}} \&vec, float scalar)
+\item 
+\mbox{\Hypertarget{class_vector2_abbb021624ae2a6757e9a6336343060ea}\label{class_vector2_abbb021624ae2a6757e9a6336343060ea}} 
+\mbox{\hyperlink{class_vector2}{Vector2}} {\bfseries operator$\ast$} (float scalar, const \mbox{\hyperlink{class_vector2}{Vector2}} \&vec)
+\end{DoxyCompactItemize}
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Game\+Engine\+JEC/Jec\+Math.\+h\item 
+Game\+Engine\+JEC/Jec\+Math.\+cpp\end{DoxyCompactItemize}

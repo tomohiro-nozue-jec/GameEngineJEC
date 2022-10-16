@@ -1,0 +1,110 @@
+\hypertarget{_collider_component_8cpp_source}{}\doxysection{Collider\+Component.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Tomohiro Nozue}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}ColliderComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}PhysWorldEx.h"{}}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00013}00013 \textcolor{preprocessor}{\#include "{}btBulletDynamicsCommon.h"{}}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00014}00014 \textcolor{preprocessor}{\#include "{}BulletCollision\(\backslash\)CollisionDispatch\(\backslash\)btGhostObject.h"{}}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00015}00015 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00016}00016 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00017}00017 ColliderComponent::ColliderComponent(\mbox{\hyperlink{class_actor}{Actor}}* owner, \textcolor{keywordtype}{bool} isTrigger)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00018}00018     :\mbox{\hyperlink{class_component}{Component}}(owner)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00019}00019     ,mpGhostObject(nullptr)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00020}00020     ,mIsTrigger(isTrigger)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00021}00021     ,mpColShape(nullptr)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00022}00022 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00023}00023     mOwner-\/>GetGame()-\/>GetPhysWorldEx()-\/>AddColliderComponent(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00024}00024     mCount.clear();}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00025}00025 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00026}00026 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00027}00027 ColliderComponent::\string~ColliderComponent()}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00028}00028 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00029}00029     \textcolor{keywordflow}{if} (mpGhostObject) \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00030}00030         mOwner-\/>GetGame()-\/>GetPhysWorldEx()-\/>RemoveCollisionObject(mpGhostObject);}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00031}00031         \textcolor{keyword}{delete} mpGhostObject;}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00032}00032     \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00033}00033 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00034}00034     \textcolor{keywordflow}{if}(mpColShape) \textcolor{keyword}{delete} mpColShape;}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00035}00035 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00036}00036     mOwner-\/>GetGame()-\/>GetPhysWorldEx()-\/>RemoveColliderComponent(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00037}00037     mCount.clear();}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00038}00038 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00039}00039 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00040}00040 \textcolor{keywordtype}{void} ColliderComponent::Update(\textcolor{keywordtype}{float} deltaTime)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00041}00041 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00042}00042     \textcolor{comment}{// Base class update moves based on forward speed}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00043}00043     \textcolor{keywordflow}{if} (mpGhostObject) \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00044}00044         btTransform startTransform;}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00045}00045         startTransform.setIdentity();}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00046}00046         \textcolor{keyword}{auto} pos = mOwner-\/>\mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}() + mCenter;}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00047}00047         startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00048}00048         startTransform.setRotation(btQuaternion(mOwner-\/>GetRotation().x, mOwner-\/>GetRotation().y, mOwner-\/>GetRotation().z, mOwner-\/>GetRotation().w));}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00049}00049         mpGhostObject-\/>setWorldTransform(startTransform);}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00050}00050     \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00051}00051 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00052}00052     mIsStayEx.clear();}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00053}00053 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00054}00054 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00055}00055 \textcolor{keywordtype}{void} ColliderComponent::SetFriction(\textcolor{keywordtype}{float} f)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00056}00056 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00057}00057     \textcolor{keywordflow}{if} (mpGhostObject) mpGhostObject-\/>setFriction(f);}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00058}00058 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00059}00059 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00060}00060 \textcolor{keywordtype}{float} ColliderComponent::GetFriction()}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00061}00061 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00062}00062     \textcolor{keywordflow}{if} (mpGhostObject) \textcolor{keywordflow}{return} (\textcolor{keywordtype}{float})mpGhostObject-\/>getFriction();}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00063}00063     \textcolor{keywordflow}{else} \textcolor{keywordflow}{return} 0.5;}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00064}00064 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00065}00065 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00066}00066 \textcolor{keywordtype}{void} ColliderComponent::SetRestitution(\textcolor{keywordtype}{float} f)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00067}00067 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00068}00068     \textcolor{keywordflow}{if} (mpGhostObject) mpGhostObject-\/>setRestitution(f);}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00069}00069 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00070}00070 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00071}00071 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00072}00072 \textcolor{keywordtype}{float} ColliderComponent::GetRestitution()}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00073}00073 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00074}00074     \textcolor{keywordflow}{if} (mpGhostObject) \textcolor{keywordflow}{return} float(mpGhostObject-\/>getRestitution());}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00075}00075     \textcolor{keywordflow}{else} \textcolor{keywordflow}{return} 0.f;}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00076}00076 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00077}00077 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00078}00078 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00079}00079 \textcolor{keywordtype}{void} ColliderComponent::SetCollisionObject(\mbox{\hyperlink{class_vector3}{Vector3}} center)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00080}00080 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00081}00081 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00082}00082 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00083}00083 \textcolor{keywordtype}{void} ColliderComponent::SetCollisionObject(\mbox{\hyperlink{class_vector3}{Vector3}} center, \mbox{\hyperlink{class_vector3}{Vector3}} size)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00084}00084 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00085}00085 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00086}00086 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00087}00087 \textcolor{keywordtype}{void} ColliderComponent::SetCollisionObject(\mbox{\hyperlink{class_vector3}{Vector3}} center, \mbox{\hyperlink{class_vector2}{Vector2}} size)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00088}00088 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00089}00089 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00090}00090 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00091}00091 \textcolor{keywordtype}{void} ColliderComponent::SetCollisionObject(\mbox{\hyperlink{class_vector3}{Vector3}} center, \textcolor{keywordtype}{float} radius)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00092}00092 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00093}00093 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00094}00094 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00095}00095 \textcolor{keywordtype}{void} ColliderComponent::SetCollisionObject(\mbox{\hyperlink{class_vector3}{Vector3}} center, \textcolor{keywordtype}{float} radius, \textcolor{keywordtype}{float} height)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00096}00096 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00097}00097 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00098}00098 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00099}00099 \textcolor{keywordtype}{void} ColliderComponent::SetCollisionObject(\mbox{\hyperlink{class_vector3}{Vector3}} center, \textcolor{keywordtype}{float} radius, \textcolor{keywordtype}{float} height, \textcolor{keywordtype}{float} stepHeight, \textcolor{keywordtype}{float} slopeRadians)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00100}00100 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00101}00101 \}}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00102}00102 }
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00103}00103 \textcolor{keywordtype}{void} ColliderComponent::SetCollisionObject(\mbox{\hyperlink{class_vector3}{Vector3}} center, \mbox{\hyperlink{class_vector3}{Vector3}} normal, \textcolor{keywordtype}{float} constant)}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00104}00104 \{}
+\DoxyCodeLine{\Hypertarget{_collider_component_8cpp_source_l00105}00105 \}}
+
+\end{DoxyCode}

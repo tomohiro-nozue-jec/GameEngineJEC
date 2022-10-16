@@ -9,7 +9,20 @@
 #pragma once
 #include <vector>
 #include <string>
-#include "Collision.h"
+
+#include "JecMath.h"
+#include <vector>
+
+struct AABB
+{
+	AABB(const Vector3& min, const Vector3& max);
+	// Update min and max accounting for this point
+	// (used when loading a model)
+	void UpdateMinMax(const Vector3& point);
+
+	Vector3 mMin;
+	Vector3 mMax;
+};
 
 class Mesh
 {

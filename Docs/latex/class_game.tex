@@ -1,0 +1,107 @@
+\hypertarget{class_game}{}\doxysection{Game クラス}
+\label{class_game}\index{Game@{Game}}
+\doxysubsection*{公開型}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_game_a7f57a7a8408e554d0a72882c287e1d04}\label{class_game_a7f57a7a8408e554d0a72882c287e1d04}} 
+enum {\bfseries Game\+State} \{ {\bfseries EGameplay}
+, {\bfseries EPaused}
+, {\bfseries EQuit}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_game_a6d05d838395c9ba3e446e2bab5b82990}\label{class_game_a6d05d838395c9ba3e446e2bab5b82990}} 
+bool {\bfseries Initialize} ()
+\item 
+\mbox{\Hypertarget{class_game_a023cc4e83ddd9d99d6f18960e1b086a1}\label{class_game_a023cc4e83ddd9d99d6f18960e1b086a1}} 
+void {\bfseries Run\+Loop} ()
+\item 
+\mbox{\Hypertarget{class_game_ad3b88fb61f44dbaaf88881cd77590958}\label{class_game_ad3b88fb61f44dbaaf88881cd77590958}} 
+void {\bfseries Shutdown} ()
+\item 
+\mbox{\Hypertarget{class_game_a257445e4fe64d8d2604f417e0aa7bbfe}\label{class_game_a257445e4fe64d8d2604f417e0aa7bbfe}} 
+void {\bfseries Add\+Actor} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$actor)
+\item 
+\mbox{\Hypertarget{class_game_ad3aa3131a138892c4742db849056c3a9}\label{class_game_ad3aa3131a138892c4742db849056c3a9}} 
+void {\bfseries Remove\+Actor} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$actor)
+\item 
+\mbox{\Hypertarget{class_game_ac7a771f554270242c721aa49d5b41d47}\label{class_game_ac7a771f554270242c721aa49d5b41d47}} 
+class \mbox{\hyperlink{class_renderer}{Renderer}} $\ast$ {\bfseries Get\+Renderer} ()
+\item 
+\mbox{\Hypertarget{class_game_a3a6cb471031448dd030f1fc6c6fec03e}\label{class_game_a3a6cb471031448dd030f1fc6c6fec03e}} 
+class \mbox{\hyperlink{class_audio_system}{Audio\+System}} $\ast$ {\bfseries Get\+Audio\+System} ()
+\item 
+\mbox{\Hypertarget{class_game_ab75eeb3ef9b932d535521e9cd1fa097a}\label{class_game_ab75eeb3ef9b932d535521e9cd1fa097a}} 
+class \mbox{\hyperlink{class_effect_system}{Effect\+System}} $\ast$ {\bfseries Get\+Effect\+System} ()
+\item 
+\mbox{\Hypertarget{class_game_a655edb79a68df8b392f60ed4b26debd4}\label{class_game_a655edb79a68df8b392f60ed4b26debd4}} 
+class \mbox{\hyperlink{class_phys_world_ex}{Phys\+World\+Ex}} $\ast$ {\bfseries Get\+Phys\+World\+Ex} ()
+\item 
+\mbox{\Hypertarget{class_game_aac5e30e394eb3252f176ce0942afbe52}\label{class_game_aac5e30e394eb3252f176ce0942afbe52}} 
+std\+::unordered\+\_\+map$<$ std\+::string, std\+::vector$<$ \mbox{\hyperlink{class_actor}{Actor}} $\ast$ $>$ $>$ $\ast$ {\bfseries Get\+Layer} ()
+\item 
+\mbox{\Hypertarget{class_game_a00778440c28f18471befad2632076673}\label{class_game_a00778440c28f18471befad2632076673}} 
+std\+::vector$<$ class \mbox{\hyperlink{class_actor}{Actor}} $\ast$ $>$ {\bfseries Get\+Actors} ()
+\item 
+\mbox{\Hypertarget{class_game_af038dc54c0c63dfff6b5177b107e2544}\label{class_game_af038dc54c0c63dfff6b5177b107e2544}} 
+std\+::vector$<$ class \mbox{\hyperlink{class_actor}{Actor}} $\ast$ $>$ {\bfseries Get\+Pending\+Actors} ()
+\item 
+\mbox{\Hypertarget{class_game_affd1941aa70d09b231df4a3408b75128}\label{class_game_affd1941aa70d09b231df4a3408b75128}} 
+bool {\bfseries Get\+Updating\+Actors} ()
+\item 
+\mbox{\Hypertarget{class_game_a1fa1cda8e4a187b50cf8782f9c382418}\label{class_game_a1fa1cda8e4a187b50cf8782f9c382418}} 
+class \mbox{\hyperlink{class_input_system}{Input\+System}} $\ast$ {\bfseries Get\+Input\+System} ()
+\item 
+\mbox{\Hypertarget{class_game_a957c06a0ff5ae3a2d4505b57a0f4d1bf}\label{class_game_a957c06a0ff5ae3a2d4505b57a0f4d1bf}} 
+std\+::vector$<$ class \mbox{\hyperlink{class_u_i_screen}{UIScreen}} $\ast$ $>$ \& {\bfseries Get\+UIStack} ()
+\item 
+\mbox{\Hypertarget{class_game_ac7f82bab17e974f99460820d2f1de9e0}\label{class_game_ac7f82bab17e974f99460820d2f1de9e0}} 
+void {\bfseries Push\+UI} (class \mbox{\hyperlink{class_u_i_screen}{UIScreen}} $\ast$screen)
+\item 
+\mbox{\Hypertarget{class_game_a58a051b97b5a8cef24a85bc9d0390984}\label{class_game_a58a051b97b5a8cef24a85bc9d0390984}} 
+class \mbox{\hyperlink{class_h_u_d}{HUD}} $\ast$ {\bfseries Get\+HUD} ()
+\item 
+\mbox{\Hypertarget{class_game_a2ebd13e9a46b7a4eb7756e5b198be598}\label{class_game_a2ebd13e9a46b7a4eb7756e5b198be598}} 
+void {\bfseries Set\+HUD} (class \mbox{\hyperlink{class_h_u_d}{HUD}} $\ast$hud)
+\item 
+\mbox{\Hypertarget{class_game_a1b9f3b58afa5b9d5bdcddc24c16464b6}\label{class_game_a1b9f3b58afa5b9d5bdcddc24c16464b6}} 
+Game\+State {\bfseries Get\+State} () const
+\item 
+\mbox{\Hypertarget{class_game_a3c6ec5ea738e575d55967931f832ee04}\label{class_game_a3c6ec5ea738e575d55967931f832ee04}} 
+void {\bfseries Set\+State} (Game\+State state)
+\item 
+\mbox{\Hypertarget{class_game_a23d4b7e292429bc63b82fb86e49471b7}\label{class_game_a23d4b7e292429bc63b82fb86e49471b7}} 
+void {\bfseries Set\+Updating\+Actors} (bool flag)
+\item 
+\mbox{\Hypertarget{class_game_aa8340af1d09f6abcbf7c7f524388a8d1}\label{class_game_aa8340af1d09f6abcbf7c7f524388a8d1}} 
+void {\bfseries Set\+Scene} (std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_scene}{Scene}} $>$ scene)
+\item 
+\mbox{\Hypertarget{class_game_a2649f14508b45e81a9a3f352dcca70bd}\label{class_game_a2649f14508b45e81a9a3f352dcca70bd}} 
+class \mbox{\hyperlink{class_font}{Font}} $\ast$ {\bfseries Get\+Font} (const std\+::string \&file\+Name)
+\item 
+\mbox{\Hypertarget{class_game_a2ae7106fc5a049d58c6aad0168a8f185}\label{class_game_a2ae7106fc5a049d58c6aad0168a8f185}} 
+void {\bfseries Load\+Text} (const std\+::string \&file\+Name)
+\item 
+\mbox{\Hypertarget{class_game_acd2411783e34a04cf88d2578d50c109b}\label{class_game_acd2411783e34a04cf88d2578d50c109b}} 
+const std\+::string \& {\bfseries Get\+Text} (const std\+::string \&key)
+\item 
+\mbox{\Hypertarget{class_game_aa682606268b92aa806b5af3aa632e839}\label{class_game_aa682606268b92aa806b5af3aa632e839}} 
+class \mbox{\hyperlink{class_skeleton}{Skeleton}} $\ast$ {\bfseries Get\+Skeleton} (const std\+::string \&file\+Name)
+\item 
+\mbox{\Hypertarget{class_game_ad5d9432cd451966e2648dec759868f53}\label{class_game_ad5d9432cd451966e2648dec759868f53}} 
+class \mbox{\hyperlink{class_animation}{Animation}} $\ast$ {\bfseries Get\+Animation} (const std\+::string \&file\+Name)
+\item 
+\mbox{\Hypertarget{class_game_af3e7eae0cfa225f2f093b7cc2a89bfaa}\label{class_game_af3e7eae0cfa225f2f093b7cc2a89bfaa}} 
+void {\bfseries Unload\+Skeleton\+Data} (const std\+::string \&file\+Name)
+\item 
+\mbox{\Hypertarget{class_game_a0b767a273a9dcef29da82fd4506fc73c}\label{class_game_a0b767a273a9dcef29da82fd4506fc73c}} 
+void {\bfseries Unload\+Animation\+Data} (const std\+::string \&file\+Name)
+\end{DoxyCompactItemize}
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Game\+Engine\+JEC/Game.\+h\item 
+Game\+Engine\+JEC/Game.\+cpp\end{DoxyCompactItemize}

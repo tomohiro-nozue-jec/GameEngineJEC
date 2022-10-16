@@ -17,7 +17,6 @@
 #include "Actor.h"
 #include "UIScreen.h"
 #include "MeshComponent.h"
-#include "FollowActor.h"
 #include "HUD.h"
 #include "PlaneActor.h"
 #include "TargetActor.h"
@@ -33,7 +32,6 @@
 #include "PointLightComponent.h"
 #include "EffectComponent.h"
 #include "TitleScene.h"
-#include "GameScene.h"
 #include "InputSystem.h"
 
 
@@ -123,7 +121,6 @@ bool Game::Initialize()
 	// Layer
 	mLayer = new std::unordered_map<std::string, std::vector<Actor*>>;
 
-	//SetScene(std::make_unique<GameScene>(this));
 	SetScene(std::make_unique<TitleScene>(this));
 
 	mTicksCount = SDL_GetTicks();
@@ -144,66 +141,6 @@ void Game::RunLoop()
 
 void Game::ProcessInput()
 {
-#if 0
-	SDL_Event event;
-	while (SDL_PollEvent(&event))
-	{
-		switch (event.type)
-		{
-			case SDL_QUIT:
-				mGameState = EQuit;
-				break;
-			// This fires when a key's initially pressed
-			case SDL_KEYDOWN:
-				if (!event.key.repeat)
-				{
-					if (mGameState == EGameplay)
-					{
-						HandleKeyPress(event.key.keysym.sym);
-					}
-					else if (!mUIStack.empty())
-					{
-						mUIStack.back()->
-							HandleKeyPress(event.key.keysym.sym);
-					}
-				}
-				break;
-			case SDL_MOUSEBUTTONDOWN:
-				if (mGameState == EGameplay)
-				{
-					HandleKeyPress(event.button.button);
-				}
-				else if (!mUIStack.empty())
-				{
-					mUIStack.back()->
-						HandleKeyPress(event.button.button);
-				}
-				break;
-			default:
-				break;
-		}
-	}
-	mInputSystem->Update();
-
-	const Uint8* state = SDL_GetKeyboardState(NULL);
-
-	mNowScene->ProcessInput(state);
-
-	if (mGameState == EGameplay)
-	{
-		for (auto actor : mActors)
-		{
-			if (actor->GetState() == Actor::EActive)
-			{
-				actor->ProcessInput(state);
-			}
-		}
-	}
-	else if (!mUIStack.empty())
-	{
-		mUIStack.back()->ProcessInput(state);
-	}
-#else
 	mInputSystem->PrepareForUpdate();
 
 	SDL_Event event;
@@ -211,10 +148,11 @@ void Game::ProcessInput()
 	{
 		switch (event.type)
 		{
-		case SDL_QUIT:
-			mGameState = EQuit;
-			break;
-			// This fires when a key's initially pressed
+		//case SDL_QUIT:
+		//	mGameState = EQuit;
+		//	break;
+
+		// This fires when a key's initially pressed
 		case SDL_KEYDOWN:
 			if (!event.key.repeat)
 			{
@@ -224,8 +162,7 @@ void Game::ProcessInput()
 				}
 				else if (!mUIStack.empty())
 				{
-					mUIStack.back()->
-						HandleKeyPress(event.key.keysym.sym);
+					mUIStack.back()->HandleKeyPress(event.key.keysym.sym);
 				}
 			}
 			break;
@@ -267,7 +204,6 @@ void Game::ProcessInput()
 	{
 		mUIStack.back()->ProcessInput(state);
 	}
-#endif
 }
 
 void Game::HandleKeyPress(int key)

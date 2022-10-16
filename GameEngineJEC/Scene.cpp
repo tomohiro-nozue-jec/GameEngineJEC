@@ -62,7 +62,6 @@ void Scene::UpdateGame()
 		// Move any pending actors to mActors
 		for (auto pending : mGame->GetPendingActors())
 		{
-			pending->StartComponents();
 			pending->ComputeWorldTransform();
 			mGame->GetActors().emplace_back(pending);
 		}

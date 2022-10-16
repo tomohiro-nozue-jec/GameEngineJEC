@@ -1,0 +1,50 @@
+\hypertarget{_sound_event_8h_source}{}\doxysection{Sound\+Event.\+h}
+\label{_sound_event_8h_source}\index{GameEngineJEC/SoundEvent.h@{GameEngineJEC/SoundEvent.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include "{}JecMath.h"{}}}
+\DoxyCodeLine{12 }
+\DoxyCodeLine{13 \textcolor{keyword}{class }\mbox{\hyperlink{class_sound_event}{SoundEvent}}}
+\DoxyCodeLine{14 \{}
+\DoxyCodeLine{15 \textcolor{keyword}{public}:}
+\DoxyCodeLine{16     \mbox{\hyperlink{class_sound_event}{SoundEvent}}();}
+\DoxyCodeLine{17     \textcolor{comment}{// Returns true if associated FMOD event still exists}}
+\DoxyCodeLine{18     \textcolor{keywordtype}{bool} IsValid();}
+\DoxyCodeLine{19     \textcolor{comment}{// Restart event from begining}}
+\DoxyCodeLine{20     \textcolor{keywordtype}{void} Restart();}
+\DoxyCodeLine{21     \textcolor{comment}{// Stop this event}}
+\DoxyCodeLine{22     \textcolor{keywordtype}{void} Stop(\textcolor{keywordtype}{bool} allowFadeOut = \textcolor{keyword}{true});}
+\DoxyCodeLine{23     \textcolor{comment}{// Setters}}
+\DoxyCodeLine{24     \textcolor{keywordtype}{void} SetPaused(\textcolor{keywordtype}{bool} pause);}
+\DoxyCodeLine{25     \textcolor{keywordtype}{void} SetVolume(\textcolor{keywordtype}{float} value);}
+\DoxyCodeLine{26     \textcolor{keywordtype}{void} SetPitch(\textcolor{keywordtype}{float} value);}
+\DoxyCodeLine{27     \textcolor{keywordtype}{void} SetParameter(\textcolor{keyword}{const} std::string\& name, \textcolor{keywordtype}{float} value);}
+\DoxyCodeLine{28     \textcolor{comment}{// Getters}}
+\DoxyCodeLine{29     \textcolor{keywordtype}{bool} GetPaused() \textcolor{keyword}{const};}
+\DoxyCodeLine{30     \textcolor{keywordtype}{float} GetVolume() \textcolor{keyword}{const};}
+\DoxyCodeLine{31     \textcolor{keywordtype}{float} GetPitch() \textcolor{keyword}{const};}
+\DoxyCodeLine{32     \textcolor{keywordtype}{float} GetParameter(\textcolor{keyword}{const} std::string\& name);}
+\DoxyCodeLine{33     \textcolor{comment}{// Positional}}
+\DoxyCodeLine{34     \textcolor{keywordtype}{bool} Is3D() \textcolor{keyword}{const};}
+\DoxyCodeLine{35     \textcolor{keywordtype}{void} Set3DAttributes(\textcolor{keyword}{const} \mbox{\hyperlink{class_matrix4}{Matrix4}}\& worldTrans);}
+\DoxyCodeLine{36 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{37     \textcolor{comment}{// Make this constructor protected and AudioSystem a friend}}
+\DoxyCodeLine{38     \textcolor{comment}{// so that only AudioSystem can access this constructor.}}
+\DoxyCodeLine{39     \textcolor{keyword}{friend} \textcolor{keyword}{class }\mbox{\hyperlink{class_audio_system}{AudioSystem}};}
+\DoxyCodeLine{40     \mbox{\hyperlink{class_sound_event}{SoundEvent}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_audio_system}{AudioSystem}}* system, \textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int} \textcolor{keywordtype}{id});}
+\DoxyCodeLine{41 \textcolor{keyword}{private}:}
+\DoxyCodeLine{42     \textcolor{keyword}{class }\mbox{\hyperlink{class_audio_system}{AudioSystem}}* mSystem;}
+\DoxyCodeLine{43     \textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int} mID;}
+\DoxyCodeLine{44 \};}
+
+\end{DoxyCode}

@@ -12,7 +12,7 @@
 #include <SDL/SDL_scancode.h>
 #include <SDL/SDL_gamecontroller.h>
 #include <SDL/SDL_mouse.h>
-#include "Math.h"
+#include "JecMath.h"
 #include <string>
 
 // The different button states

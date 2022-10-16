@@ -1,0 +1,62 @@
+\hypertarget{class_audio_system}{}\doxysection{Audio\+System クラス}
+\label{class_audio_system}\index{AudioSystem@{AudioSystem}}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_audio_system_a967c919b542942c5b062b04f7be5a885}\label{class_audio_system_a967c919b542942c5b062b04f7be5a885}} 
+{\bfseries Audio\+System} (class \mbox{\hyperlink{class_game}{Game}} $\ast$game)
+\item 
+\mbox{\Hypertarget{class_audio_system_afb66ed1cc83ac4c691c93de987a13fa5}\label{class_audio_system_afb66ed1cc83ac4c691c93de987a13fa5}} 
+bool {\bfseries Initialize} ()
+\item 
+\mbox{\Hypertarget{class_audio_system_a8b2b25baf0450e7efab38e8bc6f2cb08}\label{class_audio_system_a8b2b25baf0450e7efab38e8bc6f2cb08}} 
+void {\bfseries Shutdown} ()
+\item 
+\mbox{\Hypertarget{class_audio_system_ac0b3a206d8ca4d5f18707fb614cec98a}\label{class_audio_system_ac0b3a206d8ca4d5f18707fb614cec98a}} 
+void {\bfseries Load\+Bank} (const std\+::string \&name)
+\item 
+\mbox{\Hypertarget{class_audio_system_a195ab327fd4f7022c2a1fd86e709b402}\label{class_audio_system_a195ab327fd4f7022c2a1fd86e709b402}} 
+void {\bfseries Unload\+Bank} (const std\+::string \&name)
+\item 
+\mbox{\Hypertarget{class_audio_system_abf5e565e399e0374513d032d2dffb28d}\label{class_audio_system_abf5e565e399e0374513d032d2dffb28d}} 
+void {\bfseries Unload\+All\+Banks} ()
+\item 
+\mbox{\Hypertarget{class_audio_system_a9d6e31099d4a4637cfc88c86a9fa275e}\label{class_audio_system_a9d6e31099d4a4637cfc88c86a9fa275e}} 
+\mbox{\hyperlink{class_sound_event}{Sound\+Event}} {\bfseries Play\+Event} (const std\+::string \&name)
+\item 
+\mbox{\Hypertarget{class_audio_system_a83c7134ddb128fa3d46d694c0e9b179d}\label{class_audio_system_a83c7134ddb128fa3d46d694c0e9b179d}} 
+void {\bfseries Update} (float delta\+Time)
+\item 
+\mbox{\Hypertarget{class_audio_system_aec12913eb3893c2e9d5c9d7d7ea0a529}\label{class_audio_system_aec12913eb3893c2e9d5c9d7d7ea0a529}} 
+void {\bfseries Set\+Listener} (const \mbox{\hyperlink{class_matrix4}{Matrix4}} \&view\+Matrix)
+\item 
+\mbox{\Hypertarget{class_audio_system_a2ecd86c56f238a61136c2868ee799a54}\label{class_audio_system_a2ecd86c56f238a61136c2868ee799a54}} 
+float {\bfseries Get\+Bus\+Volume} (const std\+::string \&name) const
+\item 
+\mbox{\Hypertarget{class_audio_system_ab6d1884f8c9130053329a9a4d31da943}\label{class_audio_system_ab6d1884f8c9130053329a9a4d31da943}} 
+bool {\bfseries Get\+Bus\+Paused} (const std\+::string \&name) const
+\item 
+\mbox{\Hypertarget{class_audio_system_a83399abbece711ee1b4a81990be99cb6}\label{class_audio_system_a83399abbece711ee1b4a81990be99cb6}} 
+void {\bfseries Set\+Bus\+Volume} (const std\+::string \&name, float volume)
+\item 
+\mbox{\Hypertarget{class_audio_system_a99a600c6ef595e99701a646449bc7b49}\label{class_audio_system_a99a600c6ef595e99701a646449bc7b49}} 
+void {\bfseries Set\+Bus\+Paused} (const std\+::string \&name, bool pause)
+\end{DoxyCompactItemize}
+\doxysubsection*{限定公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_audio_system_a93186cb90bff4411d265e6a66f1ac2a2}\label{class_audio_system_a93186cb90bff4411d265e6a66f1ac2a2}} 
+FMOD\+::\+Studio\+::\+Event\+Instance $\ast$ {\bfseries Get\+Event\+Instance} (unsigned int id)
+\end{DoxyCompactItemize}
+\doxysubsection*{フレンド}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_audio_system_ac882537e802a5daa1cc1b36419ed3a24}\label{class_audio_system_ac882537e802a5daa1cc1b36419ed3a24}} 
+class {\bfseries Sound\+Event}
+\end{DoxyCompactItemize}
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Game\+Engine\+JEC/Audio\+System.\+h\item 
+Game\+Engine\+JEC/Audio\+System.\+cpp\end{DoxyCompactItemize}

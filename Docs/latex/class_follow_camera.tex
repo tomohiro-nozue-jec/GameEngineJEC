@@ -1,0 +1,58 @@
+\hypertarget{class_follow_camera}{}\doxysection{Follow\+Camera クラス}
+\label{class_follow_camera}\index{FollowCamera@{FollowCamera}}
+Follow\+Camera の継承関係図\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_follow_camera}
+\end{center}
+\end{figure}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_follow_camera_ad631e41e76fe7f65ebfe6dec700cd859}\label{class_follow_camera_ad631e41e76fe7f65ebfe6dec700cd859}} 
+{\bfseries Follow\+Camera} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$owner)
+\item 
+void \mbox{\hyperlink{class_follow_camera_a7d735b002c29d38a3baefa0f54b0847c}{Update}} (float delta\+Time) override
+\item 
+\mbox{\Hypertarget{class_follow_camera_aefe67cdd25c4a400856122463130cfdd}\label{class_follow_camera_aefe67cdd25c4a400856122463130cfdd}} 
+void {\bfseries Snap\+To\+Ideal} ()
+\item 
+\mbox{\Hypertarget{class_follow_camera_ab0f816b71ecb8d3117d7ab443728e770}\label{class_follow_camera_ab0f816b71ecb8d3117d7ab443728e770}} 
+void {\bfseries Set\+Horz\+Dist} (float dist)
+\item 
+\mbox{\Hypertarget{class_follow_camera_af904987b0da4a1b6570f3e857cb72cf2}\label{class_follow_camera_af904987b0da4a1b6570f3e857cb72cf2}} 
+void {\bfseries Set\+Vert\+Dist} (float dist)
+\item 
+\mbox{\Hypertarget{class_follow_camera_a014b5af075b6963f0ee603d16d6d7558}\label{class_follow_camera_a014b5af075b6963f0ee603d16d6d7558}} 
+void {\bfseries Set\+Target\+Dist} (float dist)
+\item 
+\mbox{\Hypertarget{class_follow_camera_abcd8c533c7474ff3834cb5332009a7f7}\label{class_follow_camera_abcd8c533c7474ff3834cb5332009a7f7}} 
+void {\bfseries Set\+Spring\+Constant} (float spring)
+\end{DoxyCompactItemize}
+\doxysubsection*{その他の継承メンバ}
+
+
+\doxysubsection{関数詳解}
+\mbox{\Hypertarget{class_follow_camera_a7d735b002c29d38a3baefa0f54b0847c}\label{class_follow_camera_a7d735b002c29d38a3baefa0f54b0847c}} 
+\index{FollowCamera@{FollowCamera}!Update@{Update}}
+\index{Update@{Update}!FollowCamera@{FollowCamera}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily void Follow\+Camera\+::\+Update (\begin{DoxyParamCaption}\item[{float}]{delta\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+更新処理
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em delta\+Time} & 1フレームあたりの時間経過（秒） \\
+\hline
+\end{DoxyParams}
+
+
+\mbox{\hyperlink{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}{Component}}を再実装しています。
+
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Game\+Engine\+JEC/Follow\+Camera.\+h\item 
+Game\+Engine\+JEC/Follow\+Camera.\+cpp\end{DoxyCompactItemize}

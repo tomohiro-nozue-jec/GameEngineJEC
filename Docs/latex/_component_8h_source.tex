@@ -1,0 +1,51 @@
+\hypertarget{_component_8h_source}{}\doxysection{Component.\+h}
+\label{_component_8h_source}\index{GameEngineJEC/Component.h@{GameEngineJEC/Component.h}}
+\mbox{\hyperlink{_component_8h}{\mbox{[}詳解\mbox{]}}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#include <cstdint>}}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 \textcolor{keyword}{class }\mbox{\hyperlink{class_component}{Component}}}
+\DoxyCodeLine{19 \{}
+\DoxyCodeLine{20 \textcolor{keyword}{public}:}
+\DoxyCodeLine{27     \textcolor{comment}{// (the lower the update order, the earlier the component updates)}}
+\DoxyCodeLine{28     \mbox{\hyperlink{class_component}{Component}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* owner, \textcolor{keywordtype}{int} updateOrder = 100);}
+\DoxyCodeLine{29 }
+\DoxyCodeLine{35     \textcolor{keyword}{virtual} \mbox{\hyperlink{class_component_ab8378fa275af98e568a7e91d33d867af}{\string~Component}}();}
+\DoxyCodeLine{36 }
+\DoxyCodeLine{42     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} \mbox{\hyperlink{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}{Update}}(\textcolor{keywordtype}{float} deltaTime);}
+\DoxyCodeLine{43 }
+\DoxyCodeLine{49     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} \mbox{\hyperlink{class_component_a223d9d3bf17e0b9e6b2a00d8ee2b8ca5}{ProcessInput}}(\textcolor{keyword}{const} \textcolor{keyword}{struct} \mbox{\hyperlink{struct_input_state}{InputState}}\& state) \{\}}
+\DoxyCodeLine{50 }
+\DoxyCodeLine{51     \textcolor{comment}{// Called when world transform changes}}
+\DoxyCodeLine{56 \textcolor{comment}{}    \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} \mbox{\hyperlink{class_component_a6851a1ada04d1c3bb3dcf2e0f2ee86a6}{OnUpdateWorldTransform}}() \{ \}}
+\DoxyCodeLine{57 }
+\DoxyCodeLine{63     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} \mbox{\hyperlink{class_component_a61b9d97f9114d3fa2b247e42db3b061c}{OnCollisionEnter}}(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}}\& other);}
+\DoxyCodeLine{68     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} \mbox{\hyperlink{class_component_ab2f668066fe7ac74b2b51d8c75bda32d}{OnCollisionStay}}();}
+\DoxyCodeLine{74     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} \mbox{\hyperlink{class_component_a64dc45bae76d29e856dc52d5a5441043}{OnCollisionExit}}(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}}\& other);}
+\DoxyCodeLine{75 }
+\DoxyCodeLine{81     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} \mbox{\hyperlink{class_component_a2b2d22a7a4f5f802a45f37e82cbfb42e}{OnTriggerEnter}}(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}}\& other);}
+\DoxyCodeLine{86     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} \mbox{\hyperlink{class_component_a4fee46eb6c3b4a34e2614db80be4f716}{OnTriggerStay}}();}
+\DoxyCodeLine{92     \textcolor{keyword}{virtual} \textcolor{keywordtype}{void} \mbox{\hyperlink{class_component_a6bb708524918469014e6510d638d9e25}{OnTriggerExit}}(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_collision}{Collision}}\& other);}
+\DoxyCodeLine{93 }
+\DoxyCodeLine{94 }
+\DoxyCodeLine{100     \textcolor{keyword}{class }\mbox{\hyperlink{class_actor}{Actor}}* \mbox{\hyperlink{class_component_a8e554645d834b96f944a615842523c65}{GetOwner}}() \{ \textcolor{keywordflow}{return} mOwner; \}}
+\DoxyCodeLine{101 }
+\DoxyCodeLine{107     \textcolor{keywordtype}{int} \mbox{\hyperlink{class_component_a2878d4446e38f9cf939d7d02b6b45a7f}{GetUpdateOrder}}()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mUpdateOrder; \}}
+\DoxyCodeLine{108 }
+\DoxyCodeLine{109 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{110     \textcolor{comment}{// Owning actor}}
+\DoxyCodeLine{111     \textcolor{keyword}{class }\mbox{\hyperlink{class_actor}{Actor}}* mOwner;}
+\DoxyCodeLine{112     \textcolor{comment}{// Update order of component}}
+\DoxyCodeLine{113     \textcolor{keywordtype}{int} mUpdateOrder;}
+\DoxyCodeLine{114 \};}
+
+\end{DoxyCode}

@@ -1,0 +1,62 @@
+\hypertarget{_mirror_camera_8cpp_source}{}\doxysection{Mirror\+Camera.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}MirrorCamera.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}Renderer.h"{}}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00013}00013 }
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00014}00014 MirrorCamera::MirrorCamera(\mbox{\hyperlink{class_actor}{Actor}}* owner)}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00015}00015     :\mbox{\hyperlink{class_camera_component}{CameraComponent}}(owner)}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00016}00016     ,mHorzDist(150.0f)}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00017}00017     ,mVertDist(200.0f)}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00018}00018     ,mTargetDist(400.0f)}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00019}00019 \{}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00020}00020 \}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00021}00021 }
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00022}00022 \textcolor{keywordtype}{void} MirrorCamera::Update(\textcolor{keywordtype}{float} deltaTime)}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00023}00023 \{}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00024}00024     CameraComponent::Update(deltaTime);}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00025}00025     \textcolor{comment}{// Compute ideal position}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00026}00026     \mbox{\hyperlink{class_vector3}{Vector3}} idealPos = ComputeCameraPos();}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00027}00027     \textcolor{comment}{// Target is target dist in front of owning actor}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00028}00028     \mbox{\hyperlink{class_vector3}{Vector3}} target = mOwner-\/>\mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}() -\/}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00029}00029         mOwner-\/>GetForward() * mTargetDist;}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00030}00030     \textcolor{comment}{// Use actual position here, not ideal}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00031}00031     \mbox{\hyperlink{class_matrix4}{Matrix4}} view = Matrix4::CreateLookAt(idealPos, target,}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00032}00032         Vector3::UnitZ);}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00033}00033     \mbox{\hyperlink{class_game}{Game}}* game = mOwner-\/>GetGame();}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00034}00034     game-\/>GetRenderer()-\/>SetMirrorView(view);}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00035}00035 \}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00036}00036 }
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00037}00037 \textcolor{keywordtype}{void} MirrorCamera::SnapToIdeal()}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00038}00038 \{}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00039}00039     \mbox{\hyperlink{class_vector3}{Vector3}} idealPos = ComputeCameraPos();}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00040}00040     \textcolor{comment}{// Compute target and view}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00041}00041     \mbox{\hyperlink{class_vector3}{Vector3}} target = mOwner-\/>\mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}() -\/}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00042}00042         mOwner-\/>GetForward() * mTargetDist;}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00043}00043     \textcolor{comment}{// Use actual position here, not ideal}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00044}00044     \mbox{\hyperlink{class_matrix4}{Matrix4}} view = Matrix4::CreateLookAt(idealPos, target,}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00045}00045         Vector3::UnitZ);}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00046}00046     \mbox{\hyperlink{class_game}{Game}}* game = mOwner-\/>GetGame();}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00047}00047     game-\/>GetRenderer()-\/>SetMirrorView(view);}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00048}00048 \}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00049}00049 }
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00050}00050 \mbox{\hyperlink{class_vector3}{Vector3}} MirrorCamera::ComputeCameraPos()\textcolor{keyword}{ const}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00051}00051 \textcolor{keyword}{}\{}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00052}00052     \textcolor{comment}{// Set camera position in front of}}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00053}00053     \mbox{\hyperlink{class_vector3}{Vector3}} cameraPos = mOwner-\/>\mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}();}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00054}00054     cameraPos += mOwner-\/>GetForward() * mHorzDist;}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00055}00055     cameraPos += Vector3::UnitZ * mVertDist;}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00056}00056     \textcolor{keywordflow}{return} cameraPos;}
+\DoxyCodeLine{\Hypertarget{_mirror_camera_8cpp_source_l00057}00057 \}}
+
+\end{DoxyCode}

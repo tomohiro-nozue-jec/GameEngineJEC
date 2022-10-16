@@ -1,0 +1,41 @@
+\hypertarget{_skeletal_mesh_component_8h_source}{}\doxysection{Skeletal\+Mesh\+Component.\+h}
+\label{_skeletal_mesh_component_8h_source}\index{GameEngineJEC/SkeletalMeshComponent.h@{GameEngineJEC/SkeletalMeshComponent.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}MeshComponent.h"{}}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include "{}MatrixPalette.h"{}}}
+\DoxyCodeLine{12 }
+\DoxyCodeLine{13 \textcolor{keyword}{class }\mbox{\hyperlink{class_skeletal_mesh_component}{SkeletalMeshComponent}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_mesh_component}{MeshComponent}}}
+\DoxyCodeLine{14 \{}
+\DoxyCodeLine{15 \textcolor{keyword}{public}:}
+\DoxyCodeLine{16     \mbox{\hyperlink{class_skeletal_mesh_component}{SkeletalMeshComponent}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* owner);}
+\DoxyCodeLine{17     \textcolor{comment}{// Draw this mesh component}}
+\DoxyCodeLine{18     \textcolor{keywordtype}{void} Draw(\textcolor{keyword}{class} \mbox{\hyperlink{class_shader}{Shader}}* shader) \textcolor{keyword}{override};}
+\DoxyCodeLine{19 }
+\DoxyCodeLine{20     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_skeletal_mesh_component_a23083192794001ac1d7611aac3ac5f13}{Update}}(\textcolor{keywordtype}{float} deltaTime) \textcolor{keyword}{override};}
+\DoxyCodeLine{21 }
+\DoxyCodeLine{22     \textcolor{comment}{// Setters}}
+\DoxyCodeLine{23     \textcolor{keywordtype}{void} SetSkeleton(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_skeleton}{Skeleton}}* sk) \{ mSkeleton = sk; \}}
+\DoxyCodeLine{24 }
+\DoxyCodeLine{25     \textcolor{comment}{// Play an animation. Returns the length of the animation}}
+\DoxyCodeLine{26     \textcolor{keywordtype}{float} PlayAnimation(\textcolor{keyword}{const} \textcolor{keyword}{class} \mbox{\hyperlink{class_animation}{Animation}}* anim, \textcolor{keywordtype}{float} playRate = 1.0f);}
+\DoxyCodeLine{27 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{28     \textcolor{keywordtype}{void} ComputeMatrixPalette();}
+\DoxyCodeLine{29 }
+\DoxyCodeLine{30     \mbox{\hyperlink{struct_matrix_palette}{MatrixPalette}} mPalette;}
+\DoxyCodeLine{31     \textcolor{keyword}{const} \textcolor{keyword}{class }\mbox{\hyperlink{class_skeleton}{Skeleton}}* mSkeleton;}
+\DoxyCodeLine{32     \textcolor{keyword}{const} \textcolor{keyword}{class }\mbox{\hyperlink{class_animation}{Animation}}* mAnimation;}
+\DoxyCodeLine{33     \textcolor{keywordtype}{float} mAnimPlayRate;}
+\DoxyCodeLine{34     \textcolor{keywordtype}{float} mAnimTime;}
+\DoxyCodeLine{35 \};}
+
+\end{DoxyCode}

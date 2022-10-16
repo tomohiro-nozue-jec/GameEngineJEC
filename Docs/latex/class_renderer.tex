@@ -1,0 +1,86 @@
+\hypertarget{class_renderer}{}\doxysection{Renderer クラス}
+\label{class_renderer}\index{Renderer@{Renderer}}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_renderer_a9e06c6752402940e0756513a53534ae0}\label{class_renderer_a9e06c6752402940e0756513a53534ae0}} 
+{\bfseries Renderer} (class \mbox{\hyperlink{class_game}{Game}} $\ast$game)
+\item 
+\mbox{\Hypertarget{class_renderer_a3e73727d8b9d8e769845faff004f1b84}\label{class_renderer_a3e73727d8b9d8e769845faff004f1b84}} 
+bool {\bfseries Initialize} (float screen\+Width, float screen\+Height)
+\item 
+\mbox{\Hypertarget{class_renderer_a1effb02d0aa8ba8fea3ddd236efb7363}\label{class_renderer_a1effb02d0aa8ba8fea3ddd236efb7363}} 
+void {\bfseries Shutdown} ()
+\item 
+\mbox{\Hypertarget{class_renderer_a111609d50ccfd2431faadd3769544699}\label{class_renderer_a111609d50ccfd2431faadd3769544699}} 
+void {\bfseries Unload\+Data} ()
+\item 
+\mbox{\Hypertarget{class_renderer_a170752a696ddd520a155f7afcd119c0f}\label{class_renderer_a170752a696ddd520a155f7afcd119c0f}} 
+void {\bfseries Unload\+Texture\+Data} (const std\+::string \&file\+Name)
+\item 
+\mbox{\Hypertarget{class_renderer_a43317c17b56a473592abc4f89608685f}\label{class_renderer_a43317c17b56a473592abc4f89608685f}} 
+void {\bfseries Unload\+Mesh\+Data} (const std\+::string \&file\+Name)
+\item 
+\mbox{\Hypertarget{class_renderer_a7ee1958f92e9e88379336297ae4cbc3f}\label{class_renderer_a7ee1958f92e9e88379336297ae4cbc3f}} 
+void {\bfseries Draw} ()
+\item 
+\mbox{\Hypertarget{class_renderer_a395474a88a2afcd269020a5883bfe73b}\label{class_renderer_a395474a88a2afcd269020a5883bfe73b}} 
+void {\bfseries Add\+Sprite} (class \mbox{\hyperlink{class_sprite_component}{Sprite\+Component}} $\ast$sprite)
+\item 
+\mbox{\Hypertarget{class_renderer_a087bfebf3f451d34d47667b1adaf6862}\label{class_renderer_a087bfebf3f451d34d47667b1adaf6862}} 
+void {\bfseries Remove\+Sprite} (class \mbox{\hyperlink{class_sprite_component}{Sprite\+Component}} $\ast$sprite)
+\item 
+\mbox{\Hypertarget{class_renderer_adf58b35b5f7701a480d8b58248ba27be}\label{class_renderer_adf58b35b5f7701a480d8b58248ba27be}} 
+void {\bfseries Add\+Mesh\+Comp} (class \mbox{\hyperlink{class_mesh_component}{Mesh\+Component}} $\ast$mesh)
+\item 
+\mbox{\Hypertarget{class_renderer_a99938c0275c449ba7cd6727309497c68}\label{class_renderer_a99938c0275c449ba7cd6727309497c68}} 
+void {\bfseries Remove\+Mesh\+Comp} (class \mbox{\hyperlink{class_mesh_component}{Mesh\+Component}} $\ast$mesh)
+\item 
+\mbox{\Hypertarget{class_renderer_acf80f36ce75ad9806a657af63424d332}\label{class_renderer_acf80f36ce75ad9806a657af63424d332}} 
+void {\bfseries Add\+Point\+Light} (class \mbox{\hyperlink{class_point_light_component}{Point\+Light\+Component}} $\ast$light)
+\item 
+\mbox{\Hypertarget{class_renderer_a23adfe48b860f57ed5fa00f8bd9f9f34}\label{class_renderer_a23adfe48b860f57ed5fa00f8bd9f9f34}} 
+void {\bfseries Remove\+Point\+Light} (class \mbox{\hyperlink{class_point_light_component}{Point\+Light\+Component}} $\ast$light)
+\item 
+\mbox{\Hypertarget{class_renderer_a00564886dbdd616f1a1cca65c29c8686}\label{class_renderer_a00564886dbdd616f1a1cca65c29c8686}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries Get\+Texture} (const std\+::string \&file\+Name)
+\item 
+\mbox{\Hypertarget{class_renderer_a7d33123c79d1c756ae4b38995a35af17}\label{class_renderer_a7d33123c79d1c756ae4b38995a35af17}} 
+class \mbox{\hyperlink{class_mesh}{Mesh}} $\ast$ {\bfseries Get\+Mesh} (const std\+::string \&file\+Name)
+\item 
+\mbox{\Hypertarget{class_renderer_acf3295536ea42613862674fe7f2cefcc}\label{class_renderer_acf3295536ea42613862674fe7f2cefcc}} 
+void {\bfseries Set\+View\+Matrix} (const \mbox{\hyperlink{class_matrix4}{Matrix4}} \&view)
+\item 
+\mbox{\Hypertarget{class_renderer_ae6da6bf979bf170079dda18f536fbb78}\label{class_renderer_ae6da6bf979bf170079dda18f536fbb78}} 
+void {\bfseries Set\+Ambient\+Light} (const \mbox{\hyperlink{class_vector3}{Vector3}} \&ambient)
+\item 
+\mbox{\Hypertarget{class_renderer_aafc910ead9231ffeb447192e4a6d22be}\label{class_renderer_aafc910ead9231ffeb447192e4a6d22be}} 
+\mbox{\hyperlink{struct_directional_light}{Directional\+Light}} \& {\bfseries Get\+Directional\+Light} ()
+\item 
+\mbox{\Hypertarget{class_renderer_a5fe1472b25ad03e9fa4d96a1948e3e65}\label{class_renderer_a5fe1472b25ad03e9fa4d96a1948e3e65}} 
+\mbox{\hyperlink{class_vector3}{Vector3}} {\bfseries Unproject} (const \mbox{\hyperlink{class_vector3}{Vector3}} \&screen\+Point) const
+\item 
+\mbox{\Hypertarget{class_renderer_a1398134c98140a41f97b94b17d171103}\label{class_renderer_a1398134c98140a41f97b94b17d171103}} 
+void {\bfseries Get\+Screen\+Direction} (\mbox{\hyperlink{class_vector3}{Vector3}} \&out\+Start, \mbox{\hyperlink{class_vector3}{Vector3}} \&out\+Dir) const
+\item 
+\mbox{\Hypertarget{class_renderer_a1bbeedcbb6dacb7ed0e5ef5a245f3c82}\label{class_renderer_a1bbeedcbb6dacb7ed0e5ef5a245f3c82}} 
+float {\bfseries Get\+Screen\+Width} () const
+\item 
+\mbox{\Hypertarget{class_renderer_abd2a3651fca314d69ea133652369719d}\label{class_renderer_abd2a3651fca314d69ea133652369719d}} 
+float {\bfseries Get\+Screen\+Height} () const
+\item 
+\mbox{\Hypertarget{class_renderer_a00f3c365968f96d06d084805134df8ce}\label{class_renderer_a00f3c365968f96d06d084805134df8ce}} 
+void {\bfseries Set\+Mirror\+View} (const \mbox{\hyperlink{class_matrix4}{Matrix4}} \&view)
+\item 
+\mbox{\Hypertarget{class_renderer_a1e752de755efb8a18a529f0a3420fd64}\label{class_renderer_a1e752de755efb8a18a529f0a3420fd64}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries Get\+Mirror\+Texture} ()
+\item 
+\mbox{\Hypertarget{class_renderer_ab2aabb01173b683802c3f25b6a0086d7}\label{class_renderer_ab2aabb01173b683802c3f25b6a0086d7}} 
+class \mbox{\hyperlink{class_g_buffer}{GBuffer}} $\ast$ {\bfseries Get\+GBuffer} ()
+\end{DoxyCompactItemize}
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Game\+Engine\+JEC/Renderer.\+h\item 
+Game\+Engine\+JEC/Renderer.\+cpp\end{DoxyCompactItemize}

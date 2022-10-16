@@ -1,0 +1,36 @@
+\hypertarget{class_g_buffer}{}\doxysection{GBuffer クラス}
+\label{class_g_buffer}\index{GBuffer@{GBuffer}}
+\doxysubsection*{公開型}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_g_buffer_a154fe0c96990f685d9942d5f9f04f9d2}\label{class_g_buffer_a154fe0c96990f685d9942d5f9f04f9d2}} 
+enum {\bfseries Type} \{ {\bfseries EDiffuse} = 0
+, {\bfseries ENormal}
+, {\bfseries EWorld\+Pos}
+, {\bfseries NUM\+\_\+\+GBUFFER\+\_\+\+TEXTURES}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_g_buffer_a3362c5ce359f76e905077df6695c87cf}\label{class_g_buffer_a3362c5ce359f76e905077df6695c87cf}} 
+bool {\bfseries Create} (int width, int height)
+\item 
+\mbox{\Hypertarget{class_g_buffer_aa3b83b87be6d00da473ac91f396dd546}\label{class_g_buffer_aa3b83b87be6d00da473ac91f396dd546}} 
+void {\bfseries Destroy} ()
+\item 
+\mbox{\Hypertarget{class_g_buffer_acf4f157fac1f85434cf3feafb276c810}\label{class_g_buffer_acf4f157fac1f85434cf3feafb276c810}} 
+class \mbox{\hyperlink{class_texture}{Texture}} $\ast$ {\bfseries Get\+Texture} (Type type)
+\item 
+\mbox{\Hypertarget{class_g_buffer_aca7920eda4f561578c640e6569b98d23}\label{class_g_buffer_aca7920eda4f561578c640e6569b98d23}} 
+unsigned int {\bfseries Get\+Buffer\+ID} () const
+\item 
+\mbox{\Hypertarget{class_g_buffer_a7d23df007cc8503481aec2791197be14}\label{class_g_buffer_a7d23df007cc8503481aec2791197be14}} 
+void {\bfseries Set\+Textures\+Active} ()
+\end{DoxyCompactItemize}
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Game\+Engine\+JEC/GBuffer.\+h\item 
+Game\+Engine\+JEC/GBuffer.\+cpp\end{DoxyCompactItemize}

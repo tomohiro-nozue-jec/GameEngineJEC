@@ -1,0 +1,363 @@
+\hypertarget{_game_scene_8cpp_source}{}\doxysection{Game\+Scene.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Tomohiro Nozue}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}GameScene.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}TitleScene.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}Renderer.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00013}00013 \textcolor{preprocessor}{\#include "{}EffectSystem.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00014}00014 \textcolor{preprocessor}{\#include "{}AudioSystem.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00015}00015 \textcolor{preprocessor}{\#include "{}HUD.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00016}00016 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00017}00017 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00018}00018 \textcolor{preprocessor}{\#include "{}FollowActor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00019}00019 \textcolor{preprocessor}{\#include "{}CubeActor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00020}00020 \textcolor{preprocessor}{\#include "{}SphereActor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00021}00021 \textcolor{preprocessor}{\#include "{}CylinderActor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00022}00022 \textcolor{preprocessor}{\#include "{}CapsuleActor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00023}00023 \textcolor{preprocessor}{\#include "{}PlaneActor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00024}00024 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00025}00025 \textcolor{preprocessor}{\#include "{}MeshComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00026}00026 \textcolor{preprocessor}{\#include "{}EffectComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00027}00027 \textcolor{preprocessor}{\#include "{}MoveComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00028}00028 \textcolor{preprocessor}{\#include "{}SpriteComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00029}00029 \textcolor{preprocessor}{\#include "{}RigitBodyComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00030}00030 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00031}00031 \textcolor{preprocessor}{\#include "{}SphereColliderComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00032}00032 \textcolor{preprocessor}{\#include "{}BoxColliderComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00033}00033 \textcolor{preprocessor}{\#include "{}CylinderColliderComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00034}00034 \textcolor{preprocessor}{\#include "{}CapsuleColliderComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00035}00035 \textcolor{preprocessor}{\#include "{}StaticPlaneColliderComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00036}00036 \textcolor{preprocessor}{\#include "{}PlaneColliderComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00037}00037 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00038}00038 \textcolor{preprocessor}{\#include "{}CameraComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00039}00039 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00040}00040 \textcolor{preprocessor}{\#include "{}CharacterControllerComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00041}00041 \textcolor{preprocessor}{\#include "{}PointLightComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00042}00042 \textcolor{preprocessor}{\#include "{}Mesh.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00043}00043 \textcolor{preprocessor}{\#include "{}Texture.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00044}00044 \textcolor{preprocessor}{\#include "{}HUD.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00045}00045 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00046}00046 \textcolor{preprocessor}{\#include "{}Skeleton.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00047}00047 \textcolor{preprocessor}{\#include "{}Animation.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00048}00048 \textcolor{preprocessor}{\#include "{}SkeletalMeshComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00049}00049 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00050}00050 \textcolor{preprocessor}{\#include "{}InputSystem.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00051}00051 \textcolor{preprocessor}{\#include "{}SelfKillTimerScriptComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00052}00052 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00053}00053 GameScene::GameScene(\mbox{\hyperlink{class_game}{Game}}* game) : \mbox{\hyperlink{class_scene}{Scene}}(game)}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00054}00054 , mFollowActor(nullptr)}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00055}00055 \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00056}00056 \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00057}00057 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00058}00058 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00059}00059 \textcolor{keywordtype}{void} GameScene::LoadData()}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00060}00060 \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00061}00061     \textcolor{keyword}{new} \mbox{\hyperlink{class_h_u_d}{HUD}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00062}00062 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00063}00063     \textcolor{comment}{// Load English text}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00064}00064     mGame-\/>LoadText(\textcolor{stringliteral}{"{}Assets/English.gptext"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00065}00065 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00066}00066     \textcolor{comment}{// Create actors}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00067}00067     \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00068}00068         \textcolor{comment}{// Create actors}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00069}00069         \mbox{\hyperlink{class_actor}{Actor}}* a = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00070}00070         \mbox{\hyperlink{class_quaternion}{Quaternion}} q;}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00071}00071 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00072}00072         \textcolor{comment}{//Effekseer test}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00073}00073 \textcolor{preprocessor}{\#if 1}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00074}00074         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00075}00075             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_actor}{Actor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00076}00076             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(200.0f, -\/200.0f, 0.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00077}00077             a-\/>SetScale(30.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00078}00078             \mbox{\hyperlink{class_quaternion}{Quaternion}} inc(Vector3::UnitX, 1.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00079}00079             \textcolor{keyword}{auto} ec = \textcolor{keyword}{new} \mbox{\hyperlink{class_effect_component}{EffectComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00080}00080             \textcolor{comment}{//ec-\/>SetEffect(mGame-\/>GetEffectSystem()-\/>GetEffect("{}Assets/Effekseer/PowerUp.efk"{}));}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00081}00081             \textcolor{comment}{//ec-\/>SetEffect(mGame-\/>GetEffectSystem()-\/>GetEffect("{}Assets/Effekseer/MagicFire2.efk"{}));}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00082}00082             \textcolor{comment}{//ec-\/>SetEffect(mGame-\/>GetEffectSystem()-\/>GetEffect("{}Assets/Effekseer/snowstorm.efk"{}));}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00083}00083             \textcolor{comment}{//ec-\/>SetEffect(mGame-\/>GetEffectSystem()-\/>GetEffect("{}Assets/Effekseer/MagicHeal2.efk"{}));}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00084}00084             ec-\/>SetEffect(mGame-\/>GetEffectSystem()-\/>GetEffect(\textcolor{stringliteral}{"{}Assets/Effekseer/MagmaEffect.efk"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00085}00085             \textcolor{comment}{//auto scm = new SphereColliderComponent(a, false);}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00086}00086             \textcolor{comment}{//scm-\/>SetCollisionObject(Vector3::Zero, 120.f);}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00087}00087 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00088}00088         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00089}00089 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00090}00090 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00091}00091         \textcolor{comment}{// Different camera actors}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00092}00092 \textcolor{preprocessor}{\#if 1}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00093}00093         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00094}00094             mFollowActor = \textcolor{keyword}{new} \mbox{\hyperlink{class_follow_actor}{FollowActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00095}00095         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00096}00096 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00097}00097         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00098}00098             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_actor}{Actor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00099}00099             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(-\/500.0f, 0.0f, 100.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00100}00100             \textcolor{keyword}{auto} cm = \textcolor{keyword}{new} \mbox{\hyperlink{class_camera_component}{CameraComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00101}00101             \textcolor{keyword}{auto} camPos = a-\/>\mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00102}00102             \textcolor{keyword}{auto} camTarget = \mbox{\hyperlink{class_vector3}{Vector3}}().Zero;}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00103}00103 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00104}00104             \mbox{\hyperlink{class_matrix4}{Matrix4}} view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00105}00105             cm-\/>SetViewMatrix(view);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00106}00106         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00107}00107 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00108}00108 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00109}00109         \textcolor{comment}{// Physics Test}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00110}00110         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00111}00111             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_sphere_actor}{SphereActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00112}00112             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, 10.0f, 550.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00113}00113             a-\/>SetScale(100.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00114}00114             \textcolor{keyword}{auto} scm = \textcolor{keyword}{new} \mbox{\hyperlink{class_sphere_collider_component}{SphereColliderComponent}}(a, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00115}00115             scm-\/>SetCollisionObject(Vector3::Zero, 50.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00116}00116             scm-\/>SetFriction(0.9f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00117}00117             \textcolor{keyword}{auto} rb = \textcolor{keyword}{new} \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00118}00118             rb-\/>SetRigitBody();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00119}00119         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00120}00120 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00121}00121         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00122}00122             \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00123}00123                 a = \textcolor{keyword}{new} \mbox{\hyperlink{class_cylinder_actor}{CylinderActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00124}00124                 a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, -\/400.0f, 700.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00125}00125                 \textcolor{keyword}{auto} scale = \mbox{\hyperlink{class_vector3}{Vector3}}(100.0f, 100.0f, 100.0f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00126}00126                 a-\/>SetScale(scale);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00127}00127                 \textcolor{keyword}{auto} ccm = \textcolor{keyword}{new} \mbox{\hyperlink{class_cylinder_collider_component}{CylinderColliderComponent}}(a, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00128}00128                 ccm-\/>SetCollisionObject(Vector3::Zero, \mbox{\hyperlink{class_vector3}{Vector3}}(scale.x / 2.f, scale.x, scale.z / 2.f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00129}00129                 ccm-\/>SetFriction(1.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00130}00130                 ccm-\/>SetRestitution(0.9f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00131}00131                 \textcolor{keyword}{auto} rb = \textcolor{keyword}{new} \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00132}00132                 rb-\/>SetRigitBody();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00133}00133             \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00134}00134             \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00135}00135                 a = \textcolor{keyword}{new} \mbox{\hyperlink{class_cylinder_actor}{CylinderActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00136}00136                 a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, -\/400.0f, 500.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00137}00137                 \textcolor{keyword}{auto} scale = \mbox{\hyperlink{class_vector3}{Vector3}}(100.0f, 100.0f, 100.0f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00138}00138                 a-\/>SetScale(scale);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00139}00139                 \textcolor{keyword}{auto} ccm = \textcolor{keyword}{new} \mbox{\hyperlink{class_cylinder_collider_component}{CylinderColliderComponent}}(a, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00140}00140                 ccm-\/>SetCollisionObject(Vector3::Zero, \mbox{\hyperlink{class_vector3}{Vector3}}(scale.x / 2.f, scale.x, scale.z / 2.f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00141}00141                 ccm-\/>SetFriction(1.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00142}00142                 ccm-\/>SetRestitution(0.9f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00143}00143                 \textcolor{keyword}{auto} rb = \textcolor{keyword}{new} \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00144}00144                 rb-\/>SetRigitBody();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00145}00145             \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00146}00146 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00147}00147             \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00148}00148                 a = \textcolor{keyword}{new} \mbox{\hyperlink{class_sphere_actor}{SphereActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00149}00149                 a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, -\/400.0f, 200.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00150}00150                 \textcolor{keyword}{auto} scale = 100.0f;}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00151}00151                 a-\/>SetScale(scale);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00152}00152                 \textcolor{keyword}{auto} ccm = \textcolor{keyword}{new} \mbox{\hyperlink{class_sphere_collider_component}{SphereColliderComponent}}(a, scale / 2.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00153}00153                 ccm-\/>SetCollisionObject(Vector3::Zero, 50.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00154}00154                 ccm-\/>SetFriction(1.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00155}00155                 ccm-\/>SetRestitution(0.9f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00156}00156                 \textcolor{keyword}{auto} rb = \textcolor{keyword}{new} \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00157}00157                 rb-\/>SetRigitBody();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00158}00158             \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00159}00159         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00160}00160         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00161}00161             \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00162}00162                 \textcolor{keyword}{auto} a = \textcolor{keyword}{new} \mbox{\hyperlink{class_capsule_actor}{CapsuleActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00163}00163                 a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, 400.0f, 600.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00164}00164                 \textcolor{keyword}{auto} scale = \mbox{\hyperlink{class_vector3}{Vector3}}(100.0f, 100.0f, 300.0f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00165}00165                 a-\/>SetScale(scale);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00166}00166                 \textcolor{keyword}{auto} ccm = \textcolor{keyword}{new} \mbox{\hyperlink{class_capsule_collider_component}{CapsuleColliderComponent}}(a, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00167}00167                 ccm-\/>SetCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00168}00168                 ccm-\/>SetFriction(1.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00169}00169                 ccm-\/>SetRestitution(0.9f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00170}00170                 \textcolor{keyword}{auto} rb = \textcolor{keyword}{new} \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00171}00171                 rb-\/>SetRigitBody();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00172}00172             \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00173}00173             \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00174}00174                 a = \textcolor{keyword}{new} \mbox{\hyperlink{class_sphere_actor}{SphereActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00175}00175                 a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, 410.0f, 200.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00176}00176                 \textcolor{keyword}{auto} scale = 100.f;}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00177}00177                 a-\/>SetScale(scale);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00178}00178                 \textcolor{keyword}{auto} ccm = \textcolor{keyword}{new} \mbox{\hyperlink{class_sphere_collider_component}{SphereColliderComponent}}(a, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00179}00179                 ccm-\/>SetCollisionObject(Vector3::Zero, scale / 2.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00180}00180                 ccm-\/>SetFriction(1.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00181}00181                 ccm-\/>SetRestitution(0.9f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00182}00182                 \textcolor{keyword}{auto} rb = \textcolor{keyword}{new} \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00183}00183                 rb-\/>SetRigitBody();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00184}00184             \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00185}00185         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00186}00186 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00187}00187         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00188}00188 \textcolor{preprocessor}{\#if 1}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00189}00189             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_plane_actor}{PlaneActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00190}00190             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, 0.0f, 0.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00191}00191             a-\/>SetScale(\mbox{\hyperlink{class_vector3}{Vector3}}(1.0f, 1.0f, 1.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00192}00192             \textcolor{keyword}{auto} ccm = \textcolor{keyword}{new} \mbox{\hyperlink{class_static_plane_collider_component}{StaticPlaneColliderComponent}}(a, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00193}00193             ccm-\/>SetCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00194}00194             ccm-\/>SetRestitution(0.75f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00195}00195 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00196}00196             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_plane_actor}{PlaneActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00197}00197             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, 0.0f, 0.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00198}00198             a-\/>SetScale(\mbox{\hyperlink{class_vector3}{Vector3}}(1.0f, 1.0f, 1.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00199}00199             a-\/>SetRotation(\mbox{\hyperlink{class_quaternion}{Quaternion}}(Vector3::UnitX, Math::ToRadians(20)));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00200}00200             \textcolor{keyword}{auto} ccm = \textcolor{keyword}{new} \mbox{\hyperlink{class_plane_collider_component}{PlaneColliderComponent}}(a, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00201}00201             ccm-\/>SetCollisionObject(Vector3::Zero, \mbox{\hyperlink{class_vector2}{Vector2}}(2000, 2000));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00202}00202 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00203}00203         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00204}00204 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00205}00205         \textcolor{comment}{//アニメーションの検証用}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00206}00206         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00207}00207             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_actor}{Actor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00208}00208             a-\/>SetRotation(\mbox{\hyperlink{class_quaternion}{Quaternion}}(Vector3::UnitZ, Math::ToRadians(-\/90)));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00209}00209             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(450.0f, 200.0f, 0.f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00210}00210             a-\/>SetScale(100.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00211}00211             \textcolor{keyword}{auto} smc = \textcolor{keyword}{new} \mbox{\hyperlink{class_skeletal_mesh_component}{SkeletalMeshComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00212}00212             smc-\/>SetMesh(mGame-\/>GetRenderer()-\/>GetMesh(\textcolor{stringliteral}{"{}Assets/MobManSkin001.gpmesh"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00213}00213             smc-\/>SetSkeleton(mGame-\/>GetSkeleton(\textcolor{stringliteral}{"{}Assets/MobManSkin001.gpskel"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00214}00214             smc-\/>PlayAnimation(mGame-\/>GetAnimation(\textcolor{stringliteral}{"{}Assets/MobManSkin001Armature\_mixamo.com\_Layer0.001.gpanim"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00215}00215         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00216}00216         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00217}00217             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_actor}{Actor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00218}00218             a-\/>SetRotation(\mbox{\hyperlink{class_quaternion}{Quaternion}}(Vector3::UnitZ, Math::ToRadians(-\/90)));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00219}00219             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(450.0f, 350.0f, 0.f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00220}00220             \textcolor{comment}{//a-\/>SetScale(100.f);}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00221}00221             \textcolor{keyword}{auto} smc = \textcolor{keyword}{new} \mbox{\hyperlink{class_skeletal_mesh_component}{SkeletalMeshComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00222}00222             smc-\/>SetMesh(mGame-\/>GetRenderer()-\/>GetMesh(\textcolor{stringliteral}{"{}Assets/MobManSkin001.gpmesh"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00223}00223             smc-\/>SetSkeleton(mGame-\/>GetSkeleton(\textcolor{stringliteral}{"{}Assets/MobManSkin001.gpskel"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00224}00224             smc-\/>PlayAnimation(mGame-\/>GetAnimation(\textcolor{stringliteral}{"{}Assets/MobManSkin002Armature\_mixamo.com\_Layer0.gpanim"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00225}00225             smc-\/>SetScale(\mbox{\hyperlink{class_vector3}{Vector3}}(100.f, 100.f, 100.f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00226}00226         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00227}00227         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00228}00228             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_actor}{Actor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00229}00229             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(450.0f, 500.0f, 0.f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00230}00230             \textcolor{keyword}{auto} smc = \textcolor{keyword}{new} \mbox{\hyperlink{class_mesh_component}{MeshComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00231}00231             smc-\/>SetMesh(mGame-\/>GetRenderer()-\/>GetMesh(\textcolor{stringliteral}{"{}Assets/MobMan001.gpmesh"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00232}00232             smc-\/>SetRotation(\mbox{\hyperlink{class_quaternion}{Quaternion}}(Vector3::UnitZ, Math::ToRadians(-\/90)));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00233}00233             smc-\/>SetScale(\mbox{\hyperlink{class_vector3}{Vector3}}(100.f, 100.f, 100.f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00234}00234         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00235}00235         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00236}00236             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_actor}{Actor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00237}00237             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(450.0f, 10.0f, 50.f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00238}00238             a-\/>SetScale(50.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00239}00239             \textcolor{keyword}{auto} smc = \textcolor{keyword}{new} \mbox{\hyperlink{class_skeletal_mesh_component}{SkeletalMeshComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00240}00240             smc-\/>SetMesh(mGame-\/>GetRenderer()-\/>GetMesh(\textcolor{stringliteral}{"{}Assets/jec\_cube\_test\_003.gpmesh"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00241}00241             smc-\/>SetSkeleton(mGame-\/>GetSkeleton(\textcolor{stringliteral}{"{}Assets/jec\_cube\_test\_003.gpskel"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00242}00242             smc-\/>PlayAnimation(mGame-\/>GetAnimation(\textcolor{stringliteral}{"{}Assets/jec\_cube\_test\_003CubeRootAction.gpanim"{}}));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00243}00243             \textcolor{comment}{//auto bcm = new BoxColliderComponent(a, false);}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00244}00244             \textcolor{comment}{//bcm-\/>SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00245}00245             \textcolor{comment}{//bcm-\/>SetFriction(1.f);}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00246}00246             \textcolor{comment}{//auto rb = new RigidBodyComponent(a);}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00247}00247             \textcolor{comment}{//rb-\/>SetRigitBody();}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00248}00248         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00249}00249 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00250}00250         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00251}00251             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_cube_actor}{CubeActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00252}00252             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(-\/200.0f, 0.0f, 0.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00253}00253             a-\/>SetScale(\mbox{\hyperlink{class_vector3}{Vector3}}(100.f, 200.f, 200.f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00254}00254             \textcolor{keyword}{auto} bcm = \textcolor{keyword}{new} \mbox{\hyperlink{class_box_collider_component}{BoxColliderComponent}}(a, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00255}00255             bcm-\/>SetCollisionObject(Vector3::Zero, \mbox{\hyperlink{class_vector3}{Vector3}}(50, 100, 100));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00256}00256             bcm-\/>SetRestitution(0.9f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00257}00257             \textcolor{keyword}{auto} rb = \textcolor{keyword}{new} \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00258}00258             rb-\/>SetRigitBody();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00259}00259         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00260}00260 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00261}00261         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00262}00262             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_actor}{Actor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00263}00263             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, 120.0f, -\/80.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00264}00264             a-\/>SetRotation(\mbox{\hyperlink{class_quaternion}{Quaternion}}(Vector3::UnitX, Math::ToRadians(30)));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00265}00265             \textcolor{keyword}{auto} mc = \textcolor{keyword}{new} \mbox{\hyperlink{class_mesh_component}{MeshComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00266}00266             \textcolor{keyword}{auto} mesh = mGame-\/>GetRenderer()-\/>GetMesh(\textcolor{stringliteral}{"{}Assets/xyz\_cube\_100.gpmesh"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00267}00267             mc-\/>SetMesh(mesh);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00268}00268             \textcolor{keyword}{auto} bcm = \textcolor{keyword}{new} \mbox{\hyperlink{class_box_collider_component}{BoxColliderComponent}}(a, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00269}00269             bcm-\/>SetCollisionObject(Vector3::Zero, \mbox{\hyperlink{class_vector3}{Vector3}}(50, 50, 50));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00270}00270         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00271}00271 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00272}00272         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00273}00273             a = \textcolor{keyword}{new} \mbox{\hyperlink{class_actor}{Actor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00274}00274             a-\/>SetPosition(\mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, 0.0f, 0.0f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00275}00275             \textcolor{keyword}{auto} mc = \textcolor{keyword}{new} \mbox{\hyperlink{class_mesh_component}{MeshComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00276}00276             \textcolor{keyword}{auto} mesh = mGame-\/>GetRenderer()-\/>GetMesh(\textcolor{stringliteral}{"{}Assets/xyz\_arrow\_100.gpmesh"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00277}00277             mc-\/>SetMesh(mesh);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00278}00278         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00279}00279     \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00280}00280 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00281}00281     \textcolor{comment}{// UI elements}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00282}00282     \textcolor{comment}{//mGame-\/>GetHUD()-\/>SetPlayer(mFollowActor);}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00283}00283 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00284}00284     \textcolor{comment}{// Setup lights}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00285}00285     mGame-\/>GetRenderer()-\/>SetAmbientLight(\mbox{\hyperlink{class_vector3}{Vector3}}(0.4f, 0.4f, 0.4f));}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00286}00286     \mbox{\hyperlink{struct_directional_light}{DirectionalLight}}\& dir = mGame-\/>GetRenderer()-\/>GetDirectionalLight();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00287}00287     dir.mDirection = \mbox{\hyperlink{class_vector3}{Vector3}}(0.0f, -\/0.707f, -\/0.707f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00288}00288     dir.mDiffuseColor = \mbox{\hyperlink{class_vector3}{Vector3}}(0.78f, 0.88f, 1.0f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00289}00289     dir.mSpecColor = \mbox{\hyperlink{class_vector3}{Vector3}}(0.8f, 0.8f, 0.8f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00290}00290 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00291}00291     \textcolor{comment}{// Start music}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00292}00292     \textcolor{comment}{//mGame-\/>GetAudioSystem()-\/>PlayEvent("{}event:/Music"{});}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00293}00293 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00294}00294     \textcolor{comment}{// Enable relative mouse mode for camera look}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00295}00295     SDL\_SetRelativeMouseMode(SDL\_TRUE);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00296}00296     \textcolor{comment}{// Make an initial call to get relative to clear out}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00297}00297     SDL\_GetRelativeMouseState(\textcolor{keyword}{nullptr}, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00298}00298 \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00299}00299 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00300}00300 \textcolor{keywordtype}{void} GameScene::UnloadData()}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00301}00301 \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00302}00302     Scene::UnloadData();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00303}00303 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00304}00304     \textcolor{comment}{//Meshデータ削除}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00305}00305     mGame-\/>GetRenderer()-\/>UnloadMeshData(\textcolor{stringliteral}{"{}Assets/Plane.gpmesh"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00306}00306     mGame-\/>GetRenderer()-\/>UnloadMeshData(\textcolor{stringliteral}{"{}Assets/CatWarrior.gpmesh"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00307}00307     mGame-\/>GetRenderer()-\/>UnloadMeshData(\textcolor{stringliteral}{"{}Assets/Cube.gpmesh"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00308}00308     mGame-\/>UnloadSkeletonData(\textcolor{stringliteral}{"{}Assets/CatWarrior.gpskel"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00309}00309     mGame-\/>UnloadAnimationData(\textcolor{stringliteral}{"{}Assets/CatActionIdle.gpanim"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00310}00310     mGame-\/>UnloadAnimationData(\textcolor{stringliteral}{"{}Assets/CatRunSprint.gpanim"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00311}00311 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00312}00312     mGame-\/>GetRenderer()-\/>UnloadMeshData(\textcolor{stringliteral}{"{}Assets/Target.gpmesh"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00313}00313 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00314}00314     \textcolor{comment}{//テクスチャデータデータ削除}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00315}00315 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00316}00316     \textcolor{comment}{//Effekseer削除}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00317}00317     mGame-\/>GetEffectSystem()-\/>UnloadData(\textcolor{stringliteral}{"{}Assets/Effekseer/MagmaEffect.efk"{}});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00318}00318 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00319}00319     \textcolor{comment}{//}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00320}00320     mGame-\/>GetAudioSystem()-\/>SetBusPaused(\textcolor{stringliteral}{"{}event:/Music"{}}, \textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00321}00321 \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00322}00322 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00323}00323 \textcolor{keywordtype}{void} GameScene::GenerateOutput()}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00324}00324 \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00325}00325     Scene::GenerateOutput();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00326}00326 \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00327}00327 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00328}00328 \textcolor{keywordtype}{void} GameScene::UpdateGame()}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00329}00329 \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00330}00330     Scene::UpdateGame();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00331}00331 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00332}00332     \textcolor{keyword}{static} \textcolor{keywordtype}{int} frame = 0;}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00333}00333 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00334}00334     \textcolor{keywordflow}{if} (mGame-\/>GetInputSystem()-\/>GetActionMapingState(\textcolor{stringliteral}{"{}Fire"{}}) == EPressed)}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00335}00335     \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00336}00336         \textcolor{keyword}{auto} vec= mFollowActor-\/>GetForward();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00337}00337         \textcolor{keyword}{auto} pos = mFollowActor-\/>\mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00338}00338         pos.z += 100.f;}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00339}00339         \{}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00340}00340             \textcolor{keyword}{auto} a = \textcolor{keyword}{new} \mbox{\hyperlink{class_sphere_actor}{SphereActor}}(mGame);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00341}00341             \textcolor{keyword}{auto} stk = \textcolor{keyword}{new} \mbox{\hyperlink{class_self_kill_timer_script_component}{SelfKillTimerScriptComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00342}00342             a-\/>SetPosition(pos + vec*100.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00343}00343             a-\/>SetScale(50.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00344}00344             \textcolor{keyword}{auto} scm = \textcolor{keyword}{new} \mbox{\hyperlink{class_sphere_collider_component}{SphereColliderComponent}}(a, \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00345}00345             scm-\/>SetCollisionObject(Vector3::Zero, 25.f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00346}00346             scm-\/>SetFriction(0.9f);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00347}00347             \textcolor{keyword}{auto} rb = \textcolor{keyword}{new} \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}(a);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00348}00348             rb-\/>SetRigitBody();}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00349}00349             rb-\/>ApplyForce(vec * 1000000.f, Vector3::Zero);}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00350}00350         \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00351}00351 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00352}00352     \}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00353}00353 }
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00354}00354     \textcolor{comment}{//if (frame++ >= 60 * 3) \{}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00355}00355     \textcolor{comment}{//  frame = 0;}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00356}00356     \textcolor{comment}{//  mGame-\/>SetScene(std::make\_unique<TitleScene>(mGame));}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00357}00357     \textcolor{comment}{//\}}}
+\DoxyCodeLine{\Hypertarget{_game_scene_8cpp_source_l00358}00358 \}}
+
+\end{DoxyCode}

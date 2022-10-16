@@ -1,0 +1,63 @@
+\hypertarget{class_character_controller_component}{}\doxysection{Character\+Controller\+Component クラス}
+\label{class_character_controller_component}\index{CharacterControllerComponent@{CharacterControllerComponent}}
+Character\+Controller\+Component の継承関係図\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_character_controller_component}
+\end{center}
+\end{figure}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_character_controller_component_a3d1b451605b7acbf3bdb938274490945}\label{class_character_controller_component_a3d1b451605b7acbf3bdb938274490945}} 
+{\bfseries Character\+Controller\+Component} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$owner, bool is\+Trigger)
+\item 
+\mbox{\Hypertarget{class_character_controller_component_a6b45e0b0d9ef0b5cb3c5fa8187f42632}\label{class_character_controller_component_a6b45e0b0d9ef0b5cb3c5fa8187f42632}} 
+class bt\+Kinematic\+Character\+Controller $\ast$ {\bfseries Get\+Bt\+Character\+Controller} ()
+\item 
+void \mbox{\hyperlink{class_character_controller_component_a42997e07f0d370313c8d19e1bb2f4dcd}{Set\+Collision\+Object}} (\mbox{\hyperlink{class_vector3}{Vector3}} center, float radius, float height, float step\+Height=0.\+5, float slope\+Radians=Math\+::\+To\+Radians(45.\+0)) override
+\item 
+void \mbox{\hyperlink{class_character_controller_component_ac1c93079491bb2975aed0a2014d26af0}{Update}} (float delta\+Time) override
+\end{DoxyCompactItemize}
+\doxysubsection*{限定公開変数類}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_character_controller_component_aed3b88ffcd82c78c50c2f919c192c004}\label{class_character_controller_component_aed3b88ffcd82c78c50c2f919c192c004}} 
+class bt\+Kinematic\+Character\+Controller $\ast$ {\bfseries mp\+Character\+Controller}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{関数詳解}
+\mbox{\Hypertarget{class_character_controller_component_a42997e07f0d370313c8d19e1bb2f4dcd}\label{class_character_controller_component_a42997e07f0d370313c8d19e1bb2f4dcd}} 
+\index{CharacterControllerComponent@{CharacterControllerComponent}!SetCollisionObject@{SetCollisionObject}}
+\index{SetCollisionObject@{SetCollisionObject}!CharacterControllerComponent@{CharacterControllerComponent}}
+\doxysubsubsection{\texorpdfstring{SetCollisionObject()}{SetCollisionObject()}}
+{\footnotesize\ttfamily void Character\+Controller\+Component\+::\+Set\+Collision\+Object (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_vector3}{Vector3}}}]{center,  }\item[{float}]{radius,  }\item[{float}]{height,  }\item[{float}]{step\+Height = {\ttfamily 0.5},  }\item[{float}]{slope\+Radians = {\ttfamily Math\+:\+:ToRadians(45.0)} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{class_collider_component}{Collider\+Component}}を再実装しています。
+
+\mbox{\Hypertarget{class_character_controller_component_ac1c93079491bb2975aed0a2014d26af0}\label{class_character_controller_component_ac1c93079491bb2975aed0a2014d26af0}} 
+\index{CharacterControllerComponent@{CharacterControllerComponent}!Update@{Update}}
+\index{Update@{Update}!CharacterControllerComponent@{CharacterControllerComponent}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily void Character\+Controller\+Component\+::\+Update (\begin{DoxyParamCaption}\item[{float}]{delta\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+更新処理
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em delta\+Time} & 1フレームあたりの時間経過（秒） \\
+\hline
+\end{DoxyParams}
+
+
+\mbox{\hyperlink{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}{Component}}を再実装しています。
+
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Game\+Engine\+JEC/Character\+Controller\+Component.\+h\item 
+Game\+Engine\+JEC/Character\+Controller\+Component.\+cpp\end{DoxyCompactItemize}

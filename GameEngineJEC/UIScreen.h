@@ -7,7 +7,7 @@
 // ----------------------------------------------------------------
 
 #pragma once
-#include "Math.h"
+#include "JecMath.h"
 #include <cstdint>
 #include <string>
 #include <functional>

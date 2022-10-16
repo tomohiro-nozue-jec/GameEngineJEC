@@ -1,0 +1,85 @@
+\hypertarget{_character_controller_component_8cpp_source}{}\doxysection{Character\+Controller\+Component.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Tomohiro Nozue}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}ColliderComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}CharacterControllerComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00013}00013 \textcolor{preprocessor}{\#include "{}PhysWorldEx.h"{}}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00014}00014 \textcolor{preprocessor}{\#include "{}btBulletDynamicsCommon.h"{}}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00015}00015 \textcolor{preprocessor}{\#include "{}BulletCollision\(\backslash\)CollisionDispatch\(\backslash\)btGhostObject.h"{}}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00016}00016 \textcolor{preprocessor}{\#include "{}BulletDynamics\(\backslash\)Character\(\backslash\)btKinematicCharacterController.h"{}}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00017}00017 \textcolor{preprocessor}{\#include "{}CharacterControllerComponent.h"{}}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00018}00018 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00019}00019 CharacterControllerComponent::CharacterControllerComponent(\mbox{\hyperlink{class_actor}{Actor}}* owner, \textcolor{keywordtype}{bool} isTrigger = 0)}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00020}00020     :\mbox{\hyperlink{class_collider_component}{ColliderComponent}}(owner, isTrigger)}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00021}00021     , mpCharacterController(nullptr)}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00022}00022 \{}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00023}00023 \}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00024}00024 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00025}00025 CharacterControllerComponent::\string~CharacterControllerComponent()}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00026}00026 \{}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00027}00027     \textcolor{keywordflow}{if} (mpCharacterController) \{}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00028}00028         mOwner-\/>GetGame()-\/>GetPhysWorldEx()-\/>RemoveAction(mpCharacterController);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00029}00029         \textcolor{keyword}{delete} mpCharacterController;}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00030}00030     \}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00031}00031 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00032}00032 \}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00033}00033 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00034}00034 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00035}00035 \textcolor{keywordtype}{void} CharacterControllerComponent::SetCollisionObject(\mbox{\hyperlink{class_vector3}{Vector3}} center, \textcolor{keywordtype}{float} radius, \textcolor{keywordtype}{float} height, \textcolor{keywordtype}{float} stepHeight, \textcolor{keywordtype}{float} slopeRadians)}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00036}00036 \{}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00037}00037     mCenter = center;}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00038}00038 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00039}00039     mpColShape = \textcolor{keyword}{new} btCapsuleShapeZ(radius, height);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00040}00040 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00041}00041     btTransform startTransform;}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00042}00042     startTransform.setIdentity();}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00043}00043     \textcolor{keyword}{auto} pos = mOwner-\/>\mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}() + mCenter;}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00044}00044     startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00045}00045     startTransform.setRotation(btQuaternion(mOwner-\/>GetRotation().x, mOwner-\/>GetRotation().y, mOwner-\/>GetRotation().z, mOwner-\/>GetRotation().w));}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00046}00046 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00047}00047     mpGhostObject = \textcolor{keyword}{new} btPairCachingGhostObject;}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00048}00048     mpGhostObject-\/>setUserPointer((\textcolor{keywordtype}{void}*)\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00049}00049     mpGhostObject-\/>setCollisionShape(mpColShape);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00050}00050 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00051}00051     \textcolor{keywordflow}{if} (mIsTrigger)}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00052}00052         mpGhostObject-\/>setCollisionFlags(mpGhostObject-\/>getCollisionFlags() | btCollisionObject::CF\_CHARACTER\_OBJECT | btCollisionObject::CF\_NO\_CONTACT\_RESPONSE);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00053}00053     \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00054}00054         mpGhostObject-\/>setCollisionFlags(mpGhostObject-\/>getCollisionFlags() | btCollisionObject::CF\_CHARACTER\_OBJECT);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00055}00055 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00056}00056     mpGhostObject-\/>setWorldTransform(startTransform);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00057}00057 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00058}00058     mpCharacterController = \textcolor{keyword}{new} btKinematicCharacterController(mpGhostObject, (btConvexShape*)mpColShape, stepHeight, btVector3(0, 0, 1.0));}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00059}00059     mpCharacterController-\/>setMaxSlope(slopeRadians);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00060}00060 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00061}00061     mOwner-\/>GetGame()-\/>GetPhysWorldEx()-\/>AddCollisionObject(mpGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::DefaultFilter);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00062}00062     mOwner-\/>GetGame()-\/>GetPhysWorldEx()-\/>AddAction(mpCharacterController);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00063}00063 \}}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00064}00064 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00065}00065 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00066}00066 \textcolor{keywordtype}{void} CharacterControllerComponent::Update(\textcolor{keywordtype}{float} deltaTime)}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00067}00067 \{}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00068}00068     btTransform trans = mpGhostObject-\/>getWorldTransform();}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00069}00069 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00070}00070     \mbox{\hyperlink{class_vector3}{Vector3}} pos;}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00071}00071     pos.x = float(trans.getOrigin().getX());}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00072}00072     pos.y = float(trans.getOrigin().getY());}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00073}00073     pos.z = float(trans.getOrigin().getZ());}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00074}00074     mOwner-\/>SetPosition(pos -\/ mCenter);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00075}00075 }
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00076}00076     \textcolor{keyword}{auto} \_qt = trans.getRotation();}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00077}00077     \mbox{\hyperlink{class_quaternion}{Quaternion}} qt;}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00078}00078     qt.Set((\textcolor{keywordtype}{float})\_qt.getX(), (\textcolor{keywordtype}{float})\_qt.getY(), (\textcolor{keywordtype}{float})\_qt.getZ(), (\textcolor{keywordtype}{float})\_qt.getW());}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00079}00079     mOwner-\/>SetRotation(qt);}
+\DoxyCodeLine{\Hypertarget{_character_controller_component_8cpp_source_l00080}00080 \}}
+
+\end{DoxyCode}

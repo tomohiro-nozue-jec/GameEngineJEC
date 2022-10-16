@@ -1,0 +1,119 @@
+\hypertarget{_texture_8cpp_source}{}\doxysection{Texture.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}Texture.h"{}}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include <SOIL/SOIL.h>}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include <GL/glew.h>}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include <SDL/SDL.h>}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00013}00013 }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00014}00014 Texture::Texture()}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00015}00015 :mTextureID(0)}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00016}00016 ,mWidth(0)}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00017}00017 ,mHeight(0)}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00018}00018 \{}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00019}00019     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00020}00020 \}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00021}00021 }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00022}00022 Texture::\string~Texture()}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00023}00023 \{}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00024}00024     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00025}00025 \}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00026}00026 }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00027}00027 \textcolor{keywordtype}{bool} Texture::Load(\textcolor{keyword}{const} std::string\& fileName)}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00028}00028 \{}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00029}00029     \textcolor{keywordtype}{int} channels = 0;}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00030}00030     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00031}00031     \textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{char}* image = SOIL\_load\_image(fileName.c\_str(),}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00032}00032                                            \&mWidth, \&mHeight, \&channels, SOIL\_LOAD\_AUTO);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00033}00033     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00034}00034     \textcolor{keywordflow}{if} (image == \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00035}00035     \{}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00036}00036         SDL\_Log(\textcolor{stringliteral}{"{}SOIL failed to load image \%s: \%s"{}}, fileName.c\_str(), SOIL\_last\_result());}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00037}00037         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00038}00038     \}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00039}00039     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00040}00040     \textcolor{keywordtype}{int} format = GL\_RGB;}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00041}00041     \textcolor{keywordflow}{if} (channels == 4)}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00042}00042     \{}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00043}00043         format = GL\_RGBA;}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00044}00044     \}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00045}00045     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00046}00046     glGenTextures(1, \&mTextureID);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00047}00047     glBindTexture(GL\_TEXTURE\_2D, mTextureID);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00048}00048     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00049}00049     glTexImage2D(GL\_TEXTURE\_2D, 0, format, mWidth, mHeight, 0, format,}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00050}00050                  GL\_UNSIGNED\_BYTE, image);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00051}00051     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00052}00052     SOIL\_free\_image\_data(image);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00053}00053     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00054}00054     \textcolor{comment}{// Generate mipmaps for texture}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00055}00055     glGenerateMipmap(GL\_TEXTURE\_2D);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00056}00056     \textcolor{comment}{// Enable linear filtering}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00057}00057     glTexParameteri(GL\_TEXTURE\_2D, GL\_TEXTURE\_MIN\_FILTER, GL\_LINEAR\_MIPMAP\_LINEAR);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00058}00058     glTexParameteri(GL\_TEXTURE\_2D, GL\_TEXTURE\_MAG\_FILTER, GL\_LINEAR);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00059}00059 }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00060}00060     \textcolor{comment}{// Enable aniostropic filtering, if supported}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00061}00061     \textcolor{keywordflow}{if} (GLEW\_EXT\_texture\_filter\_anisotropic)}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00062}00062     \{}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00063}00063         \textcolor{comment}{// Get the maximum anisotropy value}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00064}00064         GLfloat largest;}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00065}00065         glGetFloatv(GL\_MAX\_TEXTURE\_MAX\_ANISOTROPY\_EXT, \&largest);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00066}00066         \textcolor{comment}{// Enable it}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00067}00067         glTexParameterf(GL\_TEXTURE\_2D, GL\_TEXTURE\_MAX\_ANISOTROPY\_EXT, largest);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00068}00068     \}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00069}00069     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00070}00070     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00071}00071 \}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00072}00072 }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00073}00073 \textcolor{keywordtype}{void} Texture::Unload()}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00074}00074 \{}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00075}00075     glDeleteTextures(1, \&mTextureID);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00076}00076 \}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00077}00077 }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00078}00078 \textcolor{keywordtype}{void} Texture::CreateFromSurface(SDL\_Surface* surface)}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00079}00079 \{}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00080}00080     mWidth = surface-\/>w;}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00081}00081     mHeight = surface-\/>h;}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00082}00082     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00083}00083     \textcolor{comment}{// Generate a GL texture}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00084}00084     glGenTextures(1, \&mTextureID);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00085}00085     glBindTexture(GL\_TEXTURE\_2D, mTextureID);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00086}00086     glTexImage2D(GL\_TEXTURE\_2D, 0, GL\_RGBA, mWidth, mHeight, 0, GL\_BGRA,}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00087}00087                  GL\_UNSIGNED\_BYTE, surface-\/>pixels);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00088}00088     }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00089}00089     \textcolor{comment}{// Use linear filtering}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00090}00090     glTexParameteri(GL\_TEXTURE\_2D, GL\_TEXTURE\_MIN\_FILTER, GL\_LINEAR);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00091}00091     glTexParameteri(GL\_TEXTURE\_2D, GL\_TEXTURE\_MAG\_FILTER, GL\_LINEAR);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00092}00092 \}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00093}00093 }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00094}00094 \textcolor{keywordtype}{void} Texture::CreateForRendering(\textcolor{keywordtype}{int} width, \textcolor{keywordtype}{int} height, \textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int} format)}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00095}00095 \{}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00096}00096     mWidth = width;}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00097}00097     mHeight = height;}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00098}00098     \textcolor{comment}{// Create the texture id}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00099}00099     glGenTextures(1, \&mTextureID);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00100}00100     glBindTexture(GL\_TEXTURE\_2D, mTextureID);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00101}00101     \textcolor{comment}{// Set the image width/height with null initial data}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00102}00102     glTexImage2D(GL\_TEXTURE\_2D, 0, format, mWidth, mHeight, 0, GL\_RGB,}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00103}00103         GL\_FLOAT, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00104}00104 }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00105}00105     \textcolor{comment}{// For a texture we'll render to, just use nearest neighbor}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00106}00106     glTexParameteri(GL\_TEXTURE\_2D, GL\_TEXTURE\_MIN\_FILTER, GL\_NEAREST);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00107}00107     glTexParameteri(GL\_TEXTURE\_2D, GL\_TEXTURE\_MAG\_FILTER, GL\_NEAREST);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00108}00108 \}}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00109}00109 }
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00110}00110 \textcolor{keywordtype}{void} Texture::SetActive(\textcolor{keywordtype}{int} index)}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00111}00111 \{}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00112}00112     glActiveTexture(GL\_TEXTURE0 + index);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00113}00113     glBindTexture(GL\_TEXTURE\_2D, mTextureID);}
+\DoxyCodeLine{\Hypertarget{_texture_8cpp_source_l00114}00114 \}}
+
+\end{DoxyCode}

@@ -8,7 +8,7 @@
 
 #pragma once
 #include "ColliderComponent.h"
-#include "Math.h"
+#include "JecMath.h"
 
 class CharacterControllerComponent : public ColliderComponent
 {

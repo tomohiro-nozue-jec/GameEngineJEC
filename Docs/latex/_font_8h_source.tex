@@ -1,0 +1,42 @@
+\hypertarget{_font_8h_source}{}\doxysection{Font.\+h}
+\label{_font_8h_source}\index{GameEngineJEC/Font.h@{GameEngineJEC/Font.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include <unordered\_map>}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include <SDL/SDL\_ttf.h>}}
+\DoxyCodeLine{13 \textcolor{preprocessor}{\#include "{}JecMath.h"{}}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{keyword}{class }\mbox{\hyperlink{class_font}{Font}}}
+\DoxyCodeLine{16 \{}
+\DoxyCodeLine{17 \textcolor{keyword}{public}:}
+\DoxyCodeLine{18     \mbox{\hyperlink{class_font}{Font}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_game}{Game}}* game);}
+\DoxyCodeLine{19     \mbox{\hyperlink{class_font}{\string~Font}}();}
+\DoxyCodeLine{20     }
+\DoxyCodeLine{21     \textcolor{comment}{// Load/unload from a file}}
+\DoxyCodeLine{22     \textcolor{keywordtype}{bool} Load(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{23     \textcolor{keywordtype}{void} Unload();}
+\DoxyCodeLine{24     }
+\DoxyCodeLine{25     \textcolor{comment}{// Given string and this font, draw to a texture}}
+\DoxyCodeLine{26     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* RenderText(\textcolor{keyword}{const} std::string\& textKey,}
+\DoxyCodeLine{27                               \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& color = Color::White,}
+\DoxyCodeLine{28                               \textcolor{keywordtype}{int} pointSize = 30);}
+\DoxyCodeLine{29     \textcolor{keyword}{class }\mbox{\hyperlink{class_texture}{Texture}}* RenderTextEx(\textcolor{keyword}{const} std::string\& actualText,}
+\DoxyCodeLine{30         \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& color = Color::White,}
+\DoxyCodeLine{31         \textcolor{keywordtype}{int} pointSize = 30);}
+\DoxyCodeLine{32 \textcolor{keyword}{private}:}
+\DoxyCodeLine{33     \textcolor{comment}{// Map of point sizes to font data}}
+\DoxyCodeLine{34     std::unordered\_map<int, TTF\_Font*> mFontData;}
+\DoxyCodeLine{35     \textcolor{keyword}{class }\mbox{\hyperlink{class_game}{Game}}* mGame;}
+\DoxyCodeLine{36 \};}
+
+\end{DoxyCode}

@@ -1,0 +1,35 @@
+\hypertarget{_move_component_8h_source}{}\doxysection{Move\+Component.\+h}
+\label{_move_component_8h_source}\index{GameEngineJEC/MoveComponent.h@{GameEngineJEC/MoveComponent.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{_component_8h}{Component.h}}"{}}}
+\DoxyCodeLine{11 }
+\DoxyCodeLine{12 \textcolor{keyword}{class }\mbox{\hyperlink{class_move_component}{MoveComponent}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_component}{Component}}}
+\DoxyCodeLine{13 \{}
+\DoxyCodeLine{14 \textcolor{keyword}{public}:}
+\DoxyCodeLine{15     \textcolor{comment}{// Lower update order to update first}}
+\DoxyCodeLine{16     \mbox{\hyperlink{class_move_component}{MoveComponent}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* owner, \textcolor{keywordtype}{int} updateOrder = 10);}
+\DoxyCodeLine{17     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_move_component_ae9501bed9b61b77489fe0c28d418e260}{Update}}(\textcolor{keywordtype}{float} deltaTime) \textcolor{keyword}{override};}
+\DoxyCodeLine{18     }
+\DoxyCodeLine{19     \textcolor{keywordtype}{float} GetAngularSpeed()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mAngularSpeed; \}}
+\DoxyCodeLine{20     \textcolor{keywordtype}{float} GetForwardSpeed()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mForwardSpeed; \}}
+\DoxyCodeLine{21     \textcolor{keywordtype}{float} GetStrafeSpeed()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mStrafeSpeed; \}}
+\DoxyCodeLine{22     \textcolor{keywordtype}{void} SetAngularSpeed(\textcolor{keywordtype}{float} speed) \{ mAngularSpeed = speed; \}}
+\DoxyCodeLine{23     \textcolor{keywordtype}{void} SetForwardSpeed(\textcolor{keywordtype}{float} speed) \{ mForwardSpeed = speed; \}}
+\DoxyCodeLine{24     \textcolor{keywordtype}{void} SetStrafeSpeed(\textcolor{keywordtype}{float} speed) \{ mStrafeSpeed = speed; \}}
+\DoxyCodeLine{25 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{26     \textcolor{keywordtype}{float} mAngularSpeed;}
+\DoxyCodeLine{27     \textcolor{keywordtype}{float} mForwardSpeed;}
+\DoxyCodeLine{28     \textcolor{keywordtype}{float} mStrafeSpeed;}
+\DoxyCodeLine{29 \};}
+
+\end{DoxyCode}

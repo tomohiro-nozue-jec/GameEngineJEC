@@ -9,7 +9,7 @@
 #include "Actor.h"
 #include "Game.h"
 #include "TargetComponent.h"
-#include "Math.h"
+#include "JecMath.h"
 #include "Game.h"
 #include "HUD.h"
 

@@ -1,10 +1,16 @@
 // ----------------------------------------------------------------
-// From Game Programming in C++ by Sanjay Madhav
-// Copyright (C) 2017 Sanjay Madhav. All rights reserved.
+// From Game Programming in C++ by Tomohiro Nozue
+// Copyright (C) 2022 Sanjay Madhav. All rights reserved.
 // 
 // Released under the BSD License
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
+
+/**
+* @file ArrowActor.h
+* @brief 矢印（XYZ）アクター
+* @author Tomohiro Nozue
+*/
 
 #pragma once
 #include "Actor.h"

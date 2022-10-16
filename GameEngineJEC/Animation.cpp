@@ -13,7 +13,6 @@
 #include <rapidjson/document.h>
 #include <SDL/SDL_log.h>
 
-
 bool Animation::Load(const std::string& fileName)
 {
 	std::ifstream file(fileName);

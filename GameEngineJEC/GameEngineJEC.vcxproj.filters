@@ -10,25 +10,13 @@
     <ClCompile Include="BoneTransform.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Collision.cpp">
-      <Filter>ソースファイル</Filter>
-    </ClCompile>
     <ClCompile Include="EffectSystem.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
     <ClCompile Include="Font.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game.cpp">
-      <Filter>ソースファイル</Filter>
-    </ClCompile>
     <ClCompile Include="GBuffer.cpp">
-      <Filter>ソースファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Main.cpp">
-      <Filter>ソースファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Math.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
     <ClCompile Include="Mesh.cpp">
@@ -85,12 +73,6 @@
     <ClCompile Include="TargetComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
-    <ClCompile Include="FollowActor.cpp">
-      <Filter>ソースファイル\Actor</Filter>
-    </ClCompile>
-    <ClCompile Include="GameScene.cpp">
-      <Filter>ソースファイル\Scene</Filter>
-    </ClCompile>
     <ClCompile Include="Scene.cpp">
       <Filter>ソースファイル\Scene</Filter>
     </ClCompile>
@@ -111,9 +93,6 @@
     </ClCompile>
     <ClCompile Include="UIScreen.cpp">
       <Filter>ソースファイル\UI</Filter>
-    </ClCompile>
-    <ClCompile Include="TitleScene.cpp">
-      <Filter>ソースファイル\Scene</Filter>
     </ClCompile>
     <ClCompile Include="PhysWorldEx.cpp">
       <Filter>ソースファイル</Filter>
@@ -166,20 +145,17 @@
     <ClCompile Include="InputSystem.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="SampleGame00Scene.cpp">
-      <Filter>ソースファイル\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="BlockScriptComponent.cpp">
+    <ClCompile Include="SelfKillTimerScriptComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
-    <ClCompile Include="BarActor.cpp">
-      <Filter>ソースファイル\Actor</Filter>
+    <ClCompile Include="Game.cpp">
+      <Filter>ソースファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="JecMath.cpp">
+      <Filter>ソースファイル</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Collision.h">
-      <Filter>ヘッダーファイル</Filter>
-    </ClInclude>
     <ClInclude Include="EffectSystem.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
@@ -192,7 +168,7 @@
     <ClInclude Include="GBuffer.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Math.h">
+    <ClInclude Include="JecMath.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
     <ClInclude Include="MatrixPalette.h">
@@ -237,14 +213,8 @@
     <ClInclude Include="EffectComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
-    <ClInclude Include="FollowActor.h">
-      <Filter>ヘッダーファイル\Actor</Filter>
-    </ClInclude>
     <ClInclude Include="FollowCamera.h">
       <Filter>ヘッダーファイル\Component</Filter>
-    </ClInclude>
-    <ClInclude Include="GameScene.h">
-      <Filter>ヘッダーファイル\Scene</Filter>
     </ClInclude>
     <ClInclude Include="MeshComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
@@ -348,11 +318,8 @@
     <ClInclude Include="SampleGame00Scene.h">
       <Filter>ヘッダーファイル\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="BlockScriptComponent.h">
+    <ClInclude Include="SelfKillTimerScriptComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
-    </ClInclude>
-    <ClInclude Include="BarActor.h">
-      <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

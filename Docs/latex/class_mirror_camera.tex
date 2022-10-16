@@ -1,0 +1,55 @@
+\hypertarget{class_mirror_camera}{}\doxysection{Mirror\+Camera クラス}
+\label{class_mirror_camera}\index{MirrorCamera@{MirrorCamera}}
+Mirror\+Camera の継承関係図\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_mirror_camera}
+\end{center}
+\end{figure}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_mirror_camera_a799e2508bba72fe842d99209a905949b}\label{class_mirror_camera_a799e2508bba72fe842d99209a905949b}} 
+{\bfseries Mirror\+Camera} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$owner)
+\item 
+void \mbox{\hyperlink{class_mirror_camera_a312b8c0902e159c3fe10ce399e33a4f8}{Update}} (float delta\+Time) override
+\item 
+\mbox{\Hypertarget{class_mirror_camera_a47340e16c29c0126948ee752a67faed7}\label{class_mirror_camera_a47340e16c29c0126948ee752a67faed7}} 
+void {\bfseries Snap\+To\+Ideal} ()
+\item 
+\mbox{\Hypertarget{class_mirror_camera_a13e5abf980e7bda669c155eb54980858}\label{class_mirror_camera_a13e5abf980e7bda669c155eb54980858}} 
+void {\bfseries Set\+Horz\+Dist} (float dist)
+\item 
+\mbox{\Hypertarget{class_mirror_camera_ad2799851859d36c3027dbd358501dd12}\label{class_mirror_camera_ad2799851859d36c3027dbd358501dd12}} 
+void {\bfseries Set\+Vert\+Dist} (float dist)
+\item 
+\mbox{\Hypertarget{class_mirror_camera_aad9fdd11df557a9d206bf82bd74007d8}\label{class_mirror_camera_aad9fdd11df557a9d206bf82bd74007d8}} 
+void {\bfseries Set\+Target\+Dist} (float dist)
+\end{DoxyCompactItemize}
+\doxysubsection*{その他の継承メンバ}
+
+
+\doxysubsection{関数詳解}
+\mbox{\Hypertarget{class_mirror_camera_a312b8c0902e159c3fe10ce399e33a4f8}\label{class_mirror_camera_a312b8c0902e159c3fe10ce399e33a4f8}} 
+\index{MirrorCamera@{MirrorCamera}!Update@{Update}}
+\index{Update@{Update}!MirrorCamera@{MirrorCamera}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily void Mirror\+Camera\+::\+Update (\begin{DoxyParamCaption}\item[{float}]{delta\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+更新処理
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em delta\+Time} & 1フレームあたりの時間経過（秒） \\
+\hline
+\end{DoxyParams}
+
+
+\mbox{\hyperlink{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}{Component}}を再実装しています。
+
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Game\+Engine\+JEC/Mirror\+Camera.\+h\item 
+Game\+Engine\+JEC/Mirror\+Camera.\+cpp\end{DoxyCompactItemize}

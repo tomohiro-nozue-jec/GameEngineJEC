@@ -1,0 +1,48 @@
+\hypertarget{_skeleton_8h_source}{}\doxysection{Skeleton.\+h}
+\label{_skeleton_8h_source}\index{GameEngineJEC/Skeleton.h@{GameEngineJEC/Skeleton.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}BoneTransform.h"{}}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{13 }
+\DoxyCodeLine{14 \textcolor{keyword}{class }\mbox{\hyperlink{class_skeleton}{Skeleton}}}
+\DoxyCodeLine{15 \{}
+\DoxyCodeLine{16 \textcolor{keyword}{public}:}
+\DoxyCodeLine{17     \textcolor{comment}{// Definition for each bone in the skeleton}}
+\DoxyCodeLine{18     \textcolor{keyword}{struct }\mbox{\hyperlink{struct_skeleton_1_1_bone}{Bone}}}
+\DoxyCodeLine{19     \{}
+\DoxyCodeLine{20         \mbox{\hyperlink{class_bone_transform}{BoneTransform}} mLocalBindPose;}
+\DoxyCodeLine{21         std::string mName;}
+\DoxyCodeLine{22         \textcolor{keywordtype}{int} mParent;}
+\DoxyCodeLine{23     \};}
+\DoxyCodeLine{24 }
+\DoxyCodeLine{25     \textcolor{comment}{// Load from a file}}
+\DoxyCodeLine{26     \textcolor{keywordtype}{bool} Load(\textcolor{keyword}{const} std::string\& fileName);}
+\DoxyCodeLine{27 }
+\DoxyCodeLine{28     \textcolor{comment}{// Getter functions}}
+\DoxyCodeLine{29     \textcolor{keywordtype}{size\_t} GetNumBones()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mBones.size(); \}}
+\DoxyCodeLine{30     \textcolor{keyword}{const} Bone\& GetBone(\textcolor{keywordtype}{size\_t} idx)\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mBones[idx]; \}}
+\DoxyCodeLine{31     \textcolor{keyword}{const} std::vector<Bone>\& GetBones()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mBones; \}}
+\DoxyCodeLine{32     \textcolor{keyword}{const} std::vector<Matrix4>\& GetGlobalInvBindPoses()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} mGlobalInvBindPoses; \}}
+\DoxyCodeLine{33 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{34     \textcolor{comment}{// Called automatically when the skeleton is loaded}}
+\DoxyCodeLine{35     \textcolor{comment}{// Computes the global inverse bind pose for each bone}}
+\DoxyCodeLine{36     \textcolor{keywordtype}{void} ComputeGlobalInvBindPose();}
+\DoxyCodeLine{37 \textcolor{keyword}{private}:}
+\DoxyCodeLine{38     \textcolor{comment}{// The bones in the skeleton}}
+\DoxyCodeLine{39     std::vector<Bone> mBones;}
+\DoxyCodeLine{40     \textcolor{comment}{// The global inverse bind poses for each bone}}
+\DoxyCodeLine{41     std::vector<Matrix4> mGlobalInvBindPoses;}
+\DoxyCodeLine{42 \};}
+
+\end{DoxyCode}

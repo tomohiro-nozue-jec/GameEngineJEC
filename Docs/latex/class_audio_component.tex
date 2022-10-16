@@ -1,0 +1,61 @@
+\hypertarget{class_audio_component}{}\doxysection{Audio\+Component クラス}
+\label{class_audio_component}\index{AudioComponent@{AudioComponent}}
+Audio\+Component の継承関係図\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_audio_component}
+\end{center}
+\end{figure}
+\doxysubsection*{公開メンバ関数}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{class_audio_component_a1f066753dd94056e4d48c3254afaa780}\label{class_audio_component_a1f066753dd94056e4d48c3254afaa780}} 
+{\bfseries Audio\+Component} (class \mbox{\hyperlink{class_actor}{Actor}} $\ast$owner, int update\+Order=200)
+\item 
+void \mbox{\hyperlink{class_audio_component_ac9fafdff688c5316ebe794020fa3db5d}{Update}} (float delta\+Time) override
+\item 
+void \mbox{\hyperlink{class_audio_component_a04e9a6281c50d584ad3a1a69c4d2fd82}{On\+Update\+World\+Transform}} () override
+\item 
+\mbox{\Hypertarget{class_audio_component_a90677e37bbd9d619ba78b0bfe7cd1184}\label{class_audio_component_a90677e37bbd9d619ba78b0bfe7cd1184}} 
+\mbox{\hyperlink{class_sound_event}{Sound\+Event}} {\bfseries Play\+Event} (const std\+::string \&name)
+\item 
+\mbox{\Hypertarget{class_audio_component_a08766a5cbf1a823aad39c8513c76d041}\label{class_audio_component_a08766a5cbf1a823aad39c8513c76d041}} 
+void {\bfseries Stop\+All\+Events} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{その他の継承メンバ}
+
+
+\doxysubsection{関数詳解}
+\mbox{\Hypertarget{class_audio_component_a04e9a6281c50d584ad3a1a69c4d2fd82}\label{class_audio_component_a04e9a6281c50d584ad3a1a69c4d2fd82}} 
+\index{AudioComponent@{AudioComponent}!OnUpdateWorldTransform@{OnUpdateWorldTransform}}
+\index{OnUpdateWorldTransform@{OnUpdateWorldTransform}!AudioComponent@{AudioComponent}}
+\doxysubsubsection{\texorpdfstring{OnUpdateWorldTransform()}{OnUpdateWorldTransform()}}
+{\footnotesize\ttfamily void Audio\+Component\+::\+On\+Update\+World\+Transform (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+ワールド行列更新時に呼ばれる 
+
+\mbox{\hyperlink{class_component_a6851a1ada04d1c3bb3dcf2e0f2ee86a6}{Component}}を再実装しています。
+
+\mbox{\Hypertarget{class_audio_component_ac9fafdff688c5316ebe794020fa3db5d}\label{class_audio_component_ac9fafdff688c5316ebe794020fa3db5d}} 
+\index{AudioComponent@{AudioComponent}!Update@{Update}}
+\index{Update@{Update}!AudioComponent@{AudioComponent}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily void Audio\+Component\+::\+Update (\begin{DoxyParamCaption}\item[{float}]{delta\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+更新処理
+
+
+\begin{DoxyParams}[1]{引数}
+\mbox{\texttt{ out}}  & {\em delta\+Time} & 1フレームあたりの時間経過（秒） \\
+\hline
+\end{DoxyParams}
+
+
+\mbox{\hyperlink{class_component_a149d3c9b7d668eb4817dd84dc35bcfcc}{Component}}を再実装しています。
+
+
+
+このクラス詳解は次のファイルから抽出されました\+:\begin{DoxyCompactItemize}
+\item 
+Game\+Engine\+JEC/Audio\+Component.\+h\item 
+Game\+Engine\+JEC/Audio\+Component.\+cpp\end{DoxyCompactItemize}

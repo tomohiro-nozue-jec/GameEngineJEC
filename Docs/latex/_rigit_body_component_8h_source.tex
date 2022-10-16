@@ -1,0 +1,39 @@
+\hypertarget{_rigit_body_component_8h_source}{}\doxysection{Rigit\+Body\+Component.\+h}
+\label{_rigit_body_component_8h_source}\index{GameEngineJEC/RigitBodyComponent.h@{GameEngineJEC/RigitBodyComponent.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Tomohiro Nozue}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{_component_8h}{Component.h}}"{}}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include "{}JecMath.h"{}}}
+\DoxyCodeLine{12 }
+\DoxyCodeLine{13 \textcolor{keyword}{class }\mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_component}{Component}}}
+\DoxyCodeLine{14 \{}
+\DoxyCodeLine{15 \textcolor{keyword}{public}:}
+\DoxyCodeLine{16     \mbox{\hyperlink{class_rigid_body_component}{RigidBodyComponent}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* owner);}
+\DoxyCodeLine{17     \mbox{\hyperlink{class_rigid_body_component}{\string~RigidBodyComponent}}();}
+\DoxyCodeLine{18 }
+\DoxyCodeLine{19     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_rigid_body_component_accc05db5ea81c11ab91081f3ac7daef5}{SetRigitBody}}(\textcolor{keywordtype}{float} \_mass= 10.f);}
+\DoxyCodeLine{20     \textcolor{keyword}{class }btRigidBody* GetRigitBody();}
+\DoxyCodeLine{21     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_rigid_body_component_a98dd850cb896b48a69093b4a9807f7f1}{Update}}(\textcolor{keywordtype}{float} deltaTime);}
+\DoxyCodeLine{22 }
+\DoxyCodeLine{23     \textcolor{keywordtype}{void} SetLinearFactor(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} \&vec);}
+\DoxyCodeLine{24     \textcolor{keywordtype}{void} SetAngularFactor(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}} \&vec);}
+\DoxyCodeLine{25     \textcolor{keywordtype}{void} SetGravity(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& vec);}
+\DoxyCodeLine{26 }
+\DoxyCodeLine{27     \textcolor{keywordtype}{void} ApplyForce(\textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& force, \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& pos);}
+\DoxyCodeLine{28 }
+\DoxyCodeLine{29 \textcolor{keyword}{private}:}
+\DoxyCodeLine{30     \textcolor{keyword}{class }btRigidBody* mpRigitBody;}
+\DoxyCodeLine{31     \textcolor{keyword}{class }btDefaultMotionState* mpMyMotionState;}
+\DoxyCodeLine{32     \mbox{\hyperlink{class_vector3}{Vector3}} mCenter;}
+\DoxyCodeLine{33 \};}
+
+\end{DoxyCode}

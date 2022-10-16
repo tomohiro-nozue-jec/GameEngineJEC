@@ -1,0 +1,137 @@
+\hypertarget{_font_8cpp_source}{}\doxysection{Font.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}Font.h"{}}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}Texture.h"{}}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00011}00011 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00012}00012 \textcolor{preprocessor}{\#include "{}Game.h"{}}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00013}00013 }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00014}00014 Font::Font(\textcolor{keyword}{class} \mbox{\hyperlink{class_game}{Game}}* game)}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00015}00015     :mGame(game)}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00016}00016 \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00017}00017     }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00018}00018 \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00019}00019 }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00020}00020 Font::\string~Font()}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00021}00021 \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00022}00022     }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00023}00023 \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00024}00024 }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00025}00025 \textcolor{keywordtype}{bool} Font::Load(\textcolor{keyword}{const} std::string\& fileName)}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00026}00026 \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00027}00027     \textcolor{comment}{// We support these font sizes}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00028}00028     std::vector<int> fontSizes = \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00029}00029         8, 9,}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00030}00030         10, 11, 12, 14, 16, 18,}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00031}00031         20, 22, 24, 26, 28,}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00032}00032         30, 32, 34, 36, 38,}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00033}00033         40, 42, 44, 46, 48,}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00034}00034         52, 56,}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00035}00035         60, 64, 68,}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00036}00036         72}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00037}00037     \};}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00038}00038     }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00039}00039     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto}\& size : fontSizes)}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00040}00040     \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00041}00041         TTF\_Font* font = TTF\_OpenFont(fileName.c\_str(), size);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00042}00042         \textcolor{keywordflow}{if} (font == \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00043}00043         \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00044}00044             SDL\_Log(\textcolor{stringliteral}{"{}Failed to load font \%s in size \%d"{}}, fileName.c\_str(), size);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00045}00045             \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00046}00046         \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00047}00047         mFontData.emplace(size, font);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00048}00048     \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00049}00049     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00050}00050 \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00051}00051 }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00052}00052 \textcolor{keywordtype}{void} Font::Unload()}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00053}00053 \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00054}00054     \textcolor{keywordflow}{for} (\textcolor{keyword}{auto}\& font : mFontData)}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00055}00055     \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00056}00056         TTF\_CloseFont(font.second);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00057}00057     \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00058}00058 \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00059}00059 }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00060}00060 \mbox{\hyperlink{class_texture}{Texture}}* Font::RenderText(\textcolor{keyword}{const} std::string\& textKey,}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00061}00061                           \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& color \textcolor{comment}{/*= Color::White*/},}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00062}00062                           \textcolor{keywordtype}{int} pointSize \textcolor{comment}{/*= 24*/})}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00063}00063 \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00064}00064     \mbox{\hyperlink{class_texture}{Texture}}* texture = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00065}00065     }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00066}00066     \textcolor{comment}{// Convert to SDL\_Color}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00067}00067     SDL\_Color sdlColor;}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00068}00068     sdlColor.r = \textcolor{keyword}{static\_cast<}Uint8\textcolor{keyword}{>}(color.x * 255);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00069}00069     sdlColor.g = \textcolor{keyword}{static\_cast<}Uint8\textcolor{keyword}{>}(color.y * 255);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00070}00070     sdlColor.b = \textcolor{keyword}{static\_cast<}Uint8\textcolor{keyword}{>}(color.z * 255);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00071}00071     sdlColor.a = 255;}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00072}00072     }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00073}00073     \textcolor{comment}{// Find the font data for this point size}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00074}00074     \textcolor{keyword}{auto} iter = mFontData.find(pointSize);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00075}00075     \textcolor{keywordflow}{if} (iter != mFontData.end())}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00076}00076     \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00077}00077         TTF\_Font* font = iter-\/>second;}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00078}00078         \textcolor{keyword}{const} std::string\& actualText = mGame-\/>GetText(textKey);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00079}00079         \textcolor{comment}{// Draw this to a surface (blended for alpha)}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00080}00080         SDL\_Surface* surf = TTF\_RenderUTF8\_Blended(font, actualText.c\_str(), sdlColor);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00081}00081         \textcolor{keywordflow}{if} (surf != \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00082}00082         \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00083}00083             \textcolor{comment}{// Convert from surface to texture}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00084}00084             texture = \textcolor{keyword}{new} \mbox{\hyperlink{class_texture}{Texture}}();}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00085}00085             texture-\/>CreateFromSurface(surf);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00086}00086             SDL\_FreeSurface(surf);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00087}00087         \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00088}00088     \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00089}00089     \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00090}00090     \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00091}00091         SDL\_Log(\textcolor{stringliteral}{"{}Point size \%d is unsupported"{}}, pointSize);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00092}00092     \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00093}00093     }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00094}00094     \textcolor{keywordflow}{return} texture;}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00095}00095 \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00096}00096 }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00097}00097 \mbox{\hyperlink{class_texture}{Texture}}* Font::RenderTextEx(\textcolor{keyword}{const} std::string\& actualText,}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00098}00098     \textcolor{keyword}{const} \mbox{\hyperlink{class_vector3}{Vector3}}\& color \textcolor{comment}{/*= Color::White*/},}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00099}00099     \textcolor{keywordtype}{int} pointSize \textcolor{comment}{/*= 24*/})}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00100}00100 \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00101}00101     \mbox{\hyperlink{class_texture}{Texture}}* texture = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00102}00102 }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00103}00103     \textcolor{comment}{// Convert to SDL\_Color}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00104}00104     SDL\_Color sdlColor;}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00105}00105     sdlColor.r = \textcolor{keyword}{static\_cast<}Uint8\textcolor{keyword}{>}(color.x * 255);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00106}00106     sdlColor.g = \textcolor{keyword}{static\_cast<}Uint8\textcolor{keyword}{>}(color.y * 255);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00107}00107     sdlColor.b = \textcolor{keyword}{static\_cast<}Uint8\textcolor{keyword}{>}(color.z * 255);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00108}00108     sdlColor.a = 255;}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00109}00109 }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00110}00110     \textcolor{comment}{// Find the font data for this point size}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00111}00111     \textcolor{keyword}{auto} iter = mFontData.find(pointSize);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00112}00112     \textcolor{keywordflow}{if} (iter != mFontData.end())}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00113}00113     \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00114}00114         TTF\_Font* font = iter-\/>second;}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00115}00115         \textcolor{comment}{// Draw this to a surface (blended for alpha)}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00116}00116         SDL\_Surface* surf = TTF\_RenderUTF8\_Blended(font, actualText.c\_str(), sdlColor);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00117}00117         \textcolor{keywordflow}{if} (surf != \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00118}00118         \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00119}00119             \textcolor{comment}{// Convert from surface to texture}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00120}00120             texture = \textcolor{keyword}{new} \mbox{\hyperlink{class_texture}{Texture}}();}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00121}00121             texture-\/>CreateFromSurface(surf);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00122}00122             SDL\_FreeSurface(surf);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00123}00123         \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00124}00124     \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00125}00125     \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00126}00126     \{}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00127}00127         SDL\_Log(\textcolor{stringliteral}{"{}Point size \%d is unsupported"{}}, pointSize);}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00128}00128     \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00129}00129 }
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00130}00130     \textcolor{keywordflow}{return} texture;}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00131}00131 \}}
+\DoxyCodeLine{\Hypertarget{_font_8cpp_source_l00132}00132 }
+
+\end{DoxyCode}

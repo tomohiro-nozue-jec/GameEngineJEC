@@ -1,0 +1,73 @@
+\hypertarget{_follow_camera_8cpp_source}{}\doxysection{Follow\+Camera.\+cpp}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00001}00001 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00002}00002 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00003}00003 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00004}00004 \textcolor{comment}{// }}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00005}00005 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00006}00006 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00007}00007 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00008}00008 }
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00009}00009 \textcolor{preprocessor}{\#include "{}FollowCamera.h"{}}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00010}00010 \textcolor{preprocessor}{\#include "{}Actor.h"{}}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00011}00011 }
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00012}00012 FollowCamera::FollowCamera(\mbox{\hyperlink{class_actor}{Actor}}* owner)}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00013}00013     :\mbox{\hyperlink{class_camera_component}{CameraComponent}}(owner)}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00014}00014     ,mHorzDist(350.0f)}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00015}00015     ,mVertDist(250.0f)}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00016}00016     ,mTargetDist(100.0f)}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00017}00017     ,mSpringConstant(128.0f)}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00018}00018 \{}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00019}00019 \}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00020}00020 }
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00021}00021 \textcolor{keywordtype}{void} FollowCamera::Update(\textcolor{keywordtype}{float} deltaTime)}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00022}00022 \{}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00023}00023     CameraComponent::Update(deltaTime);}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00024}00024     \textcolor{comment}{// Compute dampening from spring constant}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00025}00025     \textcolor{keywordtype}{float} dampening = 2.0f * Math::Sqrt(mSpringConstant);}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00026}00026     \textcolor{comment}{// Compute ideal position}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00027}00027     \mbox{\hyperlink{class_vector3}{Vector3}} idealPos = ComputeCameraPos();}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00028}00028     \textcolor{comment}{// Compute difference between actual and ideal}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00029}00029     \mbox{\hyperlink{class_vector3}{Vector3}} diff = mActualPos -\/ idealPos;}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00030}00030     \textcolor{comment}{// Compute acceleration of spring}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00031}00031     \mbox{\hyperlink{class_vector3}{Vector3}} acel = -\/mSpringConstant * diff -\/}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00032}00032         dampening * mVelocity;}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00033}00033     \textcolor{comment}{// Update velocity}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00034}00034     mVelocity += acel * deltaTime;}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00035}00035     \textcolor{comment}{// Update actual camera position}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00036}00036     mActualPos += mVelocity * deltaTime;}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00037}00037     \textcolor{comment}{// Target is target dist in front of owning actor}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00038}00038     \mbox{\hyperlink{class_vector3}{Vector3}} target = mOwner-\/>\mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}() +}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00039}00039         mOwner-\/>GetForward() * mTargetDist;}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00040}00040     \textcolor{comment}{// Use actual position here, not ideal}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00041}00041     \mbox{\hyperlink{class_matrix4}{Matrix4}} view = Matrix4::CreateLookAt(mActualPos, target,}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00042}00042         Vector3::UnitZ);}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00043}00043     SetViewMatrix(view);}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00044}00044 \}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00045}00045 }
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00046}00046 \textcolor{keywordtype}{void} FollowCamera::SnapToIdeal()}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00047}00047 \{}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00048}00048     \textcolor{comment}{// Set actual position to idealv}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00049}00049     mActualPos = ComputeCameraPos();}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00050}00050     \textcolor{comment}{// Zero velocity}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00051}00051     mVelocity = Vector3::Zero;}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00052}00052     \textcolor{comment}{// Compute target and view}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00053}00053     \mbox{\hyperlink{class_vector3}{Vector3}} target = mOwner-\/>\mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}() +}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00054}00054         mOwner-\/>GetForward() * mTargetDist;}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00055}00055     \textcolor{comment}{// Use actual position here, not ideal}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00056}00056     \mbox{\hyperlink{class_matrix4}{Matrix4}} view = Matrix4::CreateLookAt(mActualPos, target,}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00057}00057         Vector3::UnitZ);}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00058}00058     SetViewMatrix(view);}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00059}00059 \}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00060}00060 }
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00061}00061 \mbox{\hyperlink{class_vector3}{Vector3}} FollowCamera::ComputeCameraPos()\textcolor{keyword}{ const}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00062}00062 \textcolor{keyword}{}\{}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00063}00063     \textcolor{comment}{// Set camera position behind and above owner}}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00064}00064     \mbox{\hyperlink{class_vector3}{Vector3}} cameraPos = mOwner-\/>\mbox{\hyperlink{class_actor_ad3028fb11d24b877157824e63427c6ac}{GetPosition}}();}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00065}00065     cameraPos -\/= mOwner-\/>GetForward() * mHorzDist;}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00066}00066     cameraPos += Vector3::UnitZ * mVertDist;}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00067}00067     \textcolor{keywordflow}{return} cameraPos;}
+\DoxyCodeLine{\Hypertarget{_follow_camera_8cpp_source_l00068}00068 \}}
+
+\end{DoxyCode}

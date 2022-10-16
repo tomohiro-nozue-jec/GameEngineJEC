@@ -1,0 +1,46 @@
+\hypertarget{_follow_camera_8h_source}{}\doxysection{Follow\+Camera.\+h}
+\label{_follow_camera_8h_source}\index{GameEngineJEC/FollowCamera.h@{GameEngineJEC/FollowCamera.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{2 \textcolor{comment}{// From Game Programming in C++ by Sanjay Madhav}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2017 Sanjay Madhav. All rights reserved.}}
+\DoxyCodeLine{4 \textcolor{comment}{// }}
+\DoxyCodeLine{5 \textcolor{comment}{// Released under the BSD License}}
+\DoxyCodeLine{6 \textcolor{comment}{// See LICENSE in root directory for full details.}}
+\DoxyCodeLine{7 \textcolor{comment}{// -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#pragma once}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}CameraComponent.h"{}}}
+\DoxyCodeLine{11 }
+\DoxyCodeLine{12 \textcolor{keyword}{class }\mbox{\hyperlink{class_follow_camera}{FollowCamera}} : \textcolor{keyword}{public} \mbox{\hyperlink{class_camera_component}{CameraComponent}}}
+\DoxyCodeLine{13 \{}
+\DoxyCodeLine{14 \textcolor{keyword}{public}:}
+\DoxyCodeLine{15     \mbox{\hyperlink{class_follow_camera}{FollowCamera}}(\textcolor{keyword}{class} \mbox{\hyperlink{class_actor}{Actor}}* owner);}
+\DoxyCodeLine{16 }
+\DoxyCodeLine{17     \textcolor{keywordtype}{void} \mbox{\hyperlink{class_follow_camera_a7d735b002c29d38a3baefa0f54b0847c}{Update}}(\textcolor{keywordtype}{float} deltaTime) \textcolor{keyword}{override};}
+\DoxyCodeLine{18     }
+\DoxyCodeLine{19     \textcolor{keywordtype}{void} SnapToIdeal();}
+\DoxyCodeLine{20 }
+\DoxyCodeLine{21     \textcolor{keywordtype}{void} SetHorzDist(\textcolor{keywordtype}{float} dist) \{ mHorzDist = dist; \}}
+\DoxyCodeLine{22     \textcolor{keywordtype}{void} SetVertDist(\textcolor{keywordtype}{float} dist) \{ mVertDist = dist; \}}
+\DoxyCodeLine{23     \textcolor{keywordtype}{void} SetTargetDist(\textcolor{keywordtype}{float} dist) \{ mTargetDist = dist; \}}
+\DoxyCodeLine{24     \textcolor{keywordtype}{void} SetSpringConstant(\textcolor{keywordtype}{float} spring) \{ mSpringConstant = spring; \}}
+\DoxyCodeLine{25 \textcolor{keyword}{private}:}
+\DoxyCodeLine{26     \mbox{\hyperlink{class_vector3}{Vector3}} ComputeCameraPos() \textcolor{keyword}{const};}
+\DoxyCodeLine{27 }
+\DoxyCodeLine{28     \textcolor{comment}{// Actual position of camera}}
+\DoxyCodeLine{29     \mbox{\hyperlink{class_vector3}{Vector3}} mActualPos;}
+\DoxyCodeLine{30     \textcolor{comment}{// Velocity of actual camera}}
+\DoxyCodeLine{31     \mbox{\hyperlink{class_vector3}{Vector3}} mVelocity;}
+\DoxyCodeLine{32     \textcolor{comment}{// Horizontal follow distance}}
+\DoxyCodeLine{33     \textcolor{keywordtype}{float} mHorzDist;}
+\DoxyCodeLine{34     \textcolor{comment}{// Vertical follow distance}}
+\DoxyCodeLine{35     \textcolor{keywordtype}{float} mVertDist;}
+\DoxyCodeLine{36     \textcolor{comment}{// Target distance}}
+\DoxyCodeLine{37     \textcolor{keywordtype}{float} mTargetDist;}
+\DoxyCodeLine{38     \textcolor{comment}{// Spring constant (higher is more stiff)}}
+\DoxyCodeLine{39     \textcolor{keywordtype}{float} mSpringConstant;}
+\DoxyCodeLine{40 \};}
+
+\end{DoxyCode}
