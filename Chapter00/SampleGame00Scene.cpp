@@ -11,6 +11,7 @@
 
 #include "SampleGame00Scene.h"
 #include "GameScene.h"
+#include "TitleScene.h"
 #include "BarActor.h"
 #include "BlockScriptComponent.h"
 
@@ -46,7 +47,17 @@ void SampleGame00Scene::LoadData()
 		cm->SetViewMatrix(view);
 	}
 
+	//ƒ‰ƒCƒg‚ÌÝ’è
+	{
+		//ŠÂ‹«Œõ
+		mGame->GetRenderer()->SetAmbientLight(Vector3(0.4f, 0.4f, 0.4f));
 
+		//•½sŒõŒ¹
+		DirectionalLight& dir = mGame->GetRenderer()->GetDirectionalLight();
+		dir.mDirection = Vector3(0.0f, -0.707f, -0.707f);
+		dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
+		dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
+	}
 
 	//Wall
 	{
@@ -180,16 +191,13 @@ void SampleGame00Scene::LoadData()
 void SampleGame00Scene::UnloadData()
 {
 	Scene::UnloadData();
-
 }
 
 void SampleGame00Scene::GenerateOutput()
 {
 	Scene::GenerateOutput();
 
-	static int frame = 0;
-	if (frame++ >= 60 * 3) {
-		frame = 0;
-		mGame->SetScene(std::make_unique<GameScene>(mGame));
+	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
+		mGame->SetScene(std::make_unique<TitleScene>(mGame));
 	}
 }

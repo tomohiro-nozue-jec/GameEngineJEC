@@ -10,6 +10,7 @@
 
 #include "GameScene.h"
 #include "TitleScene.h"
+#include "SampleGame00Scene.h"
 #include "FollowActor.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
@@ -286,13 +287,9 @@ void GameScene::GenerateOutput()
 {
 	Scene::GenerateOutput();
 
-#if 0
-	static int frame = 0;
-	if (frame++ >= 60 * 3) {
-		frame = 0;
-		mGame->SetScene(std::make_unique<TitleScene>(mGame));
+	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
+		mGame->SetScene(std::make_unique<SampleGame00Scene>(mGame));
 	}
-#endif
 }
 
 void GameScene::UpdateGame()
