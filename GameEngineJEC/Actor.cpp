@@ -20,6 +20,7 @@ Actor::Actor(Game* game)
 	,mGame(game)
 	,mRecomputeWorldTransform(true)
 	,mLayer("Defult")
+	,mName("")
 {
 	mGame->AddActor(this);
 }

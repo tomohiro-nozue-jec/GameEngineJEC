@@ -75,7 +75,7 @@ void BarActor::OnCollisionEnter(const Collision& other)
 
 void BarActor::OnCollisionStay()
 {
-	//printf("BarActor::OnCollisionStay()\n");
+	printf("BarActor::OnCollisionStay()\n");
 }
 
 void BarActor::OnCollisionExit(const Collision& other)
