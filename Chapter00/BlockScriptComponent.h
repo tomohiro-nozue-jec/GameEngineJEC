@@ -18,4 +18,6 @@ public:
 	void OnCollisionEnter(const class Collision& other) override;
 	void OnTriggerEnter(const class Collision& other) override;
 
+	int mLife;
+
 };

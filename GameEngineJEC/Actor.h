@@ -199,7 +199,7 @@ public:
 	/**
 	* レイヤーを取得
 	*
-	* @return string レイヤーを取得
+	* @return std::string レイヤーを取得
 	*/
 	std::string GetLayer() { return mLayer; }
 
@@ -239,6 +239,19 @@ public:
 	*/
 	virtual void OnTriggerExit(const class Collision& other);
 
+	/**
+	* 名前を設定
+	*
+	* @param[in] name 名前を設定
+	*/
+	void SetName(const std::string name) { mName = name; }
+	/**
+	* 名前を取得
+	*
+	* @return std::string 名前を取得
+	*/
+	std::string GetName() { return mName; }
+
 private:
 	// Actor's state
 	State mState;
@@ -254,6 +267,7 @@ private:
 	std::vector<class Component*> mComponents;
 	class Game* mGame;
 
+	std::string mName;
 protected:
 	bool mRecomputeWorldTransform;
 };

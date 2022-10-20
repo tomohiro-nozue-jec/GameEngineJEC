@@ -43,10 +43,11 @@ Renderer::~Renderer()
 {
 }
 
-bool Renderer::Initialize(float screenWidth, float screenHeight)
+bool Renderer::Initialize(float screenWidth, float screenHeight, float fov)
 {
 	mScreenWidth = screenWidth;
 	mScreenHeight = screenHeight;
+	mFov = fov;
 
 	// Set OpenGL attributes
 	// Use the core OpenGL profile
@@ -571,7 +572,7 @@ bool Renderer::LoadShaders()
 	mMeshShader->SetActive();
 	// Set the view-projection matrix
 	mView = Matrix4::CreateLookAt(Vector3::Zero, Vector3::UnitX, Vector3::UnitZ);
-	mProjection = Matrix4::CreatePerspectiveFOV(Math::ToRadians(35.0f),
+	mProjection = Matrix4::CreatePerspectiveFOV(Math::ToRadians(mFov),
 		mScreenWidth, mScreenHeight, 10.0f, 10000.0f);
 	mMeshShader->SetMatrixUniform("uViewProj", mView * mProjection);
 

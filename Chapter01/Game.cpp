@@ -36,7 +36,7 @@ bool Game::Initialize()
 
 	// Create the renderer
 	mRenderer = new Renderer(this);
-	if (!mRenderer->Initialize(960, 540.0f))
+	if (!mRenderer->Initialize(960, 540.0f, 35.f))
 	{
 		SDL_Log("Failed to initialize renderer");
 		delete mRenderer;

@@ -11,11 +11,13 @@
 
 #include "SampleGame00Scene.h"
 #include "GameScene.h"
+#include "TitleScene.h"
 #include "BarActor.h"
 #include "BlockScriptComponent.h"
 
 
 SampleGame00Scene::SampleGame00Scene(Game* game) : Scene(game)
+	,mpBar(nullptr)
 {
 }
 
@@ -46,45 +48,52 @@ void SampleGame00Scene::LoadData()
 		cm->SetViewMatrix(view);
 	}
 
-
-
-	//Wall
+	//ライトの設定
 	{
-		//Left
+		//環境光
+		mGame->GetRenderer()->SetAmbientLight(Vector3(0.4f, 0.4f, 0.4f));
+
+		//平行光源
+		DirectionalLight& dir = mGame->GetRenderer()->GetDirectionalLight();
+		dir.mDirection = Vector3(0.0f, -0.707f, -0.707f);
+		dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
+		dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
+	}
+
+	//壁
+	{
+		//左
 		auto a = new CubeActor(mGame);
-		a->SetPosition(Vector3(0.f, -150.f, 200.f));
+		a->SetPosition(Vector3(0.f, -180.f, 200.f));
 		a->SetScale(Vector3(20.f, 20.f, 400.f));
 		auto bcm = new BoxColliderComponent(a, false);
 		bcm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
 
-		//Right
+		//右
 		a = new CubeActor(mGame);
-		a->SetPosition(Vector3(0.f, 150.f, 200.f));
+		a->SetPosition(Vector3(0.f, 180.f, 200.f));
 		a->SetScale(Vector3(20.f, 20.f, 400.f));
 		bcm = new BoxColliderComponent(a, false);
 		bcm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
 
-		//Bottom
-#if 0
-		a = new CubeActor(mGame);
-		a->SetPosition(Vector3(0.f, 0.f, 0.f));
-		a->SetScale(Vector3(20.f, 300.f, 20.f));
-		bcm = new BoxColliderComponent(a, false);
-		bcm->SetCollisionObject(Vector3::Zero, Vector3(10.f, 150.f, 10.f));
-		//bcm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
-		bcm->SetFriction(0.f);
-		bcm->SetRestitution(1.f);
-#endif
-
-		//Top
+		//天井
 		a = new CubeActor(mGame);
 		a->SetPosition(Vector3(0.f, 0.f, 400.f));
-		a->SetScale(Vector3(20.f, 300.f, 20.f));
+		a->SetScale(Vector3(20.f, 380.f, 20.f));
 		bcm = new BoxColliderComponent(a, false);
+		bcm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
+		bcm->SetFriction(0.f);
+		bcm->SetRestitution(1.f);
+
+		//プッシャー
+		a = new CubeActor(mGame);
+		a->SetPosition(Vector3(0.f, 0.f, -100.f));
+		a->SetScale(Vector3(20.f, 1000.f, 20.f));
+		bcm = new BoxColliderComponent(a, true);
 		bcm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
@@ -92,78 +101,17 @@ void SampleGame00Scene::LoadData()
 
 	//Player
 	{
-#if 0
-		//Top
-		auto a = new CubeActor(mGame);
-		a->SetPosition(Vector3(0.f, 0.f, 60.f));
-		a->SetScale(Vector3(20.f, 100.f, 20.f));
-		auto mv = new MoveComponent(a);
-		mv->SetStrafeSpeed(5.f);
-		auto bcm = new BoxColliderComponent(a, false);
-		bcm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
-		bcm->SetFriction(0.f);
-		bcm->SetRestitution(1.f);
-#else
-		auto a = new BarActor(mGame);
-#endif
-}
-
-	//Ball
-	{
-#if 1
-		auto a = new SphereActor(mGame);
-		a->SetPosition(Vector3(0.f, 50.f, 300.f));
-		a->SetScale(Vector3(10.f, 10.f, 10.f));
-		auto bcm = new SphereColliderComponent(a, false);
-		bcm->SetCollisionObject(Vector3::Zero, 5.f);
-		bcm->SetFriction(0.2f);
-		bcm->SetRestitution(1.f);
-		auto rb = new RigidBodyComponent(a);
-		rb->SetRigitBody();
-		rb->SetLinearFactor(Vector3(0.f, 1.f, 1.f));
-		rb->SetGravity(Vector3(0, 0.f, 0.f));
-		rb->ApplyForce(Vector3(0.f, 100000.f, 60000.f), Vector3::Zero);
-#else
-		for (int i = 0; i < 15; i++) {
-			auto a = new SphereActor(mGame);
-			a->SetPosition(Vector3(0.f, i * 20.f - 130.f, 300.f));
-			a->SetScale(Vector3(10.f, 10.f, 10.f));
-			auto bcm = new SphereColliderComponent(a, false);
-			bcm->SetCollisionObject(Vector3::Zero, 5.f);
-			bcm->SetFriction(i * 0.01f);
-			bcm->SetRestitution(1.f);
-			auto rb = new RigidBodyComponent(a);
-			rb->SetRigitBody();
-			rb->SetLinearFactor(Vector3(0.f, 1.f, 1.f));
-			if (i % 4 == 0) {
-				rb->SetGravity(Vector3(0, -980.f, 0.f));
-				rb->ApplyForce(Vector3(0.f, 200000.f, 120000.f), Vector3::Zero);
-			}
-			else if (i % 4 == 1) {
-				rb->SetGravity(Vector3(0, 980.f, 0.f));
-				rb->ApplyForce(Vector3(0.f, -200000.f, 120000.f), Vector3::Zero);
-			}
-			else if (i % 4 == 2) {
-				rb->SetGravity(Vector3(0, 0.f, 980.f));
-				rb->ApplyForce(Vector3(0.f, 200000.f, -120000.f), Vector3::Zero);
-			}
-			else {
-				rb->ApplyForce(Vector3(0.f, -200000.f, -120000.f), Vector3::Zero);
-			}
-
-		}
-#endif
+		mpBar = new BarActor(mGame);
 	}
 
-	//Block
-#if 1
+	//ブロック
 	{
 		int numY = 7;
-		int numZ = 10;
+		int numZ = 7;
 		for (int z = 0; z < numZ; z++) {
 			for (int y = 0; y < numY; y++) {
 				auto a = new CubeActor(mGame);
-				a->SetPosition(Vector3(0.f, 40.f * (y - numY / 2), z * 20.f + 100.f));
+				a->SetPosition(Vector3(0.f, 40.f * (y - numY / 2), z * 20.f + 220.f));
 				a->SetScale(Vector3(15.f, 35.f, 15.f));
 				auto bcm = new BoxColliderComponent(a, false);
 				bcm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
@@ -173,23 +121,41 @@ void SampleGame00Scene::LoadData()
 			}
 		}
 	}
-#endif
-
 }
 
 void SampleGame00Scene::UnloadData()
 {
 	Scene::UnloadData();
+}
 
+void SampleGame00Scene::UpdateGame()
+{
+	Scene::UpdateGame();
+
+	if (mGame->GetInputSystem()->GetActionMapingState("Fire") == EPressed) 
+	{
+		//ボール
+		auto a = new SphereActor(mGame);
+		a->SetPosition(mpBar->GetPosition() + Vector3(0, 0, 20.f));
+		a->SetScale(Vector3(10.f, 10.f, 10.f));
+		a->SetName( "ball");
+		auto bcm = new SphereColliderComponent(a, false);
+		bcm->SetCollisionObject(Vector3::Zero, 5.f);
+		bcm->SetFriction(0.2f);
+		bcm->SetRestitution(1.f);
+		auto rb = new RigidBodyComponent(a);
+		rb->SetRigitBody();
+		rb->SetLinearFactor(Vector3(0.f, 1.f, 1.f));
+		rb->SetGravity(Vector3(0, 0.f, 0.f));
+		rb->ApplyForce(Vector3(0.f, 100000.f, 60000.f), Vector3::Zero);
+	}
 }
 
 void SampleGame00Scene::GenerateOutput()
 {
 	Scene::GenerateOutput();
 
-	static int frame = 0;
-	if (frame++ >= 60 * 3) {
-		frame = 0;
-		mGame->SetScene(std::make_unique<GameScene>(mGame));
+	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
+		mGame->SetScene(std::make_unique<TitleScene>(mGame));
 	}
 }

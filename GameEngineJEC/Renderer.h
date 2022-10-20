@@ -29,7 +29,7 @@ public:
 	Renderer(class Game* game);
 	~Renderer();
 
-	bool Initialize(float screenWidth, float screenHeight);
+	bool Initialize(float screenWidth, float screenHeight, float fov= 60.f);
 	void Shutdown();
 	void UnloadData();
 	void UnloadTextureData(const std::string& fileName);
@@ -123,6 +123,7 @@ private:
 	// Width/height
 	float mScreenWidth;
 	float mScreenHeight;
+	float mFov;
 
 	unsigned int mMirrorBuffer;
 	class Texture* mMirrorTexture;

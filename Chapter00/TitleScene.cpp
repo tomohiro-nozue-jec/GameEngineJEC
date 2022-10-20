@@ -47,9 +47,7 @@ void TitleScene::GenerateOutput()
 {
 	Scene::GenerateOutput();
 
-	static int frame = 0;
-	if (frame++ >= 60 * 3) {
-		frame = 0;
+	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
 		mGame->SetScene(std::make_unique<GameScene>(mGame));
 	}
 }

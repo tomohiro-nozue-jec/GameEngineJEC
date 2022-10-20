@@ -13,10 +13,12 @@
 class SampleGame00Scene : public Scene {
 private:
 	// Game-specific code
+	class BarActor * mpBar;
 
 public:
 	SampleGame00Scene(class Game* game);
 	void LoadData()override;
 	void UnloadData() override;
+	void UpdateGame()override;
 	void GenerateOutput()override;
 };

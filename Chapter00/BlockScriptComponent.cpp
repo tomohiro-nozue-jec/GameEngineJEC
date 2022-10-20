@@ -13,18 +13,21 @@
 
 BlockScriptComponent::BlockScriptComponent(Actor* owner, int updateOrder)
 :Component(owner, updateOrder)
+	, mLife(2)
 {
 }
 
 void BlockScriptComponent::OnCollisionEnter(const Collision& other)
 {
 	printf("BlockScriptComponent::OnCollisionEnter\n");
-	mOwner->SetState(Actor::EDead);
+
+	mLife--;
+	if(mLife < 0) 
+		mOwner->SetState(Actor::EDead);
 }
 
 void BlockScriptComponent::OnTriggerEnter(const Collision& other)
 {
 	printf("BlockScriptComponent::OnTriggerEnter\n");
-	mOwner->SetState(Actor::EDead);
 }
 

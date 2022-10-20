@@ -369,7 +369,8 @@ static std::map<std::string, std::vector<_InputActionMap>> actionMappings =
 	{
 		"SceneNext",
 		{
-			{ EKeyboard,SDL_SCANCODE_S}
+			{ EKeyboard,SDL_SCANCODE_S},
+			{ EController0,SDL_CONTROLLER_BUTTON_START },			
 		}
 	}
 };
@@ -382,6 +383,7 @@ static std::map<std::string, std::vector<_InputAxisMap>> axisMappings =
 		{
 			{EKeyboard,SDL_SCANCODE_W,1.f},
 			{EKeyboard,SDL_SCANCODE_S,-1.f},
+
 			{EController0,SDL_CONTROLLER_AXIS_LEFTY,1.f},
 		}
 	},
@@ -390,8 +392,12 @@ static std::map<std::string, std::vector<_InputAxisMap>> axisMappings =
 		{
 			{EKeyboard,SDL_SCANCODE_D,1.f},
 			{EKeyboard,SDL_SCANCODE_A,-1.f},
+#if 1
+			{EController0,SDL_CONTROLLER_AXIS_LEFTX,1.f},
+#else
 			{EController0,SDL_CONTROLLER_AXIS_TRIGGERRIGHT,1.f},
 			{EController0,SDL_CONTROLLER_AXIS_TRIGGERLEFT,-1.f},
+#endif
 		}
 	}
 };
