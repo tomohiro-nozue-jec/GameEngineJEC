@@ -99,7 +99,7 @@ bool Game::Initialize()
 	// Layer
 	mLayer = new std::unordered_map<std::string, std::vector<Actor*>>;
 
-	SetScene(std::make_unique<TitleScene>(this));
+	SetScene(std::make_unique<SampleGame00Scene>(this));
 
 	mTicksCount = SDL_GetTicks();
 	
