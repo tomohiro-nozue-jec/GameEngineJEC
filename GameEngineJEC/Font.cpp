@@ -10,6 +10,21 @@
 #include "Texture.h"
 #include <vector>
 #include "Game.h"
+#include <windows.h>
+
+#define BUFSIZE  256
+static char* SJIStoUTF8(const char* szSJIS, char* bufUTF8, int size) {
+	wchar_t bufUnicode[BUFSIZE];
+	int lenUnicode = MultiByteToWideChar(CP_ACP, 0, szSJIS, strlen(szSJIS) + 1, bufUnicode, BUFSIZE);
+	WideCharToMultiByte(CP_UTF8, 0, bufUnicode, lenUnicode, bufUTF8, size, NULL, NULL);
+	return bufUTF8;
+}
+static char* UTF8toSJIS(const char* szUTF8, char* bufSJIS, int size) {
+	wchar_t bufUnicode[BUFSIZE];
+	int lenUnicode = MultiByteToWideChar(CP_UTF8, 0, szUTF8, strlen(szUTF8) + 1, bufUnicode, BUFSIZE);
+	WideCharToMultiByte(CP_ACP, 0, bufUnicode, lenUnicode, bufSJIS, size, NULL, NULL);
+	return bufSJIS;
+}
 
 Font::Font(class Game* game)
 	:mGame(game)
@@ -112,8 +127,16 @@ Texture* Font::RenderTextEx(const std::string& actualText,
 	if (iter != mFontData.end())
 	{
 		TTF_Font* font = iter->second;
+
+#if 0
 		// Draw this to a surface (blended for alpha)
 		SDL_Surface* surf = TTF_RenderUTF8_Blended(font, actualText.c_str(), sdlColor);
+#else
+		const char* szSJIS = actualText.c_str();
+		char buf[256];
+		char* szUTF8 = SJIStoUTF8(szSJIS, buf, 255);
+		SDL_Surface* surf = TTF_RenderUTF8_Blended(font, szUTF8, sdlColor);
+#endif
 		if (surf != nullptr)
 		{
 			// Convert from surface to texture

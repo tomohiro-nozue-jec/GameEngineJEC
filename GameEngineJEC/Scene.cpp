@@ -10,6 +10,7 @@
 #include "Game.h"
 #include "Actor.h"
 #include "UIScreen.h"
+#include "PrintString.h"
 #include "Renderer.h"
 #include "EffectSystem.h"
 #include <Effekseer.h>
@@ -158,6 +159,12 @@ void Scene::UnloadData()
 		delete mGame->GetUIStack().back();
 		mGame->GetUIStack().pop_back();
 	}
+
+	while (!mGame->GetPrintStrings().empty())
+	{
+		delete mGame->GetPrintStrings().back();
+	}
+
 }
 
 void Scene::GenerateOutput()

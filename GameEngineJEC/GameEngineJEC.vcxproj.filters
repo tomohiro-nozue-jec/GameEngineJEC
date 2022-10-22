@@ -151,6 +151,9 @@
     <ClCompile Include="JecMath.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
+    <ClCompile Include="PrintString.cpp">
+      <Filter>ソースファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EffectSystem.h">
@@ -317,6 +320,9 @@
     </ClInclude>
     <ClInclude Include="SelfKillTimerScriptComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="PrintString.h">
+      <Filter>ヘッダーファイル</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -25,6 +25,8 @@
 #include "PointLightComponent.h"
 #include "EffectSystem.h"
 #include "Font.h"
+#include "PrintString.h"
+
 
 Renderer::Renderer(Game* game)
 	:mGame(game)
@@ -244,39 +246,47 @@ void Renderer::Draw()
 	}
 
 	// Test Print
-	//{
-	//	auto font = mGame->GetFont("Assets/Carlito-Regular.ttf");
-	//	auto texture = font->RenderTextEx("aaa");
+#if 0
+	{
+		//auto font = mGame->GetFont("Assets/Carlito-Regular.ttf");
+		auto font = mGame->GetFont("Assets/Corporate-Mincho-ver2.ttf");
+		auto texture = font->RenderTextEx("‚P‚Q‚R‚S 1234");
 
-	//	{
-	//		auto offset = Vector2::Zero;
-	//		float scale = 1.f;
-	//		auto flipY = false;
+		{
+			auto offset = Vector2::Zero;
+			float scale = 1.f;
+			auto flipY = false;
 
-	//		// Scale the quad by the width/height of texture
-	//		// and flip the y if we need to
-	//		float yScale = static_cast<float>(texture->GetHeight()) * scale;
-	//		if (flipY) { yScale *= -1.0f; }
-	//		Matrix4 scaleMat = Matrix4::CreateScale(
-	//			static_cast<float>(texture->GetWidth()) * scale,
-	//			yScale,
-	//			1.0f);
+			// Scale the quad by the width/height of texture
+			// and flip the y if we need to
+			float yScale = static_cast<float>(texture->GetHeight()) * scale;
+			if (flipY) { yScale *= -1.0f; }
+			Matrix4 scaleMat = Matrix4::CreateScale(
+				static_cast<float>(texture->GetWidth()) * scale,
+				yScale,
+				1.0f);
 
 
-	//		// Translate to position on screen
-	//		Matrix4 transMat = Matrix4::CreateTranslation(
-	//			Vector3(offset.x, offset.y, 0.0f));
+			// Translate to position on screen
+			Matrix4 transMat = Matrix4::CreateTranslation(
+				Vector3(offset.x, offset.y, 0.0f));
 
-	//		// Set world transform
-	//		Matrix4 world = scaleMat * transMat;
-	//		mSpriteShader->SetMatrixUniform("uWorldTransform", world);
-	//		// Set current texture
-	//		texture->SetActive();
-	//		// Draw quad
-	//		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
-	//	}
-
-	//}
+			// Set world transform
+			Matrix4 world = scaleMat * transMat;
+			mSpriteShader->SetMatrixUniform("uWorldTransform", world);
+			// Set current texture
+			texture->SetActive();
+			// Draw quad
+			glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+		}
+	}
+#else
+	// Draw any UI screens
+	for (auto ps : mGame->GetPrintStrings())
+	{
+		ps->Draw(mSpriteShader);
+	}
+#endif
 
 	// Swap the buffers
 	SDL_GL_SwapWindow(mWindow);
