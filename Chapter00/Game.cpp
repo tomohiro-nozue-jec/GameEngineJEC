@@ -217,7 +217,7 @@ void Game::HandleKeyPress(int key)
 	case '2':
 	{
 		// Load Russian text
-		LoadText("Assets/Russian.gptext");
+		LoadText("Assets/Japanese.gptext");
 		break;
 	}
 	case SDL_BUTTON_LEFT:
@@ -319,6 +319,23 @@ void Game::RemoveActor(Actor* actor)
 void Game::PushUI(UIScreen* screen)
 {
 	mUIStack.emplace_back(screen);
+}
+
+void Game::AddPrintString(PrintString* printString)
+{
+	mPrintStrings.emplace_back(printString);
+}
+
+void Game::RemovePrintString(PrintString* printString)
+{
+	// Is it in actors
+	auto iter = std::find(mPrintStrings.begin(), mPrintStrings.end(), printString);
+	if (iter != mPrintStrings.end())
+	{
+		// Swap to end of vector and pop off (avoid erase copies)
+		std::iter_swap(iter, mPrintStrings.end() - 1);
+		mPrintStrings.pop_back();
+	}
 }
 
 Font* Game::GetFont(const std::string& fileName)

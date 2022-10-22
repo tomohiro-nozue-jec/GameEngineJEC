@@ -42,7 +42,11 @@ public:
 	// Manage UI stack
 	std::vector<class UIScreen*>& GetUIStack() { return mUIStack; }
 	void PushUI(class UIScreen* screen);
-	
+
+	std::vector<class PrintString*>& GetPrintStrings() { return mPrintStrings; }
+	void AddPrintString(class PrintString* printString);
+	void RemovePrintString(class PrintString* printString);
+
 	class HUD* GetHUD() { return mHUD; }
 	void SetHUD(class HUD* hud) { mHUD = hud; }
 
@@ -82,13 +86,16 @@ private:
 
 	// All the actors in the game
 	std::vector<class Actor*> mActors;
-	std::vector<class UIScreen*> mUIStack;
 	// Map for fonts
 	std::unordered_map<std::string, class Font*> mFonts;
 	// Map of loaded skeletons
 	std::unordered_map<std::string, class Skeleton*> mSkeletons;
 	// Map of loaded animations
 	std::unordered_map<std::string, class Animation*> mAnims;
+
+	// All UI
+	std::vector<class UIScreen*> mUIStack;
+	std::vector<class PrintString*> mPrintStrings;
 
 	// Map for text localization
 	std::unordered_map<std::string, std::string> mText;

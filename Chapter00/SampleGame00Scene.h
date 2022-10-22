@@ -14,6 +14,7 @@ class SampleGame00Scene : public Scene {
 private:
 	// Game-specific code
 	class BarActor * mpBar;
+	class PrintString* mpScoreString;
 
 public:
 	SampleGame00Scene(class Game* game);

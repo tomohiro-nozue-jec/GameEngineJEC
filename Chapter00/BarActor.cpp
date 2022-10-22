@@ -66,6 +66,7 @@ void BarActor::ActorInput(const struct InputState& state)
 	rightSpeed += Math::Pi * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight")* 100.f;
 
 	mMoveComp->SetStrafeSpeed(rightSpeed);
+
 }
 
 void BarActor::OnCollisionEnter(const Collision& other)
@@ -76,9 +77,25 @@ void BarActor::OnCollisionEnter(const Collision& other)
 void BarActor::OnCollisionStay()
 {
 	printf("BarActor::OnCollisionStay()\n");
+	auto pos = GetPosition();
 }
 
 void BarActor::OnCollisionExit(const Collision& other)
 {
 	printf("BarActor::OnCollisionExit()\n");
+}
+
+void BarActor::UpdateActor(float deltaTime)
+{
+	auto pos = GetPosition();
+	if (pos.y < -120.f)
+	{
+		pos.y = -120.f;
+		SetPosition(pos);
+	}
+	else if( pos.y >120.f)
+	{
+		pos.y = 120.f;
+		SetPosition(pos);
+	}
 }

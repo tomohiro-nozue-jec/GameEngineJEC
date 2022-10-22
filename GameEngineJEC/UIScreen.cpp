@@ -24,7 +24,9 @@ UIScreen::UIScreen(Game* game)
 {
 	// Add to UI Stack
 	mGame->PushUI(this);
-	mFont = mGame->GetFont("Assets/Carlito-Regular.ttf");
+	//mFont = mGame->GetFont("Assets/Carlito-Regular.ttf");
+	//mFont = mGame->GetFont("Assets/gomarice_mukasi_mukasi.ttf");
+	mFont = mGame->GetFont("Assets/Corporate-Mincho-ver2.ttf");
 	mButtonOn = mGame->GetRenderer()->GetTexture("Assets/ButtonYellow.png");
 	mButtonOff = mGame->GetRenderer()->GetTexture("Assets/ButtonBlue.png");
 }

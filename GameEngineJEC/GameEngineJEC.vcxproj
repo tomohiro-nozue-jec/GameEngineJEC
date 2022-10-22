@@ -206,6 +206,7 @@
     <ClCompile Include="PlaneActor.cpp" />
     <ClCompile Include="PlaneColliderComponent.cpp" />
     <ClCompile Include="PointLightComponent.cpp" />
+    <ClCompile Include="PrintString.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="RigitBodyComponent.cpp" />
     <ClCompile Include="Scene.cpp" />
@@ -260,6 +261,7 @@
     <ClInclude Include="PlaneActor.h" />
     <ClInclude Include="PlaneColliderComponent.h" />
     <ClInclude Include="PointLightComponent.h" />
+    <ClInclude Include="PrintString.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="RigitBodyComponent.h" />
     <ClInclude Include="SampleGame00Scene.h" />

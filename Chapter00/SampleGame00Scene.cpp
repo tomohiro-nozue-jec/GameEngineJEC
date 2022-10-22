@@ -15,7 +15,6 @@
 #include "BarActor.h"
 #include "BlockScriptComponent.h"
 
-
 SampleGame00Scene::SampleGame00Scene(Game* game) : Scene(game)
 	,mpBar(nullptr)
 {
@@ -121,6 +120,10 @@ void SampleGame00Scene::LoadData()
 			}
 		}
 	}
+
+	//Score
+	mpScoreString = new PrintString( mGame);
+	mpScoreString->SetString("“¾“_");
 }
 
 void SampleGame00Scene::UnloadData()
@@ -148,6 +151,14 @@ void SampleGame00Scene::UpdateGame()
 		rb->SetLinearFactor(Vector3(0.f, 1.f, 1.f));
 		rb->SetGravity(Vector3(0, 0.f, 0.f));
 		rb->ApplyForce(Vector3(0.f, 100000.f, 60000.f), Vector3::Zero);
+	}
+
+	{
+		static int a =10;
+		char buffer[255];
+		sprintf_s(buffer, 255, "“¾“_ %4d", a);
+		mpScoreString->SetString(buffer, Vector2(300.f, 300.f), Color::Red, 64);
+		a++;
 	}
 }
 

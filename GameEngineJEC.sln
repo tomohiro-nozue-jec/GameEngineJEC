@@ -21,6 +21,9 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter02", "Chapter02\Chap
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter03", "Chapter03\Chapter03.vcxproj", "{7406EC93-D97E-43FE-A871-20A700EA5C37}"
+	ProjectSection(ProjectDependencies) = postProject
+		{3C90953F-ECAE-43B4-BBEC-43F9C721F78F} = {3C90953F-ECAE-43B4-BBEC-43F9C721F78F}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
