@@ -405,9 +405,9 @@ Mesh* Renderer::GetMesh(const std::string & fileName)
 	return m;
 }
 
-void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const Matrix4& proj, 
-	float viewPortScale, bool lit)
+void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const Matrix4& proj, float viewPortScale, bool lit)
 {
+	
 	// Set the current frame buffer
 	glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
 
@@ -465,7 +465,6 @@ void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const 
 	mGame->GetEffectSystem()->SetProjectionMatrix(proj);
 	mGame->GetEffectSystem()->SetCameraMatrix(view);
 	mGame->GetEffectSystem()->Draw();
-
 }
 
 bool Renderer::CreateMirrorTarget()

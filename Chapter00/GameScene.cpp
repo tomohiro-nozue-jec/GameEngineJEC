@@ -35,19 +35,24 @@ void GameScene::LoadData()
 		//Effekseer test
 #if 1
 		{
+			char efks[6][255] = {
+				"Assets/Effekseer/PowerUp.efk",
+				"Assets/Effekseer/MagicFire2.efk",
+				//"Assets/Effekseer/snowstorm.efk",
+				"Assets/Effekseer/MagicHeal2.efk",
+				"Assets/Effekseer/MagmaEffect.efk",
+				"Assets/Effekseer/MagicHeal2.efk",
+			};
 			a = new Actor(mGame);
 			a->SetPosition(Vector3(200.0f, -200.0f, 0.0f));
 			a->SetScale(30.f);
 			Quaternion inc(Vector3::UnitX, 1.f);
-			auto ec = new EffectComponent(a);
-			//ec->SetEffect(mGame->GetEffectSystem()->GetEffect("Assets/Effekseer/PowerUp.efk"));
-			//ec->SetEffect(mGame->GetEffectSystem()->GetEffect("Assets/Effekseer/MagicFire2.efk"));
-			//ec->SetEffect(mGame->GetEffectSystem()->GetEffect("Assets/Effekseer/snowstorm.efk"));
-			//ec->SetEffect(mGame->GetEffectSystem()->GetEffect("Assets/Effekseer/MagicHeal2.efk"));
-			ec->SetEffect(mGame->GetEffectSystem()->GetEffect("Assets/Effekseer/MagmaEffect.efk"));
+			for (int i = 0; i < sizeof(efks)/sizeof(efks[0]); i++) {
+				auto ec = new EffectComponent(a);
+				ec->SetEffect(mGame->GetEffectSystem()->GetEffect(efks[i]));
+			}
 			//auto scm = new SphereColliderComponent(a, false);
 			//scm->SetCollisionObject(Vector3::Zero, 120.f);
-
 		}
 #endif
 
