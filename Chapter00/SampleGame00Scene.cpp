@@ -124,6 +124,9 @@ void SampleGame00Scene::LoadData()
 	//Score
 	mpScoreString = new PrintString( mGame);
 	mpScoreString->SetString("“¾“_");
+
+	((GameMain*)mGame)->SetScore(0);
+
 }
 
 void SampleGame00Scene::UnloadData()
@@ -154,11 +157,9 @@ void SampleGame00Scene::UpdateGame()
 	}
 
 	{
-		static int a =10;
 		char buffer[255];
-		sprintf_s(buffer, 255, "“¾“_ %4d", a);
-		mpScoreString->SetString(buffer, Vector2(300.f, 300.f), Color::Red, 64);
-		a++;
+		sprintf_s(buffer, 255, "“¾“_ %4d", ((GameMain*)mGame)->GetScore());
+		mpScoreString->SetString(buffer, Vector2(20.f, 20.f), Color::Red, 64);
 	}
 }
 

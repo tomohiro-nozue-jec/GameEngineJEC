@@ -2,7 +2,7 @@
 
 int main(int argc, char** argv)
 {
-	Game game;
+	GameMain game;
 	bool success = game.Initialize();
 	if (success)
 	{

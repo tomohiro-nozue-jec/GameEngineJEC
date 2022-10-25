@@ -22,8 +22,10 @@ void BlockScriptComponent::OnCollisionEnter(const Collision& other)
 	printf("BlockScriptComponent::OnCollisionEnter\n");
 
 	mLife--;
-	if(mLife < 0) 
+	if (mLife < 0) {
+		((GameMain*)mOwner->GetGame())->AddScore(1);
 		mOwner->SetState(Actor::EDead);
+	}
 }
 
 void BlockScriptComponent::OnTriggerEnter(const Collision& other)

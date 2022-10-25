@@ -1,0 +1,28 @@
+// ----------------------------------------------------------------
+// From Game Programming in C++ by Sanjay Madhav
+// Copyright (C) 2017 Sanjay Madhav. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+//
+// Add SceneManager By Tomohiro Nozue
+// ----------------------------------------------------------------
+
+#include "GameEngineJec.h"
+#include "GameScene.h"
+#include "SampleGame00Scene.h"
+
+GameMain::GameMain():Game()
+	, mScore(0)
+{
+	
+}
+
+bool GameMain::Initialize()
+{
+	Game::Initialize();
+
+	SetScene(std::make_unique<SampleGame00Scene>(this));
+
+	return true;
+}
