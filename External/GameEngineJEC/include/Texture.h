@@ -18,7 +18,8 @@ public:
 	void Unload();
 	void CreateFromSurface(struct SDL_Surface* surface);
 	void CreateForRendering(int width, int height, unsigned int format);
-	
+	void CreateForDepthShadowRendering(int width, int height, unsigned int format);
+
 	void SetActive(int index = 0);
 	
 	int GetWidth() const { return mWidth; }

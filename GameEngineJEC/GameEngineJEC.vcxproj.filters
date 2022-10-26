@@ -361,6 +361,24 @@
     <None Include="Shaders\Sprite.vert">
       <Filter>シェーダーアイル</Filter>
     </None>
+    <None Include="Shaders\GBufferGlobal.frag">
+      <Filter>シェーダーアイル</Filter>
+    </None>
+    <None Include="Shaders\GBufferGlobal.vert">
+      <Filter>シェーダーアイル</Filter>
+    </None>
+    <None Include="Shaders\GBufferPointLight.frag">
+      <Filter>シェーダーアイル</Filter>
+    </None>
+    <None Include="Shaders\GBufferWrite.frag">
+      <Filter>シェーダーアイル</Filter>
+    </None>
+    <None Include="Shaders\DepthShadow.frag">
+      <Filter>シェーダーアイル</Filter>
+    </None>
+    <None Include="Shaders\DepthShadow.vert">
+      <Filter>シェーダーアイル</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ソースファイル">
