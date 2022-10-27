@@ -10,12 +10,13 @@
 #version 330
 
 // Uniforms for world transform and view-proj
-uniform mat4 uDepthWVP;
+uniform mat4 uDepthVP;
+uniform mat4 uWorldTransform;
 
 // Attribute 0 is position
 layout(location = 0) in vec3 inPosition;
 
 void main()
 {
-	gl_Position =  uDepthWVP * vec4(inPosition,1);
+	gl_Position =  vec4(inPosition,1) * uWorldTransform * uDepthVP ;
 }
