@@ -30,17 +30,17 @@
 
 Renderer::Renderer(Game* game)
 	:mGame(game)
-	,mSpriteShader(nullptr)
-	,mMeshShader(nullptr)
-	,mSkinnedShader(nullptr)
-	,mMirrorBuffer(0)
-	,mMirrorTexture(nullptr)
-	,mDepthShadowBuffer(0)
-	,mDepthShadowTexture(nullptr)
-	,mGBuffer(nullptr)
-	,mGGlobalShader(nullptr)
-	,mGPointLightShader(nullptr)
-	,mDepthShadowShader(nullptr)
+	, mSpriteShader(nullptr)
+	, mMeshShader(nullptr)
+	, mSkinnedShader(nullptr)
+	, mMirrorBuffer(0)
+	, mMirrorTexture(nullptr)
+	, mDepthShadowBuffer(0)
+	, mDepthShadowTexture(nullptr)
+	, mGBuffer(nullptr)
+	, mGGlobalShader(nullptr)
+	, mGPointLightShader(nullptr)
+	, mDepthShadowShader(nullptr)
 {
 }
 
@@ -110,7 +110,7 @@ bool Renderer::Initialize(float screenWidth, float screenHeight, float fov)
 		SDL_Log("Failed to create render target for mirror.");
 		return false;
 	}
-	
+
 	// Create G-buffer
 	mGBuffer = new GBuffer();
 	int width = static_cast<int>(mScreenWidth);
@@ -194,7 +194,7 @@ void Renderer::UnloadData()
 void Renderer::UnloadTextureData(const std::string& fileName)
 {
 	// Destroy textures
-	auto iter= mTextures.begin();
+	auto iter = mTextures.begin();
 	while (iter != mTextures.end()) {
 		if (iter->first == fileName) {
 			iter->second->Unload();
@@ -228,6 +228,35 @@ void Renderer::UnloadMeshData(const std::string& fileName)
 
 void Renderer::Draw()
 {
+#if 1
+	{
+		// Set the current frame buffer
+		glBindFramebuffer(GL_FRAMEBUFFER, mDepthShadowBuffer);
+
+		// Set viewport size based on scale
+		glViewport(0, 0,
+			static_cast<int>(512),
+			static_cast<int>(512)
+		);
+
+		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+		glDepthMask(GL_TRUE);
+		glEnable(GL_DEPTH_TEST);
+		glClear(GL_DEPTH_BUFFER_BIT);
+
+		// Set the mesh shader active
+		mDepthShadowShader->SetActive();
+		// Update lighting uniforms
+		for (auto mc : mMeshComps)
+		{
+			if (mc->GetVisible())
+			{
+				mc->Draw(mDepthShadowShader);
+			}
+		}
+	}
+#endif
+
 	// Draw to the mirror texture first
 	Draw3DScene(mMirrorBuffer, mMirrorView, mProjection, 0.25f);
 
@@ -256,55 +285,18 @@ void Renderer::Draw()
 			sprite->Draw(mSpriteShader);
 		}
 	}
-	
+
 	// Draw any UI screens
 	for (auto ui : mGame->GetUIStack())
 	{
 		ui->Draw(mSpriteShader);
 	}
 
-	// Test Print
-#if 0
-	{
-		//auto font = mGame->GetFont("Assets/Carlito-Regular.ttf");
-		auto font = mGame->GetFont("Assets/Corporate-Mincho-ver2.ttf");
-		auto texture = font->RenderTextEx("‚P‚Q‚R‚S 1234");
-
-		{
-			auto offset = Vector2::Zero;
-			float scale = 1.f;
-			auto flipY = false;
-
-			// Scale the quad by the width/height of texture
-			// and flip the y if we need to
-			float yScale = static_cast<float>(texture->GetHeight()) * scale;
-			if (flipY) { yScale *= -1.0f; }
-			Matrix4 scaleMat = Matrix4::CreateScale(
-				static_cast<float>(texture->GetWidth()) * scale,
-				yScale,
-				1.0f);
-
-
-			// Translate to position on screen
-			Matrix4 transMat = Matrix4::CreateTranslation(
-				Vector3(offset.x, offset.y, 0.0f));
-
-			// Set world transform
-			Matrix4 world = scaleMat * transMat;
-			mSpriteShader->SetMatrixUniform("uWorldTransform", world);
-			// Set current texture
-			texture->SetActive();
-			// Draw quad
-			glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
-		}
-	}
-#else
 	// Draw any UI screens
 	for (auto ps : mGame->GetPrintStrings())
 	{
 		ps->Draw(mSpriteShader);
 	}
-#endif
 
 	// Swap the buffers
 	SDL_GL_SwapWindow(mWindow);
@@ -399,7 +391,7 @@ Texture* Renderer::GetTexture(const std::string& fileName)
 	return tex;
 }
 
-Mesh* Renderer::GetMesh(const std::string & fileName)
+Mesh* Renderer::GetMesh(const std::string& fileName)
 {
 	Mesh* m = nullptr;
 	auto iter = mMeshes.find(fileName);
@@ -425,7 +417,7 @@ Mesh* Renderer::GetMesh(const std::string & fileName)
 
 void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const Matrix4& proj, float viewPortScale, bool lit)
 {
-	
+
 	// Set the current frame buffer
 	glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
 
@@ -532,8 +524,8 @@ bool Renderer::CreateDepthShadow()
 	int width = static_cast<int>(mScreenWidth) / 4;
 	int height = static_cast<int>(mScreenHeight) / 4;
 #else
-	int width = 1024;
-	int height = 1024;
+	int width = 512;
+	int height = 512;
 #endif
 
 	// Generate a frame buffer for the mirror texture
@@ -546,7 +538,7 @@ bool Renderer::CreateDepthShadow()
 
 	// Add a depth buffer to this target
 	GLuint depthBuffer;
-	glGenRenderbuffers(1, &depthBuffer); 
+	glGenRenderbuffers(1, &depthBuffer);
 	glBindRenderbuffer(GL_RENDERBUFFER, depthBuffer);
 	glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, width, height);
 	glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthBuffer);
@@ -592,8 +584,8 @@ void Renderer::DrawFromGBuffer()
 		int width = static_cast<int>(mScreenWidth);
 		int height = static_cast<int>(mScreenHeight);
 		glBlitFramebuffer(0, 0, width, height,
-		0, 0, width, height,
-		GL_DEPTH_BUFFER_BIT, GL_NEAREST);
+			0, 0, width, height,
+			GL_DEPTH_BUFFER_BIT, GL_NEAREST);
 
 		// Enable depth test, but disable writes to depth buffer
 		glEnable(GL_DEPTH_TEST);
@@ -644,7 +636,7 @@ bool Renderer::LoadShaders()
 	mMeshShader->SetActive();
 	// Set the view-projection matrix
 	mView = Matrix4::CreateLookAt(Vector3::Zero, Vector3::UnitX, Vector3::UnitZ);
-	mProjection = Matrix4::CreatePerspectiveFOV(Math::ToRadians(mFov),mScreenWidth, mScreenHeight, 10.0f, 10000.0f);
+	mProjection = Matrix4::CreatePerspectiveFOV(Math::ToRadians(mFov), mScreenWidth, mScreenHeight, 10.0f, 10000.0f);
 	mMeshShader->SetMatrixUniform("uViewProj", mView * mProjection);
 
 	// Create skinned shader
@@ -656,7 +648,7 @@ bool Renderer::LoadShaders()
 
 	mSkinnedShader->SetActive();
 	mSkinnedShader->SetMatrixUniform("uViewProj", mView * mProjection);
-	
+
 	// Create shader for drawing from GBuffer (global lighting)
 	mGGlobalShader = new Shader();
 	if (!mGGlobalShader->Load("Shaders/GBufferGlobal.vert", "Shaders/GBufferGlobal.frag"))
@@ -671,9 +663,9 @@ bool Renderer::LoadShaders()
 	// The view projection is just the sprite one
 	mGGlobalShader->SetMatrixUniform("uViewProj", spriteViewProj);
 	// The world transform scales to the screen and flips y
-	Matrix4 gbufferWorld = Matrix4::CreateScale(mScreenWidth, -mScreenHeight,1.0f);
+	Matrix4 gbufferWorld = Matrix4::CreateScale(mScreenWidth, -mScreenHeight, 1.0f);
 	mGGlobalShader->SetMatrixUniform("uWorldTransform", gbufferWorld);
-	
+
 	// Create a shader for point lights from GBuffer
 	mGPointLightShader = new Shader();
 	if (!mGPointLightShader->Load("Shaders/BasicMesh.vert", "Shaders/GBufferPointLight.frag"))
@@ -696,10 +688,11 @@ bool Renderer::LoadShaders()
 
 	mDepthShadowShader->SetActive();
 	// Set the view-projection matrix
-	mDepthShadowView = Matrix4::CreateLookAt(Vector3::Zero, Vector3::UnitX, Vector3::UnitZ);
-	mDepthShadowProjection = Matrix4::CreatePerspectiveFOV(Math::ToRadians(mFov), mScreenWidth, mScreenHeight, 10.0f, 10000.0f);
+	mDepthShadowView = Matrix4::CreateLookAt(Vector3(10,10,10), Vector3::Zero, Vector3::UnitZ);
+	mDepthShadowProjection = Matrix4::CreateOrtho(mScreenWidth, mScreenHeight, 10.0f, 10000.0f);
 	auto _depthWorld = Matrix4::Identity;
-	mDepthShadowShader->SetMatrixUniform("uDepthWVP", _depthWorld * mDepthShadowView * mDepthShadowProjection);
+	mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
+	mDepthShadowShader->SetMatrixUniform("uWorldTransform", _depthWorld);
 
 	return true;
 }
@@ -765,7 +758,7 @@ void Renderer::GetScreenDirection(Vector3& outStart, Vector3& outDir) const
 }
 
 Texture* Renderer::GetMirrorTexture()
-{ 
+{
 	return mMirrorTexture;
 }
 
