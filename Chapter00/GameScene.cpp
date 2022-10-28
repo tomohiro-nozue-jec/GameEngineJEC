@@ -160,6 +160,10 @@ void GameScene::LoadData()
 			auto ccm = new StaticPlaneColliderComponent(a, false);
 			ccm->SetCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 			ccm->SetRestitution(0.75f);
+
+			a = new PlaneActor(mGame);
+			a->SetPosition(Vector3(0.0f, 0.0f, -1000.0f));
+			a->SetScale(Vector3(5000.0f, 5000.0f, 1.0f));
 #else
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));

@@ -41,6 +41,7 @@ Renderer::Renderer(Game* game)
 	, mGGlobalShader(nullptr)
 	, mGPointLightShader(nullptr)
 	, mDepthShadowShader(nullptr)
+	, mDepthShadowSkinnedShader(nullptr)
 {
 }
 
@@ -167,6 +168,8 @@ void Renderer::Shutdown()
 	delete mMeshShader;
 	mDepthShadowShader->Unload();
 	delete mDepthShadowShader;
+	mDepthShadowSkinnedShader->Unload();
+	delete mDepthShadowSkinnedShader;
 	SDL_GL_DeleteContext(mContext);
 	SDL_DestroyWindow(mWindow);
 }
@@ -252,6 +255,16 @@ void Renderer::Draw()
 			if (mc->GetVisible())
 			{
 				mc->Draw(mDepthShadowShader);
+			}
+		}
+
+		// Draw any skinned meshes now
+		mDepthShadowSkinnedShader->SetActive();
+		for (auto sk : mSkeletalMeshes)
+		{
+			if (sk->GetVisible())
+			{
+				sk->Draw(mDepthShadowSkinnedShader);
 			}
 		}
 	}
@@ -595,8 +608,7 @@ void Renderer::DrawFromGBuffer()
 		mGPointLightShader->SetActive();
 		mPointLightMesh->GetVertexArray()->SetActive();
 		// Set the view-projeciton matrix
-		mGPointLightShader->SetMatrixUniform("uViewProj",
-			mView * mProjection);
+		mGPointLightShader->SetMatrixUniform("uViewProj", mView * mProjection);
 		// Set the G-buffer textures for sampling
 		mGBuffer->SetTexturesActive();
 
@@ -632,7 +644,6 @@ bool Renderer::LoadShaders()
 	{
 		return false;
 	}
-
 	mMeshShader->SetActive();
 	// Set the view-projection matrix
 	mView = Matrix4::CreateLookAt(Vector3::Zero, Vector3::UnitX, Vector3::UnitZ);
@@ -645,9 +656,31 @@ bool Renderer::LoadShaders()
 	{
 		return false;
 	}
-
 	mSkinnedShader->SetActive();
 	mSkinnedShader->SetMatrixUniform("uViewProj", mView * mProjection);
+
+	// Create basic mesh shader
+	mDepthShadowShader = new Shader();
+	if (!mDepthShadowShader->Load("Shaders/DepthShadow.vert", "Shaders/DepthShadow.frag"))
+	{
+		return false;
+	}
+	mDepthShadowShader->SetActive();
+	// Set the view-projection matrix
+	mDepthShadowView = Matrix4::CreateLookAt(Vector3(0,0,10), Vector3(0.0f, 0.f, 0.0f), Vector3::UnitX);
+	mDepthShadowProjection = Matrix4::CreateOrtho(mScreenWidth, mScreenHeight, 10.0f, 1000.0f);
+	auto _depthWorld = Matrix4::Identity;
+	mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
+	mDepthShadowShader->SetMatrixUniform("uWorldTransform", _depthWorld);
+
+	mDepthShadowSkinnedShader = new Shader();
+	if (!mDepthShadowSkinnedShader->Load("Shaders/DepthShadowSkinned.vert", "Shaders/DepthShadow.frag"))
+	{
+		return false;
+	}
+	mDepthShadowSkinnedShader->SetActive();
+	mDepthShadowSkinnedShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
+	mDepthShadowSkinnedShader->SetMatrixUniform("uWorldTransform", _depthWorld);
 
 	// Create shader for drawing from GBuffer (global lighting)
 	mGGlobalShader = new Shader();
@@ -665,6 +698,11 @@ bool Renderer::LoadShaders()
 	// The world transform scales to the screen and flips y
 	Matrix4 gbufferWorld = Matrix4::CreateScale(mScreenWidth, -mScreenHeight, 1.0f);
 	mGGlobalShader->SetMatrixUniform("uWorldTransform", gbufferWorld);
+	//Matrix4 biasMatrix= Matrix4::CreateTranslation(Vector3(0.5f, -0.5f, 0.5f));
+	//biasMatrix.mat[0][0] = 0.5f;
+	//biasMatrix.mat[1][1] = -0.5f;
+	//biasMatrix.mat[2][2] = 0.5f;
+	//mGGlobalShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection * biasMatrix);
 
 	// Create a shader for point lights from GBuffer
 	mGPointLightShader = new Shader();
@@ -678,21 +716,6 @@ bool Renderer::LoadShaders()
 	mGPointLightShader->SetIntUniform("uGNormal", 1);
 	mGPointLightShader->SetIntUniform("uGWorldPos", 2);
 	mGPointLightShader->SetVector2Uniform("uScreenDimensions", Vector2(mScreenWidth, mScreenHeight));
-
-	// Create basic mesh shader
-	mDepthShadowShader = new Shader();
-	if (!mDepthShadowShader->Load("Shaders/DepthShadow.vert", "Shaders/DepthShadow.frag"))
-	{
-		return false;
-	}
-
-	mDepthShadowShader->SetActive();
-	// Set the view-projection matrix
-	mDepthShadowView = Matrix4::CreateLookAt(Vector3(10,10,10), Vector3::Zero, Vector3::UnitZ);
-	mDepthShadowProjection = Matrix4::CreateOrtho(mScreenWidth, mScreenHeight, 10.0f, 10000.0f);
-	auto _depthWorld = Matrix4::Identity;
-	mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
-	mDepthShadowShader->SetMatrixUniform("uWorldTransform", _depthWorld);
 
 	return true;
 }
