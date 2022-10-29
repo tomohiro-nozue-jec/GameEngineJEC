@@ -142,6 +142,7 @@ private:
 	unsigned int mDepthShadowBuffer;
 	class Texture* mDepthShadowTexture;
 	class Shader* mDepthShadowShader;
+	class Shader* mDepthShadowSkinnedShader;
 	Matrix4 mDepthShadowView;
 	Matrix4 mDepthShadowProjection;
     Matrix4 mDepthBiasScreen;

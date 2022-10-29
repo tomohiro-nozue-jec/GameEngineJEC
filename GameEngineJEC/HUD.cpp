@@ -71,6 +71,10 @@ void HUD::Draw(Shader* shader)
     DrawTexture(shader, mirror, Vector2(-150.0f, -150.0f), 1.0f, true);
     //Texture* tex = mGame->GetRenderer()->GetGBuffer()->GetTexture(GBuffer::EDiffuse);
 	//DrawTexture(shader, tex, Vector2::Zero, 1.0f, true);
+
+	Texture* depthshadow = mGame->GetRenderer()->GetDepthShadowTexture();
+	DrawTexture(shader, depthshadow, Vector2(240.0f, -100.0f), 1.0f, true);
+
 }
 
 void HUD::AddTargetComponent(TargetComponent* tc)
