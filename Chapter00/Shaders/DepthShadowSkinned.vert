@@ -23,7 +23,6 @@ layout(location = 2) in uvec4 inSkinBones;
 layout(location = 3) in vec4 inSkinWeights;
 layout(location = 4) in vec2 inTexCoord;
 
-
 void main()
 {
 	// Convert position to homogeneous coordinates

@@ -121,5 +121,8 @@
     <None Include="Shaders\Sprite.vert">
       <Filter>シェーダーファイル</Filter>
     </None>
+    <None Include="Shaders\DepthShadowSkinned.vert">
+      <Filter>シェーダーファイル</Filter>
+    </None>
   </ItemGroup>
 </Project>

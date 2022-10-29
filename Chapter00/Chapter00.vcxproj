@@ -181,6 +181,7 @@
     <None Include="Shaders\BasicMesh.vert" />
     <None Include="Shaders\DepthShadow.frag" />
     <None Include="Shaders\DepthShadow.vert" />
+    <None Include="Shaders\DepthShadowSkinned.vert" />
     <None Include="Shaders\GBufferGlobal.frag" />
     <None Include="Shaders\GBufferGlobal.vert" />
     <None Include="Shaders\GBufferPointLight.frag" />

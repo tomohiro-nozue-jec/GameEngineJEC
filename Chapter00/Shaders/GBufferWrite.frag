@@ -16,7 +16,7 @@ in vec3 fragNormal;
 // Position (in world space)
 in vec3 fragWorldPos;
 // Depth Shadow
-in vec4 ShadowCoord;
+in vec4 fragShadowCoord;
 
 // This corresponds to the outputs to the G-buffer
 layout(location = 0) out vec3 outDiffuse;
@@ -27,12 +27,11 @@ layout(location = 2) out vec3 outWorldPos;
 uniform sampler2D uTexture;
 uniform sampler2D uShadowMap;
 
-
 void main()
 {
     //Shadow map
 	float visibility = 1.0;
-	if ( texture( uShadowMap, ShadowCoord.yz).x  <  ShadowCoord.x){
+	if ( texture( uShadowMap, fragShadowCoord.xy).z  <  fragShadowCoord.z){
 		visibility = 0.5;
 	}
 

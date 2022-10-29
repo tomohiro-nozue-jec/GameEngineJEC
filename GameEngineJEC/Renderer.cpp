@@ -105,6 +105,12 @@ bool Renderer::Initialize(float screenWidth, float screenHeight, float fov)
 	// Create quad for drawing sprites
 	CreateSpriteVerts();
 
+	if (!CreateDepthShadow())
+	{
+		SDL_Log("Failed to create render target for depthshadow.");
+		return false;
+	}
+
 	// Create render target for mirror
 	if (!CreateMirrorTarget())
 	{
@@ -119,12 +125,6 @@ bool Renderer::Initialize(float screenWidth, float screenHeight, float fov)
 	if (!mGBuffer->Create(width, height))
 	{
 		SDL_Log("Failed to create G-buffer.");
-		return false;
-	}
-
-	if (!CreateDepthShadow())
-	{
-		SDL_Log("Failed to create render target for depthshadow.");
 		return false;
 	}
 
@@ -250,7 +250,6 @@ void Renderer::Draw()
 		// Set the mesh shader active
 		mDepthShadowShader->SetActive();
         mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
-
 		// Update lighting uniforms
 		for (auto mc : mMeshComps)
 		{
@@ -262,6 +261,7 @@ void Renderer::Draw()
 
 		// Draw any skinned meshes now
 		mDepthShadowSkinnedShader->SetActive();
+		mDepthShadowSkinnedShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
 		for (auto sk : mSkeletalMeshes)
 		{
 			if (sk->GetVisible())
@@ -455,8 +455,8 @@ void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const 
 	// Update view-projection matrix
 	mMeshShader->SetMatrixUniform("uViewProj", view * proj);
     mMeshShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection * mDepthBiasScreen);
-    GetDepthShadowTexture()->SetActive(1);
-    // Update lighting uniforms
+	mDepthShadowTexture->SetActive(1);
+	// Update lighting uniforms
 	if (lit)
 	{
 		SetLightUniforms(mMeshShader, view);
@@ -474,8 +474,8 @@ void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const 
 	// Update view-projection matrix
 	mSkinnedShader->SetMatrixUniform("uViewProj", view * proj);
     mSkinnedShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection * mDepthBiasScreen);
-    GetDepthShadowTexture()->SetActive(1);
-    // Update lighting uniforms
+	mDepthShadowTexture->SetActive(1);
+	// Update lighting uniforms
 	if (lit)
 	{
 		SetLightUniforms(mSkinnedShader, view);
@@ -651,15 +651,21 @@ bool Renderer::LoadShaders()
     }
     mDepthShadowShader->SetActive();
     // Set the view-projection matrix
-    mDepthShadowView = Matrix4::CreateLookAt(Vector3(100, 100, 100), Vector3::Zero, Vector3::UnitZ);
-    mDepthShadowProjection = Matrix4::CreateOrtho(mScreenWidth, mScreenHeight, 10.0f, 10000.0f);
-    auto _depthWorld = Matrix4::Identity;
+    mDepthShadowView = Matrix4::CreateLookAt(Vector3(10, 100, 100), Vector3::Zero, Vector3::UnitZ);
+    mDepthShadowProjection = Matrix4::CreateOrtho(mScreenWidth, mScreenHeight, 10.f, 10000.0f);
     mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
-    mDepthShadowShader->SetMatrixUniform("uWorldTransform", _depthWorld);
     mDepthBiasScreen = Matrix4::CreateTranslation(Vector3(0.5f, 0.5f, 0.5f));
     mDepthBiasScreen.mat[0][0] = 0.5f;
     mDepthBiasScreen.mat[1][1] = 0.5f;
     mDepthBiasScreen.mat[2][2] = 0.5f;
+
+	mDepthShadowSkinnedShader = new Shader();
+	if (!mDepthShadowSkinnedShader->Load("Shaders/DepthShadowSkinned.vert", "Shaders/DepthShadow.frag"))
+	{
+		return false;
+	}
+	mDepthShadowSkinnedShader->SetActive();
+	mDepthShadowSkinnedShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
 
     // Create basic mesh shader
 	mMeshShader = new Shader();
@@ -668,6 +674,8 @@ bool Renderer::LoadShaders()
 		return false;
 	}
 	mMeshShader->SetActive();
+	mMeshShader->SetIntUniform("uTexture", 0);
+	mMeshShader->SetIntUniform("uShadowMap", 1);
 	// Set the view-projection matrix
 	mView = Matrix4::CreateLookAt(Vector3::Zero, Vector3::UnitX, Vector3::UnitZ);
 	mProjection = Matrix4::CreatePerspectiveFOV(Math::ToRadians(mFov), mScreenWidth, mScreenHeight, 10.0f, 10000.0f);
@@ -681,31 +689,10 @@ bool Renderer::LoadShaders()
 		return false;
 	}
 	mSkinnedShader->SetActive();
+	mSkinnedShader->SetIntUniform("uTexture", 0);
+	mSkinnedShader->SetIntUniform("uShadowMap", 1);
 	mSkinnedShader->SetMatrixUniform("uViewProj", mView * mProjection);
     mSkinnedShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection * mDepthBiasScreen);
-
-	// Create basic mesh shader
-	mDepthShadowShader = new Shader();
-	if (!mDepthShadowShader->Load("Shaders/DepthShadow.vert", "Shaders/DepthShadow.frag"))
-	{
-		return false;
-	}
-	mDepthShadowShader->SetActive();
-	// Set the view-projection matrix
-	mDepthShadowView = Matrix4::CreateLookAt(Vector3(0,0,10), Vector3(0.0f, 0.f, 0.0f), Vector3::UnitX);
-	mDepthShadowProjection = Matrix4::CreateOrtho(mScreenWidth, mScreenHeight, 10.0f, 1000.0f);
-	auto _depthWorld = Matrix4::Identity;
-	mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
-	mDepthShadowShader->SetMatrixUniform("uWorldTransform", _depthWorld);
-
-	mDepthShadowSkinnedShader = new Shader();
-	if (!mDepthShadowSkinnedShader->Load("Shaders/DepthShadowSkinned.vert", "Shaders/DepthShadow.frag"))
-	{
-		return false;
-	}
-	mDepthShadowSkinnedShader->SetActive();
-	mDepthShadowSkinnedShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
-	mDepthShadowSkinnedShader->SetMatrixUniform("uWorldTransform", _depthWorld);
 
 	// Create shader for drawing from GBuffer (global lighting)
 	mGGlobalShader = new Shader();

@@ -36,12 +36,12 @@ void GameScene::LoadData()
 #if 1
 		{
 			char efks[6][255] = {
-				"Assets/Effekseer/PowerUp.efk",
-				"Assets/Effekseer/MagicFire2.efk",
-				//"Assets/Effekseer/snowstorm.efk",
-				"Assets/Effekseer/MagicHeal2.efk",
-				"Assets/Effekseer/MagmaEffect.efk",
-				"Assets/Effekseer/MagicHeal2.efk",
+				//"Assets/Effekseer/PowerUp.efk",
+				//"Assets/Effekseer/MagicFire2.efk",
+				////"Assets/Effekseer/snowstorm.efk",
+				//"Assets/Effekseer/MagicHeal2.efk",
+				//"Assets/Effekseer/MagmaEffect.efk",
+				//"Assets/Effekseer/MagicHeal2.efk",
 			};
 			a = new Actor(mGame);
 			a->SetPosition(Vector3(200.0f, -200.0f, 0.0f));
@@ -162,8 +162,8 @@ void GameScene::LoadData()
 			ccm->SetRestitution(0.75f);
 
 			a = new PlaneActor(mGame);
-			a->SetPosition(Vector3(0.0f, 0.0f, -1000.0f));
-			a->SetScale(Vector3(5000.0f, 5000.0f, 1.0f));
+			a->SetPosition(Vector3(0.0f, 0.0f, -500.0f));
+			a->SetScale(Vector3(10000.0f, 10000.0f, 1.0f));
 #else
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
@@ -178,7 +178,7 @@ void GameScene::LoadData()
 		{
 			a = new Actor(mGame);
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
-			a->SetPosition(Vector3(450.0f, 200.0f, 0.f));
+			a->SetPosition(Vector3(380.0f, 200.0f, 0.f));
 			a->SetScale(100.f);
 			auto smc = new SkeletalMeshComponent(a);
 			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
@@ -188,7 +188,7 @@ void GameScene::LoadData()
 		{
 			a = new Actor(mGame);
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
-			a->SetPosition(Vector3(450.0f, 350.0f, 0.f));
+			a->SetPosition(Vector3(380.0f, 350.0f, 0.f));
 			//a->SetScale(100.f);
 			auto smc = new SkeletalMeshComponent(a);
 			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
@@ -198,7 +198,7 @@ void GameScene::LoadData()
 		}
 		{
 			a = new Actor(mGame);
-			a->SetPosition(Vector3(450.0f, 500.0f, 0.f));
+			a->SetPosition(Vector3(380.0f, 500.0f, 0.f));
 			auto smc = new MeshComponent(a);
 			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/MobMan001.gpmesh"));
 			smc->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
@@ -220,25 +220,25 @@ void GameScene::LoadData()
 		}
 
 		{
-			a = new CubeActor(mGame);
-			a->SetPosition(Vector3(-200.0f, 0.0f, 0.0f));
-			a->SetScale(Vector3(100.f, 200.f, 200.f));
-			auto bcm = new BoxColliderComponent(a, false);
-			bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 100, 100));
-			bcm->SetRestitution(0.9f);
-			auto rb = new RigidBodyComponent(a);
-			rb->SetRigitBody();
+			//a = new CubeActor(mGame);
+			//a->SetPosition(Vector3(-200.0f, 0.0f, 0.0f));
+			//a->SetScale(Vector3(100.f, 200.f, 200.f));
+			//auto bcm = new BoxColliderComponent(a, false);
+			//bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 100, 100));
+			//bcm->SetRestitution(0.9f);
+			//auto rb = new RigidBodyComponent(a);
+			//rb->SetRigitBody();
 		}
 
 		{
-			a = new Actor(mGame);
-			a->SetPosition(Vector3(0.0f, 120.0f, -80.0f));
-			a->SetRotation(Quaternion(Vector3::UnitX, Math::ToRadians(30)));
-			auto mc = new MeshComponent(a);
-			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
-			mc->SetMesh(mesh);
-			auto bcm = new BoxColliderComponent(a, false);
-			bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
+			//a = new Actor(mGame);
+			//a->SetPosition(Vector3(0.0f, 120.0f, -80.0f));
+			//a->SetRotation(Quaternion(Vector3::UnitX, Math::ToRadians(30)));
+			//auto mc = new MeshComponent(a);
+			//auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
+			//mc->SetMesh(mesh);
+			//auto bcm = new BoxColliderComponent(a, false);
+			//bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
 		}
 
 		{

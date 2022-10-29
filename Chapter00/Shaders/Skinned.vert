@@ -33,7 +33,7 @@ out vec3 fragNormal;
 // Position (in world space)
 out vec3 fragWorldPos;
 // Depth Shadow
-out vec4 ShadowCoord;
+out vec4 fragShadowCoord;
 
 
 void main()
@@ -55,7 +55,7 @@ void main()
 	gl_Position = skinnedPos * uViewProj;
 
     //Depth Shadow
-	ShadowCoord = skinnedPos * uDepthVP;
+	fragShadowCoord = skinnedPos * uDepthVP;
 
 	// Skin the vertex normal
 	vec4 skinnedNormal = vec4(inNormal, 0.0f);

@@ -66,14 +66,21 @@ void HUD::Draw(Shader* shader)
 	//DrawTexture(shader, mHealthBar, Vector2(-350.0f, -350.0f));
 	// Draw the mirror (bottom left)
     //Texture* mirror = mGame->GetRenderer()->GetMirrorTexture();
-    Texture* mirror = mGame->GetRenderer()->GetDepthShadowTexture();
-    //DrawTexture(shader, mirror, Vector2(-350.0f, -250.0f), 1.0f, true);
-    DrawTexture(shader, mirror, Vector2(-150.0f, -150.0f), 1.0f, true);
-    //Texture* tex = mGame->GetRenderer()->GetGBuffer()->GetTexture(GBuffer::EDiffuse);
-	//DrawTexture(shader, tex, Vector2::Zero, 1.0f, true);
+    //DrawTexture(shader, mirror, Vector2(-400.0f, -250.0f), 1.0f, true);
 
-	Texture* depthshadow = mGame->GetRenderer()->GetDepthShadowTexture();
-	DrawTexture(shader, depthshadow, Vector2(240.0f, -100.0f), 1.0f, true);
+	{
+		auto* tex = mGame->GetRenderer()->GetGBuffer()->GetTexture(GBuffer::EDiffuse);
+		DrawTexture(shader, tex, Vector2(-400, 300.0f), 0.20f, true);
+
+		tex = mGame->GetRenderer()->GetGBuffer()->GetTexture(GBuffer::ENormal);
+		DrawTexture(shader, tex, Vector2(-400, 150.0f), 0.20f, true);
+
+		tex = mGame->GetRenderer()->GetGBuffer()->GetTexture(GBuffer::EWorldPos);
+		DrawTexture(shader, tex, Vector2(-400, 000.0f), 0.20f, true);
+
+		tex = mGame->GetRenderer()->GetDepthShadowTexture();
+		DrawTexture(shader, tex, Vector2(-400.0f, -250.0f), 0.5f, true);
+	}
 
 }
 

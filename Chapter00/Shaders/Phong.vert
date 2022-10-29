@@ -26,7 +26,7 @@ out vec3 fragNormal;
 // Position (in world space)
 out vec3 fragWorldPos;
 // Depth Shadow
-out vec4 ShadowCoord;
+out vec4 fragShadowCoord;
 
 
 void main()
@@ -47,5 +47,5 @@ void main()
 	fragTexCoord = inTexCoord;
 
     //Depth Shadow
-	ShadowCoord = pos * uDepthVP;
+	fragShadowCoord = pos * uDepthVP;
 }
