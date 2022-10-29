@@ -36,6 +36,9 @@
     <Filter Include="ヘッダーファイル\Actor">
       <UniqueIdentifier>{d262d004-e295-427a-b517-056942a6b753}</UniqueIdentifier>
     </Filter>
+    <Filter Include="シェーダーファイル">
+      <UniqueIdentifier>{ade3cf76-7db9-4862-8bda-d8bb1b190768}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameScene.h">
