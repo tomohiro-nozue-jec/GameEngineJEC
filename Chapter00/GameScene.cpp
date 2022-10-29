@@ -36,12 +36,12 @@ void GameScene::LoadData()
 #if 1
 		{
 			char efks[6][255] = {
-				"Assets/Effekseer/PowerUp.efk",
-				"Assets/Effekseer/MagicFire2.efk",
+				//"Assets/Effekseer/PowerUp.efk",
+				//"Assets/Effekseer/MagicFire2.efk",
 				//"Assets/Effekseer/snowstorm.efk",
-				"Assets/Effekseer/MagicHeal2.efk",
+				//"Assets/Effekseer/MagicHeal2.efk",
 				"Assets/Effekseer/MagmaEffect.efk",
-				"Assets/Effekseer/MagicHeal2.efk",
+				//"Assets/Effekseer/MagicHeal2.efk",
 			};
 			a = new Actor(mGame);
 			a->SetPosition(Vector3(200.0f, -200.0f, 0.0f));
@@ -160,6 +160,20 @@ void GameScene::LoadData()
 			auto ccm = new StaticPlaneColliderComponent(a, false);
 			ccm->SetCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 			ccm->SetRestitution(0.75f);
+
+#if 0
+            a = new Actor(mGame);
+            a->SetPosition(Vector3(0.0f, 0.0f, -500.0f));
+            a->SetScale(Vector3(40.f, 40.f, 1.f));
+            auto mc = new MeshComponent(a);
+            auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
+            mc->SetMesh(mesh);
+#else
+            a = new PlaneActor(mGame);
+            a->SetPosition(Vector3(0.0f, 0.0f, -500.0f));
+            a->SetScale(Vector3(10000.f, 10000.f, 1.f));
+#endif
+
 #else
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
@@ -228,8 +242,8 @@ void GameScene::LoadData()
 
 		{
 			a = new Actor(mGame);
-			a->SetPosition(Vector3(0.0f, 120.0f, -80.0f));
-			a->SetRotation(Quaternion(Vector3::UnitX, Math::ToRadians(30)));
+            a->SetPosition(Vector3(0.0f, 120.0f, -80.0f));
+            a->SetRotation(Quaternion(Vector3::UnitX, Math::ToRadians(30)));
 			auto mc = new MeshComponent(a);
 			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
 			mc->SetMesh(mesh);

@@ -91,7 +91,7 @@ void SampleGame00Scene::LoadData()
 		//プッシャー
 		a = new CubeActor(mGame);
 		a->SetPosition(Vector3(0.f, 0.f, -100.f));
-		a->SetScale(Vector3(20.f, 1000.f, 20.f));
+		a->SetScale(Vector3(1000.f, 1000.f, 20.f));
 		bcm = new BoxColliderComponent(a, true);
 		bcm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		bcm->SetFriction(0.f);

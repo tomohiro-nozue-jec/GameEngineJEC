@@ -144,4 +144,5 @@ private:
 	class Shader* mDepthShadowShader;
 	Matrix4 mDepthShadowView;
 	Matrix4 mDepthShadowProjection;
+    Matrix4 mDepthBiasScreen;
 };

@@ -15,6 +15,8 @@ in vec2 fragTexCoord;
 in vec3 fragNormal;
 // Position (in world space)
 in vec3 fragWorldPos;
+// Depth Shadow
+in vec4 ShadowCoord;
 
 // This corresponds to the outputs to the G-buffer
 layout(location = 0) out vec3 outDiffuse;
@@ -23,12 +25,21 @@ layout(location = 2) out vec3 outWorldPos;
 
 // This is used for the texture sampling
 uniform sampler2D uTexture;
+uniform sampler2D uShadowMap;
+
 
 void main()
 {
-	// Diffuse color is sampled from texture
-	outDiffuse = texture(uTexture, fragTexCoord).xyz;
-	// Normal/world pos are passed directly along
+    //Shadow map
+	float visibility = 1.0;
+	if ( texture( uShadowMap, ShadowCoord.yz).x  <  ShadowCoord.x){
+		visibility = 0.5;
+	}
+
+    // Diffuse color is sampled from texture
+	outDiffuse = texture(uTexture, fragTexCoord).xyz * visibility;
+
+    // Normal/world pos are passed directly along
 	outNormal = fragNormal;
 	outWorldPos = fragWorldPos;
 }
