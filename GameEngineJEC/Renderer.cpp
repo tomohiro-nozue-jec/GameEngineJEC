@@ -237,10 +237,7 @@ void Renderer::Draw()
 		glBindFramebuffer(GL_FRAMEBUFFER, mDepthShadowBuffer);
 
 		// Set viewport size based on scale
-		glViewport(0, 0,
-			static_cast<int>(512),
-			static_cast<int>(512)
-		);
+		glViewport(0, 0, mDepthShadowTexture->GetHeight(), mDepthShadowTexture->GetWidth());
 
 		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 		glDepthMask(GL_TRUE);
@@ -542,8 +539,8 @@ bool Renderer::CreateDepthShadow()
 	int width = static_cast<int>(mScreenWidth) / 4;
 	int height = static_cast<int>(mScreenHeight) / 4;
 #else
-	int width = 512;
-	int height = 512;
+	int width = 512*8;
+	int height = 512*8;
 #endif
 
 	// Generate a frame buffer for the mirror texture
@@ -651,9 +648,9 @@ bool Renderer::LoadShaders()
     }
     mDepthShadowShader->SetActive();
     // Set the view-projection matrix
-    mDepthShadowView = Matrix4::CreateLookAt(Vector3(10, 100, 100), Vector3::Zero, Vector3::UnitZ);
-    mDepthShadowProjection = Matrix4::CreateOrtho(mScreenWidth, mScreenHeight, 10.f, 10000.0f);
-    mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
+    mDepthShadowView = Matrix4::CreateLookAt(Vector3::Zero, Vector3(-10, -100, -100), Vector3::UnitZ);
+	mDepthShadowProjection = Matrix4::CreateOrtho(1024*4, 1024 * 4, 10.f, 1500.0f);
+	mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
     mDepthBiasScreen = Matrix4::CreateTranslation(Vector3(0.5f, 0.5f, 0.5f));
     mDepthBiasScreen.mat[0][0] = 0.5f;
     mDepthBiasScreen.mat[1][1] = 0.5f;

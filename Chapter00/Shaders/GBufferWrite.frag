@@ -31,7 +31,7 @@ void main()
 {
     //Shadow map
 	float visibility = 1.0;
-	if ( texture( uShadowMap, fragShadowCoord.xy).z  <  fragShadowCoord.z){
+	if ( texture( uShadowMap, fragShadowCoord.xy).x  <  fragShadowCoord.z-0.01){
 		visibility = 0.5;
 	}
 

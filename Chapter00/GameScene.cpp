@@ -162,7 +162,7 @@ void GameScene::LoadData()
 			ccm->SetRestitution(0.75f);
 
 			a = new PlaneActor(mGame);
-			a->SetPosition(Vector3(0.0f, 0.0f, -500.0f));
+			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 			a->SetScale(Vector3(10000.0f, 10000.0f, 1.0f));
 #else
 			a = new PlaneActor(mGame);
