@@ -11,6 +11,7 @@
 #include "Renderer.h"
 #include "Game.h"
 #include "AudioSystem.h"
+#include "Texture.h"
 
 CameraComponent::CameraComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
@@ -23,4 +24,8 @@ void CameraComponent::SetViewMatrix(const Matrix4& view)
 	Game* game = mOwner->GetGame();
 	game->GetRenderer()->SetViewMatrix(view);
 	game->GetAudioSystem()->SetListener(view);
+
+	auto eye = mOwner->GetPosition() + mOwner->GetForward()*768.f;
+	//auto eye = Vector3::Zero;
+	mOwner->GetGame()->GetRenderer()->SetDepthShadowEye(eye);
 }

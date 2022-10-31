@@ -161,9 +161,18 @@ void GameScene::LoadData()
 			ccm->SetCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 			ccm->SetRestitution(0.75f);
 
+	#if 1
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 			a->SetScale(Vector3(10000.0f, 10000.0f, 1.0f));
+	#else
+			a = new Actor(mGame);
+			a->SetPosition(Vector3(0.0f, 0.0f, -50.f));
+			a->SetScale(Vector3(100.0f, 100.0f, 1.f));
+			auto mc = new MeshComponent(a);
+			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
+			mc->SetMesh(mesh);
+	#endif
 #else
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
@@ -257,6 +266,7 @@ void GameScene::LoadData()
 	mGame->GetRenderer()->SetAmbientLight(Vector3(0.4f, 0.4f, 0.4f));
 	DirectionalLight& dir = mGame->GetRenderer()->GetDirectionalLight();
 	dir.mDirection = Vector3(0.0f, -0.707f, -0.707f);
+	dir.mDirection.Normalize();
 	dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
 	dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
 

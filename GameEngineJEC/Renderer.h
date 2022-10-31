@@ -50,6 +50,7 @@ public:
 	class Mesh* GetMesh(const std::string& fileName);
 
 	void SetViewMatrix(const Matrix4& view) { mView = view; }
+	void SetDepthShadowEye(const Vector3& eye) { mDepthShadowEye = eye; }
 
 	void SetAmbientLight(const Vector3& ambient) { mAmbientLight = ambient; }
 	DirectionalLight& GetDirectionalLight() { return mDirLight; }
@@ -143,6 +144,7 @@ private:
 	class Texture* mDepthShadowTexture;
 	class Shader* mDepthShadowShader;
 	class Shader* mDepthShadowSkinnedShader;
+	Vector3 mDepthShadowEye;
 	Matrix4 mDepthShadowView;
 	Matrix4 mDepthShadowProjection;
     Matrix4 mDepthBiasScreen;

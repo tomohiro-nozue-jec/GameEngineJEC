@@ -40,6 +40,7 @@ Renderer::Renderer(Game* game)
 	, mGBuffer(nullptr)
 	, mGGlobalShader(nullptr)
 	, mGPointLightShader(nullptr)
+	, mDepthShadowEye( Vector3::Zero)
 	, mDepthShadowShader(nullptr)
 	, mDepthShadowSkinnedShader(nullptr)
 {
@@ -246,7 +247,9 @@ void Renderer::Draw()
 
 		// Set the mesh shader active
 		mDepthShadowShader->SetActive();
-        mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
+		//mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye + mDirLight.mDirection*(-1.f), mDepthShadowEye, Vector3::UnitZ);
+		mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye + mDirLight.mDirection*(-512.f), mDepthShadowEye + mDirLight.mDirection, Vector3::UnitZ);
+		mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
 		// Update lighting uniforms
 		for (auto mc : mMeshComps)
 		{
@@ -539,8 +542,8 @@ bool Renderer::CreateDepthShadow()
 	int width = static_cast<int>(mScreenWidth) / 4;
 	int height = static_cast<int>(mScreenHeight) / 4;
 #else
-	int width = 512*8;
-	int height = 512*8;
+	int width = 512*6;
+	int height = 512*6;
 #endif
 
 	// Generate a frame buffer for the mirror texture
@@ -648,8 +651,8 @@ bool Renderer::LoadShaders()
     }
     mDepthShadowShader->SetActive();
     // Set the view-projection matrix
-    mDepthShadowView = Matrix4::CreateLookAt(Vector3::Zero, Vector3(-10, -100, -100), Vector3::UnitZ);
-	mDepthShadowProjection = Matrix4::CreateOrtho(1024*4, 1024 * 4, 10.f, 1500.0f);
+	mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye, mDepthShadowEye + mDirLight.mDirection, Vector3::UnitZ);
+	mDepthShadowProjection = Matrix4::CreateOrtho(1024*5, 1024 * 5, 0, 1024*4);
 	mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
     mDepthBiasScreen = Matrix4::CreateTranslation(Vector3(0.5f, 0.5f, 0.5f));
     mDepthBiasScreen.mat[0][0] = 0.5f;
