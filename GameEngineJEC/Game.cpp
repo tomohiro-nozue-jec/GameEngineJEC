@@ -8,10 +8,26 @@
 // Add SceneManager By Tomohiro Nozue
 // ----------------------------------------------------------------
 
-#include "GameEngineJEC.h"
-#include "TitleScene.h"
-#include "SampleGame00Scene.h"
-
+#include "Game.h"
+#include "Renderer.h"
+#include "AudioSystem.h"
+#include "EffectSystem.h"
+#include "PhysWorldEx.h"
+#include "Actor.h"
+#include "UIScreen.h"
+#include "HUD.h"
+#include "PauseMenu.h"
+#include "Font.h"
+#include "Skeleton.h"
+#include "Animation.h"
+#include "PointLightComponent.h"
+#include "InputSystem.h"
+#include <algorithm>
+#include <SDL/SDL.h>
+#include <SDL/SDL_ttf.h>
+#include <fstream>
+#include <sstream>
+#include <rapidjson/document.h>
 
 Game::Game()
 :mRenderer(nullptr)
@@ -79,8 +95,6 @@ bool Game::Initialize()
 		return false;
 	}
 
-	//mHUD = new HUD(this);
-
 	// Initialize input system
 	mInputSystem = new InputSystem();
 	if (!mInputSystem->Initialize())
@@ -98,8 +112,6 @@ bool Game::Initialize()
 
 	// Layer
 	mLayer = new std::unordered_map<std::string, std::vector<Actor*>>;
-
-	SetScene(std::make_unique<SampleGame00Scene>(this));
 
 	mTicksCount = SDL_GetTicks();
 	

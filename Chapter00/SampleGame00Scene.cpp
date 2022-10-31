@@ -91,7 +91,7 @@ void SampleGame00Scene::LoadData()
 		//プッシャー
 		a = new CubeActor(mGame);
 		a->SetPosition(Vector3(0.f, 0.f, -100.f));
-		a->SetScale(Vector3(20.f, 1000.f, 20.f));
+		a->SetScale(Vector3(1000.f, 1000.f, 20.f));
 		bcm = new BoxColliderComponent(a, true);
 		bcm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		bcm->SetFriction(0.f);
@@ -124,6 +124,9 @@ void SampleGame00Scene::LoadData()
 	//Score
 	mpScoreString = new PrintString( mGame);
 	mpScoreString->SetString("得点");
+
+	((GameMain*)mGame)->SetScore(0);
+
 }
 
 void SampleGame00Scene::UnloadData()
@@ -154,11 +157,9 @@ void SampleGame00Scene::UpdateGame()
 	}
 
 	{
-		static int a =10;
 		char buffer[255];
-		sprintf_s(buffer, 255, "得点 %4d", a);
-		mpScoreString->SetString(buffer, Vector2(300.f, 300.f), Color::Red, 64);
-		a++;
+		sprintf_s(buffer, 255, "得点 %4d", ((GameMain*)mGame)->GetScore());
+		mpScoreString->SetString(buffer, Vector2(20.f, 20.f), Color::Red, 64);
 	}
 }
 

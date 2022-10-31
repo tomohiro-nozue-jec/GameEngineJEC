@@ -22,7 +22,7 @@ class Game
 {
 public:
 	Game();
-	bool Initialize();
+	virtual bool Initialize();
 	void RunLoop();
 	void Shutdown();
 

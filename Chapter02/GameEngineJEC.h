@@ -2,6 +2,7 @@
 
 #include "Shader.h"
 #include "Game.h"
+#include "GameMain.h"
 #include "Actor.h"
 #include "Animation.h"
 #include "ArrowActor.h"
@@ -58,3 +59,4 @@
 #include <fstream>
 #include <sstream>
 #include <rapidjson/document.h>
+#include "PrintString.h"

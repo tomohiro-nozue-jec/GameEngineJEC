@@ -7,7 +7,7 @@
     <ClCompile Include="Main.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Game.cpp">
+    <ClCompile Include="GameMain.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -36,6 +36,9 @@
     <Filter Include="ヘッダーファイル\Actor">
       <UniqueIdentifier>{d262d004-e295-427a-b517-056942a6b753}</UniqueIdentifier>
     </Filter>
+    <Filter Include="シェーダーファイル">
+      <UniqueIdentifier>{8aeb3c67-e1e2-47ec-a4ee-e01b4b2fc402}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameScene.h">
@@ -45,6 +48,9 @@
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
     <ClInclude Include="GameEngineJEC.h">
+      <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="GameMain.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
   </ItemGroup>

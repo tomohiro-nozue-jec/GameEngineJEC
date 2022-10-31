@@ -50,6 +50,7 @@ public:
 	class Mesh* GetMesh(const std::string& fileName);
 
 	void SetViewMatrix(const Matrix4& view) { mView = view; }
+	void SetDepthShadowEye(const Vector3& eye) { mDepthShadowEye = eye; }
 
 	void SetAmbientLight(const Vector3& ambient) { mAmbientLight = ambient; }
 	DirectionalLight& GetDirectionalLight() { return mDirLight; }
@@ -71,11 +72,13 @@ public:
 	void SetMirrorView(const Matrix4& view) { mMirrorView = view; }
 	class Texture* GetMirrorTexture();
 	class GBuffer* GetGBuffer();
+	class Texture* GetDepthShadowTexture();
 private:
 	// Chapter 14 additions
 	void Draw3DScene(unsigned int framebuffer, const Matrix4& view, const Matrix4& proj, 
 		float viewPortScale = 1.0f, bool lit = true);
 	bool CreateMirrorTarget();
+	bool CreateDepthShadow();
 	void DrawFromGBuffer();
 	//void DrawFromGBuffer();
 	// End chapter 14 additions
@@ -135,4 +138,14 @@ private:
 	class Shader* mGPointLightShader;
 	std::vector<class PointLightComponent*> mPointLights;
 	class Mesh* mPointLightMesh;
+
+	// DepthShadow shader
+	unsigned int mDepthShadowBuffer;
+	class Texture* mDepthShadowTexture;
+	class Shader* mDepthShadowShader;
+	class Shader* mDepthShadowSkinnedShader;
+	Vector3 mDepthShadowEye;
+	Matrix4 mDepthShadowView;
+	Matrix4 mDepthShadowProjection;
+    Matrix4 mDepthBiasScreen;
 };
