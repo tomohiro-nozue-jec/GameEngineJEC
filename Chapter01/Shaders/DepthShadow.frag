@@ -13,7 +13,7 @@
 layout(location = 0) out float outColor;
 
 void main()
-{
+{	
 	// OpenGLがやってくれるので、本当は必要ない
 	outColor = gl_FragCoord.z;
 }
