@@ -651,7 +651,7 @@ bool Renderer::LoadShaders()
     mDepthShadowShader->SetActive();
     // Set the view-projection matrix
 	mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye + mDirLight.mDirection * (-512.f), mDepthShadowEye + mDirLight.mDirection, Vector3::UnitZ);
-	mDepthShadowProjection = Matrix4::CreateOrtho(1024*5, 1024 * 5, 0, 1024*4);
+	mDepthShadowProjection = Matrix4::CreateOrtho(1024*5, 1024 * 5, 0, 1024*6);
 	mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
     mDepthBiasScreen = Matrix4::CreateTranslation(Vector3(0.5f, 0.5f, 0.5f));
     mDepthBiasScreen.mat[0][0] = 0.5f;
