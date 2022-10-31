@@ -14,6 +14,8 @@ uniform mat4 uWorldTransform;
 uniform mat4 uViewProj;
 // Uniform for matrix palette
 uniform mat4 uMatrixPalette[96];
+uniform mat4 uDepthVP;
+
 
 // Attribute 0 is position, 1 is normal,
 // 2 is bone indices, 3 is weights,
@@ -30,6 +32,9 @@ out vec2 fragTexCoord;
 out vec3 fragNormal;
 // Position (in world space)
 out vec3 fragWorldPos;
+// Depth Shadow
+out vec4 fragShadowCoord;
+
 
 void main()
 {
@@ -48,6 +53,9 @@ void main()
 	fragWorldPos = skinnedPos.xyz;
 	// Transform to clip space
 	gl_Position = skinnedPos * uViewProj;
+
+    //Depth Shadow
+	fragShadowCoord = skinnedPos * uDepthVP;
 
 	// Skin the vertex normal
 	vec4 skinnedNormal = vec4(inNormal, 0.0f);
