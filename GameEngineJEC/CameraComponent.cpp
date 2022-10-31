@@ -26,6 +26,5 @@ void CameraComponent::SetViewMatrix(const Matrix4& view)
 	game->GetAudioSystem()->SetListener(view);
 
 	auto eye = mOwner->GetPosition() + mOwner->GetForward()*768.f;
-	//auto eye = Vector3::Zero;
 	mOwner->GetGame()->GetRenderer()->SetDepthShadowEye(eye);
 }

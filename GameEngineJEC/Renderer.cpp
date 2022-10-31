@@ -247,7 +247,6 @@ void Renderer::Draw()
 
 		// Set the mesh shader active
 		mDepthShadowShader->SetActive();
-		//mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye + mDirLight.mDirection*(-1.f), mDepthShadowEye, Vector3::UnitZ);
 		mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye + mDirLight.mDirection*(-512.f), mDepthShadowEye + mDirLight.mDirection, Vector3::UnitZ);
 		mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
 		// Update lighting uniforms
@@ -542,8 +541,8 @@ bool Renderer::CreateDepthShadow()
 	int width = static_cast<int>(mScreenWidth) / 4;
 	int height = static_cast<int>(mScreenHeight) / 4;
 #else
-	int width = 512*6;
-	int height = 512*6;
+	int width = 512*4;
+	int height = 512*4;
 #endif
 
 	// Generate a frame buffer for the mirror texture
@@ -651,7 +650,7 @@ bool Renderer::LoadShaders()
     }
     mDepthShadowShader->SetActive();
     // Set the view-projection matrix
-	mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye, mDepthShadowEye + mDirLight.mDirection, Vector3::UnitZ);
+	mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye + mDirLight.mDirection * (-512.f), mDepthShadowEye + mDirLight.mDirection, Vector3::UnitZ);
 	mDepthShadowProjection = Matrix4::CreateOrtho(1024*5, 1024 * 5, 0, 1024*4);
 	mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
     mDepthBiasScreen = Matrix4::CreateTranslation(Vector3(0.5f, 0.5f, 0.5f));
