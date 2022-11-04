@@ -14,7 +14,7 @@
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
-BoxColliderComponent::BoxColliderComponent(Actor* owner, bool isTrigger= 0)
+BoxColliderComponent::BoxColliderComponent(Actor* owner, bool isTrigger = 0)
 	:ColliderComponent(owner, isTrigger)
 {
 }
@@ -24,7 +24,7 @@ BoxColliderComponent::~BoxColliderComponent()
 }
 
 
-void BoxColliderComponent::SetCollisionObject(Vector3 center, Vector3 size)
+void BoxColliderComponent::SetCollisionObject(const Vector3& center, const Vector3& size)
 {
 	mCenter = center;
 

@@ -16,6 +16,6 @@ public:
 	SelfKillTimerScriptComponent(class Actor* owner, int updateOrder = 10);
 	void Update(float deltaTime) override;
 
-	int mLifeTimer = 100;
+	int mLifeTimer = 240;
 
 };

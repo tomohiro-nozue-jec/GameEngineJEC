@@ -162,8 +162,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BlockScriptComponent.h" />
-    <ClInclude Include="GameEngineJEC.h" />
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameScene.h" />
   </ItemGroup>

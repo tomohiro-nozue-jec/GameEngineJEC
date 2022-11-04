@@ -11,7 +11,7 @@
 #include "GameScene.h"
 #include "TitleScene.h"
 #include "SampleGame00Scene.h"
-#include "FollowActor.h"
+#include "PlayerActor.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
 , mFollowActor(nullptr)
@@ -38,13 +38,12 @@ void GameScene::LoadData()
 			char efks[6][255] = {
 				//"Assets/Effekseer/PowerUp.efk",
 				//"Assets/Effekseer/MagicFire2.efk",
-				////"Assets/Effekseer/snowstorm.efk",
-				//"Assets/Effekseer/MagicHeal2.efk",
-				//"Assets/Effekseer/MagmaEffect.efk",
+				//"Assets/Effekseer/snowstorm.efk",
+				"Assets/Effekseer/MagmaEffect.efk",
 				//"Assets/Effekseer/MagicHeal2.efk",
 			};
 			a = new Actor(mGame);
-			a->SetPosition(Vector3(200.0f, -200.0f, 0.0f));
+			a->SetPosition(Vector3(200.0f, -200.0f, 100.0f));
 			a->SetScale(30.f);
 			Quaternion inc(Vector3::UnitX, 1.f);
 			for (int i = 0; i < sizeof(efks)/sizeof(efks[0]); i++) {
@@ -57,22 +56,9 @@ void GameScene::LoadData()
 #endif
 
 		// Different camera actors
-#if 1
 		{
-			mFollowActor = new FollowActor(mGame);
+			mFollowActor = new PlayerActor(mGame);
 		}
-#else
-		{
-			a = new Actor(mGame);
-			a->SetPosition(Vector3(-500.0f, 0.0f, 100.0f));
-			auto cm = new CameraComponent(a);
-			auto camPos = a->GetPosition();
-			auto camTarget = Vector3().Zero;
-
-			Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
-			cm->SetViewMatrix(view);
-		}
-#endif
 
 		// Physics Test
 		{
@@ -258,9 +244,6 @@ void GameScene::LoadData()
 			mc->SetMesh(mesh);
 		}
 	}
-
-	// UI elements
-	//mGame->GetHUD()->SetPlayer(mFollowActor);
 
 	// Setup lights
 	mGame->GetRenderer()->SetAmbientLight(Vector3(0.4f, 0.4f, 0.4f));

@@ -19,7 +19,7 @@ public:
 	//とりあえず仮実装なので、mpCharacterControllerをかえすが、いずれは直接アクセスすず、関数経由にする予定。
 	class btKinematicCharacterController* GetBtCharacterController() { return(mpCharacterController); }
 
-	void SetCollisionObject(Vector3 center, float radius, float height, float stepHeight= 0.5, float slopeRadians= Math::ToRadians(45.0)) override;
+	void SetCollisionObject(const Vector3& center, float radius, float height, float stepHeight= 0.5, float slopeRadians= Math::ToRadians(45.0)) override;
 
 	void Update(float deltaTime) override;
 protected:

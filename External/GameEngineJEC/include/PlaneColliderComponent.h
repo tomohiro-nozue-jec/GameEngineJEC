@@ -15,7 +15,7 @@ public:
 	PlaneColliderComponent(class Actor* owner, bool isTrigger);
 	~PlaneColliderComponent();
 
-	void SetCollisionObject(class Vector3 center, class Vector2 size) override;
+	void SetCollisionObject(const class Vector3& center, const class Vector2& size) override;
 
 private:
 };

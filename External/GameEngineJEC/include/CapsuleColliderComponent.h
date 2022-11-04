@@ -15,7 +15,7 @@ public:
 	CapsuleColliderComponent(class Actor* owner, bool isTrigger);
 	~CapsuleColliderComponent();
 
-	void SetCollisionObject(class Vector3 size, float radius, float height) override;
+	void SetCollisionObject(const class Vector3& size, float radius, float height) override;
 
 private:
 };
