@@ -17,6 +17,7 @@ in vec3 fragNormal;
 in vec3 fragWorldPos;
 // Depth Shadow
 in vec4 fragShadowCoord;
+in vec4 fragShadowCoord2;
 
 // This corresponds to the outputs to the G-buffer
 layout(location = 0) out vec3 outDiffuse;
@@ -26,6 +27,7 @@ layout(location = 2) out vec3 outWorldPos;
 // This is used for the texture sampling
 uniform sampler2D uTexture;
 uniform sampler2D uShadowMap;
+uniform sampler2D uShadowMap2;
 
 vec2 poissonDisk[4] = vec2[](
 	vec2( -0.94201624, -0.39906216 ),
@@ -38,11 +40,29 @@ void main()
 {
     //Shadow map
 	float visibility = 1.0;
-	for (int i=0;i<4;i++){
-		if( texture( uShadowMap, fragShadowCoord.xy + poissonDisk[i]/3000.0).x  <  fragShadowCoord.z-0.002){
-			visibility -= 0.2;
+
+	if( texture( uShadowMap, fragShadowCoord.xy).x < 0.999) 
+	{
+		for (int i=0;i<4;i++) {
+			if( texture( uShadowMap, fragShadowCoord.xy + poissonDisk[i]/800.0).x  <  fragShadowCoord.z-0.002)
+			{
+				visibility -= 0.2;
+			}
 		}
 	}
+	else
+	{
+		if( texture( uShadowMap2, fragShadowCoord2.xy).x < 0.999)
+		{
+			for (int i=0;i<4;i++) {
+				if( texture( uShadowMap2, fragShadowCoord2.xy + poissonDisk[i]/3000.0).x  <  fragShadowCoord2.z-0.002)
+				{
+					visibility -= 0.2;
+				}
+			}
+		}
+	}
+
     // Diffuse color is sampled from texture
 	outDiffuse = texture(uTexture, fragTexCoord).xyz * visibility;
 

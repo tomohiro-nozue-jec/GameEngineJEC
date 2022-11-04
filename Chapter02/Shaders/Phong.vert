@@ -13,6 +13,7 @@
 uniform mat4 uWorldTransform;
 uniform mat4 uViewProj;
 uniform mat4 uDepthVP;
+uniform mat4 uDepthVP2;
 
 // Attribute 0 is position, 1 is normal, 2 is tex coords.
 layout(location = 0) in vec3 inPosition;
@@ -27,6 +28,7 @@ out vec3 fragNormal;
 out vec3 fragWorldPos;
 // Depth Shadow
 out vec4 fragShadowCoord;
+out vec4 fragShadowCoord2;
 
 
 void main()
@@ -48,4 +50,5 @@ void main()
 
     //Depth Shadow
 	fragShadowCoord = pos * uDepthVP;
+	fragShadowCoord2 = pos * uDepthVP2;
 }

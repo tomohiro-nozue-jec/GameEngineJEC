@@ -15,6 +15,7 @@ uniform mat4 uViewProj;
 // Uniform for matrix palette
 uniform mat4 uMatrixPalette[96];
 uniform mat4 uDepthVP;
+uniform mat4 uDepthVP2;
 
 
 // Attribute 0 is position, 1 is normal,
@@ -34,6 +35,7 @@ out vec3 fragNormal;
 out vec3 fragWorldPos;
 // Depth Shadow
 out vec4 fragShadowCoord;
+out vec4 fragShadowCoord2;
 
 
 void main()
@@ -56,6 +58,7 @@ void main()
 
     //Depth Shadow
 	fragShadowCoord = skinnedPos * uDepthVP;
+	fragShadowCoord2 = skinnedPos * uDepthVP2;
 
 	// Skin the vertex normal
 	vec4 skinnedNormal = vec4(inNormal, 0.0f);

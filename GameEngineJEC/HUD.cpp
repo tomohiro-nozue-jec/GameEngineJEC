@@ -80,6 +80,9 @@ void HUD::Draw(Shader* shader)
 
 		tex = mGame->GetRenderer()->GetDepthShadowTexture();
 		DrawTexture(shader, tex, Vector2(-400.0f, -250.0f), 0.125f, true);
+
+		tex = mGame->GetRenderer()->GetDepthShadowTexture2();
+		DrawTexture(shader, tex, Vector2(-100.0f, -250.0f), 0.125f, true);
 	}
 
 }
