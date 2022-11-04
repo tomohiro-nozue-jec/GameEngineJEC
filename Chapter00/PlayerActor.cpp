@@ -17,6 +17,7 @@ PlayerActor::PlayerActor(Game* game)
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
 	mMeshComp->SetSkeleton(game->GetSkeleton("Assets/MobManSkin001.gpskel"));
 	mMeshComp->PlayAnimation(game->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));
+	game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim");
 	mMeshComp->SetScale(Vector3(100.f, 100.f, 100.f));
 	mMeshComp->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
