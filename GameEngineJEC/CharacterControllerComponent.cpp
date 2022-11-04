@@ -32,7 +32,7 @@ CharacterControllerComponent::~CharacterControllerComponent()
 }
 
 
-void CharacterControllerComponent::SetCollisionObject(const Vector3& center, float radius, float height, float stepHeight, float slopeRadians)
+void CharacterControllerComponent::InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight, float slopeRadians)
 {
 	mCenter = center;
 

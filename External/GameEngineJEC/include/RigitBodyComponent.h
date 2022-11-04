@@ -16,7 +16,7 @@ public:
 	RigidBodyComponent(class Actor* owner);
 	~RigidBodyComponent();
 
-	void SetRigitBody(float _mass= 10.f);
+	void InitRigitBody(float _mass= 10.f);
 	class btRigidBody* GetRigitBody();
 	void Update(float deltaTime);
 

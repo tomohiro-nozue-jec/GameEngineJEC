@@ -44,7 +44,7 @@ void main()
 	if( texture( uShadowMap, fragShadowCoord.xy).x < 0.999) 
 	{
 		for (int i=0;i<4;i++) {
-			if( texture( uShadowMap, fragShadowCoord.xy + poissonDisk[i]/800.0).x  <  fragShadowCoord.z-0.002)
+			if( texture( uShadowMap, fragShadowCoord.xy + poissonDisk[i]/700.0).x  <  fragShadowCoord.z-0.002)
 			{
 				visibility -= 0.2;
 			}
@@ -55,7 +55,7 @@ void main()
 		if( texture( uShadowMap2, fragShadowCoord2.xy).x < 0.999)
 		{
 			for (int i=0;i<4;i++) {
-				if( texture( uShadowMap2, fragShadowCoord2.xy + poissonDisk[i]/3000.0).x  <  fragShadowCoord2.z-0.002)
+				if( texture( uShadowMap2, fragShadowCoord2.xy + poissonDisk[i]/2800.0).x  <  fragShadowCoord2.z-0.002)
 				{
 					visibility -= 0.2;
 				}

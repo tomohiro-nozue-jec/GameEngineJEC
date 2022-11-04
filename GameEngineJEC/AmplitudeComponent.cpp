@@ -1,12 +1,12 @@
 // ----------------------------------------------------------------
-// From Game Programming in C++ by Sanjay Madhav
-// Copyright (C) 2017 Sanjay Madhav. All rights reserved.
+// From Game Programming in C++ by Tomohiro Nozue
+// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
 // Released under the BSD License
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-#include "GameEngineJec.h"
+#include "Actor.h"
 #include "AmplitudeComponent.h"
 
 AmplitudeComponent::AmplitudeComponent(class Actor* owner, int updateOrder)

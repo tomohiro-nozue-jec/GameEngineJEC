@@ -139,6 +139,11 @@ void Animation::GetGlobalPoseAtTime(std::vector<Matrix4>& outPoses, const Skelet
 	// (This assumes inTime is bounded by [0, AnimDuration]
 	size_t frame = static_cast<size_t>(inTime / mFrameDuration);
 	size_t nextFrame = frame + 1;
+	
+	//Add T.Nozue for "Buffer Over Flow"
+	if (mTracks[0].size() == nextFrame) 
+		nextFrame = frame;
+
 	// Calculate fractional value between frame and next frame
 	float pct = inTime / mFrameDuration - frame;
 
@@ -146,8 +151,7 @@ void Animation::GetGlobalPoseAtTime(std::vector<Matrix4>& outPoses, const Skelet
 	if (mTracks[0].size() > 0)
 	{
 		// Interpolate between the current frame's pose and the next frame
-		BoneTransform interp = BoneTransform::Interpolate(mTracks[0][frame],
-			mTracks[0][nextFrame], pct);
+		BoneTransform interp = BoneTransform::Interpolate(mTracks[0][frame],mTracks[0][nextFrame], pct);
 		outPoses[0] = interp.ToMatrix();
 	}
 	else

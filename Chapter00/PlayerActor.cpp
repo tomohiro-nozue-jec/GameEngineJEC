@@ -23,7 +23,7 @@ PlayerActor::PlayerActor(Game* game)
 	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
 
 	mCharaCntrlComp= new CharacterControllerComponent(this, false);
-	mCharaCntrlComp->SetCollisionObject(Vector3(0, 0, 80), 30, 100);
+	mCharaCntrlComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
 
 	auto cc = mCharaCntrlComp->GetBtCharacterController();
 	if (cc) {

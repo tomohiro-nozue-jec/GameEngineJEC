@@ -57,7 +57,7 @@ void RigidBodyComponent::Update(float deltaTime)
 	}
 }
 
-void RigidBodyComponent::SetRigitBody(float _mass)
+void RigidBodyComponent::InitRigitBody(float _mass)
 {
 	btCollisionShape* colShape = nullptr;
 	auto cc = this->GetOwner()->GetComponent<ColliderComponent>();

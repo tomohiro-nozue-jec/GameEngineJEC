@@ -36,7 +36,7 @@ BarActor::BarActor(Game* game)
 	SetPosition(Vector3(0.f, 0.f, 10.f));
 	SetScale(Vector3(20.f, 100.f, 20.f));
 	auto bcm = new BoxColliderComponent(this, false);
-	bcm->SetCollisionObject(Vector3::Zero, GetScale() * 0.5f);
+	bcm->InitCollisionObject(Vector3::Zero, GetScale() * 0.5f);
 	bcm->SetFriction(0.f);
 	bcm->SetRestitution(1.f);
 

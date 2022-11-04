@@ -25,7 +25,7 @@ PlayerActor::PlayerActor(Game* game)
 	SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 
 	mCharaCntrlComp = new CharacterControllerComponent(this, false);
-	mCharaCntrlComp->SetCollisionObject(Vector3(0, 0, 80), 30, 100);
+	mCharaCntrlComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
 
 	auto cc = mCharaCntrlComp->GetBtCharacterController();
 	if (cc) {
@@ -37,6 +37,8 @@ PlayerActor::PlayerActor(Game* game)
 	// Add a component for the mirror camera
 	MirrorCamera* mirror = new MirrorCamera(this);
 	mirror->SnapToIdeal();
+
+	SetName("Player");
 }
 
 void PlayerActor::ActorInput(const struct InputState& state)
@@ -96,14 +98,11 @@ void PlayerActor::SetVisible(bool visible)
 
 void PlayerActor::OnCollisionEnter(const Collision& other)
 {
-	printf("FollowActor::OnCollisionEnter()\n");
 }
 
 void PlayerActor::OnCollisionStay()
 {
-	//printf("FollowActor::OnCollisionStay()\n");}
 }
 void PlayerActor::OnCollisionExit(const Collision& other)
 {
-	printf("FollowActor::OnCollisionExit()\n");
 }

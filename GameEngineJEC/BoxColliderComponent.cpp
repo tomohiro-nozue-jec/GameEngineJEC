@@ -24,7 +24,7 @@ BoxColliderComponent::~BoxColliderComponent()
 }
 
 
-void BoxColliderComponent::SetCollisionObject(const Vector3& center, const Vector3& size)
+void BoxColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& size)
 {
 	mCenter = center;
 
@@ -49,14 +49,4 @@ void BoxColliderComponent::SetCollisionObject(const Vector3& center, const Vecto
 
 	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject);
 
-}
-
-void BoxColliderComponent::HogeUpdate()
-{
-	btTransform startTransform;
-	startTransform.setIdentity();
-	auto pos = mOwner->GetPosition() + mCenter;
-	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
-	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
-	mpGhostObject->setWorldTransform(startTransform);
 }

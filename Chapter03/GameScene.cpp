@@ -10,6 +10,7 @@
 
 #include "GameScene.h"
 #include "PlayerActor.h"
+#include "GoalActor.h"
 #include "AmplitudeComponent.h"
 
 
@@ -58,7 +59,7 @@ void GameScene::LoadData()
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		a->SetScale(Vector3(1000.0f, 1000.0f, 1.0f));
 		auto ccm = new PlaneColliderComponent(a, false);
-		ccm->SetCollisionObject(Vector3::Zero, Vector2( 500.f, 500.f));
+		ccm->InitCollisionObject(Vector3::Zero, Vector2( 500.f, 500.f));
 		ccm->SetRestitution(0.75f);
 	}
 
@@ -68,7 +69,7 @@ void GameScene::LoadData()
 		a->SetPosition(Vector3(500.f, 0.f, 100.f));
 		a->SetScale(Vector3(300.0f, 300.0f, 40.0f));
 		auto ccm = new BoxColliderComponent(a, false);
-		ccm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
+		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		auto acc = new AmplitudeComponent(a);
 		acc->SetAmpitude( Vector3::UnitZ * 100.f);
 		acc->SetFrequency(0.1f);
@@ -78,13 +79,17 @@ void GameScene::LoadData()
 		a->SetPosition(Vector3(900.f, 0.f, 200.f));
 		a->SetScale(Vector3(300.0f, 300.0f, 40.0f));
 		auto ccm = new BoxColliderComponent(a, false);
-		ccm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
-		ccm->SetFriction(1.f);
-		ccm->SetRestitution(0.9f);
+		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		auto acc = new AmplitudeComponent(a);
 		acc->SetAmpitude(Vector3::UnitZ * 100.f);
 		acc->SetFrequency(0.2f);
 	}
+
+	//Goal
+	{
+		auto a = new GoalActor(mGame);
+	}
+
 
 	//Rotation Wall
 	{
@@ -92,7 +97,7 @@ void GameScene::LoadData()
 		a->SetPosition(Vector3(0.f, 0.f, 100.f));
 		a->SetScale(Vector3(10.0f, 250.0f, 200.0f));
 		auto ccm = new BoxColliderComponent(a, false);
-		ccm->SetCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
+		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		auto mcm = new MoveComponent(a);
 		mcm->SetAngularSpeed(1.f);
 	}
@@ -134,12 +139,11 @@ void GameScene::UpdateGame()
 			a->SetPosition(pos + vec * 100.f);
 			a->SetScale(50.f);
 			auto scm = new SphereColliderComponent(a, false);
-			scm->SetCollisionObject(Vector3::Zero, 25.f);
+			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);
-			rb->SetRigitBody();
+			rb->InitRigitBody();
 			rb->ApplyForce(vec * 10.f, Vector3::Zero);
 		}
-
 	}
 }

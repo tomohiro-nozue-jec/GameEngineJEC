@@ -15,7 +15,7 @@ public:
 	StaticPlaneColliderComponent(class Actor* owner, bool isTrigger);
 	~StaticPlaneColliderComponent();
 
-	void SetCollisionObject(const class Vector3& center, const class Vector3& normal, float constant) override;
+	void InitCollisionObject(const class Vector3& center, const class Vector3& normal, float constant) override;
 
 private:
 };

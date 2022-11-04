@@ -155,7 +155,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="AmplitudeComponent.cpp" />
+    <ClCompile Include="GoalActor.cpp" />
+    <ClCompile Include="GoalComponent.cpp" />
     <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="Main.cpp">
@@ -164,7 +165,8 @@
     <ClCompile Include="PlayerActor.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AmplitudeComponent.h" />
+    <ClInclude Include="GoalActor.h" />
+    <ClInclude Include="GoalComponent.h" />
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="PlayerActor.h" />

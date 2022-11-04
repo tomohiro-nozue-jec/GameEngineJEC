@@ -13,8 +13,11 @@
     <ClCompile Include="PlayerActor.cpp">
       <Filter>ソースファイル\Actor</Filter>
     </ClCompile>
-    <ClCompile Include="AmplitudeComponent.cpp">
+    <ClCompile Include="GoalComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="GoalActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -56,8 +59,11 @@
     <ClInclude Include="PlayerActor.h">
       <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
-    <ClInclude Include="AmplitudeComponent.h">
+    <ClInclude Include="GoalComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="GoalActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
