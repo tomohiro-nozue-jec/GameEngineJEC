@@ -14,7 +14,7 @@
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
-BoxColliderComponent::BoxColliderComponent(Actor* owner, bool isTrigger= 0)
+BoxColliderComponent::BoxColliderComponent(Actor* owner, bool isTrigger = 0)
 	:ColliderComponent(owner, isTrigger)
 {
 }
@@ -24,7 +24,7 @@ BoxColliderComponent::~BoxColliderComponent()
 }
 
 
-void BoxColliderComponent::SetCollisionObject(Vector3 center, Vector3 size)
+void BoxColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& size)
 {
 	mCenter = center;
 
@@ -49,14 +49,4 @@ void BoxColliderComponent::SetCollisionObject(Vector3 center, Vector3 size)
 
 	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject);
 
-}
-
-void BoxColliderComponent::HogeUpdate()
-{
-	btTransform startTransform;
-	startTransform.setIdentity();
-	auto pos = mOwner->GetPosition() + mCenter;
-	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
-	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
-	mpGhostObject->setWorldTransform(startTransform);
 }

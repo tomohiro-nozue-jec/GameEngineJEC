@@ -15,7 +15,7 @@ public:
 	SphereColliderComponent(class Actor* owner, bool isTrigger);
 	~SphereColliderComponent();
 
-	void SetCollisionObject(class Vector3 center, float radius) override;
+	void InitCollisionObject(const class Vector3& center, float radius) override;
 
 private:
 };

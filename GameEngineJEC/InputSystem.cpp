@@ -369,7 +369,7 @@ static std::map<std::string, std::vector<_InputActionMap>> actionMappings =
 	{
 		"SceneNext",
 		{
-			{ EKeyboard,SDL_SCANCODE_S},
+			{ EKeyboard,SDL_SCANCODE_F1},
 			{ EController0,SDL_CONTROLLER_BUTTON_START },			
 		}
 	}

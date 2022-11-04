@@ -73,6 +73,7 @@ public:
 	class Texture* GetMirrorTexture();
 	class GBuffer* GetGBuffer();
 	class Texture* GetDepthShadowTexture();
+	class Texture* GetDepthShadowTexture2();
 private:
 	// Chapter 14 additions
 	void Draw3DScene(unsigned int framebuffer, const Matrix4& view, const Matrix4& proj, 
@@ -140,12 +141,18 @@ private:
 	class Mesh* mPointLightMesh;
 
 	// DepthShadow shader
-	unsigned int mDepthShadowBuffer;
-	class Texture* mDepthShadowTexture;
 	class Shader* mDepthShadowShader;
 	class Shader* mDepthShadowSkinnedShader;
+	Matrix4 mDepthBiasScreen;
+
+	unsigned int mDepthShadowBuffer;
+	class Texture* mDepthShadowTexture;
 	Vector3 mDepthShadowEye;
 	Matrix4 mDepthShadowView;
 	Matrix4 mDepthShadowProjection;
-    Matrix4 mDepthBiasScreen;
+
+	unsigned int mDepthShadowBuffer2;
+	class Texture* mDepthShadowTexture2;
+	Matrix4 mDepthShadowProjection2;
+
 };

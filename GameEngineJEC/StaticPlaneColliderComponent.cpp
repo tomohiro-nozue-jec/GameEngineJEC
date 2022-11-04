@@ -24,7 +24,7 @@ StaticPlaneColliderComponent::~StaticPlaneColliderComponent()
 }
 
 
-void StaticPlaneColliderComponent::SetCollisionObject(Vector3 center, Vector3 normal, float constant)
+void StaticPlaneColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& normal, float constant)
 {
 	mCenter = center;
 

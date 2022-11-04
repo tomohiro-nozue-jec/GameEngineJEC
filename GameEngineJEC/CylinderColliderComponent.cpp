@@ -24,7 +24,7 @@ CylinderColliderComponent::~CylinderColliderComponent()
 }
 
 
-void CylinderColliderComponent::SetCollisionObject(Vector3 center, Vector3 size )
+void CylinderColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& size )
 {
 	mCenter = center;
 

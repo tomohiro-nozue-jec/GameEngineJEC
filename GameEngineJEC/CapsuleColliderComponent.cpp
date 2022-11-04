@@ -24,7 +24,7 @@ CapsuleColliderComponent::~CapsuleColliderComponent()
 }
 
 
-void CapsuleColliderComponent::SetCollisionObject(Vector3 center, float radius, float height)
+void CapsuleColliderComponent::InitCollisionObject(const Vector3& center, float radius, float height)
 {
 	mCenter = center;
 

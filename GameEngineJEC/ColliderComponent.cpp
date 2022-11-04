@@ -76,30 +76,30 @@ float ColliderComponent::GetRestitution()
 }
 
 
-void ColliderComponent::SetCollisionObject(Vector3 center)
+void ColliderComponent::InitCollisionObject(const Vector3& center)
 {
 }
 
-void ColliderComponent::SetCollisionObject(Vector3 center, Vector3 size)
+void ColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& size)
 {
 }
 
-void ColliderComponent::SetCollisionObject(Vector3 center, Vector2 size)
+void ColliderComponent::InitCollisionObject(const Vector3& center, const Vector2& size)
 {
 }
 
-void ColliderComponent::SetCollisionObject(Vector3 center, float radius)
+void ColliderComponent::InitCollisionObject(const Vector3& center, float radius)
 {
 }
 
-void ColliderComponent::SetCollisionObject(Vector3 center, float radius, float height)
+void ColliderComponent::InitCollisionObject(const Vector3& center, float radius, float height)
 {
 }
 
-void ColliderComponent::SetCollisionObject(Vector3 center, float radius, float height, float stepHeight, float slopeRadians)
+void ColliderComponent::InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight, float slopeRadians)
 {
 }
 
-void ColliderComponent::SetCollisionObject(Vector3 center, Vector3 normal, float constant)
+void ColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& normal, float constant)
 {
 }
