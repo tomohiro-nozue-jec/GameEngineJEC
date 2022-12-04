@@ -37,7 +37,6 @@ Game::Game()
 ,mUpdatingActors(false)
 ,mEffectSystem(nullptr)
 ,mLayer(nullptr)
-,mTicksCount(0)
 ,mHUD(nullptr)
 ,mNowScene(nullptr)
 {
@@ -46,13 +45,14 @@ Game::Game()
 
 bool Game::Initialize()
 {
+	//SDLライブラリの初期化
 	if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0)
 	{
 		SDL_Log("Unable to initialize SDL: %s", SDL_GetError());
 		return false;
 	}
 
-	// Create the renderer
+	// 描画の初期化
 	mRenderer = new Renderer(this);
 	if (!mRenderer->Initialize(1024.0f, 768.0f))
 	{
@@ -62,7 +62,7 @@ bool Game::Initialize()
 		return false;
 	}
 
-	// Create the audio system
+	// オーディオの初期化
 	mAudioSystem = new AudioSystem(this);
 	if (!mAudioSystem->Initialize())
 	{
@@ -73,7 +73,7 @@ bool Game::Initialize()
 		return false;
 	}
 
-	// Create Effect System
+	// エフェクトシステムの初期化
 	mEffectSystem = new EffectSystem(this);
 	if (!mEffectSystem->Initialize())
 	{
@@ -84,7 +84,7 @@ bool Game::Initialize()
 		return false;
 	}
 
-	// Create the physics world
+	// 物理エンジンの初期化
 	mPhysWorldEx = new PhysWorldEx(this);
 	if (!mPhysWorldEx->Initialize())
 	{
@@ -95,7 +95,7 @@ bool Game::Initialize()
 		return false;
 	}
 
-	// Initialize input system
+	// インプットシステムの初期化
 	mInputSystem = new InputSystem();
 	if (!mInputSystem->Initialize())
 	{
@@ -103,17 +103,15 @@ bool Game::Initialize()
 		return false;
 	}
 
-	// Initialize SDL_ttf
+	// TrueTypeフォントAPIの初期化
 	if (TTF_Init() != 0)
 	{
 		SDL_Log("Failed to initialize SDL_ttf");
 		return false;
 	}
 
-	// Layer
+	//レイヤー管理用インスタンスの生成
 	mLayer = new std::unordered_map<std::string, std::vector<Actor*>>;
-
-	mTicksCount = SDL_GetTicks();
 	
 	return true;
 }
@@ -122,9 +120,16 @@ void Game::RunLoop()
 {
 	while (mGameState != EQuit)
 	{
+		//入力情報更新
 		ProcessInput();
+
+		//現在のシーンを更新
 		mNowScene->UpdateGame();
+
+		//現在のシーンを後更新
 		mNowScene->UpdateAfterGame();
+
+		//現在のシーンを描画
 		mNowScene->GenerateOutput();
 	}
 }
@@ -243,42 +248,53 @@ void Game::HandleKeyPress(int key)
 
 void Game::Shutdown()
 {
+	//シーンで使用したリソースの解放
 	mNowScene->UnloadData();
 
+	//TrueTypeフォントAPIの後処理
 	TTF_Quit();
 
+	//インプットシステムンの後処理
 	if (mInputSystem) 
 	{
 		mInputSystem->Shutdown();
 		delete mInputSystem;
 	}
 
+	//物理エンジンの後処理
 	if (mPhysWorldEx)
 	{
 		mPhysWorldEx->Shutdown();
 		delete mPhysWorldEx;
 	}
 
+	//エフェクトシステムの後処理
 	if (mEffectSystem)
 	{
 		mEffectSystem->Shutdown();
 		delete mEffectSystem;
 	}
+
+	//描画の後処理
 	if (mRenderer)
 	{
 		mRenderer->Shutdown();
 		delete mRenderer;
 	}
+
+	//オーディオシステムの後処理
 	if (mAudioSystem)
 	{
 		mAudioSystem->Shutdown();
 		delete mAudioSystem;
 	}
 
+	//レイヤー管理用インスタンスの解放
 	if (mLayer) {
 		delete mLayer;
 	}
 
+	//SDLライブラリの後処理
 	SDL_Quit();
 }
 

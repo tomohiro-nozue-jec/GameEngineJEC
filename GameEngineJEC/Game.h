@@ -110,7 +110,6 @@ private:
 
 	class InputSystem* mInputSystem;
 
-	Uint32 mTicksCount;
 	GameState mGameState;
 	// Track if we're updating actors right now
 	bool mUpdatingActors;

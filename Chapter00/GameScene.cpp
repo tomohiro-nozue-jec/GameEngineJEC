@@ -251,7 +251,7 @@ void GameScene::LoadData()
 	dir.mDirection = Vector3(0, -0.707f, -0.707f);
 	dir.mDirection.Normalize();
 	dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
-	dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
+	dir.mSpecColor = Vector3(0.2f, 0.2f, 0.2f);
 
 	// Start music
 	//mGame->GetAudioSystem()->PlayEvent("event:/Music");

@@ -95,11 +95,10 @@ void Scene::UpdateGame()
 	}
 
 
-
-	// Update audio system
-	if (mGame->GetAudioSystem()) {
-		mGame->GetAudioSystem()->Update(mDeltaTime);
-	}
+	//// Update audio system
+	//if (mGame->GetAudioSystem()) {
+	//	mGame->GetAudioSystem()->Update(mDeltaTime);
+	//}
 
 	// Update UI screens
 	for (auto ui : mGame->GetUIStack())
