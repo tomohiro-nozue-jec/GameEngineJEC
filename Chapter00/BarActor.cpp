@@ -71,22 +71,30 @@ void BarActor::ActorInput(const struct InputState& state)
 
 void BarActor::OnCollisionEnter(const Collision& other)
 {
+	Actor::OnCollisionEnter(other);
+
 	printf("BarActor::OnCollisionEnter()\n");
 }
 
 void BarActor::OnCollisionStay()
 {
+	Actor::OnCollisionStay();
+
 	printf("BarActor::OnCollisionStay()\n");
 	auto pos = GetPosition();
 }
 
 void BarActor::OnCollisionExit(const Collision& other)
 {
+	Actor::OnCollisionExit(other);
+
 	printf("BarActor::OnCollisionExit()\n");
 }
 
 void BarActor::UpdateActor(float deltaTime)
 {
+	Actor::UpdateActor(deltaTime);
+
 	auto pos = GetPosition();
 	if (pos.y < -120.f)
 	{
