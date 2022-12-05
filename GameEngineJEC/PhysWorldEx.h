@@ -44,8 +44,8 @@ public:
 	void AddCollisionObject(class btCollisionObject* pCollisionObject);
 	void AddCollisionObject(class btCollisionObject* pCollisionObject, int collisionFilterGroup, int collisionFilterMask);
 	void RemoveCollisionObject(class btCollisionObject* pCollisionObject);
-	void AddAction(class btKinematicCharacterController *controller);
-	void RemoveAction(class btKinematicCharacterController* controller);
+	void AddAction(class btActionInterface* controller);
+	void RemoveAction(class btActionInterface* controller);
 private:
 	class Game* mGame;
 	std::vector<class RigidBodyComponent*> mpRigitBodyComponents;

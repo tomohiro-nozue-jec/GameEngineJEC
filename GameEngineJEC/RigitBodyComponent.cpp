@@ -6,6 +6,7 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
+#include "BulletDynamics\Dynamics\btActionInterface.h"
 #include "RigitBodyComponent.h"
 #include "ColliderComponent.h"
 #include "Actor.h"
@@ -23,11 +24,13 @@ RigidBodyComponent::RigidBodyComponent(Actor* owner)
 	, mCenter(Vector3::Zero)
 {
 	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBodyComponent(this);
+	mOwner->GetGame()->GetPhysWorldEx()->AddAction(this);
 }
 
 RigidBodyComponent::~RigidBodyComponent()
 {
 	if (mpRigitBody) {
+		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(this);
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveRigitBody(mpRigitBody);
 		delete mpRigitBody;
 	}
@@ -36,6 +39,10 @@ RigidBodyComponent::~RigidBodyComponent()
 	}
 
 	mOwner->GetGame()->GetPhysWorldEx()->RemoveRigitBodyComponent(this);
+}
+
+void RigidBodyComponent::updateAction(btCollisionWorld* collisionWorld, btScalar deltaTime)
+{
 }
 
 void RigidBodyComponent::Update(float deltaTime)
@@ -122,3 +129,4 @@ void RigidBodyComponent::SetGravity(const Vector3& vec)
 {
 	mpRigitBody->setGravity(btVector3(vec.x, vec.y, vec.z));
 }
+

@@ -37,6 +37,10 @@ ColliderComponent::~ColliderComponent()
 	mCount.clear();
 }
 
+void ColliderComponent::updateAction(btCollisionWorld* collisionWorld, btScalar deltaTime)
+{
+}
+
 void ColliderComponent::Update(float deltaTime)
 {
 	// Base class update moves based on forward speed
