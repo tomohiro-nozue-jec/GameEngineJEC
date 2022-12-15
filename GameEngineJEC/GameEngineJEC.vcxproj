@@ -183,6 +183,11 @@
     <ClCompile Include="Actor.cpp" />
     <ClCompile Include="AmplitudeComponent.cpp" />
     <ClCompile Include="Animation.cpp" />
+    <ClCompile Include="AnimationControllerComponent.cpp">
+      <SubType>
+      </SubType>
+    </ClCompile>
+    <ClCompile Include="AnimationStateMachine.cpp" />
     <ClCompile Include="ArrowActor.cpp" />
     <ClCompile Include="AudioComponent.cpp" />
     <ClCompile Include="AudioSystem.cpp" />
@@ -239,6 +244,11 @@
     <ClInclude Include="Actor.h" />
     <ClInclude Include="AmplitudeComponent.h" />
     <ClInclude Include="Animation.h" />
+    <ClInclude Include="AnimationControllerComponent.h">
+      <SubType>
+      </SubType>
+    </ClInclude>
+    <ClInclude Include="AnimationStateMachine.h" />
     <ClInclude Include="ArrowActor.h" />
     <ClInclude Include="AudioComponent.h" />
     <ClInclude Include="AudioSystem.h" />
