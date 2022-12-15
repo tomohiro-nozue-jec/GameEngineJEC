@@ -22,6 +22,10 @@ Component::~Component()
 	mOwner->RemoveComponent(this);
 }
 
+void Component::Start()
+{
+}
+
 void Component::UpdatePre(float deltaTime)
 {
 }

@@ -35,6 +35,12 @@ public:
 	virtual ~Component();
 
 	/**
+	* 初期化処理
+	*
+	*/
+	virtual void Start();
+
+	/**
 	* 更新処理（前）
 	*
 	* @param[out] deltaTime 1フレームあたりの時間経過（秒）

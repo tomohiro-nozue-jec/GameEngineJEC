@@ -313,6 +313,7 @@ void Game::AddActor(Actor* actor)
 	else
 	{
 		mActors.emplace_back(actor);
+		mStartActors.emplace_back(actor);
 	}
 }
 
@@ -335,6 +336,15 @@ void Game::RemoveActor(Actor* actor)
 		// Swap to end of vector and pop off (avoid erase copies)
 		std::iter_swap(iter, mPendingActors.end() - 1);
 		mPendingActors.pop_back();
+	}
+
+	// Is it in start actors?
+	iter = std::find(mStartActors.begin(), mStartActors.end(), actor);
+	if (iter != mStartActors.end())
+	{
+		// Swap to end of vector and pop off (avoid erase copies)
+		std::iter_swap(iter, mStartActors.end() - 1);
+		mStartActors.pop_back();
 	}
 
 	// Is it in actors?
