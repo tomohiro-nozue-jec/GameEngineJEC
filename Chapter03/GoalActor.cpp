@@ -34,5 +34,7 @@ void GoalActor::UpdateActor(float deltaTime)
 
 void GoalActor::OnCollisionEnter(const Collision& other)
 {
+	Actor::OnCollisionEnter(other);
+
 	printf("GoalActor::OnCollisionEnter()\n");
 }

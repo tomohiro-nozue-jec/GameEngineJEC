@@ -36,6 +36,19 @@ Actor::~Actor()
 	}
 }
 
+void Actor::UpdatePre(float deltaTime)
+{
+	if (mState == EActive)
+	{
+		ComputeWorldTransform();
+
+		UpdatePreComponents(deltaTime);
+		UpdatePreActor(deltaTime);
+
+		ComputeWorldTransform();
+	}
+}
+
 void Actor::Update(float deltaTime)
 {
 	if (mState == EActive)
@@ -49,6 +62,27 @@ void Actor::Update(float deltaTime)
 	}
 }
 
+void Actor::UpdateAfter(float deltaTime)
+{
+	if (mState == EActive)
+	{
+		ComputeWorldTransform();
+
+		UpdateAfterComponents(deltaTime);
+		UpdateAfterActor(deltaTime);
+
+		ComputeWorldTransform();
+	}
+}
+
+void Actor::UpdatePreComponents(float deltaTime)
+{
+	for (auto comp : mComponents)
+	{
+		comp->UpdatePre(deltaTime);
+	}
+}
+
 void Actor::UpdateComponents(float deltaTime)
 {
 	for (auto comp : mComponents)
@@ -57,7 +91,23 @@ void Actor::UpdateComponents(float deltaTime)
 	}
 }
 
+void Actor::UpdateAfterComponents(float deltaTime)
+{
+	for (auto comp : mComponents)
+	{
+		comp->UpdateAfter(deltaTime);
+	}
+}
+
+void Actor::UpdatePreActor(float deltaTime)
+{
+}
+
 void Actor::UpdateActor(float deltaTime)
+{
+}
+
+void Actor::UpdateAfterActor(float deltaTime)
 {
 }
 

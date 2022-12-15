@@ -78,14 +78,20 @@ void PlayerActor::SetVisible(bool visible)
 
 void PlayerActor::OnCollisionEnter(const Collision& other)
 {
+	FollowActor::OnCollisionEnter(other);
+
 	printf("FollowActor::OnCollisionEnter()\n");
 }
 
 void PlayerActor::OnCollisionStay()
 {
+	FollowActor::OnCollisionStay();
+
 	//printf("FollowActor::OnCollisionStay()\n");
 }
 void PlayerActor::OnCollisionExit(const Collision& other)
 {
+	FollowActor::OnCollisionExit(other);
+
 	printf("FollowActor::OnCollisionExit()\n");
 }

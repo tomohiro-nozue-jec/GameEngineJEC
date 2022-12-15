@@ -9,8 +9,9 @@
 #pragma once
 #include "Component.h"
 #include "JecMath.h"
+#include "BulletDynamics\Dynamics\btActionInterface.h"
 
-class RigidBodyComponent : public Component
+class RigidBodyComponent : public Component, public btActionInterface
 {
 public:
 	RigidBodyComponent(class Actor* owner);
@@ -25,6 +26,9 @@ public:
 	void SetGravity(const Vector3& vec);
 
 	void ApplyForce(const Vector3& force, const Vector3& pos);
+
+	void updateAction(class btCollisionWorld* collisionWorld,  btScalar deltaTimeStep)override;
+	void debugDraw(btIDebugDraw* debugDrawer) override {}
 
 private:
 	class btRigidBody* mpRigitBody;

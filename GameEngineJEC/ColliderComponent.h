@@ -9,9 +9,10 @@
 #pragma once
 #include "Component.h"
 #include "JecMath.h"
+#include "BulletDynamics\Dynamics\btActionInterface.h"
 #include <map>
 
-class ColliderComponent : public Component
+class ColliderComponent : public Component, public btActionInterface
 {
 public:
 	ColliderComponent(class Actor* owner, bool isTrigge);
@@ -67,6 +68,9 @@ public:
 	virtual void InitCollisionObject(const class Vector3& center, float radius, float height);
 	virtual void InitCollisionObject(const class Vector3& center, float radius, float height, float stepHeight, float slopeRadians);
 	virtual void InitCollisionObject(const class Vector3& center, const class Vector3& normal, float constant);
+
+	void updateAction(class btCollisionWorld* collisionWorld, btScalar deltaTimeStep)override;
+	void debugDraw(btIDebugDraw* debugDrawer) override {}
 
 protected:
 	//class btGhostObject* mpGhostObject;

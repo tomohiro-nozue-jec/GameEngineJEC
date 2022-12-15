@@ -21,12 +21,14 @@ ColliderComponent::ColliderComponent(Actor* owner, bool isTrigger)
 	,mpColShape(nullptr)
 {
 	mOwner->GetGame()->GetPhysWorldEx()->AddColliderComponent(this);
+	mOwner->GetGame()->GetPhysWorldEx()->AddAction(this);
 	mCount.clear();
 }
 
 ColliderComponent::~ColliderComponent()
 {
 	if (mpGhostObject) {
+		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(this);
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(mpGhostObject);
 		delete mpGhostObject;
 	}
@@ -35,6 +37,10 @@ ColliderComponent::~ColliderComponent()
 
 	mOwner->GetGame()->GetPhysWorldEx()->RemoveColliderComponent(this);
 	mCount.clear();
+}
+
+void ColliderComponent::updateAction(btCollisionWorld* collisionWorld, btScalar deltaTime)
+{
 }
 
 void ColliderComponent::Update(float deltaTime)

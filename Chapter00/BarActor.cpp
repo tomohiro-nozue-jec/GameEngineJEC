@@ -51,10 +51,9 @@ BarActor::BarActor(Game* game)
 		auto pGhostObject = bcm->GetGhostObject();
 		pGhostObject->setCollisionFlags(pGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT);
 
-		//フィルダーたけリセットがないようで、、、なので、いったんRemoveしするという
+		//フィルダーたけリセットの機能の確認ができなかったのでRemoveしてます。
 		GetGame()->GetPhysWorldEx()->RemoveCollisionObject(pGhostObject);
 		GetGame()->GetPhysWorldEx()->AddCollisionObject(pGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::DefaultFilter);
-
 	}
 
 }
@@ -71,31 +70,43 @@ void BarActor::ActorInput(const struct InputState& state)
 
 void BarActor::OnCollisionEnter(const Collision& other)
 {
+	Actor::OnCollisionEnter(other);
+
 	printf("BarActor::OnCollisionEnter()\n");
 }
 
 void BarActor::OnCollisionStay()
 {
+	Actor::OnCollisionStay();
+
 	printf("BarActor::OnCollisionStay()\n");
-	auto pos = GetPosition();
 }
 
 void BarActor::OnCollisionExit(const Collision& other)
 {
+	Actor::OnCollisionExit(other);
+
 	printf("BarActor::OnCollisionExit()\n");
+}
+
+void BarActor::UpdatePreActor(float deltaTime)
+{
+	//Actor::UpdatePreActor(deltaTime);
+
+	//auto pos = GetPosition();
+	//if (pos.y < -120.f)
+	//{
+	//	pos.y = -120.f;
+	//	SetPosition(pos);
+	//}
+	//else if (pos.y > 120.f)
+	//{
+	//	pos.y = 120.f;
+	//	SetPosition(pos);
+	//}
 }
 
 void BarActor::UpdateActor(float deltaTime)
 {
-	auto pos = GetPosition();
-	if (pos.y < -120.f)
-	{
-		pos.y = -120.f;
-		SetPosition(pos);
-	}
-	else if( pos.y >120.f)
-	{
-		pos.y = 120.f;
-		SetPosition(pos);
-	}
+	Actor::UpdateActor(deltaTime);
 }

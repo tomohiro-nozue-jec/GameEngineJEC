@@ -194,9 +194,10 @@ void GameScene::LoadData()
 		{
 			a = new Actor(mGame);
 			a->SetPosition(Vector3(380.0f, 500.0f, 0.f));
+			auto mc = new MoveComponent(a);
+			mc->SetAngularSpeed(Math::ToRadians(10.f));
 			auto smc = new MeshComponent(a);
 			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/MobMan001.gpmesh"));
-			smc->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
@@ -251,7 +252,7 @@ void GameScene::LoadData()
 	dir.mDirection = Vector3(0, -0.707f, -0.707f);
 	dir.mDirection.Normalize();
 	dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
-	dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
+	dir.mSpecColor = Vector3(0.2f, 0.2f, 0.2f);
 
 	// Start music
 	//mGame->GetAudioSystem()->PlayEvent("event:/Music");

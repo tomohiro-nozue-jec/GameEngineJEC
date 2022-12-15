@@ -39,10 +39,10 @@ static void ContactStartedCallBack(btPersistentManifold* const& manifold)
 
 		other.mCollider= body1->getCollisionShape();
 		auto point= manifold->getContactPoint(0).getPositionWorldOnB();
-		other.mPoint.Set(point.getX(), point.getY(), point.getZ());
-		auto normal= manifold->getContactPoint(0).m_normalWorldOnB*(-1.f);
-		other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
-		other.mImpulse= manifold->getContactPoint(0).getAppliedImpulse();
+		other.mPoint.Set((float)point.getX(), (float)point.getY(), (float)point.getZ());
+		auto normal= manifold->getContactPoint(0).m_normalWorldOnB;
+		other.mNormal.Set((float)normal.getX(), (float)normal.getY(), (float)normal.getZ());
+		other.mImpulse= (float)(manifold->getContactPoint(0).getAppliedImpulse());
 		other.mActor= cc1->GetOwner();
 		other.mRBComponet= cc1->GetOwner()->GetComponent<RigidBodyComponent>();
 		other.mTransform= cc1->GetOwner()->GetWorldTransform();
@@ -60,10 +60,10 @@ static void ContactStartedCallBack(btPersistentManifold* const& manifold)
 
 		other.mCollider = body0->getCollisionShape();
 		auto point = manifold->getContactPoint(0).getPositionWorldOnA();
-		other.mPoint.Set(point.getX(), point.getY(), point.getZ());
-		auto normal = manifold->getContactPoint(0).m_normalWorldOnB;
-		other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
-		other.mImpulse = manifold->getContactPoint(0).getAppliedImpulse();
+		other.mPoint.Set((float)point.getX(), (float)point.getY(), (float)point.getZ());
+		auto normal = manifold->getContactPoint(0).m_normalWorldOnB * (-1.f);
+		other.mNormal.Set((float)normal.getX(), (float)normal.getY(), (float)normal.getZ());
+		other.mImpulse = (float)(manifold->getContactPoint(0).getAppliedImpulse());
 		other.mActor = cc0->GetOwner();
 		other.mRBComponet = cc0->GetOwner()->GetComponent<RigidBodyComponent>();
 		other.mTransform = cc0->GetOwner()->GetWorldTransform();
@@ -127,7 +127,7 @@ static void ContactEnedCallBack(btPersistentManifold* const& manifold)
 		other.mCollider = body1->getCollisionShape();
 		//auto point = manifold->getContactPoint(0).getPositionWorldOnB();
 		//other.mPoint.Set(point.getX(), point.getY(), point.getZ());
-		//auto normal = manifold->getContactPoint(0).m_normalWorldOnB * (-1.f);
+		//auto normal = manifold->getContactPoint(0).m_normalWorldOnB;
 		//other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
 		//other.mImpulse = manifold->getContactPoint(0).getAppliedImpulse();
 		other.mActor = cc1->GetOwner();
@@ -149,7 +149,7 @@ static void ContactEnedCallBack(btPersistentManifold* const& manifold)
 		other.mCollider = body0->getCollisionShape();
 		//auto point = manifold->getContactPoint(0).getPositionWorldOnA();
 		//other.mPoint.Set(point.getX(), point.getY(), point.getZ());
-		//auto normal = manifold->getContactPoint(0).m_normalWorldOnB;
+		//auto normal = manifold->getContactPoint(0).m_normalWorldOnB*(-1.f);
 		//other.mNormal.Set(normal.getX(), normal.getY(), normal.getZ());
 		//other.mImpulse = manifold->getContactPoint(0).getAppliedImpulse();
 		other.mActor = cc0->GetOwner();
@@ -294,12 +294,12 @@ void PhysWorldEx::RemoveCollisionObject(btCollisionObject* pCollisionObject)
 	mpWorld->removeCollisionObject(pCollisionObject);
 }
 
-void PhysWorldEx::AddAction(btKinematicCharacterController* controller)
+void PhysWorldEx::AddAction(btActionInterface* controller)
 {
 	mpWorld->addAction(controller);
 }
 
-void PhysWorldEx::RemoveAction(btKinematicCharacterController* controller)
+void PhysWorldEx::RemoveAction(btActionInterface* controller)
 {
 	mpWorld->removeAction(controller);
 }

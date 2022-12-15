@@ -17,7 +17,8 @@ public:
 	void OnCollisionEnter(const class Collision& other) override;
 	void OnCollisionStay() override;
 	void OnCollisionExit(const class Collision& other) override;
-	virtual void UpdateActor(float deltaTime);
+	void UpdatePreActor(float deltaTime) override;
+	void UpdateActor(float deltaTime) override;
 
 private:
 	class MoveComponent* mMoveComp;
