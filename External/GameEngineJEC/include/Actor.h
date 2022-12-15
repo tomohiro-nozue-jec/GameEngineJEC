@@ -44,6 +44,14 @@ public:
 	*/
 	virtual ~Actor();
 
+	void Start();
+	// Starts all the components attached to the actor (not overridable)
+	void StartComponents();
+	// Any actor-specific start code (overridable)
+	virtual void StartActor();
+
+
+
 	// Update function called from Game (not overridable)
 	void UpdatePre(float deltaTime);
 	// Updates all the components attached to the actor (not overridable)

@@ -67,6 +67,13 @@ void Scene::UpdateGame()
 			mGame->GetPhysWorldEx()->Update(mDeltaTime);
 		}
 
+		// Start all actors
+		for (auto actor : mGame->GetStartActors())
+		{
+			actor->Start();
+		}
+		mGame->GetStartActors().clear();
+
 		// Update all actors
 		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetActors())
@@ -80,8 +87,8 @@ void Scene::UpdateGame()
 		{
 			pending->ComputeWorldTransform();
 			mGame->GetActors().emplace_back(pending);
+			mGame->GetStartActors().emplace_back(pending);
 		}
-		mGame->GetPendingActors().clear();
 
 		// Add any dead actors to a temp vector
 		std::vector<Actor*> deadActors;

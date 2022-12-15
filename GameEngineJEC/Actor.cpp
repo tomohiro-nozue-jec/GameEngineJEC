@@ -36,6 +36,10 @@ Actor::~Actor()
 	}
 }
 
+void Actor::Start()
+{
+}
+
 void Actor::UpdatePre(float deltaTime)
 {
 	if (mState == EActive)
@@ -75,6 +79,14 @@ void Actor::UpdateAfter(float deltaTime)
 	}
 }
 
+void Actor::StartComponents()
+{
+	for (auto comp : mComponents)
+	{
+		comp->Start();
+	}
+}
+
 void Actor::UpdatePreComponents(float deltaTime)
 {
 	for (auto comp : mComponents)
@@ -97,6 +109,10 @@ void Actor::UpdateAfterComponents(float deltaTime)
 	{
 		comp->UpdateAfter(deltaTime);
 	}
+}
+
+void Actor::StartActor()
+{
 }
 
 void Actor::UpdatePreActor(float deltaTime)

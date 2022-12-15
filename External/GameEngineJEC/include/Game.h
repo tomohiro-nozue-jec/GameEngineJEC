@@ -36,6 +36,7 @@ public:
 	std::unordered_map<std::string, std::vector<Actor*>>* GetLayer() { return mLayer; }
 	std::vector<class Actor*> GetActors() { return mActors; }
 	std::vector<class Actor*> GetPendingActors() { return mPendingActors; }
+	std::vector<class Actor*> GetStartActors() { return mStartActors; }
 	bool GetUpdatingActors() { return mUpdatingActors; }
 	class InputSystem* GetInputSystem() { return mInputSystem; }
 
@@ -101,6 +102,9 @@ private:
 	std::unordered_map<std::string, std::string> mText;
 	// Any pending actors
 	std::vector<class Actor*> mPendingActors;
+
+	// Frist Call Actor::Start();
+	std::vector<class Actor*> mStartActors;
 
 	class Renderer* mRenderer;
 	class AudioSystem* mAudioSystem;
