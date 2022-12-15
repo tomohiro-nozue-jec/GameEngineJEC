@@ -26,6 +26,7 @@ public:
 	// Œp³æ‚ÅÀ‘•‚³‚ê‚éŠÖ”.
 	virtual void ProcessInput(const struct InputState& state);
 	//virtual void HandleKeyPress(int key);
+	virtual void UpdatePreGame();
 	virtual void UpdateGame();
 	virtual void UpdateAfterGame();
 	virtual void GenerateOutput();

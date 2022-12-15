@@ -35,11 +35,25 @@ public:
 	virtual ~Component();
 
 	/**
+	* 更新処理（前）
+	*
+	* @param[out] deltaTime 1フレームあたりの時間経過（秒）
+	*/
+	virtual void UpdatePre(float deltaTime);
+
+	/**
 	* 更新処理
 	*
 	* @param[out] deltaTime 1フレームあたりの時間経過（秒）
 	*/
 	virtual void Update(float deltaTime);
+
+	/**
+	* 更新処理（後）
+	*
+	* @param[out] deltaTime 1フレームあたりの時間経過（秒）
+	*/
+	virtual void UpdateAfter(float deltaTime);
 
 	/**
 	* インプット情報

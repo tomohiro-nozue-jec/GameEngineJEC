@@ -31,6 +31,21 @@ void Scene::ProcessInput(const struct InputState& state)
 {
 }
 
+void Scene::UpdatePreGame()
+{
+
+	if (mGame->GetState() == Game::EGameplay)
+	{
+		// Update all actors
+		mGame->SetUpdatingActors(true);
+		for (auto actor : mGame->GetActors())
+		{
+			actor->UpdatePre(mDeltaTime);
+		}
+		mGame->SetUpdatingActors(false);
+	}
+}
+
 void Scene::UpdateGame()
 {
 	// Compute delta time
@@ -84,21 +99,11 @@ void Scene::UpdateGame()
 			delete actor;
 		}
 
-		//if (mGame->GetPhysWorldEx()) {
-		//	mGame->GetPhysWorldEx()->Update(mDeltaTime);
-		//}
-
 		// Update effect system
 		if (mGame->GetEffectSystem()) {
 			mGame->GetEffectSystem()->GetManager()->Update(mDeltaTime * 60.f);
 		}
 	}
-
-
-	//// Update audio system
-	//if (mGame->GetAudioSystem()) {
-	//	mGame->GetAudioSystem()->Update(mDeltaTime);
-	//}
 
 	// Update UI screens
 	for (auto ui : mGame->GetUIStack())
@@ -108,6 +113,7 @@ void Scene::UpdateGame()
 			ui->Update(mDeltaTime);
 		}
 	}
+
 	// Delete any UIScreens that are closed
 	auto iter = mGame->GetUIStack().begin();
 	while (iter != mGame->GetUIStack().end())
@@ -129,11 +135,14 @@ void Scene::UpdateAfterGame()
 
 	if (mGame->GetState() == Game::EGameplay)
 	{
+		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetActors())
 		{
 			//まだ未実装、あとで対応。。。
-			//actor->UpdateAfter(mDeltaTime);
+			actor->UpdateAfter(mDeltaTime);
 		}
+		mGame->SetUpdatingActors(false);
+
 		// Update audio system
 		mGame->GetAudioSystem()->Update(mDeltaTime);
 	}
