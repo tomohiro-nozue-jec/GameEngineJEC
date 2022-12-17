@@ -166,9 +166,6 @@
     <ClCompile Include="AnimationControllerComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
-    <ClCompile Include="AnimationStateMachine.cpp">
-      <Filter>ソースファイル</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EffectSystem.h">

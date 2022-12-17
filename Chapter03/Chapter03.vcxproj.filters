@@ -19,6 +19,9 @@
     <ClCompile Include="GoalActor.cpp">
       <Filter>ソースファイル\Actor</Filter>
     </ClCompile>
+    <ClCompile Include="PlayerAnimationStateMachine.cpp">
+      <Filter>ソースファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ソースファイル">
@@ -64,6 +67,9 @@
     </ClInclude>
     <ClInclude Include="GoalActor.h">
       <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerAnimationStateMachine.h">
+      <Filter>ヘッダーファイル</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

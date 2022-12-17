@@ -187,7 +187,6 @@
       <SubType>
       </SubType>
     </ClCompile>
-    <ClCompile Include="AnimationStateMachine.cpp" />
     <ClCompile Include="ArrowActor.cpp" />
     <ClCompile Include="AudioComponent.cpp" />
     <ClCompile Include="AudioSystem.cpp" />

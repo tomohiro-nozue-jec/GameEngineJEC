@@ -26,4 +26,5 @@ public:
 	void OnCollisionExit(const class Collision& other) override;
 private:
 	bool mMoving;
+	class AnimationControllerComponent *mAnimCtrComp;
 };

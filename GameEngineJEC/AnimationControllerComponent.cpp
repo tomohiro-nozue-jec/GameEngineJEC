@@ -9,18 +9,26 @@
 #include "Animation.h"
 #include "Skeleton.h"
 #include "AnimationStateMachine.h"
+#include "SkeletalMeshComponent.h"
 
 //コンストラクタ
-AnimationControllerComponent::AnimationControllerComponent(Actor* owner, int updateOrder)
+AnimationControllerComponent::AnimationControllerComponent(Actor* owner, int updateOrder,  Skeleton const * skeleton, SkeletalMeshComponent * skeleMechSomp)
 	:Component(owner, updateOrder),
-	mCurrentState(nullptr),
-	mSkeleton(nullptr)
+	mSkeleton(skeleton),
+	mSkeleMechComp(skeleMechSomp),
+	mCurrentState(nullptr)
 {
 }
 
 //デストラクタ
 AnimationControllerComponent::~AnimationControllerComponent()
 {
+	for (auto it = mStateMap.begin(); it != mStateMap.end(); it++)
+	{
+		if( it->second)
+			delete it->second;
+	}
+	mStateMap.clear();
 }
 
 //初期化処理
