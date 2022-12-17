@@ -4,7 +4,7 @@
 
 void AniamtionIdle::Update(float deltaTime)
 {
-	float speed = any_cast<float>(mOwner->mBlackBoard["Speed"]);
+	float speed = mOwner->GetParam<float>("Speed");
 
 	if (speed > 0.001f)
 	{
@@ -29,7 +29,7 @@ void AniamtionIdle::OnExit()
 
 void AniamtionWalk::Update(float deltaTime)
 {
-	float speed = any_cast<float>(mOwner->mBlackBoard["Speed"]);
+	float speed= mOwner->GetParam<float>("Speed");
 
 	if (speed >= 400.f)
 	{
@@ -59,7 +59,7 @@ void AniamtionWalk::OnExit()
 
 void AniamtionRun::Update(float deltaTime)
 {
-	float speed = any_cast<float>(mOwner->mBlackBoard["Speed"]);
+	float speed = mOwner->GetParam<float>("Speed");
 
 	if (speed < 400.f)
 	{
@@ -78,7 +78,7 @@ void AniamtionRun::OnExit()
 
 void AniamtionBack::Update(float deltaTime)
 {
-	float speed = any_cast<float>(mOwner->mBlackBoard["Speed"]);
+	float speed = mOwner->GetParam<float>("Speed");
 
 	if (speed > 0.001f)
 	{

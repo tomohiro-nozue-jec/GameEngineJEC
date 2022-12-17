@@ -40,9 +40,9 @@ PlayerActor::PlayerActor(Game* game)
 	mAnimCtrComp->RegisterState(new AniamtionWalk(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"),this));
 	mAnimCtrComp->RegisterState(new AniamtionRun(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"),this));
 	mAnimCtrComp->RegisterState(new AniamtionBack(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"),this));
+	mAnimCtrComp->SetParam("Speed", 0.f);
+	mAnimCtrComp->SetParam("IsGroudn", false);
 	mAnimCtrComp->ChangeState("Idle");
-	mAnimCtrComp->mBlackBoard["Speed"] = 0.f;
-	mAnimCtrComp->mBlackBoard["IsGround"] = false;
 
 
 	// Add a component for the mirror camera
@@ -95,8 +95,9 @@ void PlayerActor::ActorInput(const struct InputState& state)
 		//mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));
 	}
 
-	mAnimCtrComp->mBlackBoard["Speed"] = forwardSpeed;
-	mAnimCtrComp->mBlackBoard["IsGround"] = cc->onGround();
+	mAnimCtrComp->SetParam("Speed", forwardSpeed);
+	mAnimCtrComp->SetParam("IsGroudn", cc->onGround());
+
 
 #endif
 }
