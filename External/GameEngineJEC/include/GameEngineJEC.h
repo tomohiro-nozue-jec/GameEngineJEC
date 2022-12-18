@@ -45,6 +45,7 @@
 #include "SpriteComponent.h"
 #include "StaticPlaneColliderComponent.h"
 #include "TargetComponent.h"
+#include "AnimationControllerComponent.h"
 
 #include "Renderer.h"
 #include "EffectSystem.h"
@@ -61,6 +62,7 @@
 #include "Animation.h"
 #include "BoneTransform.h"
 #include "PauseMenu.h"
+#include "AnimationStateMachine.h"
 
 #include "UIScreen.h"
 #include "HUD.h"

@@ -50,8 +50,6 @@ public:
 	// Any actor-specific start code (overridable)
 	virtual void StartActor();
 
-
-
 	// Update function called from Game (not overridable)
 	void UpdatePre(float deltaTime);
 	// Updates all the components attached to the actor (not overridable)
