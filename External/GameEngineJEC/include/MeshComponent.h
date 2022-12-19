@@ -36,7 +36,7 @@ protected:
 	bool mIsSkeletal;
 
 	// Transform
-	Matrix4 mWorldTransform;
+	Matrix4 mLocalTransform;
 	Vector3 mPosition;
 	Quaternion mRotation;
 	Vector3 mScale;

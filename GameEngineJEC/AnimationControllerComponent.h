@@ -52,6 +52,10 @@ public:
 	void RegisterState(class AnimationStateMachine* state);
 
 	std::unordered_map<std::string, std::any> mBlackBoard;
+	template<class InBB>
+	void SetParam(const std::string& name, InBB param) { mBlackBoard[name] = param; }
+	template<class OutBB>
+	OutBB GetParam(const std::string& name) { return any_cast<OutBB>(mBlackBoard[name]); }
 
 protected:
 	const class Skeleton* mSkeleton;	//アニメーションブレンド機能追加時に必要のため、現状はまだ未使用。

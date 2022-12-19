@@ -31,12 +31,12 @@ void SkeletalMeshComponent::Draw(Shader* shader)
 #if 0
 		shader->SetMatrixUniform("uWorldTransform", mOwner->GetWorldTransform());
 #else
-		mWorldTransform = Matrix4::CreateScale(mScale);
-		mWorldTransform *= Matrix4::CreateFromQuaternion(mRotation);
-		mWorldTransform *= Matrix4::CreateTranslation(mPosition);
+		mLocalTransform = Matrix4::CreateScale(mScale);
+		mLocalTransform *= Matrix4::CreateFromQuaternion(mRotation);
+		mLocalTransform *= Matrix4::CreateTranslation(mPosition);
 
 		// Set the world transform
-		shader->SetMatrixUniform("uWorldTransform", mWorldTransform * mOwner->GetWorldTransform());
+		shader->SetMatrixUniform("uWorldTransform", mLocalTransform * mOwner->GetWorldTransform());
 #endif
 		// Set the matrix palette
 		shader->SetMatrixUniforms("uMatrixPalette", &mPalette.mEntry[0], MAX_SKELETON_BONES);
