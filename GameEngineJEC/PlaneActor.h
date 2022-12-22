@@ -12,7 +12,7 @@
 class PlaneActor : public Actor
 {
 public:
-	PlaneActor(class Game* game);
+	PlaneActor(class Game* game, Actor* parent = nullptr);
 
 private:
 	class MeshComponent* mMeshComp;

@@ -12,8 +12,8 @@
 #include "Renderer.h"
 #include "Mesh.h"
 
-CapsuleActor::CapsuleActor(Game* game)
-	:Actor(game)
+CapsuleActor::CapsuleActor(Game* game, Actor* parent)
+	:Actor(game, parent)
 
 {
 	mSphereTopMeshComp = new MeshComponent(this);

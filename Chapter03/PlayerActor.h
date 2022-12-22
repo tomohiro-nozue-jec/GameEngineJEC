@@ -12,7 +12,7 @@
 class PlayerActor : public FollowActor
 {
 public:
-	PlayerActor(class Game* game);
+	PlayerActor(class Game* game,Actor * parent= nullptr);
 
 	void ActorInput(const struct InputState& state) override;
 	void SetVisible(bool visible);

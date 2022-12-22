@@ -13,8 +13,8 @@
 #include "CharacterControllerComponent.h"
 #include "FollowActor.h"
 
-FollowActor::FollowActor(Game* game)
-	:Actor(game)
+FollowActor::FollowActor(Game* game, Actor* parent)
+	:Actor(game, parent)
 	,mMeshComp(nullptr)
 	,mCharaCntrlComp(nullptr)
 {

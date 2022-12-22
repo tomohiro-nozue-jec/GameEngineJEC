@@ -14,8 +14,8 @@
 #include "PlayerAnimationStateMachine.h"
 
 
-PlayerActor::PlayerActor(Game* game)
-	:FollowActor(game)
+PlayerActor::PlayerActor(Game* game, Actor* parent)
+	:FollowActor(game, parent)
 {
 	//スケルトンメッシュコンポーネント生成
 	mMeshComp = new SkeletalMeshComponent(this);
@@ -88,6 +88,25 @@ void PlayerActor::ActorInput(const struct InputState& state)
 void PlayerActor::UpdateActor(float deltaTime) 
 {
 	FollowActor::UpdateActor(deltaTime);
+
+	if (GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EHeld)
+	{
+		auto vec = GetForward();
+		auto pos = GetPosition();
+		pos.z += 100.f;
+		{
+			auto a = new SphereActor(GetGame());
+			auto stk = new SelfKillTimerScriptComponent(a);
+			a->SetPosition(pos + vec * 100.f);
+			a->SetScale(50.f);
+			auto scm = new SphereColliderComponent(a, false);
+			scm->InitCollisionObject(Vector3::Zero, 25.f);
+			scm->SetFriction(0.9f);
+			auto rb = new RigidBodyComponent(a);
+			rb->InitRigitBody();
+			rb->ApplyForce(vec * 10.f, Vector3::Zero);
+		}
+	}
 }
 
 void PlayerActor::SetVisible(bool visible)

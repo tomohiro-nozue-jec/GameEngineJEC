@@ -24,8 +24,8 @@
 
 #include "InputSystem.h"
 
-BarActor::BarActor(Game* game)
-	:Actor(game)
+BarActor::BarActor(Game* game, Actor* parent)
+	:Actor(game, parent)
 {
 	auto mc = new MeshComponent(this);
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/cube.gpmesh"));

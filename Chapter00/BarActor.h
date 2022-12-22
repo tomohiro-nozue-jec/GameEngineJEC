@@ -12,7 +12,7 @@
 class BarActor : public Actor
 {
 public:
-	BarActor(class Game* game);
+	BarActor(class Game* game, Actor* parent = nullptr);
 	void ActorInput(const struct InputState& state) override;
 	void OnCollisionEnter(const class Collision& other) override;
 	void OnCollisionStay() override;

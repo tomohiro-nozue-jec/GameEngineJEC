@@ -15,23 +15,23 @@
 #include "Texture.h"
 #include "VertexArray.h"
 
-MeshComponent::MeshComponent(Actor* owner, bool isSkeletal)
-	:Component(owner)
+MeshComponent::MeshComponent(Actor* owner, SceneComponent* parent)
+	:SceneComponent(owner, parent)
 	,mMesh(nullptr)
 	,mTextureIndex(0)
 	,mVisible(true)
-	,mIsSkeletal(isSkeletal)
-	,mPosition(Vector3::Zero)
-	,mRotation(Quaternion::Identity)
-	,mScale(Vector3(1, 1, 1))
-
+	,mIsSkeletal(false)
 {
-	mOwner->GetGame()->GetRenderer()->AddMeshComp(this);
 }
 
 MeshComponent::~MeshComponent()
 {
 	mOwner->GetGame()->GetRenderer()->RemoveMeshComp(this);
+}
+
+void MeshComponent::Start()
+{
+	mOwner->GetGame()->GetRenderer()->AddMeshComp(this);
 }
 
 void MeshComponent::SetMesh(class Mesh* mesh)
@@ -45,15 +45,14 @@ void MeshComponent::Draw(Shader* shader)
 	if (mMesh)
 	{
 #if 0
-		// Set the world transform
-		shader->SetMatrixUniform("uWorldTransform", mOwner->GetWorldTransform());
-#else
 		mWorldTransform = Matrix4::CreateScale(mScale);
 		mWorldTransform *= Matrix4::CreateFromQuaternion(mRotation);
 		mWorldTransform *= Matrix4::CreateTranslation(mPosition);
 
 		// Set the world transform
 		shader->SetMatrixUniform("uWorldTransform", mWorldTransform * mOwner->GetWorldTransform());
+#else
+		shader->SetMatrixUniform("uWorldTransform", mWorldTransform);
 #endif
 		// Set specular power
 		shader->SetFloatUniform("uSpecPower", mMesh->GetSpecPower());

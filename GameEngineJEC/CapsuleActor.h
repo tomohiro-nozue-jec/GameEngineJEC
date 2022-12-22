@@ -12,7 +12,7 @@
 class CapsuleActor : public Actor
 {
 public:
-	CapsuleActor(class Game* game);
+	CapsuleActor(class Game* game, Actor* parent = nullptr);
 	void SetScale(Vector3 scale) override;
 
 private:

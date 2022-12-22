@@ -379,7 +379,10 @@ void Renderer::AddSprite(SpriteComponent* sprite)
 void Renderer::RemoveSprite(SpriteComponent* sprite)
 {
 	auto iter = std::find(mSprites.begin(), mSprites.end(), sprite);
-	mSprites.erase(iter);
+	if (iter != mSprites.end())
+	{
+		mSprites.erase(iter);
+	}
 }
 
 void Renderer::AddMeshComp(MeshComponent* mesh)
@@ -401,12 +404,14 @@ void Renderer::RemoveMeshComp(MeshComponent* mesh)
 	{
 		SkeletalMeshComponent* sk = static_cast<SkeletalMeshComponent*>(mesh);
 		auto iter = std::find(mSkeletalMeshes.begin(), mSkeletalMeshes.end(), sk);
-		mSkeletalMeshes.erase(iter);
+		if (iter != mSkeletalMeshes.end())
+			mSkeletalMeshes.erase(iter);
 	}
 	else
 	{
 		auto iter = std::find(mMeshComps.begin(), mMeshComps.end(), mesh);
-		mMeshComps.erase(iter);
+		if (iter != mMeshComps.end())
+			mMeshComps.erase(iter);
 	}
 }
 
@@ -418,7 +423,10 @@ void Renderer::AddPointLight(PointLightComponent* light)
 void Renderer::RemovePointLight(PointLightComponent* light)
 {
 	auto iter = std::find(mPointLights.begin(), mPointLights.end(), light);
-	mPointLights.erase(iter);
+	if (iter != mPointLights.end())
+	{
+		mPointLights.erase(iter);
+	}
 }
 
 Texture* Renderer::GetTexture(const std::string& fileName)

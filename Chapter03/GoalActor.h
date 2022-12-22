@@ -12,7 +12,7 @@
 class GoalActor : public Actor
 {
 public:
-	GoalActor(class Game* game);
+	GoalActor(class Game* game, Actor* parent = nullptr);
 	void UpdateActor(float deltaTime) override;
 	void OnCollisionEnter(const class Collision& other) override;
 

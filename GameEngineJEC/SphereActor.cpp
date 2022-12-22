@@ -12,8 +12,8 @@
 #include "Renderer.h"
 #include "Mesh.h"
 
-SphereActor::SphereActor(Game* game)
-	:Actor(game)
+SphereActor::SphereActor(Game* game, Actor* parent)
+	:Actor(game, parent)
 {
 	mMeshComp = new MeshComponent(this);
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/sphere.gpmesh"));

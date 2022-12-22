@@ -72,7 +72,7 @@ void Scene::UpdateGame()
 		{
 			actor->Start();
 		}
-		mGame->GetStartActors().clear();
+		mGame->ClearStartActors();
 
 		// Update all actors
 		mGame->SetUpdatingActors(true);
@@ -86,9 +86,9 @@ void Scene::UpdateGame()
 		for (auto pending : mGame->GetPendingActors())
 		{
 			pending->ComputeWorldTransform();
-			mGame->GetActors().emplace_back(pending);
-			mGame->GetStartActors().emplace_back(pending);
+			mGame->AddActor(pending);
 		}
+		mGame->ClearPendingActors();
 
 		// Add any dead actors to a temp vector
 		std::vector<Actor*> deadActors;

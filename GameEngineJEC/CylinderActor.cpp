@@ -12,8 +12,8 @@
 #include "Renderer.h"
 #include "Mesh.h"
 
-CylinderActor::CylinderActor(Game* game)
-	:Actor(game)
+CylinderActor::CylinderActor(Game* game, Actor* parent)
+	:Actor(game, parent)
 {
 	mMeshComp = new MeshComponent(this);
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/cylinder.gpmesh"));

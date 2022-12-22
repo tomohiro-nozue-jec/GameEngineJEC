@@ -26,20 +26,23 @@ public:
 	void RunLoop();
 	void Shutdown();
 
+	class Renderer* GetRenderer() const { return mRenderer; }
+	class AudioSystem* GetAudioSystem() const { return mAudioSystem; }
+	class EffectSystem* GetEffectSystem() const { return mEffectSystem; }
+	class PhysWorldEx* GetPhysWorldEx() const { return mPhysWorldEx; }
+	class InputSystem* GetInputSystem() const { return mInputSystem; }
+
 	void AddActor(class Actor* actor);
 	void RemoveActor(class Actor* actor);
 
-	class Renderer* GetRenderer() { return mRenderer; }
-	class AudioSystem* GetAudioSystem() { return mAudioSystem; }
-	class EffectSystem* GetEffectSystem() { return mEffectSystem; }
-	class PhysWorldEx* GetPhysWorldEx() { return mPhysWorldEx; }
-	std::unordered_map<std::string, std::vector<Actor*>>* GetLayer() { return mLayer; }
-	std::vector<class Actor*> GetActors() { return mActors; }
-	std::vector<class Actor*> GetPendingActors() { return mPendingActors; }
-	std::vector<class Actor*> GetStartActors() { return mStartActors; }
-	bool GetUpdatingActors() { return mUpdatingActors; }
-	class InputSystem* GetInputSystem() { return mInputSystem; }
-
+	const std::unordered_map<std::string, std::vector<Actor*>> &GetLayer() const { return mLayer; }
+	const std::vector<class Actor*> &GetActors() const { return mActors; }
+	const std::vector<class Actor*> &GetPendingActors() const { return mPendingActors; }
+	const std::vector<class Actor*> &GetStartActors() const { return mStartActors; }
+	bool GetUpdatingActors() const { return mUpdatingActors; }
+	void ClearPendingActors() { mPendingActors.clear(); }
+	void ClearStartActors() { mStartActors.clear(); }
+	
 	// Manage UI stack
 	std::vector<class UIScreen*>& GetUIStack() { return mUIStack; }
 	void PushUI(class UIScreen* screen);
@@ -119,7 +122,7 @@ private:
 	bool mUpdatingActors;
 
 	// Layer
-	std::unordered_map<std::string, std::vector<Actor*>>* mLayer;
+	std::unordered_map<std::string, std::vector<Actor*>> mLayer;
 
 	std::unique_ptr<Scene> mNowScene;
 };
