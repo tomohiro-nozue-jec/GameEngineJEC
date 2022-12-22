@@ -12,8 +12,8 @@
 #include "Renderer.h"
 #include "Mesh.h"
 
-PlaneActor::PlaneActor(Game* game)
-	:Actor(game)
+PlaneActor::PlaneActor(Game* game, Actor* parent)
+	:Actor(game, parent)
 {
 	mMeshComp = new MeshComponent(this);
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/plane.gpmesh"));

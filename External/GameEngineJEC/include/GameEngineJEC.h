@@ -24,6 +24,7 @@
 
 //Component
 #include "Component.h"
+#include "SceneComponent.h"
 #include "FollowCamera.h"
 #include "AudioComponent.h"
 #include "BoxColliderComponent.h"

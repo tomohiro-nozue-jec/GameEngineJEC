@@ -7,15 +7,18 @@
 // ----------------------------------------------------------------
 
 #pragma once
-#include "Component.h"
+#include "SceneComponent.h"
 #include "JecMath.h"
 #include <cstddef>
 
-class MeshComponent : public Component
+class MeshComponent : public SceneComponent
 {
 public:
-	MeshComponent(class Actor* owner, bool isSkeletal = false);
+	MeshComponent(class Actor* owner, SceneComponent *parent= nullptr);
 	~MeshComponent();
+
+	void Start() override;
+
 	// Draw this mesh component
 	virtual void Draw(class Shader* shader);
 	// Set the mesh/texture index used by mesh component
@@ -23,9 +26,6 @@ public:
 	void SetTextureIndex(size_t index) { mTextureIndex = index; }
 
 	void SetVisible(bool visible) { mVisible = visible; }
-	void SetScale(Vector3 scale) { mScale = scale; }
-	void SetPosition(Vector3 pos) { mPosition = pos; }
-	void SetRotation(Quaternion qt) { mRotation = qt; }
 	bool GetVisible() const { return mVisible; }
 
 	bool GetIsSkeletal() const { return mIsSkeletal; }
@@ -34,12 +34,4 @@ protected:
 	size_t mTextureIndex;
 	bool mVisible;
 	bool mIsSkeletal;
-
-	// Transform
-	Matrix4 mLocalTransform;
-	Vector3 mPosition;
-	Quaternion mRotation;
-	Vector3 mScale;
-	//bool mRecomputeWorldTransform;
-
 };

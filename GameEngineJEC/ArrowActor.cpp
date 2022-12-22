@@ -10,9 +10,10 @@
 #include "MeshComponent.h"
 #include "Game.h"
 #include "Renderer.h"
+#include "Mesh.h"
 
-ArrowActor::ArrowActor(Game* game)
-	:Actor(game)
+ArrowActor::ArrowActor(Game* game, Actor* parent)
+	:Actor(game, parent)
 {
 	mMeshComp = new MeshComponent(this);
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh"));

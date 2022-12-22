@@ -12,7 +12,7 @@
 class SphereActor : public Actor
 {
 public:
-	SphereActor(class Game* game);
+	SphereActor(class Game* game, Actor* parent = nullptr);
 
 private:
 	class MeshComponent* mMeshComp;

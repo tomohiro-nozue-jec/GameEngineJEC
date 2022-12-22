@@ -36,11 +36,9 @@ Game::Game()
 ,mGameState(EGameplay)
 ,mUpdatingActors(false)
 ,mEffectSystem(nullptr)
-,mLayer(nullptr)
 ,mHUD(nullptr)
 ,mNowScene(nullptr)
 {
-	
 }
 
 bool Game::Initialize()
@@ -109,9 +107,6 @@ bool Game::Initialize()
 		SDL_Log("Failed to initialize SDL_ttf");
 		return false;
 	}
-
-	//レイヤー管理用インスタンスの生成
-	mLayer = new std::unordered_map<std::string, std::vector<Actor*>>;
 	
 	return true;
 }
@@ -292,18 +287,13 @@ void Game::Shutdown()
 		delete mAudioSystem;
 	}
 
-	//レイヤー管理用インスタンスの解放
-	if (mLayer) {
-		delete mLayer;
-	}
-
 	//SDLライブラリの後処理
 	SDL_Quit();
 }
 
 void Game::AddActor(Actor* actor)
 {
-	(*mLayer)[actor->GetLayer()].emplace_back(actor);
+	mLayer[actor->GetLayer()].emplace_back(actor);
 
 	// If we're updating actors, need to add to pending
 	if (mUpdatingActors)
@@ -321,12 +311,12 @@ void Game::RemoveActor(Actor* actor)
 {
 	// Is it in actors?
 	auto layer = actor->GetLayer();
-	auto iter = std::find((*mLayer)[layer].begin(), (*mLayer)[layer].end(), actor);
-	if (iter != (*mLayer)[layer].end())
+	auto iter = std::find(mLayer[layer].begin(), mLayer[layer].end(), actor);
+	if (iter != mLayer[layer].end())
 	{
 		// Swap to end of vector and pop off (avoid erase copies)
-		std::iter_swap(iter, (*mLayer)[layer].end() - 1);
-		(*mLayer)[layer].pop_back();
+		std::iter_swap(iter, mLayer[layer].end() - 1);
+		mLayer[layer].pop_back();
 	}
 
 	// Is it in pending actors?

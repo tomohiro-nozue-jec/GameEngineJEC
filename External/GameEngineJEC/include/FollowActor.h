@@ -11,7 +11,7 @@
 class FollowActor : public Actor
 {
 public:
-	FollowActor(class Game* game);
+	FollowActor(class Game* game, Actor* parent = nullptr);
 
 	virtual void ActorInput(const struct InputState& state);
 

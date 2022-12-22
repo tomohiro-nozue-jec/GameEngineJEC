@@ -9,8 +9,8 @@
 #include "GameEngineJEC.h"
 #include "PlayerActor.h"
 
-PlayerActor::PlayerActor(Game* game)
-	:FollowActor(game)
+PlayerActor::PlayerActor(Game* game, Actor* parent)
+	:FollowActor(game, parent)
 	,mMoving(false)
 {
 	mMeshComp = new SkeletalMeshComponent(this);

@@ -18,7 +18,7 @@
 class ArrowActor : public Actor
 {
 public:
-	ArrowActor(class Game* game);
+	ArrowActor(class Game* game, Actor* parent=nullptr);
 
 private:
 	class MeshComponent* mMeshComp;

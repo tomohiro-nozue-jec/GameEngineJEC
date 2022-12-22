@@ -1,0 +1,79 @@
+#pragma once
+#include <SDL/SDL.h>
+#include <SDL/SDL_ttf.h>
+#include <fstream>
+#include <sstream>
+#include <rapidjson/document.h>
+
+#include "Shader.h"
+#include "Game.h"
+#include "GameMain.h"
+#include "Scene.h"
+#include "JecMath.h"
+
+//Actor
+#include "Actor.h"
+#include "PlaneActor.h"
+#include "ArrowActor.h"
+#include "CapsuleActor.h"
+#include "CubeActor.h"
+#include "CylinderActor.h"
+#include "SphereActor.h"
+#include "TargetActor.h"
+#include "FollowActor.h"
+
+//Component
+#include "Component.h"
+#include "SceneComponent.h"
+#include "FollowCamera.h"
+#include "AudioComponent.h"
+#include "BoxColliderComponent.h"
+#include "CameraComponent.h"
+#include "CapsuleColliderComponent.h"
+#include "CharacterControllerComponent.h"
+#include "ColliderComponent.h"
+#include "CylinderColliderComponent.h"
+#include "DialogBox.h"
+#include "EffectComponent.h"
+#include "MeshComponent.h"
+#include "MoveComponent.h"
+#include "PlaneColliderComponent.h"
+#include "PointLightComponent.h"
+#include "RigitBodyComponent.h"
+#include "SelfKillTimerScriptComponent.h"
+#include "SkeletalMeshComponent.h"
+#include "SphereColliderComponent.h"
+#include "SpriteComponent.h"
+#include "StaticPlaneColliderComponent.h"
+#include "TargetComponent.h"
+#include "AnimationControllerComponent.h"
+
+#include "Renderer.h"
+#include "EffectSystem.h"
+#include "InputSystem.h"
+#include "AudioSystem.h"
+#include "GBuffer.h"
+#include "MirrorCamera.h"
+
+#include "Mesh.h"
+#include "VertexArray.h"
+#include "Texture.h"
+#include "MatrixPalette.h"
+#include "Skeleton.h"
+#include "Animation.h"
+#include "BoneTransform.h"
+#include "PauseMenu.h"
+#include "AnimationStateMachine.h"
+
+#include "UIScreen.h"
+#include "HUD.h"
+
+#include "PhysWorldEx.h"
+
+#include "SoundEvent.h"
+
+#include "Font.h"
+#include "PrintString.h"
+
+#include "btBulletDynamicsCommon.h"
+#include "BulletDynamics\Character\btKinematicCharacterController.h"

@@ -18,6 +18,7 @@
 #include <vector>
 #include "JecMath.h"
 #include <cstdint>
+#include "SceneComponent.h"
 
 class Actor
 {
@@ -36,7 +37,7 @@ public:
 	*
 	* @param[out] game Gameインスタンスのポインタ
 	*/
-	Actor(class Game* game);
+	Actor(class Game* game, class Actor *parent= nullptr);
 
 	/**
 	* デストラクタ
@@ -71,6 +72,7 @@ public:
 	// Any actor-specific update code (overridable)
 	virtual void UpdateAfterActor(float deltaTime);
 
+	SceneComponent* GetRootComponent() { return mRootComponent; }
 
 	// ProcessInput function called from Game (not overridable)
 	void ProcessInput(const struct InputState& state);
@@ -83,26 +85,26 @@ public:
 	*
 	* @return Vector3 アクターの位置情報
 	*/
-	const Vector3& GetPosition() const { return mPosition; }
+	const Vector3& GetPosition() const { return mRootComponent->GetPosition(); }
 	/**
 	* 位置情報を設定
 	* @param[in] pos 位置情報
 	* @return
 	*/
-	void SetPosition(const Vector3& pos) { mPosition = pos; mRecomputeWorldTransform = true; }
+	void SetPosition(const Vector3& pos) { mRootComponent->SetPosition(pos); mRecomputeWorldTransform = true; }
 
 	/**
 	* スケールの長さを習得
 	* 
 	* @return float スケールの長さ
 	*/
-	float GetScaleLength() const { return mScale.Length(); }
+	float GetScaleLength() const { return mRootComponent->GetScale().Length(); }
 	/**
 	* スケールを習得
 	*
 	* @return Vector3 スケール
 	*/
-	const Vector3& GetScale() const { return mScale; }
+	const Vector3& GetScale() const { return mRootComponent->GetScale(); }
 
 	/**
 	* スケールを設定
@@ -110,27 +112,27 @@ public:
 	* @param[in] スケール
 	* @return
 	*/
-	virtual void SetScale(Vector3 scale) { mScale = scale;  mRecomputeWorldTransform = true; }
+	virtual void SetScale(Vector3 scale) { mRootComponent->SetScale(scale); mRecomputeWorldTransform = true; }
 	/**
 	* スケールを設定
 	*
 	* @param[in] scale スケール
 	* @return
 	*/
-	void SetScale(float scale) { mScale = Vector3(scale, scale, scale);  mRecomputeWorldTransform = true; }
+	void SetScale(float scale) { mRootComponent->SetScale( Vector3(scale, scale, scale)); mRecomputeWorldTransform = true; }
 	
 	/**
 	* 回転（クォータニオン）を習得
 	*
 	* @return Quaternion クォータニオン
 	*/
-	const Quaternion& GetRotation() const { return mRotation; }
+	const Quaternion& GetRotation() const { return mRootComponent->GetRotation(); }
 	/**
 	* 回転（クォータニオン）を設定
 	*
 	* @param rotation クォータニオン
 	*/
-	void SetRotation(const Quaternion& rotation) { mRotation = rotation;  mRecomputeWorldTransform = true; }
+	void SetRotation(const Quaternion& rotation) { mRootComponent->SetRotation(rotation); mRecomputeWorldTransform = true; }
 	
 	/**
 	* ワールド行列を計算
@@ -143,20 +145,20 @@ public:
 	*
 	* @return Matrix4 ワールド行列
 	*/
-	const Matrix4& GetWorldTransform() const { return mWorldTransform; }
+	const Matrix4& GetWorldTransform() const { return mRootComponent->GetWorldTransform(); }
 
 	/**
 	* 前方向のベクトルを取得
 	*
 	* @return Vector3 前方向のベクトル
 	*/
-	Vector3 GetForward() const { return Vector3::Transform(Vector3::UnitX, mRotation); }
+	Vector3 GetForward() const { return Vector3::Transform(Vector3::UnitX, mRootComponent->GetRotation()); }
 	/**
 	* 右方向のベクトルを取得
 	*
 	* @return Vector 右方向のベクトル
 	*/
-	Vector3 GetRight() const { return Vector3::Transform(Vector3::UnitY, mRotation); }
+	Vector3 GetRight() const { return Vector3::Transform(Vector3::UnitY, mRootComponent->GetRotation()); }
 
 	/**
 	* 指定方向に回転
@@ -277,12 +279,6 @@ private:
 	// Actor's state
 	State mState;
 
-	// Transform
-	Matrix4 mWorldTransform;
-	Vector3 mPosition;
-	Quaternion mRotation;
-	Vector3 mScale;
-
 	std::string mLayer;
 
 	std::vector<class Component*> mComponents;
@@ -291,4 +287,6 @@ private:
 	std::string mName;
 protected:
 	bool mRecomputeWorldTransform;
+
+	SceneComponent* mRootComponent;
 };

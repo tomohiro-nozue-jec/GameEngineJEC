@@ -12,7 +12,7 @@
 class CylinderActor : public Actor
 {
 public:
-	CylinderActor(class Game* game);
+	CylinderActor(class Game* game, Actor* parent = nullptr);
 
 private:
 	class MeshComponent* mMeshComp;

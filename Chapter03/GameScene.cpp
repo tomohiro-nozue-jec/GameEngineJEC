@@ -128,22 +128,4 @@ void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
 
-	if (mGame->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
-	{
-		auto vec = mFollowActor->GetForward();
-		auto pos = mFollowActor->GetPosition();
-		pos.z += 100.f;
-		{
-			auto a = new SphereActor(mGame);
-			auto stk = new SelfKillTimerScriptComponent(a);
-			a->SetPosition(pos + vec * 100.f);
-			a->SetScale(50.f);
-			auto scm = new SphereColliderComponent(a, false);
-			scm->InitCollisionObject(Vector3::Zero, 25.f);
-			scm->SetFriction(0.9f);
-			auto rb = new RigidBodyComponent(a);
-			rb->InitRigitBody();
-			rb->ApplyForce(vec * 10.f, Vector3::Zero);
-		}
-	}
 }

@@ -12,22 +12,30 @@
 #include "InputSystem.h"
 #include <algorithm>
 
-Actor::Actor(Game* game)
+Actor::Actor(Game* game, Actor *parent)
 	:mState(EActive)
-	,mPosition(Vector3::Zero)
-	,mRotation(Quaternion::Identity)
-	,mScale(Vector3(1,1,1))
-	,mGame(game)
-	,mRecomputeWorldTransform(true)
-	,mLayer("Defult")
-	,mName("")
+	, mGame(game)
+	, mRecomputeWorldTransform(true)
+	, mLayer("Defult")
+	, mName("")
 {
 	mGame->AddActor(this);
+	mRootComponent = new SceneComponent(this);
+	if (parent) 
+	{
+		mRootComponent->SetParent(parent->GetRootComponent());
+	}
 }
 
 Actor::~Actor()
 {
+	//親がいたら自分（子）を親から分離
+	mRootComponent->ClearParent();
+	////子のアクターがいたら、子のアクターは切り離す
+	mRootComponent->ClearChilds();
+
 	mGame->RemoveActor(this);
+
 	// Need to delete components
 	// Because ~Component calls RemoveComponent, need a different style loop
 	while (!mComponents.empty())
@@ -38,6 +46,7 @@ Actor::~Actor()
 
 void Actor::Start()
 {
+	StartComponents();
 }
 
 void Actor::UpdatePre(float deltaTime)
@@ -175,10 +184,7 @@ void Actor::ComputeWorldTransform()
 	if (mRecomputeWorldTransform)
 	{
 		mRecomputeWorldTransform = false;
-		// Scale, then rotate, then translate
-		mWorldTransform = Matrix4::CreateScale(mScale);
-		mWorldTransform *= Matrix4::CreateFromQuaternion(mRotation);
-		mWorldTransform *= Matrix4::CreateTranslation(mPosition);
+		mRootComponent->ComputeWorldTransform();
 
 		// Inform components world transform updated
 		for (auto comp : mComponents)

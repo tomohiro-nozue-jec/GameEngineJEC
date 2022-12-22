@@ -11,8 +11,8 @@
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
 
-GoalActor::GoalActor(Game* game)
-	:Actor(game)
+GoalActor::GoalActor(Game* game, Actor* parent)
+	:Actor(game, parent)
 {
 	SetName("GOAL");
 

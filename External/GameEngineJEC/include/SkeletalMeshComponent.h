@@ -13,7 +13,7 @@
 class SkeletalMeshComponent : public MeshComponent
 {
 public:
-	SkeletalMeshComponent(class Actor* owner);
+	SkeletalMeshComponent(class Actor* owner, SceneComponent* parent = nullptr);
 	// Draw this mesh component
 	void Draw(class Shader* shader) override;
 
