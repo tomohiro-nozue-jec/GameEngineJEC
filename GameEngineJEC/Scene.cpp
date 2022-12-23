@@ -31,21 +31,6 @@ void Scene::ProcessInput(const struct InputState& state)
 {
 }
 
-void Scene::UpdatePreGame()
-{
-
-	if (mGame->GetState() == Game::EGameplay)
-	{
-		// Update all actors
-		mGame->SetUpdatingActors(true);
-		for (auto actor : mGame->GetActors())
-		{
-			actor->UpdatePre(mDeltaTime);
-		}
-		mGame->SetUpdatingActors(false);
-	}
-}
-
 void Scene::UpdateGame()
 {
 	// Compute delta time
@@ -139,7 +124,6 @@ void Scene::UpdateGame()
 
 void Scene::UpdateAfterGame()
 {
-
 	if (mGame->GetState() == Game::EGameplay)
 	{
 		mGame->SetUpdatingActors(true);
@@ -179,7 +163,6 @@ void Scene::UnloadData()
 	{
 		delete mGame->GetPrintStrings().back();
 	}
-
 }
 
 void Scene::GenerateOutput()

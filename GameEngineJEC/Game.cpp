@@ -118,9 +118,6 @@ void Game::RunLoop()
 		//入力情報更新
 		ProcessInput();
 
-		//現在のシーンを前更新
-		mNowScene->UpdatePreGame();
-
 		//現在のシーンを更新
 		mNowScene->UpdateGame();
 

@@ -52,13 +52,6 @@ public:
 	virtual void StartActor();
 
 	// Update function called from Game (not overridable)
-	void UpdatePre(float deltaTime);
-	// Updates all the components attached to the actor (not overridable)
-	void UpdatePreComponents(float deltaTime);
-	// Any actor-specific update code (overridable)
-	virtual void UpdatePreActor(float deltaTime);
-
-	// Update function called from Game (not overridable)
 	void Update(float deltaTime);
 	// Updates all the components attached to the actor (not overridable)
 	void UpdateComponents(float deltaTime);

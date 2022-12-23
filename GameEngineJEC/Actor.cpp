@@ -47,19 +47,7 @@ Actor::~Actor()
 void Actor::Start()
 {
 	StartComponents();
-}
-
-void Actor::UpdatePre(float deltaTime)
-{
-	if (mState == EActive)
-	{
-		ComputeWorldTransform();
-
-		UpdatePreComponents(deltaTime);
-		UpdatePreActor(deltaTime);
-
-		ComputeWorldTransform();
-	}
+	StartActor();
 }
 
 void Actor::Update(float deltaTime)
@@ -96,14 +84,6 @@ void Actor::StartComponents()
 	}
 }
 
-void Actor::UpdatePreComponents(float deltaTime)
-{
-	for (auto comp : mComponents)
-	{
-		comp->UpdatePre(deltaTime);
-	}
-}
-
 void Actor::UpdateComponents(float deltaTime)
 {
 	for (auto comp : mComponents)
@@ -121,10 +101,6 @@ void Actor::UpdateAfterComponents(float deltaTime)
 }
 
 void Actor::StartActor()
-{
-}
-
-void Actor::UpdatePreActor(float deltaTime)
 {
 }
 
