@@ -7,22 +7,10 @@
 // ----------------------------------------------------------------
 
 
+#include "GameEngineJEC.h"
 #include "BarActor.h"
-#include "SkeletalMeshComponent.h"
-#include "MoveComponent.h"
-#include "Game.h"
-#include "Renderer.h"
-#include "Mesh.h"
-
-#include "BoxColliderComponent.h"
-#include "RigitBodyComponent.h"
-
-#include "PhysWorldEx.h"
-#include "btBulletDynamicsCommon.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
-#include "BulletDynamics\Character\btKinematicCharacterController.h"
 
-#include "InputSystem.h"
 
 BarActor::BarActor(Game* game, Actor* parent)
 	:Actor(game, parent)
@@ -87,23 +75,6 @@ void BarActor::OnCollisionExit(const Collision& other)
 	Actor::OnCollisionExit(other);
 
 	printf("BarActor::OnCollisionExit()\n");
-}
-
-void BarActor::UpdatePreActor(float deltaTime)
-{
-	//Actor::UpdatePreActor(deltaTime);
-
-	//auto pos = GetPosition();
-	//if (pos.y < -120.f)
-	//{
-	//	pos.y = -120.f;
-	//	SetPosition(pos);
-	//}
-	//else if (pos.y > 120.f)
-	//{
-	//	pos.y = 120.f;
-	//	SetPosition(pos);
-	//}
 }
 
 void BarActor::UpdateActor(float deltaTime)
