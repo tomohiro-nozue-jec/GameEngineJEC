@@ -72,6 +72,8 @@ void PrintString::DrawTexture(class Shader* shader, class Texture* texture, floa
 
 void PrintString::SetString(const std::string& str, const Vector2& pos, const Vector3& color, int pointSize)
 {
+	if (!mGame) return;
+
 	mPos = Vector2(pos.x- mGame->GetRenderer()->GetScreenWidth() / 2.f, pos.y*(-1) + mGame->GetRenderer()->GetScreenHeight() / 2.f);
 	mColor = color;
 	mSize = pointSize;

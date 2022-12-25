@@ -101,8 +101,6 @@ void GameScene::LoadData()
 		auto mcm = new MoveComponent(a);
 		mcm->SetAngularSpeed(1.f);
 	}
-
-
 }
 
 void GameScene::UnloadData()

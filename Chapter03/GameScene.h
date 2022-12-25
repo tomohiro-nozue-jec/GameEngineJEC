@@ -22,5 +22,4 @@ public:
 	void UnloadData() override;
 	void GenerateOutput()override;
 	void UpdateGame() override;
-
 };

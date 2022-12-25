@@ -8,7 +8,9 @@
 
 #pragma once
 
+#include <vector>
 #include <SDL/SDL_types.h>
+
 
 class Scene {
 private:
@@ -17,11 +19,12 @@ private:
 
 protected:
 	class Game* mGame;
+	std::vector<class PrintString*> mDebugPrints;
 
 	// ƒVƒXƒeƒ€ŠÔ‚ğæ“¾‚µ‚Ä‚¨‚­
-
 public:
 	Scene(class Game* game);
+	virtual ~Scene();
 
 	// Œp³æ‚ÅÀ‘•‚³‚ê‚éŠÖ”.
 	virtual void ProcessInput(const struct InputState& state);
