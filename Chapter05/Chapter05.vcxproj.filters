@@ -10,6 +10,9 @@
     <ClCompile Include="GameMain.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
+    <ClCompile Include="MoveTestComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ソースファイル">
@@ -46,6 +49,9 @@
     </ClInclude>
     <ClInclude Include="GameMain.h">
       <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="MoveTestComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

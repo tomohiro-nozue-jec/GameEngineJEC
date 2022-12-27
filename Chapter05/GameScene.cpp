@@ -9,6 +9,7 @@
 #include "GameEngineJEC.h"
 
 #include "GameScene.h"
+#include "MoveTestComponent.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
 {
@@ -53,6 +54,10 @@ void GameScene::LoadData()
 		auto mc = new MeshComponent(a);
 		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
 		mc->SetMesh(mesh);
+
+		auto move = new MoveTestComponent(a);
+		move->SetForwardSpeed(50.f);
+		move->SetAngularSpeed(0.1f);
 	}
 }
 
