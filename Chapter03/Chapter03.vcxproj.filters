@@ -10,18 +10,6 @@
     <ClCompile Include="GameMain.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="PlayerActor.cpp">
-      <Filter>ソースファイル\Actor</Filter>
-    </ClCompile>
-    <ClCompile Include="GoalComponent.cpp">
-      <Filter>ソースファイル\Component</Filter>
-    </ClCompile>
-    <ClCompile Include="GoalActor.cpp">
-      <Filter>ソースファイル\Actor</Filter>
-    </ClCompile>
-    <ClCompile Include="PlayerAnimationStateMachine.cpp">
-      <Filter>ソースファイル</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ソースファイル">
@@ -49,7 +37,7 @@
       <UniqueIdentifier>{d262d004-e295-427a-b517-056942a6b753}</UniqueIdentifier>
     </Filter>
     <Filter Include="シェーダーファイル">
-      <UniqueIdentifier>{8aeb3c67-e1e2-47ec-a4ee-e01b4b2fc402}</UniqueIdentifier>
+      <UniqueIdentifier>{40b98c74-98d8-4a0e-8c7b-63ca6c8f29ed}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -57,18 +45,6 @@
       <Filter>ヘッダーファイル\Scene</Filter>
     </ClInclude>
     <ClInclude Include="GameMain.h">
-      <Filter>ヘッダーファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerActor.h">
-      <Filter>ヘッダーファイル\Actor</Filter>
-    </ClInclude>
-    <ClInclude Include="GoalComponent.h">
-      <Filter>ヘッダーファイル\Component</Filter>
-    </ClInclude>
-    <ClInclude Include="GoalActor.h">
-      <Filter>ヘッダーファイル\Actor</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerAnimationStateMachine.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
   </ItemGroup>

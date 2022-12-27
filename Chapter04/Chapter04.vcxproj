@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{61EBC77D-5BCA-41EE-ADA8-9A522CCE18D5}</ProjectGuid>
+    <ProjectGuid>{7406EC93-D97E-43FE-A871-20A700EA5C37}</ProjectGuid>
     <RootNamespace>GameEngineJEC</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectName>Chapter04</ProjectName>
@@ -163,6 +163,10 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_DEBUG;_CONSOLE;BT_THREADSAFE=1;BT_USE_DOUBLE_PRECISION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="PlayerActor.cpp" />
+    <ClCompile Include="PlayerAnimationStateMachine.cpp">
+      <SubType>
+      </SubType>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GoalActor.h" />
@@ -170,6 +174,10 @@
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="PlayerActor.h" />
+    <ClInclude Include="PlayerAnimationStateMachine.h">
+      <SubType>
+      </SubType>
+    </ClInclude>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

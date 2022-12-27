@@ -15,17 +15,12 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter01", "Chapter01\Chap
 		{3C90953F-ECAE-43B4-BBEC-43F9C721F78F} = {3C90953F-ECAE-43B4-BBEC-43F9C721F78F}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter02", "Chapter02\Chapter02.vcxproj", "{D0869256-D967-48C0-B2EA-4C22F99B326B}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter03", "Chapter03\Chapter03.vcxproj", "{D0869256-D967-48C0-B2EA-4C22F99B326B}"
 	ProjectSection(ProjectDependencies) = postProject
 		{3C90953F-ECAE-43B4-BBEC-43F9C721F78F} = {3C90953F-ECAE-43B4-BBEC-43F9C721F78F}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter03", "Chapter03\Chapter03.vcxproj", "{7406EC93-D97E-43FE-A871-20A700EA5C37}"
-	ProjectSection(ProjectDependencies) = postProject
-		{3C90953F-ECAE-43B4-BBEC-43F9C721F78F} = {3C90953F-ECAE-43B4-BBEC-43F9C721F78F}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter04", "Chapter04\Chapter04.vcxproj", "{61EBC77D-5BCA-41EE-ADA8-9A522CCE18D5}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter04", "Chapter04\Chapter04.vcxproj", "{7406EC93-D97E-43FE-A871-20A700EA5C37}"
 	ProjectSection(ProjectDependencies) = postProject
 		{3C90953F-ECAE-43B4-BBEC-43F9C721F78F} = {3C90953F-ECAE-43B4-BBEC-43F9C721F78F}
 	EndProjectSection
@@ -78,14 +73,6 @@ Global
 		{7406EC93-D97E-43FE-A871-20A700EA5C37}.Release|x64.Build.0 = Release|x64
 		{7406EC93-D97E-43FE-A871-20A700EA5C37}.Release|x86.ActiveCfg = Release|Win32
 		{7406EC93-D97E-43FE-A871-20A700EA5C37}.Release|x86.Build.0 = Release|Win32
-		{61EBC77D-5BCA-41EE-ADA8-9A522CCE18D5}.Debug|x64.ActiveCfg = Debug|x64
-		{61EBC77D-5BCA-41EE-ADA8-9A522CCE18D5}.Debug|x64.Build.0 = Debug|x64
-		{61EBC77D-5BCA-41EE-ADA8-9A522CCE18D5}.Debug|x86.ActiveCfg = Debug|Win32
-		{61EBC77D-5BCA-41EE-ADA8-9A522CCE18D5}.Debug|x86.Build.0 = Debug|Win32
-		{61EBC77D-5BCA-41EE-ADA8-9A522CCE18D5}.Release|x64.ActiveCfg = Release|x64
-		{61EBC77D-5BCA-41EE-ADA8-9A522CCE18D5}.Release|x64.Build.0 = Release|x64
-		{61EBC77D-5BCA-41EE-ADA8-9A522CCE18D5}.Release|x86.ActiveCfg = Release|Win32
-		{61EBC77D-5BCA-41EE-ADA8-9A522CCE18D5}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
