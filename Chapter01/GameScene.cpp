@@ -7,7 +7,6 @@
 // ----------------------------------------------------------------
 
 #include "GameEngineJEC.h"
-
 #include "GameScene.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
@@ -44,12 +43,8 @@ void GameScene::LoadData()
 
 	//–îˆóƒ‚ƒfƒ‹‚Ì“Ç‚Ýž‚Ý
 	{
-		auto a = new Actor(mGame);
+		auto a = new ArrowActor(mGame);
 		a->SetScale(4.f);
-		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-		auto mc = new MeshComponent(a);
-		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
-		mc->SetMesh(mesh);
 	}
 }
 

@@ -44,14 +44,19 @@ void GameScene::LoadData()
 
 	//矢印モデルの読み込み
 	{
-		auto a = new Actor(mGame);
+		auto a = new ArrowActor(mGame);
 		a->SetScale(4.f);
-		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
+	}
+
+	// キューブプリミティブ
+	{
+		auto a = new Actor(mGame);
 		auto mc = new MeshComponent(a);
-		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
+		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
 		mc->SetMesh(mesh);
 	}
 
+#if	0
 	// キューブプリミティブ
 	{
 		for (int i = 0; i < 5; i++) {
@@ -63,8 +68,8 @@ void GameScene::LoadData()
 		}
 
 		pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
-
 	}
+#endif
 
 }
 
@@ -91,6 +96,8 @@ void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
 
+#if 0
 	mAngle += 90.f * this->GetDeltaTime();
 	pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
+#endif
 }

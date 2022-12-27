@@ -28,17 +28,7 @@ void SkeletalMeshComponent::Draw(Shader* shader)
 {
 	if (mMesh)
 	{
-#if 0
-		// Set the world transform
-		mWorldTransform = Matrix4::CreateScale(mScale);
-		mWorldTransform *= Matrix4::CreateFromQuaternion(mRotation);
-		mWorldTransform *= Matrix4::CreateTranslation(mPosition);
-
-		// Set the world transform
-		shader->SetMatrixUniform("uWorldTransform", mWorldTransform * mOwner->GetWorldTransform());
-#else
 		shader->SetMatrixUniform("uWorldTransform", mWorldTransform);
-#endif
 		// Set the matrix palette
 		shader->SetMatrixUniforms("uMatrixPalette", &mPalette.mEntry[0], MAX_SKELETON_BONES);
 		// Set specular power

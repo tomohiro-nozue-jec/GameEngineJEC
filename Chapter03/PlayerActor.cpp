@@ -70,7 +70,7 @@ void PlayerActor::ActorInput(const struct InputState& state)
 
 	// ù‰ñ
 	float angularSpeed = Math::Pi * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
-	if (!(cc->onGround())) { angularSpeed *= 0.25f;}
+	if (cc->onGround()==false) { angularSpeed *= 0.25f;}
 	cc->setAngularVelocity(btVector3(0, 0, btScalar(angularSpeed)));
 
 	// ƒWƒƒƒ“ƒv

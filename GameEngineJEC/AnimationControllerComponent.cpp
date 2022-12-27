@@ -1,4 +1,4 @@
-#include "AnimationControllerComponent.h"
+#include "AnimationStateMachine.h"
 #include "Shader.h"
 #include "Mesh.h"
 #include "Actor.h"
@@ -8,8 +8,8 @@
 #include "VertexArray.h"
 #include "Animation.h"
 #include "Skeleton.h"
-#include "AnimationStateMachine.h"
 #include "SkeletalMeshComponent.h"
+#include "AnimationControllerComponent.h"
 
 //コンストラクタ
 AnimationControllerComponent::AnimationControllerComponent(Actor* owner, int updateOrder,  Skeleton const * skeleton, SkeletalMeshComponent * skeleMechSomp)

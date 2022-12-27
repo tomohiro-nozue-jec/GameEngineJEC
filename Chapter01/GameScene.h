@@ -12,7 +12,6 @@
 // タイトルシーン内での処理を行うクラス.
 class GameScene : public Scene {
 private:
-	class Actor* pACubes[5];
 	float mAngle;
 
 public:
