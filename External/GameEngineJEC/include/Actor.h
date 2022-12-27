@@ -148,13 +148,13 @@ public:
 	*
 	* @return Vector3 前方向のベクトル
 	*/
-	Vector3 GetForward() const { return Vector3::Transform(Vector3::UnitX, mRootComponent->GetRotation()); }
+	Vector3 GetForward() const { return Vector3::Transform(Vector3::Foward, mRootComponent->GetRotation()); }
 	/**
 	* 右方向のベクトルを取得
 	*
 	* @return Vector 右方向のベクトル
 	*/
-	Vector3 GetRight() const { return Vector3::Transform(Vector3::UnitY, mRootComponent->GetRotation()); }
+	Vector3 GetRight() const { return Vector3::Transform(Vector3::Right, mRootComponent->GetRotation()); }
 
 	/**
 	* 指定方向に回転
