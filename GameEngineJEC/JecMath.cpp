@@ -23,6 +23,12 @@ const Vector3 Vector3::NegUnitY(0.0f, -1.0f, 0.0f);
 const Vector3 Vector3::NegUnitZ(0.0f, 0.0f, -1.0f);
 const Vector3 Vector3::Infinity(Math::Infinity, Math::Infinity, Math::Infinity);
 const Vector3 Vector3::NegInfinity(Math::NegInfinity, Math::NegInfinity, Math::NegInfinity);
+const Vector3 Vector3::Foward(UnitX);
+const Vector3 Vector3::Back(NegUnitX);
+const Vector3 Vector3::Left(NegUnitY);
+const Vector3 Vector3::Right(UnitY);
+const Vector3 Vector3::Up(UnitZ);
+const Vector3 Vector3::Down(NegUnitZ);
 
 static float m3Ident[3][3] =
 {
