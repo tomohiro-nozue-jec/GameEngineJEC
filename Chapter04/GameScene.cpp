@@ -9,15 +9,9 @@
 #include "GameEngineJEC.h"
 
 #include "GameScene.h"
-#include "PlayerActor.h"
-#include "GoalActor.h"
-#include "AmplitudeComponent.h"
-
-
 
 GameScene::GameScene(Game* game) : Scene(game)
 	, mAngle(0.f)
-	, mFollowActor(nullptr)
 {
 }
 
@@ -26,81 +20,57 @@ void GameScene::LoadData()
 	// Load English text
 	mGame->LoadText("Assets/English.gptext");
 
-	// Different camera actors
+	//カメラの設定
 	{
-		mFollowActor = new PlayerActor(mGame);
+		auto a = new Actor(mGame);
+		auto cm = new CameraComponent(a);
+		auto camPos = Vector3(-800.0f, 400.0f, 1200.0f);
+		auto camTarget = Vector3(400, 500, 0);
+		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
+		cm->SetViewMatrix(view);
 	}
 
 	//ライトの設定
 	{
 		//環境光
-		mGame->GetRenderer()->SetAmbientLight(Vector3(0.2f, 0.2f, 0.2f));
+		mGame->GetRenderer()->SetAmbientLight(Vector3(0.4f, 0.4f, 0.4f));
 
 		//平行光源
 		DirectionalLight& dir = mGame->GetRenderer()->GetDirectionalLight();
-		dir.mDirection = Vector3(-0.207f, -0.6f, -0.707f);
-		dir.mDiffuseColor = Vector3(1.0f, 1.0f, 1.0f);
+		dir.mDirection = Vector3(0.0f, -0.707f, -0.707f);
+		dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
 		dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
 	}
 
 	//矢印モデルの読み込み
 	{
+		auto a = new ArrowActor(mGame);
+		a->SetScale(4.f);
+	}
+
+	// キューブプリミティブ
+	{
 		auto a = new Actor(mGame);
-		a->SetScale(1.f);
-		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		auto mc = new MeshComponent(a);
-		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
+		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
 		mc->SetMesh(mesh);
 	}
 
-	//床
+#if	0
+	// キューブプリミティブ
 	{
-		auto a = new PlaneActor(mGame);
-		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-		a->SetScale(Vector3(1000.0f, 1000.0f, 1.0f));
-		auto ccm = new PlaneColliderComponent(a, false);
-		ccm->InitCollisionObject(Vector3::Zero, Vector2( 500.f, 500.f));
-		ccm->SetRestitution(0.75f);
-	}
+		for (int i = 0; i < 5; i++) {
+			pACubes[i] = new Actor(mGame);
+			pACubes[i]->SetPosition(Vector3(0.0f, 120.f * i, 0.0f));
+			auto mc = new MeshComponent(pACubes[i]);
+			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
+			mc->SetMesh(mesh);
+		}
 
-	//Move Floor
-	{
-		auto a = new CubeActor(mGame);
-		a->SetPosition(Vector3(500.f, 0.f, 100.f));
-		a->SetScale(Vector3(300.0f, 300.0f, 40.0f));
-		auto ccm = new BoxColliderComponent(a, false);
-		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
-		auto acc = new AmplitudeComponent(a);
-		acc->SetAmpitude( Vector3::UnitZ * 100.f);
-		acc->SetFrequency(0.1f);
+		pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
 	}
-	{
-		auto a = new CubeActor(mGame);
-		a->SetPosition(Vector3(900.f, 0.f, 200.f));
-		a->SetScale(Vector3(300.0f, 300.0f, 40.0f));
-		auto ccm = new BoxColliderComponent(a, false);
-		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
-		auto acc = new AmplitudeComponent(a);
-		acc->SetAmpitude(Vector3::UnitZ * 100.f);
-		acc->SetFrequency(0.2f);
-	}
+#endif
 
-	//Goal
-	{
-		auto a = new GoalActor(mGame);
-	}
-
-
-	//Rotation Wall
-	{
-		auto a = new CubeActor(mGame);
-		a->SetPosition(Vector3(0.f, 0.f, 100.f));
-		a->SetScale(Vector3(10.0f, 250.0f, 200.0f));
-		auto ccm = new BoxColliderComponent(a, false);
-		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
-		auto mcm = new MoveComponent(a);
-		mcm->SetAngularSpeed(1.f);
-	}
 }
 
 void GameScene::UnloadData()
@@ -126,4 +96,8 @@ void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
 
+#if 0
+	mAngle += 90.f * this->GetDeltaTime();
+	pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
+#endif
 }

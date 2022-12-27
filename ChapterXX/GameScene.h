@@ -14,7 +14,7 @@ class GameScene : public Scene {
 private:
 	float mAngle;
 
-	class CubeActor* mCubeActor;
+	class FollowActor* mFollowActor;
 
 public:
 	GameScene(class Game* game);
@@ -22,5 +22,4 @@ public:
 	void UnloadData() override;
 	void GenerateOutput()override;
 	void UpdateGame() override;
-
 };

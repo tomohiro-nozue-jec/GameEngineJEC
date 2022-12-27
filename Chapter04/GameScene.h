@@ -12,9 +12,8 @@
 // タイトルシーン内での処理を行うクラス.
 class GameScene : public Scene {
 private:
+	class Actor* pACubes[5];
 	float mAngle;
-
-	class FollowActor* mFollowActor;
 
 public:
 	GameScene(class Game* game);
@@ -22,4 +21,5 @@ public:
 	void UnloadData() override;
 	void GenerateOutput()override;
 	void UpdateGame() override;
+
 };

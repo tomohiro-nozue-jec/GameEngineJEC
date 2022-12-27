@@ -17,7 +17,7 @@
 
 GameScene::GameScene(Game* game) : Scene(game)
 	, mAngle(0.f)
-	, mCubeActor(nullptr)
+	, mFollowActor(nullptr)
 {
 }
 
@@ -26,14 +26,9 @@ void GameScene::LoadData()
 	// Load English text
 	mGame->LoadText("Assets/English.gptext");
 
-	//ƒJƒƒ‰‚ÌÝ’è
+	// Different camera actors
 	{
-		auto a = new Actor(mGame);
-		auto cm = new CameraComponent(a);
-		auto camPos = Vector3(-800.0f, 400.0f, 1200.0f);
-		auto camTarget = Vector3(400, 500, 0);
-		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
-		cm->SetViewMatrix(view);
+		mFollowActor = new PlayerActor(mGame);
 	}
 
 	//ƒ‰ƒCƒg‚ÌÝ’è
@@ -58,9 +53,53 @@ void GameScene::LoadData()
 		mc->SetMesh(mesh);
 	}
 
+	//°
 	{
-		mCubeActor = new CubeActor(mGame);
-		mCubeActor->SetScale(100.f);
+		auto a = new PlaneActor(mGame);
+		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
+		a->SetScale(Vector3(1000.0f, 1000.0f, 1.0f));
+		auto ccm = new PlaneColliderComponent(a, false);
+		ccm->InitCollisionObject(Vector3::Zero, Vector2( 500.f, 500.f));
+		ccm->SetRestitution(0.75f);
+	}
+
+	//Move Floor
+	{
+		auto a = new CubeActor(mGame);
+		a->SetPosition(Vector3(500.f, 0.f, 100.f));
+		a->SetScale(Vector3(300.0f, 300.0f, 40.0f));
+		auto ccm = new BoxColliderComponent(a, false);
+		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
+		auto acc = new AmplitudeComponent(a);
+		acc->SetAmpitude( Vector3::UnitZ * 100.f);
+		acc->SetFrequency(0.1f);
+	}
+	{
+		auto a = new CubeActor(mGame);
+		a->SetPosition(Vector3(900.f, 0.f, 200.f));
+		a->SetScale(Vector3(300.0f, 300.0f, 40.0f));
+		auto ccm = new BoxColliderComponent(a, false);
+		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
+		auto acc = new AmplitudeComponent(a);
+		acc->SetAmpitude(Vector3::UnitZ * 100.f);
+		acc->SetFrequency(0.2f);
+	}
+
+	//Goal
+	{
+		auto a = new GoalActor(mGame);
+	}
+
+
+	//Rotation Wall
+	{
+		auto a = new CubeActor(mGame);
+		a->SetPosition(Vector3(0.f, 0.f, 100.f));
+		a->SetScale(Vector3(10.0f, 250.0f, 200.0f));
+		auto ccm = new BoxColliderComponent(a, false);
+		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
+		auto mcm = new MoveComponent(a);
+		mcm->SetAngularSpeed(1.f);
 	}
 }
 
@@ -86,4 +125,5 @@ void GameScene::GenerateOutput()
 void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
+
 }
