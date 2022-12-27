@@ -50,15 +50,6 @@ void GameScene::LoadData()
 
 	// キューブプリミティブ
 	{
-		auto a = new Actor(mGame);
-		auto mc = new MeshComponent(a);
-		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
-		mc->SetMesh(mesh);
-	}
-
-#if	0
-	// キューブプリミティブ
-	{
 		for (int i = 0; i < 5; i++) {
 			pACubes[i] = new Actor(mGame);
 			pACubes[i]->SetPosition(Vector3(0.0f, 120.f * i, 0.0f));
@@ -69,8 +60,6 @@ void GameScene::LoadData()
 
 		pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
 	}
-#endif
-
 }
 
 void GameScene::UnloadData()
@@ -91,13 +80,12 @@ void GameScene::GenerateOutput()
 	}
 }
 
-
 void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
 
-#if 0
 	mAngle += 90.f * this->GetDeltaTime();
 	pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
-#endif
+	pACubes[0]->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(mAngle/2.f)));
+	pACubes[0]->SetScale(2.f);
 }

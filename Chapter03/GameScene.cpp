@@ -11,7 +11,6 @@
 #include "GameScene.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
-	, mAngle(0.f)
 {
 }
 
@@ -55,22 +54,6 @@ void GameScene::LoadData()
 		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
 		mc->SetMesh(mesh);
 	}
-
-#if	0
-	// キューブプリミティブ
-	{
-		for (int i = 0; i < 5; i++) {
-			pACubes[i] = new Actor(mGame);
-			pACubes[i]->SetPosition(Vector3(0.0f, 120.f * i, 0.0f));
-			auto mc = new MeshComponent(pACubes[i]);
-			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
-			mc->SetMesh(mesh);
-		}
-
-		pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
-	}
-#endif
-
 }
 
 void GameScene::UnloadData()
@@ -91,13 +74,8 @@ void GameScene::GenerateOutput()
 	}
 }
 
-
 void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
 
-#if 0
-	mAngle += 90.f * this->GetDeltaTime();
-	pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
-#endif
 }
