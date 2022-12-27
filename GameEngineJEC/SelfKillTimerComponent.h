@@ -9,13 +9,13 @@
 #pragma once
 #include "Component.h"
 
-class SelfKillTimerScriptComponent : public Component
+class SelfKillTimerComponent : public Component
 {
 public:
 	// Lower update order to update first
-	SelfKillTimerScriptComponent(class Actor* owner, int updateOrder = 10);
+	SelfKillTimerComponent(class Actor* owner, int updateOrder = 10);
 	void Update(float deltaTime) override;
 
-	int mLifeTimer = 240;
+	float mLifeTimer;
 
 };

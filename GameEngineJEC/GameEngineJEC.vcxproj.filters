@@ -145,7 +145,7 @@
     <ClCompile Include="InputSystem.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="SelfKillTimerScriptComponent.cpp">
+    <ClCompile Include="SelfKillTimerComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
     <ClCompile Include="JecMath.cpp">
@@ -333,7 +333,7 @@
     <ClInclude Include="SampleGame00Scene.h">
       <Filter>ヘッダーファイル\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="SelfKillTimerScriptComponent.h">
+    <ClInclude Include="SelfKillTimerComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
     <ClInclude Include="PrintString.h">

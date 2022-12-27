@@ -7,6 +7,7 @@ MoveTestComponent::MoveTestComponent(Actor* owner, int updateOrder)
 	, mAngularSpeed(0.0f)
 	, mForwardSpeed(0.0f)
 	, mStrafeSpeed(0.f)
+	, mLifeTimer(3.f)
 {
 }
 
@@ -43,49 +44,10 @@ void MoveTestComponent::Update(float deltaTime)
 
 		mOwner->SetPosition(pos);
 	}
-}
 
-//更新後処理
-void MoveTestComponent::UpdateAfter(float deltaTime)
-{
-}
-
-//インプット情報
-void MoveTestComponent::ProcessInput(const InputState& state)
-{
-}
-
-//ワールド行列更新時に呼ばれる
-void MoveTestComponent::OnUpdateWorldTransform()
-{
-}
-
-//他の コライダ と接触したときに呼び出される
-void MoveTestComponent::OnCollisionEnter(const Collision& other)
-{
-}
-
-//他の コライダ と接触中のときに呼び出される
-void MoveTestComponent::OnCollisionStay()
-{
-}
-
-//他の コライダ と離れたときに呼び出される
-void MoveTestComponent::OnCollisionExit(const Collision& other)
-{
-}
-
-//他の トリガーコリジョン と接触したときに呼び出される
-void MoveTestComponent::OnTriggerEnter(const Collision& other)
-{
-}
-
-//他の トリガーコリジョン と接触中のときに呼び出される
-void MoveTestComponent::OnTriggerStay()
-{
-}
-
-//他の トリガーコリジョン と離れたときに呼び出される
-void MoveTestComponent::OnTriggerExit(const Collision& other)
-{
+	{
+		mLifeTimer -= deltaTime;
+		if (mLifeTimer < 0.f)
+			mOwner->SetState(Actor::EDead);
+	}
 }

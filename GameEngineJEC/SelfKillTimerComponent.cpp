@@ -6,19 +6,20 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-#include "SelfKillTimerScriptComponent.h"
+#include "SelfKillTimerComponent.h"
 #include "Actor.h"
 #include "Game.h"
 #include "MeshComponent.h"
 
-SelfKillTimerScriptComponent::SelfKillTimerScriptComponent(Actor* owner, int updateOrder)
+SelfKillTimerComponent::SelfKillTimerComponent(Actor* owner, int updateOrder)
 :Component(owner, updateOrder)
+,mLifeTimer(5.f)
 {
 }
 
-void SelfKillTimerScriptComponent::Update(float deltaTime)
+void SelfKillTimerComponent::Update(float deltaTime)
 {
-	mLifeTimer--;
-	if( mLifeTimer <0 )
+	mLifeTimer -= deltaTime;
+	if( mLifeTimer <0.f )
 		mOwner->SetState(Actor::EDead);
 }

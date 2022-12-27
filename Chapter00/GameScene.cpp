@@ -306,7 +306,7 @@ void GameScene::UpdateGame()
 		pos.z += 100.f;
 		{
 			auto a = new SphereActor(mGame);
-			auto stk = new SelfKillTimerScriptComponent(a);
+			auto stk = new SelfKillTimerComponent(a);
 			a->SetPosition(pos + vec*100.f);
 			a->SetScale(50.f);
 			auto scm = new SphereColliderComponent(a, false);
