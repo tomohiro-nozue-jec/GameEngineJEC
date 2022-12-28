@@ -50,14 +50,12 @@ void GameScene::LoadData()
 
 	// キューブプリミティブ
 	{
-		auto a = new Actor(mGame);
-		auto mc = new MeshComponent(a);
-		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
-		mc->SetMesh(mesh);
-
-		auto move = new MoveTestComponent(a);
-		move->SetForwardSpeed(50.f);
-		move->SetAngularSpeed(0.1f);
+		auto a = new CubeActor(mGame);
+		a->SetScale(100);
+		auto mtc = new MoveTestComponent(a);
+		mtc->SetForwardSpeed(50.f);
+		mtc->SetAngularSpeed(0.1f);
+		mtc->SetLifeTimer(5.f);
 	}
 }
 

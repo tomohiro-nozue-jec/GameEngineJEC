@@ -69,7 +69,6 @@ void GameScene::LoadData()
 			scm->InitCollisionObject(Vector3::Zero, 50.f);
 			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);
-			rb->InitRigitBody();
 		}
 
 		{
@@ -83,7 +82,6 @@ void GameScene::LoadData()
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
-				rb->InitRigitBody();
 			}
 			{
 				a = new CylinderActor(mGame);
@@ -95,7 +93,6 @@ void GameScene::LoadData()
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
-				rb->InitRigitBody();
 			}
 
 			{
@@ -108,7 +105,6 @@ void GameScene::LoadData()
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
-				rb->InitRigitBody();
 			}
 		}
 		{
@@ -122,7 +118,6 @@ void GameScene::LoadData()
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
-				rb->InitRigitBody();
 			}
 			{
 				a = new SphereActor(mGame);
@@ -134,7 +129,6 @@ void GameScene::LoadData()
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
-				rb->InitRigitBody();
 			}
 		}
 
@@ -313,7 +307,6 @@ void GameScene::UpdateGame()
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);
-			rb->InitRigitBody();
 			rb->ApplyForce(vec * 1000000.f, Vector3::Zero);
 		}
 

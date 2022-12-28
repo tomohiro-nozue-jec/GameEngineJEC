@@ -17,13 +17,14 @@ public:
 	RigidBodyComponent(class Actor* owner);
 	~RigidBodyComponent();
 
-	void InitRigitBody(float _mass= 10.f);
 	class btRigidBody* GetRigitBody();
-	void Update(float deltaTime);
+	void Start()override;
+	void Update(float deltaTime)override;
 
 	void SetLinearFactor(const Vector3 &vec);
 	void SetAngularFactor(const Vector3 &vec);
 	void SetGravity(const Vector3& vec);
+	void SetMass(float mass) { mMass = mass; }
 
 	void ApplyForce(const Vector3& force, const Vector3& pos);
 
@@ -34,4 +35,11 @@ private:
 	class btRigidBody* mpRigitBody;
 	class btDefaultMotionState* mpMyMotionState;
 	Vector3 mCenter;
+	float mMass;
+
+	Vector3 mLinearFactor;
+	Vector3 mAngularFactor;
+	Vector3 mGravity;
+	Vector3 mForce;
+	Vector3 mForcePos;
 };

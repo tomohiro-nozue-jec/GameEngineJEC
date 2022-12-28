@@ -23,7 +23,6 @@ SphereColliderComponent::~SphereColliderComponent()
 {
 }
 
-
 void SphereColliderComponent::InitCollisionObject(const Vector3& center, float radius)
 {
 	mCenter = center;

@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{7406EC93-D97E-43FE-A871-20A700EA5C37}</ProjectGuid>
+    <ProjectGuid>{6F8BE257-E578-445A-8366-159E57067121}</ProjectGuid>
     <RootNamespace>GameEngineJEC</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectName>ChapterXX</ProjectName>

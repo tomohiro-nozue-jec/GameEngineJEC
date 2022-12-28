@@ -4,33 +4,16 @@
 class MoveTestComponent : public Component
 {
 public:
-	/**
-	* コンストラクタ
-	*
-	* @param[out] owner アクターインスタンスのポインタ
-	* @param[in] updateOrder 更新処理の優先順位
-	*/
-	// (the lower the update order, the earlier the component updates)
+	//コンストラクタ
 	MoveTestComponent(class Actor* owner, int updateOrder = 10);
 
-	/**
-	* デストラクタ
-	*
-	* @param[out] game Gameインスタンスのポインタ
-	*/
+	//デストラクタ
 	virtual ~MoveTestComponent();
 
-	/**
-	* 初回処理
-	*
-	*/
+	//初回処理
 	void Start() override;
 
-	/**
-	* 更新処理
-	*
-	* @param[out] deltaTime 1フレームあたりの時間経過（秒）
-	*/
+	//更新処理
 	void Update(float deltaTime) override;
 
 	void SetAngularSpeed(float speed) { mAngularSpeed = speed; }
