@@ -67,7 +67,6 @@ void GameScene::LoadData()
 		bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
 		bcc->SetFriction(0.9f);
 		auto rbc = new RigidBodyComponent(a);
-		//rbc->InitRigitBody();
 	}
 
 }
