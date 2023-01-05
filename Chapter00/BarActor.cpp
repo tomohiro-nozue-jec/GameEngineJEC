@@ -16,7 +16,7 @@ BarActor::BarActor(Game* game, Actor* parent)
 	:Actor(game, parent)
 {
 	auto mc = new MeshComponent(this);
-	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/cube.gpmesh"));
+	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
 
 	mMoveComp = new MoveComponent(this);
 	mMoveComp->SetStrafeSpeed(5.f);

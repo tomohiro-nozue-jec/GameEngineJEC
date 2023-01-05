@@ -17,7 +17,7 @@ GoalActor::GoalActor(Game* game, Actor* parent)
 	SetName("GOAL");
 
 	mMeshComp = new MeshComponent(this);
-	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/cube.gpmesh"));
+	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
 
 	SetPosition(Vector3(1400.f, 0.f, 300.f));
 	SetScale(Vector3(300.0f, 300.0f, 40.0f));
