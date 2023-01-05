@@ -18,14 +18,14 @@ CapsuleActor::CapsuleActor(Game* game, Actor* parent)
 {
 	mSphereTopMeshComp = new MeshComponent(this);
 	mSphereTopMeshComp->SetPosition(Vector3(0.f, 0.f, 0.5f));
-	mSphereTopMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/sphere.gpmesh"));
+	mSphereTopMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh"));
 
 	mSphereBottomMeshComp = new MeshComponent(this);
 	mSphereBottomMeshComp->SetPosition(Vector3(0.f, 0.f, -0.5f));
-	mSphereBottomMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/sphere.gpmesh"));
+	mSphereBottomMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh"));
 
 	mCylinderMeshComp = new MeshComponent(this);
-	mCylinderMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/cylinder.gpmesh"));
+	mCylinderMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cylinder.gpmesh"));
 }
 
 void CapsuleActor::SetScale(Vector3 scale) 

@@ -16,5 +16,5 @@ CubeActor::CubeActor(Game* game, Actor* parent)
 	:Actor(game, parent)
 {
 	mMeshComp = new MeshComponent(this);
-	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/cube.gpmesh"));
+	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
 }
