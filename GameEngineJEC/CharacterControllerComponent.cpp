@@ -16,7 +16,7 @@
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 #include "CharacterControllerComponent.h"
 
-CharacterControllerComponent::CharacterControllerComponent(Actor* owner, bool isTrigger = 0)
+CharacterControllerComponent::CharacterControllerComponent(Actor* owner, bool isTrigger)
 	:ColliderComponent(owner, isTrigger)
 	, mpCharacterController(nullptr)
 {

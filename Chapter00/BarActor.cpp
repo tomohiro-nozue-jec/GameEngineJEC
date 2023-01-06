@@ -29,13 +29,6 @@ BarActor::BarActor(Game* game, Actor* parent)
 	bcm->SetRestitution(1.f);
 
 	{
-		/// Create Dynamic Objects
-		btTransform startTransform;
-		startTransform.setIdentity();
-		auto pos = GetPosition();
-		startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
-		startTransform.setRotation(btQuaternion(GetRotation().x, GetRotation().y, GetRotation().z, GetRotation().w));
-
 		auto pGhostObject = bcm->GetGhostObject();
 		pGhostObject->setCollisionFlags(pGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT);
 

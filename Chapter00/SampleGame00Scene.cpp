@@ -132,6 +132,8 @@ void SampleGame00Scene::LoadData()
 void SampleGame00Scene::UnloadData()
 {
 	Scene::UnloadData();
+
+	if (mpScoreString) delete mpScoreString;
 }
 
 void SampleGame00Scene::UpdateGame()

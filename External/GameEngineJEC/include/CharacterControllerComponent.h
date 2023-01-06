@@ -13,7 +13,7 @@
 class CharacterControllerComponent : public ColliderComponent
 {
 public:
-	CharacterControllerComponent(class Actor* owner, bool isTrigger);
+	CharacterControllerComponent(class Actor* owner, bool isTrigger=false);
 	~CharacterControllerComponent();
 
 	//とりあえず仮実装なので、mpCharacterControllerをかえすが、いずれは直接アクセスすず、関数経由にする予定。
