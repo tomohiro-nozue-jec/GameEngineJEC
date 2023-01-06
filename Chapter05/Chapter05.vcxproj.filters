@@ -11,7 +11,7 @@
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
     <ClCompile Include="GameScene.cpp">
-      <Filter>ソースファイル\Component</Filter>
+      <Filter>ソースファイル\Scene</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

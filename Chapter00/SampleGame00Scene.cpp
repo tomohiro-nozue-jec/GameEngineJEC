@@ -152,7 +152,7 @@ void SampleGame00Scene::UpdateGame()
 		auto rb = new RigidBodyComponent(a);
 		rb->SetLinearFactor(Vector3(0.f, 1.f, 1.f));
 		rb->SetGravity(Vector3(0, 0.f, 0.f));
-		rb->ApplyForce(Vector3(0.f, 100000.f, 60000.f), Vector3::Zero);
+		rb->ApplyForce(Vector3(0.f, 100000.f, 60000.f));
 	}
 
 	{

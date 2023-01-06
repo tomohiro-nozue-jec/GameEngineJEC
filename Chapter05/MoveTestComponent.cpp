@@ -24,27 +24,37 @@ void MoveTestComponent::Start()
 //更新処理
 void MoveTestComponent::Update(float deltaTime)
 {
+	//回転の処理
 	if (!Math::NearZero(mAngularSpeed))
 	{
+		//現在の回転を取得
 		Quaternion rot = mOwner->GetRotation();
-		float angle = mAngularSpeed * deltaTime;
 
+		//現在の回転に回転を足す
+		float angle = mAngularSpeed * deltaTime;
 		Quaternion inc(Vector3::UnitZ, angle);
 		rot = Quaternion::Concatenate(rot, inc);
 
+		//回転をセット
 		mOwner->SetRotation(rot);
 	}
 
+	//移動の処理
 	if (!Math::NearZero(mForwardSpeed) || !Math::NearZero(mStrafeSpeed))
 	{
+		//現在の位置を取得
 		Vector3 pos = mOwner->GetPosition();
 
+		//現在の位置から前方に移動
 		pos += mOwner->GetForward() * mForwardSpeed * deltaTime;
+		//現在の位置から右に移動
 		pos += mOwner->GetRight() * mStrafeSpeed * deltaTime;
 
+		//移動をセット
 		mOwner->SetPosition(pos);
 	}
 
+	//時間がきたら消滅
 	{
 		mLifeTimer -= deltaTime;
 		if (mLifeTimer < 0.f)

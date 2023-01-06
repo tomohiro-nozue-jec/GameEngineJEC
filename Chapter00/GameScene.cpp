@@ -307,7 +307,7 @@ void GameScene::UpdateGame()
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);
-			rb->ApplyForce(vec * 1000000.f, Vector3::Zero);
+			rb->ApplyForce(vec * 1000000.f);
 		}
 
 	}
