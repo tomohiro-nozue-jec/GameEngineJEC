@@ -64,16 +64,20 @@ void Scene::UpdateGame()
 	if (mGame->GetState() == Game::EGameplay)
 	{
 
+		mGame->SetUpdatingActors(true);
 		if (mGame->GetPhysWorldEx()) {
 			mGame->GetPhysWorldEx()->Update(mDeltaTime);
 		}
+		mGame->SetUpdatingActors(false);
 
 		// Start all actors
+		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetStartActors())
 		{
 			actor->Start();
 		}
 		mGame->ClearStartActors();
+		mGame->SetUpdatingActors(false);
 
 		// Update all actors
 		mGame->SetUpdatingActors(true);

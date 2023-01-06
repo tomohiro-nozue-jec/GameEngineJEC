@@ -182,6 +182,8 @@ void Game::ProcessInput()
 
 	if (mGameState == EGameplay)
 	{
+
+		SetUpdatingActors(true);
 		for (auto actor : mActors)
 		{
 			if (actor->GetState() == Actor::EActive)
@@ -189,6 +191,7 @@ void Game::ProcessInput()
 				actor->ProcessInput(state);
 			}
 		}
+		SetUpdatingActors(false);
 	}
 	else if (!mUIStack.empty())
 	{
