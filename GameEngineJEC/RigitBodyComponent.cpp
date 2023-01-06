@@ -23,7 +23,7 @@ RigidBodyComponent::RigidBodyComponent(Actor* owner)
 	, mCenter(Vector3::Zero)
 	, mLinearFactor(Vector3(1.f, 1.f, 1.f))
 	, mAngularFactor(Vector3(1.f, 1.f, 1.f))
-	, mGravity(Vector3(0, 0, -10000.f))
+	, mGravity(Vector3(0, 0, -9.8f * 100.f))
 	, mForce(Vector3::Zero)
 	, mForcePos(Vector3::Zero)
 	, mMass(10.f)
@@ -84,12 +84,12 @@ void RigidBodyComponent::Start()
 	mpRigitBody->setFriction(cc->GetFriction());
 	mpRigitBody->setRestitution(cc->GetRestitution());
 
+	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
+
 	SetLinearFactor(mLinearFactor);
 	SetAngularFactor(mAngularFactor);
-	SetGravity(mGravity);
 	ApplyForce(mForce, mForcePos);
-
-	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
+	SetGravity(mGravity);
 
 }
 
