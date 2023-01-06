@@ -10,7 +10,10 @@
     <ClCompile Include="GameMain.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="MoveTestComponent.cpp">
+    <ClCompile Include="PlayerComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
   </ItemGroup>
@@ -50,7 +53,10 @@
     <ClInclude Include="GameMain.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
-    <ClInclude Include="MoveTestComponent.h">
+    <ClInclude Include="PlayerComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>

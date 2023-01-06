@@ -9,7 +9,8 @@
 #include "GameEngineJEC.h"
 
 #include "GameScene.h"
-#include "MoveTestComponent.h"
+#include "PlayerComponent.h"
+#include "EnemyComponent.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
 {
@@ -53,21 +54,38 @@ void GameScene::LoadData()
 		auto a = new PlaneActor(mGame);
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		a->SetScale(Vector3(1000.0f, 1000.0f, 1000.0f));
-		auto spcc = new StaticPlaneColliderComponent(a, false);
-		spcc->InitCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
+		auto spcc = new PlaneColliderComponent(a, false);
+		spcc->InitCollisionObject(Vector3::Zero, Vector2(500.f, 500.f));
 		spcc->SetRestitution(0.75f);
 	}
 
-	// キューブプリミティブ
+	// スフィア（球）プリミティブ(プレイヤー)
 	{
-		auto a = new CubeActor(mGame);
-		a->SetPosition(Vector3(0.0f, 10.0f, 550.0f));
+		auto a = new SphereActor(mGame);
+		a->SetName("Player");
+		a->SetPosition(Vector3(0.0f, 10.0f, 100.0f));
 		a->SetScale(100.f);
-		auto bcc = new BoxColliderComponent(a, false);
-		bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
+		auto bcc = new SphereColliderComponent(a, false);
+		bcc->InitCollisionObject(Vector3::Zero, 50.f);
 		bcc->SetFriction(0.9f);
 		auto rbc = new RigidBodyComponent(a);
+		auto pc = new PlayerComponent(a);
 	}
+
+	// キューブ（立方体）プリミティブ(敵)
+	{
+		for (int e = 0; e < 3; e++) {
+			auto a = new CubeActor(mGame);
+			a->SetPosition(Vector3( 300.f, 300.f*e-300.f, 50.0f));
+			a->SetScale(100.f);
+			auto bcc = new BoxColliderComponent(a, false);
+			bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
+			bcc->SetFriction(0.9f);
+			auto rbc = new RigidBodyComponent(a);
+			auto pc = new EnemyComponent(a);
+		}
+	}
+
 
 }
 
