@@ -1,12 +1,3 @@
-// ----------------------------------------------------------------
-// From Game Programming in C++ by Sanjay Madhav
-// Copyright (C) 2017 Sanjay Madhav. All rights reserved.
-// 
-// Released under the BSD License
-// See LICENSE in root directory for full details.
-// ----------------------------------------------------------------
-
-
 #include "GameEngineJEC.h"
 #include "BarActor.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
@@ -36,17 +27,13 @@ BarActor::BarActor(Game* game, Actor* parent)
 		GetGame()->GetPhysWorldEx()->RemoveCollisionObject(pGhostObject);
 		GetGame()->GetPhysWorldEx()->AddCollisionObject(pGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::DefaultFilter);
 	}
-
 }
 
 void BarActor::ActorInput(const struct InputState& state)
 {
 	float rightSpeed = 0.0f;
-
 	rightSpeed += Math::Pi * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight")* 100.f;
-
 	mMoveComp->SetStrafeSpeed(rightSpeed);
-
 }
 
 void BarActor::OnCollisionEnter(const Collision& other)
@@ -59,6 +46,8 @@ void BarActor::OnCollisionEnter(const Collision& other)
 void BarActor::OnCollisionStay()
 {
 	Actor::OnCollisionStay();
+
+	mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() * -1.f);
 
 	printf("BarActor::OnCollisionStay()\n");
 }
