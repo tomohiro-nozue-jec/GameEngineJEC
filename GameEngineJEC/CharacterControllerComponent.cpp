@@ -31,7 +31,6 @@ CharacterControllerComponent::~CharacterControllerComponent()
 
 }
 
-
 void CharacterControllerComponent::InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight, float slopeRadians)
 {
 	mCenter = center;
@@ -88,6 +87,20 @@ void CharacterControllerComponent::SetAngularVelocity(const Vector3& velocity)
 {
 	mpCharacterController->setAngularVelocity(btVector3(velocity.x, velocity.y, velocity.z));
 }
+
+void CharacterControllerComponent::SetFallSpeed(float fallSpeed)
+{
+	mpCharacterController->setFallSpeed(fallSpeed);
+}
+void CharacterControllerComponent::SetRestitution(float rest)
+{
+	mpCharacterController->getGhostObject()->setRestitution(rest);
+}
+void CharacterControllerComponent::SetGravity(const Vector3& gravity)
+{
+	mpCharacterController->setGravity(btVector3(gravity.x, gravity.y, gravity.z));
+}
+
 
 bool CharacterControllerComponent::OnGround() const
 {

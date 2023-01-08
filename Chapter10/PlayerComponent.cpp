@@ -27,20 +27,17 @@ void PlayerComponent::Update(float deltaTime)
 	//キャラクターコントロールの場合
 	if (mpCharaCtrlComp)
 	{
-		auto cc = mpCharaCtrlComp->GetBtCharacterController();
-		if (cc) { assert("cc is null."); }
-
 #if 1
 		// 前進
 		// ※計算は 1/120　秒で ※これ、Bullet側でどうにかする予定。CharacterControllerのバグ？
 		float forwardSpeed = 200.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
 		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime * 0.5f;
-		cc->setWalkDirection(btVector3(btScalar(dir.x), btScalar(dir.y), btScalar(dir.z)));
+		mpCharaCtrlComp->SetWalkDirection(dir);
 
 		// 旋回
 		float angularSpeed = Math::Pi * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
-		if( cc->onGround() == false) { angularSpeed *= 0.25f; }
-		cc->setAngularVelocity(btVector3(0, 0, btScalar(angularSpeed)));
+		if(!mpCharaCtrlComp->OnGround()) { angularSpeed *= 0.25f; }
+		mpCharaCtrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
 #else
 		// 前進
 		// ※計算は 1/120　秒で ※これ、Bullet側でどうにかする予定。CharacterControllerのバグ？
@@ -50,14 +47,14 @@ void PlayerComponent::Update(float deltaTime)
 		float strafeSpeed = 200.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
 		dir += GetOwner()->GetRight() * strafeSpeed * deltaTime*0.5f;
 
-		cc->setWalkDirection(btVector3(btScalar(dir.x), btScalar(dir.y), btScalar(dir.z)));
+		mpCharaCtrlComp->SetWalkDirection(dir));
 #endif
 
 		// ジャンプ
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump")== EPressed
-			&& cc->onGround())
+			&& mpCharaCtrlComp->OnGround())
 		{
-			cc->applyImpulse(btVector3(0.f, 0.f, 600.f));
+			mpCharaCtrlComp->ApplyImpulse(Vector3(0.f, 0.f, 600.f));
 		}
 	}
 	//リジッドボディの場合（Unity同様におすすめではないけど、、、一応やってみた）

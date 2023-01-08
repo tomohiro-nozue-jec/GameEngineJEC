@@ -1,14 +1,5 @@
-// ----------------------------------------------------------------
-// From Game Programming in C++ by Tomohiro.Nozue
-// Copyright (C) 2022 Tomohiro.Nozue. All rights reserved.
-// 
-// Released under the BSD License
-// See LICENSE in root directory for full details.
-// ----------------------------------------------------------------
-
 #include "GameEngineJEC.h"
 #include "PlayerActor.h"
-#include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
 #include "AnimationControllerComponent.h"
 #include "PlayerAnimationStateMachine.h"
@@ -30,12 +21,9 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	//キャラクターコントローラーコンポーネントの生成＆設定
 	mCharaCntrlComp = new CharacterControllerComponent(this, false);
 	mCharaCntrlComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
-	auto cc = mCharaCntrlComp->GetBtCharacterController();
-	if (cc) {
-		cc->setGravity(btVector3(0, 0, -980.f));
-		cc->setFallSpeed(100000.f);
-		cc->getGhostObject()->setRestitution(0.f);
-	}
+	mCharaCntrlComp->SetGravity(Vector3(0, 0, -980.f));
+	mCharaCntrlComp->SetFallSpeed(100000.f);
+	mCharaCntrlComp->SetRestitution(0.f);
 
 	//アニメーションコントローラーコンポーネントの生成＆設定
 	mAnimCtrComp = new AnimationControllerComponent(this, 10, game->GetSkeleton("Assets/MobManSkin001.gpskel"), mMeshComp);
@@ -57,10 +45,6 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 void PlayerActor::ActorInput(const struct InputState& state)
 {
 	FollowActor::ActorInput(state);
-
-	//バレットのキャラクターコントローラー取得
-	auto cc = mCharaCntrlComp->GetBtCharacterController();
-	if (cc) { assert("cc is null."); }
 
 	// 前進
 	// ※計算は 1/120　秒で ※これ、Bullet側でどうにかする予定。CharacterControllerのバグ？

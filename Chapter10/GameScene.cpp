@@ -1,17 +1,9 @@
-// ----------------------------------------------------------------
-// From Game Programming in C++ by Tomohiro Nozue
-// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
-// 
-// Released under the BSD License
-// See LICENSE in root directory for full details.
-// ----------------------------------------------------------------
-
 #include "GameEngineJEC.h"
 
 #include "GameScene.h"
 #include "PlayerComponent.h"
 #include "EnemyComponent.h"
-#include "BulletCollision\CollisionDispatch\btGhostObject.h"
+
 
 GameScene::GameScene(Game* game) : Scene(game)
 	, mpScoreString(nullptr)
@@ -73,12 +65,9 @@ void GameScene::LoadData()
 #if 1
 		auto ccc = new CharacterControllerComponent(a);
 		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
-		auto cc = ccc->GetBtCharacterController();
-		if (cc) {
-			cc->setGravity(btVector3(0, 0, -980.f));
-			cc->setFallSpeed(10000.f);
-			cc->getGhostObject()->setRestitution(0.f);
-		}
+		ccc->SetGravity(Vector3(0, 0, -980.f));
+		ccc->SetFallSpeed(10000.f);
+		ccc->SetRestitution(0.f);
 #else
 		auto ccc = new CapsuleColliderComponent(a, false);
 		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
