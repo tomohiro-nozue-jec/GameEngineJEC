@@ -78,3 +78,23 @@ void CharacterControllerComponent::Update(float deltaTime)
 	qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
 	mOwner->SetRotation(qt);
 }
+
+void CharacterControllerComponent::SetWalkDirection(const Vector3& walkDirection)
+{
+	mpCharacterController->setWalkDirection(btVector3(walkDirection.x, walkDirection.y, walkDirection.z));
+}
+
+void CharacterControllerComponent::SetAngularVelocity(const Vector3& velocity)
+{
+	mpCharacterController->setAngularVelocity(btVector3(velocity.x, velocity.y, velocity.z));
+}
+
+bool CharacterControllerComponent::OnGround() const
+{
+	return mpCharacterController->onGround();
+}
+
+void CharacterControllerComponent::ApplyImpulse(const Vector3& v)
+{
+	mpCharacterController->applyImpulse(btVector3(v.x, v.y, v.z));
+}

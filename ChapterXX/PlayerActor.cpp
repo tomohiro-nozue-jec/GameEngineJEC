@@ -60,29 +60,29 @@ void PlayerActor::ActorInput(const struct InputState& state)
 
 	//バレットのキャラクターコントローラー取得
 	auto cc = mCharaCntrlComp->GetBtCharacterController();
-	if(cc) { assert("cc is null.");}
+	if (cc) { assert("cc is null."); }
 
 	// 前進
 	// ※計算は 1/120　秒で ※これ、Bullet側でどうにかする予定。CharacterControllerのバグ？
 	float forwardSpeed = 400.0f * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
 	auto dir = GetForward() * forwardSpeed * (1 / 120.f);
-	cc->setWalkDirection(btVector3(btScalar(dir.x), btScalar(dir.y), btScalar(dir.z)));
+	mCharaCntrlComp->SetWalkDirection(dir);
 
 	// 旋回
 	float angularSpeed = Math::Pi * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
-	if (cc->onGround()==false) { angularSpeed *= 0.25f;}
-	cc->setAngularVelocity(btVector3(0, 0, btScalar(angularSpeed)));
+	if (!mCharaCntrlComp->OnGround()) { angularSpeed *= 0.25f;}
+	mCharaCntrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
 
 	// ジャンプ
 	if (GetGame()->GetInputSystem()->GetActionMapingState("Jump")
-		== EPressed && cc->onGround())
+		== EPressed && mCharaCntrlComp->OnGround())
 	{
-		cc->applyImpulse(btVector3(0.f, 0.f, 600.f));
+		mCharaCntrlComp->ApplyImpulse(Vector3(0.f, 0.f, 600.f));
 	}
 
 	//アニメーションコントローラ用のパラメータ設定
 	mAnimCtrComp->SetParam("Speed", forwardSpeed);
-	mAnimCtrComp->SetParam("IsGroudn", cc->onGround());
+	mAnimCtrComp->SetParam("IsGroudn", mCharaCntrlComp->OnGround());
 }
 
 void PlayerActor::UpdateActor(float deltaTime) 

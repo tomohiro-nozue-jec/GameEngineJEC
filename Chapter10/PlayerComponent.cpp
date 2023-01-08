@@ -30,7 +30,7 @@ void PlayerComponent::Update(float deltaTime)
 		auto cc = mpCharaCtrlComp->GetBtCharacterController();
 		if (cc) { assert("cc is null."); }
 
-#if 0
+#if 1
 		// 前進
 		// ※計算は 1/120　秒で ※これ、Bullet側でどうにかする予定。CharacterControllerのバグ？
 		float forwardSpeed = 200.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
@@ -47,8 +47,8 @@ void PlayerComponent::Update(float deltaTime)
 		float forwardSpeed = 200.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
 		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime*0.5f;
 		// 横移動
-		float lateralSpeed = 200.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
-		dir += GetOwner()->GetRight() * lateralSpeed * deltaTime*0.5f;
+		float strafeSpeed = 200.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
+		dir += GetOwner()->GetRight() * strafeSpeed * deltaTime*0.5f;
 
 		cc->setWalkDirection(btVector3(btScalar(dir.x), btScalar(dir.y), btScalar(dir.z)));
 #endif
