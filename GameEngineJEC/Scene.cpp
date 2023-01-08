@@ -165,6 +165,17 @@ void Scene::LoadData()
 
 void Scene::UnloadData()
 {
+	// ここで再度Actor::Start()を実行していないと、
+	// シーン切り替え時に物理エンジンのところでエラーがおきる
+	// ※原因はRigidBodyComponent::Start()で物理関連の初期化をしているから。
+	mGame->SetUpdatingActors(true);
+	for (auto actor : mGame->GetStartActors())
+	{
+		actor->Start();
+	}
+	mGame->ClearStartActors();
+	mGame->SetUpdatingActors(false);
+
 	// Delete actors
 	// Because ~Actor calls RemoveActor, have to use a different style loop
 	while (!mGame->GetActors().empty())
@@ -202,5 +213,4 @@ void Scene::GenerateOutput()
 
 		mDebugPrints[0]->SetString(buffer, Vector2(0.f, 0.f), Color::Red, 32);
 	}
-
 }

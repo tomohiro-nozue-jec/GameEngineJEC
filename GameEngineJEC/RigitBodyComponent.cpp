@@ -57,7 +57,9 @@ void RigidBodyComponent::Start()
 	if (cc) {
 		colShape = cc->GetCollisionShape();
 		mCenter = cc->GetCenter();
+		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(cc);
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(cc->GetGhostObject());
+		cc->SetIsRigidBody(true);
 	}
 
 	/// Create Dynamic Objects
@@ -90,7 +92,6 @@ void RigidBodyComponent::Start()
 	SetAngularFactor(mAngularFactor);
 	ApplyForce(mForce, mForcePos);
 	SetGravity(mGravity);
-
 }
 
 void RigidBodyComponent::Update(float deltaTime)

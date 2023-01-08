@@ -23,6 +23,8 @@ public:
 	void Update(float deltaTime);
 	bool IsTrigger() { return mIsTrigger; }
 
+	void SetIsRigidBody(bool isRigidBody) { mIsRigidBody = isRigidBody; }
+
 	bool IsStayEx(class btCollisionObject* pco) { return mIsStayEx[pco]; }
 	void SetIsStayEx(class btCollisionObject* pco, bool isStay) { mIsStayEx[pco]= isStay; }
 
@@ -78,6 +80,7 @@ protected:
 	class btCollisionShape* mpColShape;
 	 Vector3 mCenter;
 	bool mIsTrigger;
+	bool mIsRigidBody;
 	std::map<class btCollisionObject *, bool> mIsStayEx;
 	std::map<class btCollisionObject*, int> mCount;
 
