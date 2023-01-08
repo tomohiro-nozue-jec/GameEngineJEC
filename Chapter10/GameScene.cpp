@@ -86,6 +86,10 @@ void GameScene::LoadData()
 		rbc->SetLinearFactor(Vector3::Zero);
 #endif
 		auto pc = new PlayerComponent(a);
+
+		auto a2 = new ArrowActor(mGame, a);
+		a2->SetName("Arrow");
+		a2->SetScale(1.5f);
 	}
 
 	//Score

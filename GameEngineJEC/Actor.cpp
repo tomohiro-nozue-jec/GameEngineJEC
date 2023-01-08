@@ -21,7 +21,7 @@ Actor::Actor(Game* game, Actor *parent)
 {
 	mGame->AddActor(this);
 	mRootComponent = new SceneComponent(this);
-	if (parent) 
+	if (parent)
 	{
 		mRootComponent->SetParent(parent->GetRootComponent());
 	}
@@ -31,7 +31,7 @@ Actor::~Actor()
 {
 	//親がいたら自分（子）を親から分離
 	mRootComponent->ClearParent();
-	////子のアクターがいたら、子のアクターは切り離す
+	//子のアクターがいたら、子のアクターは切り離す
 	mRootComponent->ClearChilds();
 
 	mGame->RemoveActor(this);
