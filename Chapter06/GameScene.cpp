@@ -85,8 +85,6 @@ void GameScene::LoadData()
 			auto pc = new EnemyComponent(a);
 		}
 	}
-
-
 }
 
 void GameScene::UnloadData()
