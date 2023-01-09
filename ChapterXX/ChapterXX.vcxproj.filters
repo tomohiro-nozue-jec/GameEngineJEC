@@ -22,6 +22,9 @@
     <ClCompile Include="PlayerAnimationStateMachine.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
+    <ClCompile Include="EnemyAIStateMachine.cpp">
+      <Filter>ソースファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ソースファイル">
@@ -69,6 +72,9 @@
       <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
     <ClInclude Include="PlayerAnimationStateMachine.h">
+      <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyAIStateMachine.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
   </ItemGroup>

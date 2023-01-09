@@ -12,6 +12,7 @@
 #include "PlayerActor.h"
 #include "GoalActor.h"
 #include "AmplitudeComponent.h"
+#include "EnemyAIStateMachine.h"
 
 
 
@@ -90,7 +91,6 @@ void GameScene::LoadData()
 		auto a = new GoalActor(mGame);
 	}
 
-
 	//Rotation Wall
 	{
 		auto a = new CubeActor(mGame);
@@ -100,6 +100,19 @@ void GameScene::LoadData()
 		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		auto mcm = new MoveComponent(a);
 		mcm->SetAngularSpeed(1.f);
+	}
+
+	//敵
+	{
+		auto a = new SphereActor(mGame);
+		a->SetPosition(Vector3(0.f, 0.f, 50.f));
+		a->SetScale(50.0f);
+		//AIコントローラーコンポーネントの生成
+		auto aiCtrComp = new AIControllerComponent(a);
+		aiCtrComp->RegisterState(new EnemyAI00(aiCtrComp, a));
+		aiCtrComp->RegisterState(new EnemyAI01(aiCtrComp, a));
+		aiCtrComp->SetParam("Distance", 1000.f);
+		aiCtrComp->ChangeState("AI01");
 	}
 }
 

@@ -38,7 +38,7 @@ protected:
 class AIStateMachine : public StateMachine
 {
 public:
-	AIStateMachine(class AIControllerComponent* owner, class Animation const* anim, class Actor const* target = nullptr)
+	AIStateMachine(class AIControllerComponent* owner, class Actor const* target = nullptr)
 		:StateMachine(target)
 		, mOwner(owner)
 	{
