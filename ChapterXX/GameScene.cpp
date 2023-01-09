@@ -111,7 +111,7 @@ void GameScene::LoadData()
 		auto aiCtrComp = new AIControllerComponent(a);
 		aiCtrComp->RegisterState(new EnemyAI00(aiCtrComp, a));
 		aiCtrComp->RegisterState(new EnemyAI01(aiCtrComp, a));
-		aiCtrComp->SetParam("Distance", 1000.f);
+		aiCtrComp->SetParam("TargetActor", mFollowActor);
 		aiCtrComp->ChangeState("AI01");
 	}
 }

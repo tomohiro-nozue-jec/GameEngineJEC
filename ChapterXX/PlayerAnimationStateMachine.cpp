@@ -9,12 +9,12 @@ void AniamtionIdle::Update(float deltaTime)
 	if (speed > 0.001f)
 	{
 		mOwner->ChangeState("Walk");
-		printf("Walk");
+		printf("AniamtionState:Walk\n");
 	}
 	else if (speed < 0.f)
 	{
 		mOwner->ChangeState("Back");
-		printf("Back");
+		printf("AniamtionState:Back\n");
 	}
 }
 
@@ -34,17 +34,17 @@ void AniamtionWalk::Update(float deltaTime)
 	if (speed >= 400.f)
 	{
 		mOwner->ChangeState("Run");
-		printf("Run");
+		printf("AniamtionState:Run\n");
 	}
 	else if (speed < 0.f)
 	{
 		mOwner->ChangeState("Back");
-		printf("Back");
+		printf("AniamtionState:Back\n");
 	}
 	else if (speed < 0.001f)
 	{
 		mOwner->ChangeState("Idle");
-		printf("Idle");
+		printf("AniamtionState:Idle\n");
 	}
 }
 
@@ -64,7 +64,7 @@ void AniamtionRun::Update(float deltaTime)
 	if (speed < 400.f)
 	{
 		mOwner->ChangeState("Walk");
-		printf("Walk");
+		printf("AniamtionState:Walk\n");
 	}
 }
 void AniamtionRun::OnEnter()
@@ -83,12 +83,12 @@ void AniamtionBack::Update(float deltaTime)
 	if (speed > 0.001f)
 	{
 		mOwner->ChangeState("Walk");
-		printf("Walk");
+		printf("AniamtionState:Walk\n");
 	}
 	else if (speed > 0.f)
 	{
 		mOwner->ChangeState("Idle");
-		printf("Idle");
+		printf("AniamtionState:Idle\n");
 	}
 }
 void AniamtionBack::OnEnter()
