@@ -1,0 +1,62 @@
+#include "Actor.h"
+#include "Skeleton.h"
+#include "SkeletalMeshComponent.h"
+#include "StateMachine.h"
+#include "StateMachineControllerComponent.h"
+
+//コンストラクタ
+StateMachineControllerComponent::StateMachineControllerComponent(Actor* owner, int updateOrder)
+	:Component(owner, updateOrder),
+	mCurrentState(nullptr)
+{
+}
+
+//更新処理
+void StateMachineControllerComponent::Update(float deltaTime)
+{
+	if (mCurrentState)
+	{
+		mCurrentState->Update(deltaTime);
+	}
+}
+
+
+void StateMachineControllerComponent::ChangeState(const std::string& name)
+{
+	// First exit the current state
+	if (mCurrentState)
+	{
+		mCurrentState->OnExit();
+	}
+
+	// Try to find the new state from the map
+	auto iter = mStateMap.find(name);
+	if (iter != mStateMap.end())
+	{
+		mCurrentState = iter->second;
+		// We're entering the new state
+		mCurrentState->OnEnter();
+	}
+	else
+	{
+		//SDL_Log("Could not find AIState %s in state map", name.c_str());
+		mCurrentState = nullptr;
+	}
+}
+
+void StateMachineControllerComponent::RegisterState(StateMachine* state)
+{
+	mStateMap.emplace(state->GetName(), state);
+}
+
+
+//デストラクタ
+StateMachineControllerComponent::~StateMachineControllerComponent()
+{
+	for (auto it = mStateMap.begin(); it != mStateMap.end(); it++)
+	{
+		if (it->second)
+			delete it->second;
+	}
+	mStateMap.clear();
+}
