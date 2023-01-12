@@ -54,4 +54,48 @@
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Shaders\DepthShadow.vert">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\DepthShadowSkinned.vert">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\GBufferGlobal.frag">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\GBufferGlobal.vert">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\GBufferPointLight.frag">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\GBufferWrite.frag">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\Phong.frag">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\Phong.vert">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\Skinned.vert">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\Sprite.frag">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\Sprite.vert">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\BasicMesh.frag">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\BasicMesh.vert">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+    <None Include="Shaders\DepthShadow.frag">
+      <Filter>シェーダーファイル</Filter>
+    </None>
+  </ItemGroup>
 </Project>

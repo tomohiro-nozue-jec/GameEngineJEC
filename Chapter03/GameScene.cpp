@@ -24,7 +24,7 @@ void GameScene::LoadData()
 		auto a = new Actor(mGame);
 		auto cm = new CameraComponent(a);
 		auto camPos = Vector3(-800.0f, 400.0f, 1200.0f);
-		auto camTarget = Vector3(400, 500, 0);
+		auto camTarget = Vector3(400.f, 500.f, 0);
 		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
 		cm->SetViewMatrix(view);
 	}
@@ -50,8 +50,9 @@ void GameScene::LoadData()
 	// キューブプリミティブ
 	{
 		auto a = new Actor(mGame);
+		a->SetScale(100.f);
 		auto mc = new MeshComponent(a);
-		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
+		auto mesh = mGame->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh");
 		mc->SetMesh(mesh);
 	}
 }

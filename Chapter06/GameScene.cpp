@@ -78,11 +78,12 @@ void GameScene::LoadData()
 			auto a = new CubeActor(mGame);
 			a->SetPosition(Vector3( 300.f, 300.f*e-300.f, 50.0f));
 			a->SetScale(100.f);
+
 			auto bcc = new BoxColliderComponent(a, false);
 			bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
 			bcc->SetFriction(0.9f);
+
 			auto rbc = new RigidBodyComponent(a);
-			auto pc = new EnemyComponent(a);
 		}
 	}
 }

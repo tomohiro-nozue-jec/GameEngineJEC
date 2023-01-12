@@ -280,9 +280,10 @@ private:
 	std::vector<class Component*> mComponents;
 	class Game* mGame;
 
+	SceneComponent* mRootComponent;
+
 	std::string mName;
 protected:
 	bool mRecomputeWorldTransform;
 
-	SceneComponent* mRootComponent;
 };

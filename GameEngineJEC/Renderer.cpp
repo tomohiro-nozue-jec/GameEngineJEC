@@ -627,8 +627,8 @@ bool Renderer::CreateDepthShadow()
 	}
 
 	{
-		int width = 1024;
-		int height = 1024;
+		int width = 512*2;
+		int height = 512*2;
 
 		// Generate a frame buffer for the mirror texture
 		glGenFramebuffers(1, &mDepthShadowBuffer2);

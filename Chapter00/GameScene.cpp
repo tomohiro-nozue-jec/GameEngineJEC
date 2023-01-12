@@ -143,7 +143,8 @@ void GameScene::LoadData()
 
 	#if 1
 			a = new PlaneActor(mGame);
-			a->SetPosition(Vector3(0.0f, 0.0f, -1000.0f));
+			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
+			//a->SetPosition(Vector3(0.0f, 0.0f, -1000.0f));
 			a->SetScale(Vector3(1000000.0f, 1000000.0f, 1.0f));
 	#else
 			a = new Actor(mGame);
