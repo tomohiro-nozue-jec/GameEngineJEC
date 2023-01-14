@@ -108,6 +108,13 @@ bool Game::Initialize()
 		return false;
 	}
 	
+	//デフォルトのMesh読み込み
+	GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
+	GetRenderer()->GetMesh("Assets/3pg_cube.gpmesh");
+	GetRenderer()->GetMesh("Assets/3pg_cylinder.gpmesh");
+	GetRenderer()->GetMesh("Assets/3pg_sphere.gpmesh");
+	GetRenderer()->GetMesh("Assets/3pg_plane.gpmesh");
+
 	return true;
 }
 
@@ -246,6 +253,13 @@ void Game::HandleKeyPress(int key)
 
 void Game::Shutdown()
 {
+	//デフォルトのMeshデータ削除
+	GetRenderer()->UnloadMeshData("Assets/xyz_arrow_100.gpmesh");
+	GetRenderer()->UnloadMeshData("Assets/3pg_cube.gpmesh");
+	GetRenderer()->UnloadMeshData("Assets/3pg_cylinder.gpmesh");
+	GetRenderer()->UnloadMeshData("Assets/3pg_sphere.gpmesh");
+	GetRenderer()->UnloadMeshData("Assets/3pg_plane.gpmesh");
+
 	//シーンで使用したリソースの解放
 	mNowScene->UnloadData();
 

@@ -263,9 +263,7 @@ void GameScene::UnloadData()
 	Scene::UnloadData();
 
 	//Meshƒf[ƒ^íœ
-	mGame->GetRenderer()->UnloadMeshData("Assets/3dpg_plane.gpmesh");
 	mGame->GetRenderer()->UnloadMeshData("Assets/CatWarrior.gpmesh");
-	mGame->GetRenderer()->UnloadMeshData("Assets/3dpg_cube.gpmesh");
 	mGame->UnloadSkeletonData("Assets/CatWarrior.gpskel");
 	mGame->UnloadAnimationData("Assets/CatActionIdle.gpanim");
 	mGame->UnloadAnimationData("Assets/CatRunSprint.gpanim");

@@ -60,10 +60,6 @@ void GameScene::LoadData()
 void GameScene::UnloadData()
 {
 	Scene::UnloadData();
-
-	//Meshƒf[ƒ^íœ
-	mGame->GetRenderer()->UnloadMeshData("Assets/xyz_arrow_100.gpmesh");
-	auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
 }
 
 void GameScene::GenerateOutput()
