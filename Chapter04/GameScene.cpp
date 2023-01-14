@@ -12,6 +12,7 @@
 
 GameScene::GameScene(Game* game) : Scene(game)
 	, mAngle(0.f)
+	, mpCube(nullptr)
 {
 }
 
@@ -50,25 +51,37 @@ void GameScene::LoadData()
 
 	// キューブプリミティブ
 	{
+		auto a = new CubeActor(mGame);
+		a->SetScale(100.f);
+		a->SetPosition(Vector3(0.f, 0.f, 100.f));
+		a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(45.f)));
+	}
+
+	// キューブプリミティブ
+	{
+		mpCube = new CubeActor(mGame);
+		mpCube->SetScale(100.f);
+		mpCube->SetPosition(Vector3(0.f, 0.f, 100.f));
+		mpCube->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(45.f)));
+	}
+
+	// キューブプリミティブ
+	{
 		for (int i = 0; i < 5; i++) {
-			pACubes[i] = new Actor(mGame);
-			pACubes[i]->SetPosition(Vector3(0.0f, 120.f * i, 0.0f));
-			pACubes[i]->SetScale(100.f);
-			auto mc = new MeshComponent(pACubes[i]);
+			mpCubes[i] = new Actor(mGame);
+			mpCubes[i]->SetPosition(Vector3(0.0f, 120.f * i, 0.0f));
+			mpCubes[i]->SetScale(100.f);
+			auto mc = new MeshComponent(mpCubes[i]);
 			auto mesh = mGame->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh");
 			mc->SetMesh(mesh);
 		}
-		pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
+		mpCubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
 	}
 }
 
 void GameScene::UnloadData()
 {
 	Scene::UnloadData();
-
-	//Meshデータ削除
-	mGame->GetRenderer()->UnloadMeshData("Assets/xyz_arrow_100.gpmesh");
-	auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
 }
 
 void GameScene::GenerateOutput()
@@ -84,8 +97,12 @@ void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
 
+	auto pos= mpCube->GetPosition();
+	pos.y += 100.f * GetDeltaTime();
+	mpCube->SetPosition(pos);
+
 	mAngle += 90.f * this->GetDeltaTime();
-	pACubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
-	pACubes[0]->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(mAngle/2.f)));
-	pACubes[0]->SetScale(100.f);
+	mpCubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
+	mpCubes[0]->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(mAngle/2.f)));
+	mpCubes[0]->SetScale(100.f);
 }
