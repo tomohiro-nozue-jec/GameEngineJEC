@@ -90,13 +90,13 @@ public:
 	void SetPosition(const Vector3& pos) { mRootComponent->SetPosition(pos); mRecomputeWorldTransform = true; }
 
 	/**
-	* スケールの長さを習得
+	* スケールの長さを取得
 	* 
 	* @return float スケールの長さ
 	*/
 	float GetScaleLength() const { return mRootComponent->GetScale().Length(); }
 	/**
-	* スケールを習得
+	* スケールを取得
 	*
 	* @return Vector3 スケール
 	*/
@@ -118,7 +118,7 @@ public:
 	void SetScale(float scale) { mRootComponent->SetScale( Vector3(scale, scale, scale)); mRecomputeWorldTransform = true; }
 	
 	/**
-	* 回転（クォータニオン）を習得
+	* 回転（クォータニオン）を取得
 	*
 	* @return Quaternion クォータニオン
 	*/
