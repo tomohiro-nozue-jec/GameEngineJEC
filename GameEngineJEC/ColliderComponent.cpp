@@ -16,9 +16,10 @@
 
 ColliderComponent::ColliderComponent(Actor* owner, bool isTrigger)
 	:Component(owner)
-	,mpGhostObject(nullptr)
-	,mIsTrigger(isTrigger)
-	,mpColShape(nullptr)
+	, mpGhostObject(nullptr)
+	, mIsTrigger(isTrigger)
+	, mIsRigidBody(false)
+	, mpColShape(nullptr)
 {
 	mOwner->GetGame()->GetPhysWorldEx()->AddColliderComponent(this);
 	mOwner->GetGame()->GetPhysWorldEx()->AddAction(this);
@@ -33,7 +34,7 @@ ColliderComponent::~ColliderComponent()
 		delete mpGhostObject;
 	}
 
-	if(mpColShape) delete mpColShape;
+	if (mpColShape) delete mpColShape;
 
 	mOwner->GetGame()->GetPhysWorldEx()->RemoveColliderComponent(this);
 	mCount.clear();
@@ -46,7 +47,11 @@ void ColliderComponent::updateAction(btCollisionWorld* collisionWorld, btScalar 
 void ColliderComponent::Update(float deltaTime)
 {
 	// Base class update moves based on forward speed
+#if 0
 	if (mpGhostObject) {
+#else
+	if (!mIsRigidBody) {
+#endif
 		btTransform startTransform;
 		startTransform.setIdentity();
 		auto pos = mOwner->GetPosition() + mCenter;

@@ -44,17 +44,7 @@ void MeshComponent::Draw(Shader* shader)
 {
 	if (mMesh)
 	{
-#if 0
-		mWorldTransform = Matrix4::CreateScale(mScale);
-		mWorldTransform *= Matrix4::CreateFromQuaternion(mRotation);
-		mWorldTransform *= Matrix4::CreateTranslation(mPosition);
-
-		// Set the world transform
-		shader->SetMatrixUniform("uWorldTransform", mWorldTransform * mOwner->GetWorldTransform());
-#else
 		shader->SetMatrixUniform("uWorldTransform", mWorldTransform);
-#endif
-		// Set specular power
 		shader->SetFloatUniform("uSpecPower", mMesh->GetSpecPower());
 		// Set the active texture
 		Texture* t = mMesh->GetTexture(mTextureIndex);

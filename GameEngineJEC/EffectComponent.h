@@ -7,13 +7,13 @@
 // ----------------------------------------------------------------
 
 #pragma once
-#include "Component.h"
+#include "SceneComponent.h"
 #include <Effekseer.h>
 
-class EffectComponent : public Component
+class EffectComponent : public SceneComponent
 {
 public:
-	EffectComponent(class Actor* owner);
+	EffectComponent(class Actor* owner, SceneComponent* parent = nullptr);
 	~EffectComponent();
 
 	void Update(float deltaTime) override;

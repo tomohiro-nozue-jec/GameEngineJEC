@@ -52,13 +52,6 @@ public:
 	virtual void StartActor();
 
 	// Update function called from Game (not overridable)
-	void UpdatePre(float deltaTime);
-	// Updates all the components attached to the actor (not overridable)
-	void UpdatePreComponents(float deltaTime);
-	// Any actor-specific update code (overridable)
-	virtual void UpdatePreActor(float deltaTime);
-
-	// Update function called from Game (not overridable)
 	void Update(float deltaTime);
 	// Updates all the components attached to the actor (not overridable)
 	void UpdateComponents(float deltaTime);
@@ -73,6 +66,9 @@ public:
 	virtual void UpdateAfterActor(float deltaTime);
 
 	SceneComponent* GetRootComponent() { return mRootComponent; }
+
+	const std::vector<class Component*>& GetComponents() const { return mComponents; }
+
 
 	// ProcessInput function called from Game (not overridable)
 	void ProcessInput(const struct InputState& state);
@@ -94,13 +90,13 @@ public:
 	void SetPosition(const Vector3& pos) { mRootComponent->SetPosition(pos); mRecomputeWorldTransform = true; }
 
 	/**
-	* スケールの長さを習得
+	* スケールの長さを取得
 	* 
 	* @return float スケールの長さ
 	*/
 	float GetScaleLength() const { return mRootComponent->GetScale().Length(); }
 	/**
-	* スケールを習得
+	* スケールを取得
 	*
 	* @return Vector3 スケール
 	*/
@@ -122,7 +118,7 @@ public:
 	void SetScale(float scale) { mRootComponent->SetScale( Vector3(scale, scale, scale)); mRecomputeWorldTransform = true; }
 	
 	/**
-	* 回転（クォータニオン）を習得
+	* 回転（クォータニオン）を取得
 	*
 	* @return Quaternion クォータニオン
 	*/
@@ -152,13 +148,13 @@ public:
 	*
 	* @return Vector3 前方向のベクトル
 	*/
-	Vector3 GetForward() const { return Vector3::Transform(Vector3::UnitX, mRootComponent->GetRotation()); }
+	Vector3 GetForward() const { return Vector3::Transform(Vector3::Foward, mRootComponent->GetRotation()); }
 	/**
 	* 右方向のベクトルを取得
 	*
 	* @return Vector 右方向のベクトル
 	*/
-	Vector3 GetRight() const { return Vector3::Transform(Vector3::UnitY, mRootComponent->GetRotation()); }
+	Vector3 GetRight() const { return Vector3::Transform(Vector3::Right, mRootComponent->GetRotation()); }
 
 	/**
 	* 指定方向に回転
@@ -284,9 +280,10 @@ private:
 	std::vector<class Component*> mComponents;
 	class Game* mGame;
 
+	SceneComponent* mRootComponent;
+
 	std::string mName;
 protected:
 	bool mRecomputeWorldTransform;
 
-	SceneComponent* mRootComponent;
 };

@@ -145,7 +145,7 @@
     <ClCompile Include="InputSystem.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="SelfKillTimerScriptComponent.cpp">
+    <ClCompile Include="SelfKillTimerComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
     <ClCompile Include="JecMath.cpp">
@@ -167,6 +167,12 @@
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
     <ClCompile Include="SceneComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="AIControllerComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="StateMachineControllerComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
   </ItemGroup>
@@ -333,7 +339,7 @@
     <ClInclude Include="SampleGame00Scene.h">
       <Filter>ヘッダーファイル\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="SelfKillTimerScriptComponent.h">
+    <ClInclude Include="SelfKillTimerComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
     <ClInclude Include="PrintString.h">
@@ -348,10 +354,16 @@
     <ClInclude Include="AnimationControllerComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
-    <ClInclude Include="AnimationStateMachine.h">
+    <ClInclude Include="StateMachine.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
     <ClInclude Include="SceneComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="StateMachineControllerComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="AIControllerComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>

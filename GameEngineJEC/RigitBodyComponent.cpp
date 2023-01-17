@@ -16,12 +16,17 @@
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 
-
 RigidBodyComponent::RigidBodyComponent(Actor* owner)
 	:Component(owner)
 	, mpMyMotionState(nullptr)
 	, mpRigitBody(nullptr)
 	, mCenter(Vector3::Zero)
+	, mLinearFactor(Vector3(1.f, 1.f, 1.f))
+	, mAngularFactor(Vector3(1.f, 1.f, 1.f))
+	, mGravity(Vector3(0, 0, -9.8f * 100.f))
+	, mForce(Vector3::Zero)
+	, mForcePos(Vector3::Zero)
+	, mMass(10.f)
 {
 	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBodyComponent(this);
 	mOwner->GetGame()->GetPhysWorldEx()->AddAction(this);
@@ -45,6 +50,50 @@ void RigidBodyComponent::updateAction(btCollisionWorld* collisionWorld, btScalar
 {
 }
 
+void RigidBodyComponent::Start()
+{
+	btCollisionShape* colShape = nullptr;
+	auto cc = this->GetOwner()->GetComponent<ColliderComponent>();
+	if (cc) {
+		colShape = cc->GetCollisionShape();
+		mCenter = cc->GetCenter();
+		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(cc);
+		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(cc->GetGhostObject());
+		cc->SetIsRigidBody(true);
+	}
+
+	/// Create Dynamic Objects
+	btTransform startTransform;
+	startTransform.setIdentity();
+	auto pos = mOwner->GetPosition() + mCenter;
+	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
+	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
+
+	btScalar mass(mMass);
+
+	//rigidbody is dynamic if and only if mass is non zero, otherwise static
+	bool isDynamic = (mass > 0.00001f);
+
+	btVector3 localInertia(0, 0, 0);
+	if (isDynamic && colShape)
+		colShape->calculateLocalInertia(mass, localInertia);
+
+	//using motionstate is recommended, it provides interpolation capabilities, and only synchronizes 'active' objects
+	mpMyMotionState = new btDefaultMotionState(startTransform);
+	btRigidBody::btRigidBodyConstructionInfo rbInfo(mass, mpMyMotionState, colShape, localInertia);
+	mpRigitBody = new btRigidBody(rbInfo);
+	mpRigitBody->setUserPointer((void*)cc);
+	mpRigitBody->setFriction(cc->GetFriction());
+	mpRigitBody->setRestitution(cc->GetRestitution());
+
+	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
+
+	SetLinearFactor(mLinearFactor);
+	SetAngularFactor(mAngularFactor);
+	ApplyForce(mForce, mForcePos);
+	SetGravity(mGravity);
+}
+
 void RigidBodyComponent::Update(float deltaTime)
 {
 	// Base class update moves based on forward speed
@@ -64,69 +113,41 @@ void RigidBodyComponent::Update(float deltaTime)
 	}
 }
 
-void RigidBodyComponent::InitRigitBody(float _mass)
-{
-	btCollisionShape* colShape = nullptr;
-	auto cc = this->GetOwner()->GetComponent<ColliderComponent>();
-	if (cc) {
-		colShape = cc->GetCollisionShape();
-		mCenter = cc->GetCenter();
-		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(cc->GetGhostObject());
-	}
-
-
-	/// Create Dynamic Objects
-	btTransform startTransform;
-	startTransform.setIdentity();
-	auto pos = mOwner->GetPosition() + mCenter;
-	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
-	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
-
-	btScalar mass(_mass);
-
-	//rigidbody is dynamic if and only if mass is non zero, otherwise static
-	bool isDynamic = (mass > 0.00001f);
-
-	btVector3 localInertia(0, 0, 0);
-	if (isDynamic && colShape)
-		colShape->calculateLocalInertia(mass, localInertia);
-
-	//using motionstate is recommended, it provides interpolation capabilities, and only synchronizes 'active' objects
-	mpMyMotionState = new btDefaultMotionState(startTransform);
-	btRigidBody::btRigidBodyConstructionInfo rbInfo(mass, mpMyMotionState, colShape, localInertia);
-	mpRigitBody = new btRigidBody(rbInfo);
-	mpRigitBody->setUserPointer((void*)cc);
-	mpRigitBody->setFriction(cc->GetFriction());
-	mpRigitBody->setRestitution(cc->GetRestitution());
-	mpRigitBody->setGravity(btVector3(0, 0, -10000.f));
-
-	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
-}
-
-
 btRigidBody* RigidBodyComponent::GetRigitBody() {
 	return mpRigitBody;
 }
 
-
 void RigidBodyComponent::SetLinearFactor(const Vector3 &vec)
 {
-	mpRigitBody->setLinearFactor(btVector3(vec.x, vec.y, vec.z));
+	mLinearFactor = vec;
+	if (mpRigitBody) {
+		mpRigitBody->setLinearFactor(btVector3(vec.x, vec.y, vec.z));
+	}
 }
 
 void RigidBodyComponent::SetAngularFactor(const Vector3 &vec)
 {
-	mpRigitBody->setAngularFactor(btVector3(vec.x, vec.y, vec.z));
-}
-
-
-void RigidBodyComponent::ApplyForce(const Vector3& force, const Vector3& pos)
-{
-	mpRigitBody->applyForce(btVector3(force.x, force.y, force.z), btVector3(pos.x, pos.y, pos.z));
+	mAngularFactor = vec;
+	if (mpRigitBody) {
+		mpRigitBody->setAngularFactor(btVector3(vec.x, vec.y, vec.z));
+	}
 }
 
 void RigidBodyComponent::SetGravity(const Vector3& vec)
 {
-	mpRigitBody->setGravity(btVector3(vec.x, vec.y, vec.z));
+	mGravity = vec;
+	if (mpRigitBody) {
+		mpRigitBody->setGravity(btVector3(vec.x, vec.y, vec.z));
+	}
 }
+
+void RigidBodyComponent::ApplyForce(const Vector3& force, const Vector3& pos)
+{
+	mForce = force;
+	mForcePos = pos;
+	if (mpRigitBody) {
+		mpRigitBody->applyForce(btVector3(force.x, force.y, force.z), btVector3(pos.x, pos.y, pos.z));
+	}
+}
+
 

@@ -79,6 +79,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
+    <TargetName>$(ProjectName)_debug</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
@@ -139,7 +140,7 @@
 </Command>
     </PostBuildEvent>
     <Lib>
-      <OutputFile>$(OutDir)$(TargetName)_debug.lib</OutputFile>
+      <OutputFile>$(OutDir)$(TargetName).lib</OutputFile>
     </Lib>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -181,6 +182,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Actor.cpp" />
+    <ClCompile Include="AIControllerComponent.cpp">
+      <SubType>
+      </SubType>
+    </ClCompile>
     <ClCompile Include="AmplitudeComponent.cpp" />
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="AnimationControllerComponent.cpp">
@@ -226,7 +231,7 @@
     <ClCompile Include="RigitBodyComponent.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneComponent.cpp" />
-    <ClCompile Include="SelfKillTimerScriptComponent.cpp" />
+    <ClCompile Include="SelfKillTimerComponent.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="SkeletalMeshComponent.cpp" />
     <ClCompile Include="Skeleton.cpp" />
@@ -234,6 +239,7 @@
     <ClCompile Include="SphereActor.cpp" />
     <ClCompile Include="SphereColliderComponent.cpp" />
     <ClCompile Include="SpriteComponent.cpp" />
+    <ClCompile Include="StateMachineControllerComponent.cpp" />
     <ClCompile Include="StaticPlaneColliderComponent.cpp" />
     <ClCompile Include="TargetComponent.cpp" />
     <ClCompile Include="Texture.cpp" />
@@ -242,13 +248,17 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Actor.h" />
+    <ClInclude Include="AIControllerComponent.h">
+      <SubType>
+      </SubType>
+    </ClInclude>
     <ClInclude Include="AmplitudeComponent.h" />
     <ClInclude Include="Animation.h" />
     <ClInclude Include="AnimationControllerComponent.h">
       <SubType>
       </SubType>
     </ClInclude>
-    <ClInclude Include="AnimationStateMachine.h" />
+    <ClInclude Include="StateMachine.h" />
     <ClInclude Include="ArrowActor.h" />
     <ClInclude Include="AudioComponent.h" />
     <ClInclude Include="AudioSystem.h" />
@@ -290,7 +300,7 @@
     <ClInclude Include="SampleGame00Scene.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneComponent.h" />
-    <ClInclude Include="SelfKillTimerScriptComponent.h" />
+    <ClInclude Include="SelfKillTimerComponent.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="SkeletalMeshComponent.h" />
     <ClInclude Include="Skeleton.h" />
@@ -298,6 +308,7 @@
     <ClInclude Include="SphereActor.h" />
     <ClInclude Include="SphereColliderComponent.h" />
     <ClInclude Include="SpriteComponent.h" />
+    <ClInclude Include="StateMachineControllerComponent.h" />
     <ClInclude Include="StaticPlaneColliderComponent.h" />
     <ClInclude Include="TargetComponent.h" />
     <ClInclude Include="Texture.h" />

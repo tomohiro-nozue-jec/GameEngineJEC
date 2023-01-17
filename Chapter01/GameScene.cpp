@@ -7,7 +7,6 @@
 // ----------------------------------------------------------------
 
 #include "GameEngineJEC.h"
-
 #include "GameScene.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
@@ -44,29 +43,14 @@ void GameScene::LoadData()
 
 	//矢印モデルの読み込み
 	{
-		auto a = new Actor(mGame);
+		auto a = new ArrowActor(mGame);
 		a->SetScale(4.f);
-		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-		auto mc = new MeshComponent(a);
-		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
-		mc->SetMesh(mesh);
-		auto mc2 = new MeshComponent(a, mc);
-		mc2->SetPosition(Vector3(10.f, 10.f, 10.f));
-		mc2->SetMesh(mesh);
-
-		auto a2 = new Actor(mGame, a);
-		a2->SetPosition(Vector3(0.0f, 100.0f, 0.0f));
-		auto mc3 = new MeshComponent(a2);
-		mc3->SetMesh(mesh);
 	}
 }
 
 void GameScene::UnloadData()
 {
 	Scene::UnloadData();
-
-	//Meshデータ削除
-	mGame->GetRenderer()->UnloadMeshData("Assets/xyz_arrow_100.gpmesh");
 }
 
 void GameScene::GenerateOutput()

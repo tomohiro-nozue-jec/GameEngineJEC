@@ -41,13 +41,6 @@ public:
 	virtual void Start();
 
 	/**
-	* 更新処理（前）
-	*
-	* @param[out] deltaTime 1フレームあたりの時間経過（秒）
-	*/
-	virtual void UpdatePre(float deltaTime);
-
-	/**
 	* 更新処理
 	*
 	* @param[out] deltaTime 1フレームあたりの時間経過（秒）

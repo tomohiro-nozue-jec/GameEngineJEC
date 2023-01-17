@@ -12,9 +12,10 @@
 // タイトルシーン内での処理を行うクラス.
 class GameScene : public Scene {
 private:
-	float mAngle;
+	Actor* mpCube;
 
-	class CubeActor* mCubeActor;
+	Actor* mpCubes[5];
+	float mAngle;
 
 public:
 	GameScene(class Game* game);

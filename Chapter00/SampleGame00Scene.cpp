@@ -132,6 +132,8 @@ void SampleGame00Scene::LoadData()
 void SampleGame00Scene::UnloadData()
 {
 	Scene::UnloadData();
+
+	if (mpScoreString) delete mpScoreString;
 }
 
 void SampleGame00Scene::UpdateGame()
@@ -150,10 +152,9 @@ void SampleGame00Scene::UpdateGame()
 		bcm->SetFriction(0.2f);
 		bcm->SetRestitution(1.f);
 		auto rb = new RigidBodyComponent(a);
-		rb->InitRigitBody();
 		rb->SetLinearFactor(Vector3(0.f, 1.f, 1.f));
 		rb->SetGravity(Vector3(0, 0.f, 0.f));
-		rb->ApplyForce(Vector3(0.f, 100000.f, 60000.f), Vector3::Zero);
+		rb->ApplyForce(Vector3(0.f, 100000.f, 60000.f));
 	}
 
 	{

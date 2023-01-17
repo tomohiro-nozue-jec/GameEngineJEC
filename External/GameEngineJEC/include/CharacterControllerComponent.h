@@ -13,15 +13,22 @@
 class CharacterControllerComponent : public ColliderComponent
 {
 public:
-	CharacterControllerComponent(class Actor* owner, bool isTrigger);
+	CharacterControllerComponent(class Actor* owner, bool isTrigger=false);
 	~CharacterControllerComponent();
-
-	//とりあえず仮実装なので、mpCharacterControllerをかえすが、いずれは直接アクセスすず、関数経由にする予定。
-	class btKinematicCharacterController* GetBtCharacterController() { return(mpCharacterController); }
 
 	void InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight= 0.5, float slopeRadians= Math::ToRadians(45.0)) override;
 
 	void Update(float deltaTime) override;
+
+	void SetWalkDirection(const Vector3& walkDirection);
+	void SetAngularVelocity(const Vector3& velocity);
+	void SetFallSpeed(float fallSpeed);
+	void SetRestitution(float rest);
+	void SetGravity(const Vector3& gravity);
+	bool OnGround() const;
+	void ApplyImpulse(const Vector3& v);
+
+
 protected:
 	class btKinematicCharacterController* mpCharacterController;
 };

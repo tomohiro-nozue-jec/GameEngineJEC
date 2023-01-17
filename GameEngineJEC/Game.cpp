@@ -108,6 +108,13 @@ bool Game::Initialize()
 		return false;
 	}
 	
+	//デフォルトのMesh読み込み
+	GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
+	GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh");
+	GetRenderer()->GetMesh("Assets/3dpg_cylinder.gpmesh");
+	GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh");
+	GetRenderer()->GetMesh("Assets/3dpg_plane.gpmesh");
+
 	return true;
 }
 
@@ -117,9 +124,6 @@ void Game::RunLoop()
 	{
 		//入力情報更新
 		ProcessInput();
-
-		//現在のシーンを前更新
-		mNowScene->UpdatePreGame();
 
 		//現在のシーンを更新
 		mNowScene->UpdateGame();
@@ -185,6 +189,8 @@ void Game::ProcessInput()
 
 	if (mGameState == EGameplay)
 	{
+
+		SetUpdatingActors(true);
 		for (auto actor : mActors)
 		{
 			if (actor->GetState() == Actor::EActive)
@@ -192,6 +198,7 @@ void Game::ProcessInput()
 				actor->ProcessInput(state);
 			}
 		}
+		SetUpdatingActors(false);
 	}
 	else if (!mUIStack.empty())
 	{
@@ -246,6 +253,13 @@ void Game::HandleKeyPress(int key)
 
 void Game::Shutdown()
 {
+	//デフォルトのMeshデータ削除
+	GetRenderer()->UnloadMeshData("Assets/xyz_arrow_100.gpmesh");
+	GetRenderer()->UnloadMeshData("Assets/3pg_cube.gpmesh");
+	GetRenderer()->UnloadMeshData("Assets/3pg_cylinder.gpmesh");
+	GetRenderer()->UnloadMeshData("Assets/3pg_sphere.gpmesh");
+	GetRenderer()->UnloadMeshData("Assets/3pg_plane.gpmesh");
+
 	//シーンで使用したリソースの解放
 	mNowScene->UnloadData();
 

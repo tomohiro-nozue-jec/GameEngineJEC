@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{7406EC93-D97E-43FE-A871-20A700EA5C37}</ProjectGuid>
+    <ProjectGuid>{D0869256-D967-48C0-B2EA-4C22F99B326B}</ProjectGuid>
     <RootNamespace>GameEngineJEC</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectName>Chapter03</ProjectName>
@@ -155,29 +155,31 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="GoalActor.cpp" />
-    <ClCompile Include="GoalComponent.cpp" />
     <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="Main.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_DEBUG;_CONSOLE;BT_THREADSAFE=1;BT_USE_DOUBLE_PRECISION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="PlayerActor.cpp" />
-    <ClCompile Include="PlayerAnimationStateMachine.cpp">
-      <SubType>
-      </SubType>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="GoalActor.h" />
-    <ClInclude Include="GoalComponent.h" />
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameScene.h" />
-    <ClInclude Include="PlayerActor.h" />
-    <ClInclude Include="PlayerAnimationStateMachine.h">
-      <SubType>
-      </SubType>
-    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Shaders\BasicMesh.frag" />
+    <None Include="Shaders\BasicMesh.vert" />
+    <None Include="Shaders\DepthShadow.frag" />
+    <None Include="Shaders\DepthShadow.vert" />
+    <None Include="Shaders\DepthShadowSkinned.vert" />
+    <None Include="Shaders\GBufferGlobal.frag" />
+    <None Include="Shaders\GBufferGlobal.vert" />
+    <None Include="Shaders\GBufferPointLight.frag" />
+    <None Include="Shaders\GBufferWrite.frag" />
+    <None Include="Shaders\Phong.frag" />
+    <None Include="Shaders\Phong.vert" />
+    <None Include="Shaders\Skinned.vert" />
+    <None Include="Shaders\Sprite.frag" />
+    <None Include="Shaders\Sprite.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

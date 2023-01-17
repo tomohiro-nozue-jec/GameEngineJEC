@@ -9,15 +9,10 @@
 #include "GameEngineJEC.h"
 
 #include "GameScene.h"
-#include "PlayerActor.h"
-#include "GoalActor.h"
-#include "AmplitudeComponent.h"
-
-
 
 GameScene::GameScene(Game* game) : Scene(game)
 	, mAngle(0.f)
-	, mCubeActor(nullptr)
+	, mpCube(nullptr)
 {
 }
 
@@ -39,38 +34,54 @@ void GameScene::LoadData()
 	//ライトの設定
 	{
 		//環境光
-		mGame->GetRenderer()->SetAmbientLight(Vector3(0.2f, 0.2f, 0.2f));
+		mGame->GetRenderer()->SetAmbientLight(Vector3(0.4f, 0.4f, 0.4f));
 
 		//平行光源
 		DirectionalLight& dir = mGame->GetRenderer()->GetDirectionalLight();
-		dir.mDirection = Vector3(-0.207f, -0.6f, -0.707f);
-		dir.mDiffuseColor = Vector3(1.0f, 1.0f, 1.0f);
+		dir.mDirection = Vector3(0.0f, -0.707f, -0.707f);
+		dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
 		dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
 	}
 
 	//矢印モデルの読み込み
 	{
-		auto a = new Actor(mGame);
-		a->SetScale(1.f);
-		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-		auto mc = new MeshComponent(a);
-		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
-		mc->SetMesh(mesh);
+		auto a = new ArrowActor(mGame);
+		a->SetScale(4.f);
 	}
 
+	// キューブプリミティブ
 	{
-		mCubeActor = new CubeActor(mGame);
-		mCubeActor->SetScale(100.f);
+		auto a = new CubeActor(mGame);
+		a->SetScale(100.f);
+		a->SetPosition(Vector3(0.f, 0.f, 100.f));
+		a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(45.f)));
+	}
+
+	// キューブプリミティブ
+	{
+		mpCube = new CubeActor(mGame);
+		mpCube->SetScale(100.f);
+		mpCube->SetPosition(Vector3(0.f, 0.f, 100.f));
+		mpCube->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(45.f)));
+	}
+
+	// キューブプリミティブ
+	{
+		for (int i = 0; i < 5; i++) {
+			mpCubes[i] = new Actor(mGame);
+			mpCubes[i]->SetPosition(Vector3(0.0f, 120.f * i, 0.0f));
+			mpCubes[i]->SetScale(100.f);
+			auto mc = new MeshComponent(mpCubes[i]);
+			auto mesh = mGame->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh");
+			mc->SetMesh(mesh);
+		}
+		mpCubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
 	}
 }
 
 void GameScene::UnloadData()
 {
 	Scene::UnloadData();
-
-	//Meshデータ削除
-	mGame->GetRenderer()->UnloadMeshData("Assets/xyz_arrow_100.gpmesh");
-	auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
 }
 
 void GameScene::GenerateOutput()
@@ -82,8 +93,16 @@ void GameScene::GenerateOutput()
 	}
 }
 
-
 void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
+
+	auto pos= mpCube->GetPosition();
+	pos.y += 100.f * GetDeltaTime();
+	mpCube->SetPosition(pos);
+
+	mAngle += 90.f * this->GetDeltaTime();
+	mpCubes[0]->SetPosition(Vector3(0.f, Math::Cos(Math::ToRadians(mAngle)) * 600.f, Math::Sin(Math::ToRadians(mAngle)) * 600.f));
+	mpCubes[0]->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(mAngle/2.f)));
+	mpCubes[0]->SetScale(100.f);
 }

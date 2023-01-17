@@ -415,6 +415,12 @@ public:
 	static const Vector3 NegUnitZ;
 	static const Vector3 Infinity;
 	static const Vector3 NegInfinity;
+	static const Vector3 Foward;
+	static const Vector3 Back;
+	static const Vector3 Left;
+	static const Vector3 Right;
+	static const Vector3 Up;
+	static const Vector3 Down;
 };
 
 // 3x3 Matrix

@@ -77,8 +77,15 @@ void SceneComponent::DeleteChild(SceneComponent*  child)
 
 void SceneComponent::SetParent(SceneComponent* parent)
 {
-	mParent = parent;
-	mParent->AddChild(this);
+	if (parent) {
+		mParent = parent;
+		mParent->AddChild(this);
+	}
+	else if (mOwner->GetRootComponent())
+	{
+		mParent = mOwner->GetRootComponent();
+		mParent->AddChild(this);
+	}
 }
 
 SceneComponent* SceneComponent::GetParent()
@@ -99,7 +106,11 @@ void SceneComponent::ClearChilds()
 {
 	for (auto child : mChilds)
 	{
-		child->ClearParent();
+		//Actorの親子関係だけ切り離す。
+		//※自身にぶら下がっている（つまり同じActorを親とする）Sceneコンポーネントは
+		//　そのままにしておく。Deleteでよばれるので
+		if (child->GetOwner()->GetRootComponent() != this)
+			child->SetParent(nullptr);
 	}
 	mChilds.clear();
 }

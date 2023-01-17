@@ -16,7 +16,7 @@
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 #include "CharacterControllerComponent.h"
 
-CharacterControllerComponent::CharacterControllerComponent(Actor* owner, bool isTrigger = 0)
+CharacterControllerComponent::CharacterControllerComponent(Actor* owner, bool isTrigger)
 	:ColliderComponent(owner, isTrigger)
 	, mpCharacterController(nullptr)
 {
@@ -30,7 +30,6 @@ CharacterControllerComponent::~CharacterControllerComponent()
 	}
 
 }
-
 
 void CharacterControllerComponent::InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight, float slopeRadians)
 {
@@ -77,4 +76,38 @@ void CharacterControllerComponent::Update(float deltaTime)
 	Quaternion qt;
 	qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
 	mOwner->SetRotation(qt);
+}
+
+void CharacterControllerComponent::SetWalkDirection(const Vector3& walkDirection)
+{
+	mpCharacterController->setWalkDirection(btVector3(walkDirection.x, walkDirection.y, walkDirection.z));
+}
+
+void CharacterControllerComponent::SetAngularVelocity(const Vector3& velocity)
+{
+	mpCharacterController->setAngularVelocity(btVector3(velocity.x, velocity.y, velocity.z));
+}
+
+void CharacterControllerComponent::SetFallSpeed(float fallSpeed)
+{
+	mpCharacterController->setFallSpeed(fallSpeed);
+}
+void CharacterControllerComponent::SetRestitution(float rest)
+{
+	mpCharacterController->getGhostObject()->setRestitution(rest);
+}
+void CharacterControllerComponent::SetGravity(const Vector3& gravity)
+{
+	mpCharacterController->setGravity(btVector3(gravity.x, gravity.y, gravity.z));
+}
+
+
+bool CharacterControllerComponent::OnGround() const
+{
+	return mpCharacterController->onGround();
+}
+
+void CharacterControllerComponent::ApplyImpulse(const Vector3& v)
+{
+	mpCharacterController->applyImpulse(btVector3(v.x, v.y, v.z));
 }

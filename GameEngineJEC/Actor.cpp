@@ -21,7 +21,7 @@ Actor::Actor(Game* game, Actor *parent)
 {
 	mGame->AddActor(this);
 	mRootComponent = new SceneComponent(this);
-	if (parent) 
+	if (parent)
 	{
 		mRootComponent->SetParent(parent->GetRootComponent());
 	}
@@ -31,7 +31,7 @@ Actor::~Actor()
 {
 	//親がいたら自分（子）を親から分離
 	mRootComponent->ClearParent();
-	////子のアクターがいたら、子のアクターは切り離す
+	//子のアクターがいたら、子のアクターは切り離す
 	mRootComponent->ClearChilds();
 
 	mGame->RemoveActor(this);
@@ -47,19 +47,7 @@ Actor::~Actor()
 void Actor::Start()
 {
 	StartComponents();
-}
-
-void Actor::UpdatePre(float deltaTime)
-{
-	if (mState == EActive)
-	{
-		ComputeWorldTransform();
-
-		UpdatePreComponents(deltaTime);
-		UpdatePreActor(deltaTime);
-
-		ComputeWorldTransform();
-	}
+	StartActor();
 }
 
 void Actor::Update(float deltaTime)
@@ -96,14 +84,6 @@ void Actor::StartComponents()
 	}
 }
 
-void Actor::UpdatePreComponents(float deltaTime)
-{
-	for (auto comp : mComponents)
-	{
-		comp->UpdatePre(deltaTime);
-	}
-}
-
 void Actor::UpdateComponents(float deltaTime)
 {
 	for (auto comp : mComponents)
@@ -121,10 +101,6 @@ void Actor::UpdateAfterComponents(float deltaTime)
 }
 
 void Actor::StartActor()
-{
-}
-
-void Actor::UpdatePreActor(float deltaTime)
 {
 }
 

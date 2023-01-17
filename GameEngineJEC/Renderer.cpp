@@ -234,7 +234,7 @@ void Renderer::UnloadMeshData(const std::string& fileName)
 
 void Renderer::Draw()
 {
-#if 1
+#if 0
 	{
 		// Set the current frame buffer
 		glBindFramebuffer(GL_FRAMEBUFFER, mDepthShadowBuffer);
@@ -627,8 +627,8 @@ bool Renderer::CreateDepthShadow()
 	}
 
 	{
-		int width = 1024;
-		int height = 1024;
+		int width = 512*2;
+		int height = 512*2;
 
 		// Generate a frame buffer for the mirror texture
 		glGenFramebuffers(1, &mDepthShadowBuffer2);
@@ -737,7 +737,7 @@ bool Renderer::LoadShaders()
     mDepthShadowShader->SetActive();
     // Set the view-projection matrix
 	mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye + mDirLight.mDirection * (-256.f), mDepthShadowEye + mDirLight.mDirection, Vector3::UnitZ);
-	mDepthShadowProjection = Matrix4::CreateOrtho(1024, 1024, 0, 512);
+	mDepthShadowProjection = Matrix4::CreateOrtho(1024, 1024, 0, 512*2);
     mDepthBiasScreen = Matrix4::CreateTranslation(Vector3(0.5f, 0.5f, 0.5f));
     mDepthBiasScreen.mat[0][0] = 0.5f;
     mDepthBiasScreen.mat[1][1] = 0.5f;

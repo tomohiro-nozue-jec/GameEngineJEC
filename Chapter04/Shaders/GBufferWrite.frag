@@ -39,26 +39,24 @@ vec2 poissonDisk[4] = vec2[](
 void main()
 {
     //Shadow map
+	float bias= 0.001;
 	float visibility = 1.0;
 
-	if( texture( uShadowMap, fragShadowCoord.xy).x < 0.999) 
+	if( texture( uShadowMap, fragShadowCoord.xy).x < 1) 
 	{
 		for (int i=0;i<4;i++) {
-			if( texture( uShadowMap, fragShadowCoord.xy + poissonDisk[i]/700.0).x  <  fragShadowCoord.z-0.002)
+			if( texture( uShadowMap, fragShadowCoord.xy + poissonDisk[i]/900.0).x  <  fragShadowCoord.z-bias)
 			{
-				visibility -= 0.2;
+				visibility -= 0.125;
 			}
 		}
 	}
-	else
+	else if( texture( uShadowMap2, fragShadowCoord2.xy).x < 1)
 	{
-		if( texture( uShadowMap2, fragShadowCoord2.xy).x < 0.999)
-		{
-			for (int i=0;i<4;i++) {
-				if( texture( uShadowMap2, fragShadowCoord2.xy + poissonDisk[i]/2800.0).x  <  fragShadowCoord2.z-0.002)
-				{
-					visibility -= 0.2;
-				}
+		for (int i=0;i<4;i++) {
+			if( texture( uShadowMap2, fragShadowCoord2.xy + poissonDisk[i]/2800.0).x  <  fragShadowCoord2.z-bias)
+			{
+				visibility -= 0.125;
 			}
 		}
 	}

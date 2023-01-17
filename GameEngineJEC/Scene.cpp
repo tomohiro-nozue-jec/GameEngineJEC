@@ -18,6 +18,7 @@
 #include "PhysWorldEx.h"
 #include <SDL/SDL.h>
 #include <SDL/SDL_ttf.h>
+#include "PrintString.h"
 
 
 Scene::Scene(Game* game)
@@ -25,25 +26,25 @@ Scene::Scene(Game* game)
 	,mDeltaTime(0)
 {
 	mTicksCount = SDL_GetTicks();
+
+	for (int i = 0; i < 16; i++) {
+		auto debugsPrint = new PrintString(mGame);
+		mDebugPrints.push_back(debugsPrint);
+	}
+}
+
+Scene::~Scene()
+{
+	while (!mDebugPrints.empty())
+	{
+		delete mDebugPrints.back();
+		mDebugPrints.pop_back();
+
+	}
 }
 
 void Scene::ProcessInput(const struct InputState& state)
 {
-}
-
-void Scene::UpdatePreGame()
-{
-
-	if (mGame->GetState() == Game::EGameplay)
-	{
-		// Update all actors
-		mGame->SetUpdatingActors(true);
-		for (auto actor : mGame->GetActors())
-		{
-			actor->UpdatePre(mDeltaTime);
-		}
-		mGame->SetUpdatingActors(false);
-	}
 }
 
 void Scene::UpdateGame()
@@ -63,16 +64,20 @@ void Scene::UpdateGame()
 	if (mGame->GetState() == Game::EGameplay)
 	{
 
+		mGame->SetUpdatingActors(true);
 		if (mGame->GetPhysWorldEx()) {
 			mGame->GetPhysWorldEx()->Update(mDeltaTime);
 		}
+		mGame->SetUpdatingActors(false);
 
 		// Start all actors
+		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetStartActors())
 		{
 			actor->Start();
 		}
 		mGame->ClearStartActors();
+		mGame->SetUpdatingActors(false);
 
 		// Update all actors
 		mGame->SetUpdatingActors(true);
@@ -139,7 +144,6 @@ void Scene::UpdateGame()
 
 void Scene::UpdateAfterGame()
 {
-
 	if (mGame->GetState() == Game::EGameplay)
 	{
 		mGame->SetUpdatingActors(true);
@@ -161,6 +165,17 @@ void Scene::LoadData()
 
 void Scene::UnloadData()
 {
+	// ここで再度Actor::Start()を実行していないと、
+	// シーン切り替え時に物理エンジンのところでエラーがおきる
+	// ※原因はRigidBodyComponent::Start()で物理関連の初期化をしているから。
+	mGame->SetUpdatingActors(true);
+	for (auto actor : mGame->GetStartActors())
+	{
+		actor->Start();
+	}
+	mGame->ClearStartActors();
+	mGame->SetUpdatingActors(false);
+
 	// Delete actors
 	// Because ~Actor calls RemoveActor, have to use a different style loop
 	while (!mGame->GetActors().empty())
@@ -174,15 +189,28 @@ void Scene::UnloadData()
 		delete mGame->GetUIStack().back();
 		mGame->GetUIStack().pop_back();
 	}
-
-	while (!mGame->GetPrintStrings().empty())
-	{
-		delete mGame->GetPrintStrings().back();
-	}
-
 }
 
 void Scene::GenerateOutput()
 {
 	mGame->GetRenderer()->Draw();
+	{
+		int countActor = 0;
+		int countComponent = 0;
+
+		countActor = (int)(mGame)->GetActors().size();
+
+		countComponent = 0;
+		{
+			for (auto actor : mGame->GetActors())
+			{
+				countComponent += (int)(actor->GetComponents().size());
+			}
+		}
+
+		char buffer[255];
+		sprintf_s(buffer, 255, "Actor: % 4d Component: % 4d", countActor, countComponent);
+
+		mDebugPrints[0]->SetString(buffer, Vector2(0.f, 0.f), Color::Red, 32);
+	}
 }

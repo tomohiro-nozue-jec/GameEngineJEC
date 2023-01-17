@@ -69,33 +69,30 @@ void GameScene::LoadData()
 			scm->InitCollisionObject(Vector3::Zero, 50.f);
 			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);
-			rb->InitRigitBody();
 		}
 
 		{
 			{
 				a = new CylinderActor(mGame);
 				a->SetPosition(Vector3(0.0f, -400.0f, 700.0f));
-				auto scale = Vector3(100.0f, 100.0f, 100.0f);
+				auto scale = Vector3(100.0f, 100.0f, 300.0f);
 				a->SetScale(scale);
 				auto ccm = new CylinderColliderComponent(a, false);
-				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x, scale.z / 2.f));
+				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x / 2.f, scale.z/2.f));
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
-				rb->InitRigitBody();
 			}
 			{
 				a = new CylinderActor(mGame);
 				a->SetPosition(Vector3(0.0f, -400.0f, 500.0f));
-				auto scale = Vector3(100.0f, 100.0f, 100.0f);
+				auto scale = Vector3(20.0f, 20.0f, 100.0f);
 				a->SetScale(scale);
 				auto ccm = new CylinderColliderComponent(a, false);
-				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x, scale.z / 2.f));
+				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x / 2.f, scale.z / 2.f));
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
-				rb->InitRigitBody();
 			}
 
 			{
@@ -108,7 +105,6 @@ void GameScene::LoadData()
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
-				rb->InitRigitBody();
 			}
 		}
 		{
@@ -122,7 +118,6 @@ void GameScene::LoadData()
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
-				rb->InitRigitBody();
 			}
 			{
 				a = new SphereActor(mGame);
@@ -134,7 +129,6 @@ void GameScene::LoadData()
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
-				rb->InitRigitBody();
 			}
 		}
 
@@ -142,23 +136,10 @@ void GameScene::LoadData()
 #if 1
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-			a->SetScale(Vector3(1.0f, 1.0f, 1.0f));
+			a->SetScale(Vector3(100000.0f, 100000.0f, 1.f));
 			auto ccm = new StaticPlaneColliderComponent(a, false);
 			ccm->InitCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 			ccm->SetRestitution(0.75f);
-
-	#if 1
-			a = new PlaneActor(mGame);
-			a->SetPosition(Vector3(0.0f, 0.0f, -1000.0f));
-			a->SetScale(Vector3(1000000.0f, 1000000.0f, 1.0f));
-	#else
-			a = new Actor(mGame);
-			a->SetPosition(Vector3(0.0f, 0.0f, -50.f));
-			a->SetScale(Vector3(100.0f, 100.0f, 1.f));
-			auto mc = new MeshComponent(a);
-			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
-			mc->SetMesh(mesh);
-	#endif
 #else
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
@@ -268,9 +249,7 @@ void GameScene::UnloadData()
 	Scene::UnloadData();
 
 	//Meshƒf[ƒ^íœ
-	mGame->GetRenderer()->UnloadMeshData("Assets/Plane.gpmesh");
 	mGame->GetRenderer()->UnloadMeshData("Assets/CatWarrior.gpmesh");
-	mGame->GetRenderer()->UnloadMeshData("Assets/Cube.gpmesh");
 	mGame->UnloadSkeletonData("Assets/CatWarrior.gpskel");
 	mGame->UnloadAnimationData("Assets/CatActionIdle.gpanim");
 	mGame->UnloadAnimationData("Assets/CatRunSprint.gpanim");
@@ -306,15 +285,14 @@ void GameScene::UpdateGame()
 		pos.z += 100.f;
 		{
 			auto a = new SphereActor(mGame);
-			auto stk = new SelfKillTimerScriptComponent(a);
+			auto stk = new SelfKillTimerComponent(a);
 			a->SetPosition(pos + vec*100.f);
 			a->SetScale(50.f);
 			auto scm = new SphereColliderComponent(a, false);
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);
-			rb->InitRigitBody();
-			rb->ApplyForce(vec * 1000000.f, Vector3::Zero);
+			rb->ApplyForce(vec * 1000000.f);
 		}
 
 	}

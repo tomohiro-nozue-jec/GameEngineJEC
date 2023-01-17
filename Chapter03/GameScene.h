@@ -12,9 +12,6 @@
 // タイトルシーン内での処理を行うクラス.
 class GameScene : public Scene {
 private:
-	float mAngle;
-
-	class FollowActor* mFollowActor;
 
 public:
 	GameScene(class Game* game);
