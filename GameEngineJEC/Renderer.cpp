@@ -234,7 +234,7 @@ void Renderer::UnloadMeshData(const std::string& fileName)
 
 void Renderer::Draw()
 {
-#if 1
+#if 0
 	{
 		// Set the current frame buffer
 		glBindFramebuffer(GL_FRAMEBUFFER, mDepthShadowBuffer);

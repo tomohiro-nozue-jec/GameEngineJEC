@@ -110,10 +110,10 @@ bool Game::Initialize()
 	
 	//デフォルトのMesh読み込み
 	GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
-	GetRenderer()->GetMesh("Assets/3pg_cube.gpmesh");
-	GetRenderer()->GetMesh("Assets/3pg_cylinder.gpmesh");
-	GetRenderer()->GetMesh("Assets/3pg_sphere.gpmesh");
-	GetRenderer()->GetMesh("Assets/3pg_plane.gpmesh");
+	GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh");
+	GetRenderer()->GetMesh("Assets/3dpg_cylinder.gpmesh");
+	GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh");
+	GetRenderer()->GetMesh("Assets/3dpg_plane.gpmesh");
 
 	return true;
 }
