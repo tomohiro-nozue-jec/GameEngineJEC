@@ -35,12 +35,12 @@ void GameScene::LoadData()
 		//Effekseer test
 #if 1
 		{
-			char efks[6][255] = {
-				//"Assets/Effekseer/PowerUp.efk",
-				//"Assets/Effekseer/MagicFire2.efk",
+			char efks[][255] = {
+				"Assets/Effekseer/PowerUp.efk",
+				"Assets/Effekseer/MagicFire2.efk",
 				//"Assets/Effekseer/snowstorm.efk",
 				"Assets/Effekseer/MagmaEffect.efk",
-				//"Assets/Effekseer/MagicHeal2.efk",
+				"Assets/Effekseer/MagicHeal2.efk",
 			};
 			a = new Actor(mGame);
 			a->SetPosition(Vector3(200.0f, -200.0f, 100.0f));
