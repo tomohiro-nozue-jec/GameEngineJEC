@@ -75,10 +75,10 @@ void GameScene::LoadData()
 			{
 				a = new CylinderActor(mGame);
 				a->SetPosition(Vector3(0.0f, -400.0f, 700.0f));
-				auto scale = Vector3(100.0f, 100.0f, 100.0f);
+				auto scale = Vector3(100.0f, 100.0f, 300.0f);
 				a->SetScale(scale);
 				auto ccm = new CylinderColliderComponent(a, false);
-				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x, scale.z / 2.f));
+				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x / 2.f, scale.z/2.f));
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
@@ -86,10 +86,10 @@ void GameScene::LoadData()
 			{
 				a = new CylinderActor(mGame);
 				a->SetPosition(Vector3(0.0f, -400.0f, 500.0f));
-				auto scale = Vector3(100.0f, 100.0f, 100.0f);
+				auto scale = Vector3(20.0f, 20.0f, 100.0f);
 				a->SetScale(scale);
 				auto ccm = new CylinderColliderComponent(a, false);
-				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x, scale.z / 2.f));
+				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x / 2.f, scale.z / 2.f));
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = new RigidBodyComponent(a);
@@ -136,24 +136,10 @@ void GameScene::LoadData()
 #if 1
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-			a->SetScale(Vector3(1.0f, 1.0f, 1.0f));
+			a->SetScale(Vector3(100000.0f, 100000.0f, 1.f));
 			auto ccm = new StaticPlaneColliderComponent(a, false);
 			ccm->InitCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 			ccm->SetRestitution(0.75f);
-
-	#if 1
-			a = new PlaneActor(mGame);
-			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-			//a->SetPosition(Vector3(0.0f, 0.0f, -1000.0f));
-			a->SetScale(Vector3(1000000.0f, 1000000.0f, 1.0f));
-	#else
-			a = new Actor(mGame);
-			a->SetPosition(Vector3(0.0f, 0.0f, -50.f));
-			a->SetScale(Vector3(100.0f, 100.0f, 1.f));
-			auto mc = new MeshComponent(a);
-			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
-			mc->SetMesh(mesh);
-	#endif
 #else
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
