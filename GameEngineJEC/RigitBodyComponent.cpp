@@ -27,6 +27,7 @@ RigidBodyComponent::RigidBodyComponent(Actor* owner)
 	, mForce(Vector3::Zero)
 	, mForcePos(Vector3::Zero)
 	, mMass(10.f)
+	, mLinearVelocity(Vector3::Zero)
 {
 	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBodyComponent(this);
 	mOwner->GetGame()->GetPhysWorldEx()->AddAction(this);
@@ -90,6 +91,7 @@ void RigidBodyComponent::Start()
 
 	SetLinearFactor(mLinearFactor);
 	SetAngularFactor(mAngularFactor);
+	SetLinearVelocity(mLinearVelocity);
 	ApplyForce(mForce, mForcePos);
 	SetGravity(mGravity);
 }
@@ -149,5 +151,10 @@ void RigidBodyComponent::ApplyForce(const Vector3& force, const Vector3& pos)
 		mpRigitBody->applyForce(btVector3(force.x, force.y, force.z), btVector3(pos.x, pos.y, pos.z));
 	}
 }
-
-
+void RigidBodyComponent::SetLinearVelocity(const Vector3& vec)
+{
+	mLinearVelocity = vec;
+	if (mpRigitBody) {
+		mpRigitBody->setLinearVelocity(btVector3(vec.x, vec.y, vec.z));
+	}
+}

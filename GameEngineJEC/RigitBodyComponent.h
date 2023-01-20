@@ -27,6 +27,7 @@ public:
 	void SetMass(float mass) { mMass = mass; }
 
 	void ApplyForce(const Vector3& force, const Vector3& pos=Vector3::Zero);
+	void SetLinearVelocity(const Vector3& vec);
 
 	void updateAction(class btCollisionWorld* collisionWorld,  btScalar deltaTimeStep)override;
 	void debugDraw(btIDebugDraw* debugDrawer) override {}
@@ -42,4 +43,5 @@ private:
 	Vector3 mGravity;
 	Vector3 mForce;
 	Vector3 mForcePos;
+	Vector3 mLinearVelocity;
 };
