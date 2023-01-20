@@ -183,6 +183,11 @@ public:
 	*/
 	class Game* GetGame() { return mGame; }
 
+	template<class TComponent>
+	TComponent* CreateComponent()
+	{
+		return new TComponent(this);
+	}
 
 	// Add/remove components
 	/**

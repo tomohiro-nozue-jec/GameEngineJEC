@@ -12,7 +12,7 @@
 class CapsuleColliderComponent : public ColliderComponent
 {
 public:
-	CapsuleColliderComponent(class Actor* owner, bool isTrigger);
+	CapsuleColliderComponent(class Actor* owner);
 	~CapsuleColliderComponent();
 
 	void InitCollisionObject(const class Vector3& size, float radius, float height) override;

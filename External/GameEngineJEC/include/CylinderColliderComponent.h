@@ -12,7 +12,7 @@
 class CylinderColliderComponent : public ColliderComponent
 {
 public:
-	CylinderColliderComponent(class Actor* owner, bool isTrigger);
+	CylinderColliderComponent(class Actor* owner);
 	~CylinderColliderComponent();
 
 	void InitCollisionObject(const class Vector3& center, const class Vector3& size) override;
