@@ -57,7 +57,7 @@ void GameScene::LoadData()
 		auto a = new PlaneActor(mGame);
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		a->SetScale(Vector3(1000.0f, 1000.0f, 1000.0f));
-		auto spcc = new PlaneColliderComponent(a, false);
+		auto spcc = new PlaneColliderComponent(a);
 		spcc->InitCollisionObject(Vector3::Zero, Vector2(500.f, 500.f));
 		spcc->SetRestitution(0.75f);
 	}
@@ -78,7 +78,7 @@ void GameScene::LoadData()
 			a->SetName("Enemy");
 			a->SetPosition(Vector3( 300.f, 300.f*e-300.f, 50.0f));
 			a->SetScale(100.f);
-			auto bcc = new BoxColliderComponent(a, false);
+			auto bcc = new BoxColliderComponent(a);
 			bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
 			bcc->SetFriction(0.9f);
 			auto rbc = new RigidBodyComponent(a);
@@ -118,7 +118,7 @@ void GameScene::UpdateGame()
 		a->SetName("Enemy");
 		a->SetPosition(Vector3(rand() % 200+100.f, 300.f- rand()%600, 300.0f));
 		a->SetScale(100.f);
-		auto bcc = new BoxColliderComponent(a, false);
+		auto bcc = new BoxColliderComponent(a);
 		bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
 		bcc->SetFriction(0.9f);
 		auto rbc = new RigidBodyComponent(a);

@@ -23,8 +23,8 @@ void GameScene::LoadData()
 
 	//カメラの設定
 	{
-		auto a = new Actor(mGame);
-		auto cm = new CameraComponent(a);
+		auto a = mGame->SpawnActor<Actor>();
+		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 400.0f, 1200.0f);
 		auto camTarget = Vector3(400, 500, 0);
 		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
@@ -45,45 +45,47 @@ void GameScene::LoadData()
 
 	//矢印モデルの読み込み
 	{
-		auto a = new ArrowActor(mGame);
+		//auto a = new ArrowActor(mGame);
+		//a->SetScale(4.f);
+		auto a= mGame->SpawnActor<ArrowActor>();
 		a->SetScale(4.f);
 	}
 
 	// 平面
 	{
-		auto a = new PlaneActor(mGame);
+		auto a = mGame->SpawnActor<PlaneActor>();
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		a->SetScale(Vector3(1000.0f, 1000.0f, 1000.0f));
-		auto spcc = new PlaneColliderComponent(a, false);
+		auto spcc = a->CreateComponent<PlaneColliderComponent>();
 		spcc->InitCollisionObject(Vector3::Zero, Vector2(500.f, 500.f));
 		spcc->SetRestitution(0.75f);
 	}
 
 	// スフィア（球）プリミティブ(プレイヤー)
 	{
-		auto a = new SphereActor(mGame);
+		auto a = mGame->SpawnActor<SphereActor>();
 		a->SetName("Player");
 		a->SetPosition(Vector3(0.0f, 10.0f, 100.0f));
 		a->SetScale(100.f);
-		auto bcc = new SphereColliderComponent(a, false);
+		auto bcc = a->CreateComponent<SphereColliderComponent>();
 		bcc->InitCollisionObject(Vector3::Zero, 50.f);
 		bcc->SetFriction(0.9f);
-		auto rbc = new RigidBodyComponent(a);
-		auto pc = new PlayerComponent(a);
+		auto rbc = a->CreateComponent<RigidBodyComponent>();
+		auto pc = a->CreateComponent<PlayerComponent>();
 	}
 
 	// キューブ（立方体）プリミティブ(敵)
 	{
 		for (int e = 0; e < 3; e++) {
-			auto a = new CubeActor(mGame);
+			auto a = mGame->SpawnActor<CubeActor>();
 			a->SetPosition(Vector3( 300.f, 300.f*e-300.f, 50.0f));
 			a->SetScale(100.f);
 
-			auto bcc = new BoxColliderComponent(a, false);
+			auto bcc = a->CreateComponent<BoxColliderComponent>();
 			bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
 			bcc->SetFriction(0.9f);
 
-			auto rbc = new RigidBodyComponent(a);
+			auto rbc = a->CreateComponent<RigidBodyComponent>();
 		}
 	}
 }

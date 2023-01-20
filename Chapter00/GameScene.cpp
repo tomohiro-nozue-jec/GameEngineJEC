@@ -65,7 +65,7 @@ void GameScene::LoadData()
 			a = new SphereActor(mGame);
 			a->SetPosition(Vector3(0.0f, 10.0f, 550.0f));
 			a->SetScale(100.f);
-			auto scm = new SphereColliderComponent(a, false);
+			auto scm = new SphereColliderComponent(a);
 			scm->InitCollisionObject(Vector3::Zero, 50.f);
 			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);
@@ -77,7 +77,7 @@ void GameScene::LoadData()
 				a->SetPosition(Vector3(0.0f, -400.0f, 700.0f));
 				auto scale = Vector3(100.0f, 100.0f, 300.0f);
 				a->SetScale(scale);
-				auto ccm = new CylinderColliderComponent(a, false);
+				auto ccm = new CylinderColliderComponent(a);
 				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x / 2.f, scale.z/2.f));
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
@@ -88,7 +88,7 @@ void GameScene::LoadData()
 				a->SetPosition(Vector3(0.0f, -400.0f, 500.0f));
 				auto scale = Vector3(20.0f, 20.0f, 100.0f);
 				a->SetScale(scale);
-				auto ccm = new CylinderColliderComponent(a, false);
+				auto ccm = new CylinderColliderComponent(a);
 				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x / 2.f, scale.z / 2.f));
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
@@ -100,7 +100,7 @@ void GameScene::LoadData()
 				a->SetPosition(Vector3(0.0f, -400.0f, 200.0f));
 				auto scale = 100.0f;
 				a->SetScale(scale);
-				auto ccm = new SphereColliderComponent(a, scale / 2.f);
+				auto ccm = new SphereColliderComponent(a);
 				ccm->InitCollisionObject(Vector3::Zero, 50.f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
@@ -113,7 +113,7 @@ void GameScene::LoadData()
 				a->SetPosition(Vector3(0.0f, 400.0f, 600.0f));
 				auto scale = Vector3(100.0f, 100.0f, 300.0f);
 				a->SetScale(scale);
-				auto ccm = new CapsuleColliderComponent(a, false);
+				auto ccm = new CapsuleColliderComponent(a);
 				ccm->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
@@ -124,7 +124,7 @@ void GameScene::LoadData()
 				a->SetPosition(Vector3(0.0f, 410.0f, 200.0f));
 				auto scale = 100.f;
 				a->SetScale(scale);
-				auto ccm = new SphereColliderComponent(a, false);
+				auto ccm = new SphereColliderComponent(a);
 				ccm->InitCollisionObject(Vector3::Zero, scale / 2.f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
@@ -137,7 +137,7 @@ void GameScene::LoadData()
 			a = new PlaneActor(mGame);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 			a->SetScale(Vector3(100000.0f, 100000.0f, 1.f));
-			auto ccm = new StaticPlaneColliderComponent(a, false);
+			auto ccm = new StaticPlaneColliderComponent(a);
 			ccm->InitCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 			ccm->SetRestitution(0.75f);
 #else
@@ -288,7 +288,7 @@ void GameScene::UpdateGame()
 			auto stk = new SelfKillTimerComponent(a);
 			a->SetPosition(pos + vec*100.f);
 			a->SetScale(50.f);
-			auto scm = new SphereColliderComponent(a, false);
+			auto scm = new SphereColliderComponent(a);
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);

@@ -2,12 +2,15 @@
 #include "PlayerActor.h"
 #include "PlayerAnimationStateMachine.h"
 
+#include "BulletCollision\CollisionDispatch\btGhostObject.h"
+#include "BulletDynamics\Character\btKinematicCharacterController.h"
+
 
 PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:FollowActor(game, parent)
 {
 	//スケルトンメッシュコンポーネント生成
-	mMeshComp = new SkeletalMeshComponent(this);
+	mMeshComp = CreateComponent<SkeletalMeshComponent>();
 
 	//スケルトンメッシュコンポーネントの設定
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
@@ -17,7 +20,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 
 	//キャラクターコントローラーコンポーネントの生成＆設定
-	mCharaCntrlComp = new CharacterControllerComponent(this, false);
+	mCharaCntrlComp = CreateComponent<CharacterControllerComponent>();
 	mCharaCntrlComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
 	mCharaCntrlComp->SetGravity(Vector3(0, 0, -980.f));
 	mCharaCntrlComp->SetFallSpeed(100000.f);
@@ -81,10 +84,13 @@ void PlayerActor::UpdateActor(float deltaTime)
 			auto stk = new SelfKillTimerComponent(a);
 			a->SetPosition(pos + vec * 100.f);
 			a->SetScale(50.f);
-			auto scm = new SphereColliderComponent(a, false);
+			auto scm = new SphereColliderComponent(a);
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);
+
+			auto vel = mCharaCntrlComp->GetLinearVelocity();
+			rb->SetLinearVelocity(vel);
 			rb->ApplyForce(vec * 1000000.f);
 		}
 	}

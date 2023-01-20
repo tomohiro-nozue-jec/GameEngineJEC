@@ -65,7 +65,7 @@ void SampleGame00Scene::LoadData()
 		auto a = new CubeActor(mGame);
 		a->SetPosition(Vector3(0.f, -180.f, 200.f));
 		a->SetScale(Vector3(20.f, 20.f, 400.f));
-		auto bcm = new BoxColliderComponent(a, false);
+		auto bcm = new BoxColliderComponent(a);
 		bcm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
@@ -74,7 +74,7 @@ void SampleGame00Scene::LoadData()
 		a = new CubeActor(mGame);
 		a->SetPosition(Vector3(0.f, 180.f, 200.f));
 		a->SetScale(Vector3(20.f, 20.f, 400.f));
-		bcm = new BoxColliderComponent(a, false);
+		bcm = new BoxColliderComponent(a);
 		bcm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
@@ -83,7 +83,7 @@ void SampleGame00Scene::LoadData()
 		a = new CubeActor(mGame);
 		a->SetPosition(Vector3(0.f, 0.f, 400.f));
 		a->SetScale(Vector3(20.f, 380.f, 20.f));
-		bcm = new BoxColliderComponent(a, false);
+		bcm = new BoxColliderComponent(a);
 		bcm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
@@ -92,7 +92,8 @@ void SampleGame00Scene::LoadData()
 		a = new CubeActor(mGame);
 		a->SetPosition(Vector3(0.f, 0.f, -100.f));
 		a->SetScale(Vector3(1000.f, 1000.f, 20.f));
-		bcm = new BoxColliderComponent(a, true);
+		bcm = new BoxColliderComponent(a);
+		bcm->SetIsTrigger(true);
 		bcm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
@@ -112,7 +113,7 @@ void SampleGame00Scene::LoadData()
 				auto a = new CubeActor(mGame);
 				a->SetPosition(Vector3(0.f, 40.f * (y - numY / 2), z * 20.f + 220.f));
 				a->SetScale(Vector3(15.f, 35.f, 15.f));
-				auto bcm = new BoxColliderComponent(a, false);
+				auto bcm = new BoxColliderComponent(a);
 				bcm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 				bcm->SetFriction(0.f);
 				bcm->SetRestitution(1.0f);
@@ -147,7 +148,7 @@ void SampleGame00Scene::UpdateGame()
 		a->SetPosition(mpBar->GetPosition() + Vector3(0, 0, 20.f));
 		a->SetScale(Vector3(10.f, 10.f, 10.f));
 		a->SetName( "ball");
-		auto bcm = new SphereColliderComponent(a, false);
+		auto bcm = new SphereColliderComponent(a);
 		bcm->InitCollisionObject(Vector3::Zero, 5.f);
 		bcm->SetFriction(0.2f);
 		bcm->SetRestitution(1.f);

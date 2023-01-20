@@ -22,7 +22,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mMeshComp->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
 
-	mCharaCntrlComp = new CharacterControllerComponent(this, false);
+	mCharaCntrlComp = new CharacterControllerComponent(this);
 	mCharaCntrlComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
 
 	mCharaCntrlComp->SetGravity(Vector3(0, 0, -980.f));

@@ -30,7 +30,7 @@ void PlayerComponent::Update(float deltaTime)
 			auto stk = new SelfKillTimerComponent(a);
 			a->SetPosition(pos + vec * 100.f);
 			a->SetScale(50.f);
-			auto scm = new SphereColliderComponent(a, false);
+			auto scm = new SphereColliderComponent(a);
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = new RigidBodyComponent(a);
