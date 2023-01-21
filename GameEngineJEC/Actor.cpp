@@ -20,7 +20,7 @@ Actor::Actor(Game* game, Actor *parent)
 	, mName("")
 {
 	mGame->AddActor(this);
-	mRootComponent = new SceneComponent(this);
+	mRootComponent = CreateComponent<SceneComponent>();
 	if (parent)
 	{
 		mRootComponent->SetParent(parent->GetRootComponent());

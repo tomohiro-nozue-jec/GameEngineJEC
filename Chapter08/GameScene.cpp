@@ -23,7 +23,7 @@ void GameScene::LoadData()
 
 	//カメラの設定
 	{
-		auto a = new Actor(mGame);
+		auto a = mGame->SpawnActor<Actor>();
 		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 0.0f, 800.0f);
 		auto camTarget = Vector3(0, 0, 100.f);
@@ -45,13 +45,13 @@ void GameScene::LoadData()
 
 	//矢印モデルの読み込み
 	{
-		auto a = new ArrowActor(mGame);
+		auto a = mGame->SpawnActor<ArrowActor>();
 		a->SetScale(4.f);
 	}
 
 	// 平面
 	{
-		auto a = new PlaneActor(mGame);
+		auto a = mGame->SpawnActor<PlaneActor>();
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		a->SetScale(Vector3(1000.0f, 1000.0f, 1000.0f));
 		auto spcc = a->CreateComponent<PlaneColliderComponent>();
@@ -61,7 +61,7 @@ void GameScene::LoadData()
 
 	// スフィア（球）プリミティブ(プレイヤー)
 	{
-		auto a = new CubeActor(mGame);
+		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetName("Player");
 		a->SetPosition(Vector3(-300.0f, 10.0f, 50.0f));
 		a->SetScale(100.f);
@@ -71,7 +71,7 @@ void GameScene::LoadData()
 	// キューブ（立方体）プリミティブ(敵)
 	{
 		for (int e = 0; e < 3; e++) {
-			auto a = new CubeActor(mGame);
+			auto a = mGame->SpawnActor<CubeActor>();
 			a->SetName("Enemy");
 			a->SetPosition(Vector3( 300.f, 300.f*e-300.f, 50.0f));
 			a->SetScale(100.f);

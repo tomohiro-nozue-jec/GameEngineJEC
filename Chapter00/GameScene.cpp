@@ -42,7 +42,7 @@ void GameScene::LoadData()
 				"Assets/Effekseer/MagmaEffect.efk",
 				"Assets/Effekseer/MagicHeal2.efk",
 			};
-			a = new Actor(mGame);
+			a = mGame->SpawnActor<Actor>();
 			a->SetPosition(Vector3(200.0f, -200.0f, 100.0f));
 			a->SetScale(30.f);
 			Quaternion inc(Vector3::UnitX, 1.f);
@@ -57,12 +57,12 @@ void GameScene::LoadData()
 
 		// Different camera actors
 		{
-			mFollowActor = new PlayerActor(mGame);
+			mFollowActor = mGame->SpawnActor<PlayerActor>();
 		}
 
 		// Physics Test
 		{
-			a = new SphereActor(mGame);
+			a = mGame->SpawnActor<SphereActor>();
 			a->SetPosition(Vector3(0.0f, 10.0f, 550.0f));
 			a->SetScale(100.f);
 			auto scm = a->CreateComponent<SphereColliderComponent>();
@@ -73,7 +73,7 @@ void GameScene::LoadData()
 
 		{
 			{
-				a = new CylinderActor(mGame);
+				a = mGame->SpawnActor<CylinderActor>();
 				a->SetPosition(Vector3(0.0f, -400.0f, 700.0f));
 				auto scale = Vector3(100.0f, 100.0f, 300.0f);
 				a->SetScale(scale);
@@ -84,7 +84,7 @@ void GameScene::LoadData()
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 			}
 			{
-				a = new CylinderActor(mGame);
+				a = mGame->SpawnActor<CylinderActor>();
 				a->SetPosition(Vector3(0.0f, -400.0f, 500.0f));
 				auto scale = Vector3(20.0f, 20.0f, 100.0f);
 				a->SetScale(scale);
@@ -96,7 +96,7 @@ void GameScene::LoadData()
 			}
 
 			{
-				a = new SphereActor(mGame);
+				a = mGame->SpawnActor<SphereActor>();
 				a->SetPosition(Vector3(0.0f, -400.0f, 200.0f));
 				auto scale = 100.0f;
 				a->SetScale(scale);
@@ -109,7 +109,7 @@ void GameScene::LoadData()
 		}
 		{
 			{
-				auto a = new CapsuleActor(mGame);
+				auto a = mGame->SpawnActor<CapsuleActor>();
 				a->SetPosition(Vector3(0.0f, 400.0f, 600.0f));
 				auto scale = Vector3(100.0f, 100.0f, 300.0f);
 				a->SetScale(scale);
@@ -120,7 +120,7 @@ void GameScene::LoadData()
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 			}
 			{
-				a = new SphereActor(mGame);
+				a = mGame->SpawnActor<SphereActor>();
 				a->SetPosition(Vector3(0.0f, 410.0f, 200.0f));
 				auto scale = 100.f;
 				a->SetScale(scale);
@@ -134,14 +134,14 @@ void GameScene::LoadData()
 
 		{
 #if 1
-			a = new PlaneActor(mGame);
+			a = mGame->SpawnActor<PlaneActor>();
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 			a->SetScale(Vector3(100000.0f, 100000.0f, 1.f));
 			auto ccm = a->CreateComponent<StaticPlaneColliderComponent>();
 			ccm->InitCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 			ccm->SetRestitution(0.75f);
 #else
-			a = new PlaneActor(mGame);
+			a = mGame->SpawnActor<PlaneActor>();
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 			a->SetScale(Vector3(1.0f, 1.0f, 1.0f));
 			a->SetRotation(Quaternion(Vector3::UnitX, Math::ToRadians(20)));
@@ -152,7 +152,7 @@ void GameScene::LoadData()
 
 		//アニメーションの検証用
 		{
-			a = new Actor(mGame);
+			a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(380.0f, 200.0f, 0.f));
 			a->SetScale(100.f);
@@ -162,7 +162,7 @@ void GameScene::LoadData()
 			smc->PlayAnimation(mGame->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"));
 		}
 		{
-			a = new Actor(mGame);
+			a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(380.0f, 350.0f, 0.f));
 			//a->SetScale(100.f);
@@ -173,7 +173,7 @@ void GameScene::LoadData()
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
-			a = new Actor(mGame);
+			a = mGame->SpawnActor<Actor>();
 			a->SetPosition(Vector3(380.0f, 500.0f, 0.f));
 			auto mc = a->CreateComponent<MoveComponent>();
 			mc->SetAngularSpeed(Math::ToRadians(10.f));
@@ -182,7 +182,7 @@ void GameScene::LoadData()
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
-			a = new Actor(mGame);
+			a = mGame->SpawnActor<Actor>();
 			a->SetPosition(Vector3(450.0f, 10.0f, 50.f));
 			a->SetScale(50.f);
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
@@ -197,7 +197,7 @@ void GameScene::LoadData()
 		}
 
 		{
-			//a = new CubeActor(mGame);
+			//a = mGame->SpawnActor<CubeActor>();
 			//a->SetPosition(Vector3(-200.0f, 0.0f, 0.0f));
 			//a->SetScale(Vector3(100.f, 200.f, 200.f));
 			//auto bcm = a->CreateComponent<BoxColliderComponent>();
@@ -208,7 +208,7 @@ void GameScene::LoadData()
 		}
 
 		{
-			//a = new Actor(mGame);
+			//a = mGame->SpawnActor<Actor>();
 			//a->SetPosition(Vector3(0.0f, 120.0f, -80.0f));
 			//a->SetRotation(Quaternion(Vector3::UnitX, Math::ToRadians(30)));
 			//auto mc = a->CreateComponent<MeshComponent>();
@@ -219,7 +219,7 @@ void GameScene::LoadData()
 		}
 
 		{
-			a = new Actor(mGame);
+			a = mGame->SpawnActor<Actor>();
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 			auto mc = a->CreateComponent<MeshComponent>();
 			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
@@ -284,7 +284,7 @@ void GameScene::UpdateGame()
 		auto pos = mFollowActor->GetPosition();
 		pos.z += 100.f;
 		{
-			auto a = new SphereActor(mGame);
+			auto a = mGame->SpawnActor<SphereActor>();
 			auto stk = a->CreateComponent<SelfKillTimerComponent>();
 			a->SetPosition(pos + vec*100.f);
 			a->SetScale(50.f);

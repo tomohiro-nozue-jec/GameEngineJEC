@@ -115,5 +115,5 @@ void CharacterControllerComponent::ApplyImpulse(const Vector3& v)
 const Vector3& CharacterControllerComponent::GetLinearVelocity() const
 {
 	btVector3 vec= mpCharacterController->getLinearVelocity();
-	return Vector3(vec.getX(), vec.getY(), vec.getZ());
+	return Vector3((float)vec.getX(), (float)vec.getY(), (float)vec.getZ());
 }

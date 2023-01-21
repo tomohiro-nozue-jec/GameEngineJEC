@@ -25,7 +25,7 @@ void PlayerComponent::Update(float deltaTime)
 		auto vec = GetOwner()->GetForward();
 		auto pos = GetOwner()->GetPosition();
 		{
-			auto a = new SphereActor(GetOwner()->GetGame());
+			auto a = GetOwner()->GetGame()->SpawnActor<SphereActor>();
 			a->SetName("FireBall");
 			auto stk = a->CreateComponent<SelfKillTimerComponent>();
 			a->SetPosition(pos + vec * 100.f);

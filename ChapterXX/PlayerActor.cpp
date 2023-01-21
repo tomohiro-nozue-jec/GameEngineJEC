@@ -81,14 +81,14 @@ void PlayerActor::UpdateActor(float deltaTime)
 		auto pos = GetPosition();
 		pos.z += 100.f;
 		{
-			auto a = new SphereActor(GetGame());
-			auto stk = new SelfKillTimerComponent(a);
+			auto a = GetGame()->SpawnActor<SphereActor>();
+			auto stk = a->CreateComponent<SelfKillTimerComponent>();
 			a->SetPosition(pos + vec * 100.f);
 			a->SetScale(50.f);
-			auto scm = new SphereColliderComponent(a);
+			auto scm = a->CreateComponent<SphereColliderComponent>();
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
-			auto rb = new RigidBodyComponent(a);
+			auto rb = a->CreateComponent<RigidBodyComponent>();
 
 			auto vel = mCharaCntrlComp->GetLinearVelocity();
 			rb->SetLinearVelocity(vel);

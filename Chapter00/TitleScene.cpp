@@ -23,8 +23,8 @@ void TitleScene::LoadData()
 
 	Actor* a = nullptr;
 	{
-		a = new Actor(mGame);
-		auto mc = new SpriteComponent(a);
+		a = mGame->SpawnActor<Actor>();
+		auto mc = a->CreateComponent<SpriteComponent>();
 		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
 		mc->SetTexture(img);
 	}
