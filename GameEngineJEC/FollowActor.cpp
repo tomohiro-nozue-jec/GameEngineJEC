@@ -18,7 +18,7 @@ FollowActor::FollowActor(Game* game, Actor* parent)
 	,mMeshComp(nullptr)
 	,mCharaCntrlComp(nullptr)
 {
-	mCameraComp = new FollowCamera(this);
+	mCameraComp = CreateComponent<FollowCamera>();
 	mCameraComp->SnapToIdeal();
 }
 

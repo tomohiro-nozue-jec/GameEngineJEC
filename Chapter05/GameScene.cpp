@@ -23,7 +23,7 @@ void GameScene::LoadData()
 	//ƒJƒƒ‰‚ÌÝ’è
 	{
 		auto a = new Actor(mGame);
-		auto cm = new CameraComponent(a);
+		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 400.0f, 1200.0f);
 		auto camTarget = Vector3(400, 500, 0);
 		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
@@ -52,7 +52,7 @@ void GameScene::LoadData()
 	{
 		auto a = new CubeActor(mGame);
 		a->SetScale(100);
-		auto mtc = new MoveTestComponent(a);
+		auto mtc = a->CreateComponent<MoveTestComponent>();
 		mtc->SetForwardSpeed(50.f);
 		mtc->SetAngularSpeed(Math::ToRadians(45.f));
 		mtc->SetLifeTimer(5.f);

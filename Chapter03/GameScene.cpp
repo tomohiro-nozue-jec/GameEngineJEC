@@ -22,7 +22,7 @@ void GameScene::LoadData()
 	//ƒJƒƒ‰‚ÌÝ’è
 	{
 		auto a = new Actor(mGame);
-		auto cm = new CameraComponent(a);
+		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 400.0f, 1200.0f);
 		auto camTarget = Vector3(400.f, 500.f, 0);
 		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
@@ -51,7 +51,7 @@ void GameScene::LoadData()
 	{
 		auto a = new Actor(mGame);
 		a->SetScale(100.f);
-		auto mc = new MeshComponent(a);
+		auto mc = a->CreateComponent<MeshComponent>();
 		auto mesh = mGame->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh");
 		mc->SetMesh(mesh);
 	}

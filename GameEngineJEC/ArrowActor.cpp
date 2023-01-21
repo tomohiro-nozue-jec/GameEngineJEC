@@ -15,6 +15,6 @@
 ArrowActor::ArrowActor(Game* game, Actor* parent)
 	:Actor(game, parent)
 {
-	mMeshComp = new MeshComponent(this);
+	mMeshComp = CreateComponent<MeshComponent>();
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh"));
 }

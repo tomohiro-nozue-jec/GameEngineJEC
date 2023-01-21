@@ -27,7 +27,8 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mCharaCntrlComp->SetRestitution(0.f);
 
 	//アニメーションコントローラーコンポーネントの生成＆設定
-	mAnimCtrComp = new AnimationControllerComponent(this, 10, game->GetSkeleton("Assets/MobManSkin001.gpskel"), mMeshComp);
+	mAnimCtrComp = CreateComponent<AnimationControllerComponent>();
+	mAnimCtrComp->InitAnimationController(game->GetSkeleton("Assets/MobManSkin001.gpskel"), mMeshComp);
 	mAnimCtrComp->RegisterState(new AniamtionIdle(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"), this));
 	mAnimCtrComp->RegisterState(new AniamtionWalk(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"), this));
 	mAnimCtrComp->RegisterState(new AniamtionRun(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"), this));
@@ -37,7 +38,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mAnimCtrComp->ChangeState("Idle");
 
 	// Add a component for the mirror camera
-	MirrorCamera* mirror = new MirrorCamera(this);
+	MirrorCamera* mirror = CreateComponent<MirrorCamera>();
 	mirror->SnapToIdeal();
 
 	SetName("Player");

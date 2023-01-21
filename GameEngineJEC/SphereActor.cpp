@@ -15,6 +15,6 @@
 SphereActor::SphereActor(Game* game, Actor* parent)
 	:Actor(game, parent)
 {
-	mMeshComp = new MeshComponent(this);
+	mMeshComp = CreateComponent<MeshComponent>();
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh"));
 }

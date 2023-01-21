@@ -27,7 +27,7 @@ void GameScene::LoadData()
 	//カメラの設定
 	{
 		auto a = new Actor(mGame);
-		auto cm = new CameraComponent(a);
+		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 0.0f, 800.0f);
 		auto camTarget = Vector3(0, 0, 100.f);
 		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
@@ -57,7 +57,7 @@ void GameScene::LoadData()
 		auto a = new PlaneActor(mGame);
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		a->SetScale(Vector3(1000.0f, 1000.0f, 1000.0f));
-		auto spcc = new PlaneColliderComponent(a);
+		auto spcc = a->CreateComponent<PlaneColliderComponent>();
 		spcc->InitCollisionObject(Vector3::Zero, Vector2(500.f, 500.f));
 		spcc->SetRestitution(0.75f);
 	}
@@ -68,7 +68,7 @@ void GameScene::LoadData()
 		a->SetName("Player");
 		a->SetPosition(Vector3(-300.0f, 10.0f, 50.0f));
 		a->SetScale(100.f);
-		auto pc = new PlayerComponent(a);
+		auto pc = a->CreateComponent<PlayerComponent>();
 	}
 
 	// キューブ（立方体）プリミティブ(敵)
@@ -78,11 +78,11 @@ void GameScene::LoadData()
 			a->SetName("Enemy");
 			a->SetPosition(Vector3( 300.f, 300.f*e-300.f, 50.0f));
 			a->SetScale(100.f);
-			auto bcc = new BoxColliderComponent(a);
+			auto bcc = a->CreateComponent<BoxColliderComponent>();
 			bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
 			bcc->SetFriction(0.9f);
-			auto rbc = new RigidBodyComponent(a);
-			auto pc = new EnemyComponent(a);
+			auto rbc = a->CreateComponent<RigidBodyComponent>();
+			auto pc = a->CreateComponent<EnemyComponent>();
 		}
 	}
 
@@ -118,11 +118,11 @@ void GameScene::UpdateGame()
 		a->SetName("Enemy");
 		a->SetPosition(Vector3(rand() % 200+100.f, 300.f- rand()%600, 300.0f));
 		a->SetScale(100.f);
-		auto bcc = new BoxColliderComponent(a);
+		auto bcc = a->CreateComponent<BoxColliderComponent>();
 		bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
 		bcc->SetFriction(0.9f);
-		auto rbc = new RigidBodyComponent(a);
-		auto pc = new EnemyComponent(a);
+		auto rbc = a->CreateComponent<RigidBodyComponent>();
+		auto pc = a->CreateComponent<EnemyComponent>();
 	}
 
 	//得点表示

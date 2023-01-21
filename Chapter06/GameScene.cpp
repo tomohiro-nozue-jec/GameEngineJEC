@@ -45,8 +45,6 @@ void GameScene::LoadData()
 
 	//–îˆóƒ‚ƒfƒ‹‚Ì“Ç‚Ýž‚Ý
 	{
-		//auto a = new ArrowActor(mGame);
-		//a->SetScale(4.f);
 		auto a= mGame->SpawnActor<ArrowActor>();
 		a->SetScale(4.f);
 	}

@@ -16,15 +16,15 @@ CapsuleActor::CapsuleActor(Game* game, Actor* parent)
 	:Actor(game, parent)
 
 {
-	mSphereTopMeshComp = new MeshComponent(this);
+	mSphereTopMeshComp = CreateComponent<MeshComponent>();
 	mSphereTopMeshComp->SetPosition(Vector3(0.f, 0.f, 0.5f));
 	mSphereTopMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh"));
 
-	mSphereBottomMeshComp = new MeshComponent(this);
+	mSphereBottomMeshComp = CreateComponent<MeshComponent>();
 	mSphereBottomMeshComp->SetPosition(Vector3(0.f, 0.f, -0.5f));
 	mSphereBottomMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh"));
 
-	mCylinderMeshComp = new MeshComponent(this);
+	mCylinderMeshComp = CreateComponent<MeshComponent>();
 	mCylinderMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cylinder.gpmesh"));
 }
 

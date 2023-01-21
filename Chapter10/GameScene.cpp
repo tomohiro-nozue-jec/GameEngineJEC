@@ -20,7 +20,7 @@ void GameScene::LoadData()
 	//ƒJƒƒ‰‚ÌÝ’è
 	{
 		auto a = new Actor(mGame);
-		auto cm = new CameraComponent(a);
+		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 0.0f, 800.0f);
 		auto camTarget = Vector3(0, 0, 100.f);
 		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
@@ -50,7 +50,7 @@ void GameScene::LoadData()
 		auto a = new PlaneActor(mGame);
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		a->SetScale(Vector3(1000.0f, 1000.0f, 1000.0f));
-		auto spcc = new PlaneColliderComponent(a);
+		auto spcc = a->CreateComponent<PlaneColliderComponent>();
 		spcc->InitCollisionObject(Vector3::Zero, Vector2(500.f, 500.f));
 		spcc->SetRestitution(0.75f);
 	}
@@ -63,18 +63,18 @@ void GameScene::LoadData()
 		auto scale = Vector3(50.0f, 50.0f, 100.0f);
 		a->SetScale(scale);
 #if 1
-		auto ccc = new CharacterControllerComponent(a);
+		auto ccc = a->CreateComponent<CharacterControllerComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
 		ccc->SetGravity(Vector3(0, 0, -980.f));
 		ccc->SetFallSpeed(10000.f);
 		ccc->SetRestitution(0.f);
 #else
-		auto ccc = new CapsuleColliderComponent(a, false);
+		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
-		auto rbc= new RigidBodyComponent(a);
+		auto rbc= a->CreateComponent<RigidBodyComponent>();
 		rbc->SetLinearFactor(Vector3::Zero);
 #endif
-		auto pc = new PlayerComponent(a);
+		auto pc = a->CreateComponent<PlayerComponent>();
 
 		auto a2 = new ArrowActor(mGame, a);
 		a2->SetName("Arrow");
@@ -115,9 +115,9 @@ void GameScene::UpdateGame()
 		a->SetName("Enemy");
 		a->SetPosition(Vector3(400.f, 300.f- rand()%600, 25.0f));
 		a->SetScale(50.f);
-		auto bcc = new BoxColliderComponent(a);
+		auto bcc = a->CreateComponent<BoxColliderComponent>();
 		bcc->InitCollisionObject(Vector3::Zero, Vector3(25.f, 25.f, 25.f));
-		auto pc = new EnemyComponent(a);
+		auto pc = a->CreateComponent<EnemyComponent>();
 	}
 
 	//“¾“_•\Ž¦

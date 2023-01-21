@@ -13,7 +13,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:FollowActor(game, parent)
 	, mMoving(false)
 {
-	mMeshComp = new SkeletalMeshComponent(this);
+	mMeshComp = CreateComponent<SkeletalMeshComponent>();
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
 	mMeshComp->SetSkeleton(game->GetSkeleton("Assets/MobManSkin001.gpskel"));
 	mMeshComp->PlayAnimation(game->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));
@@ -22,14 +22,14 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mMeshComp->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
 
-	mCharaCntrlComp = new CharacterControllerComponent(this);
+	mCharaCntrlComp = CreateComponent<CharacterControllerComponent>();
 	mCharaCntrlComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
 
 	mCharaCntrlComp->SetGravity(Vector3(0, 0, -980.f));
 	mCharaCntrlComp->SetFallSpeed(1000.f);
 
 	// Add a component for the mirror camera
-	MirrorCamera* mirror = new MirrorCamera(this);
+	MirrorCamera* mirror = CreateComponent<MirrorCamera>();
 	mirror->SnapToIdeal();
 }
 
