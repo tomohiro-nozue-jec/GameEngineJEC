@@ -7,6 +7,9 @@ public:
 		:mTargetActor(target)
 	{
 	}
+
+	virtual ~StateMachine() {};
+
 	// State-specific behavior
 	virtual void Update(float deltaTime) = 0;
 	virtual void OnEnter() = 0;
