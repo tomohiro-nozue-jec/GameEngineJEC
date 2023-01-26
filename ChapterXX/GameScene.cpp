@@ -28,7 +28,7 @@ void GameScene::LoadData()
 
 	// Different camera actors
 	{
-		mFollowActor = new PlayerActor(mGame);
+		mGame->SpawnActor<PlayerActor>();
 	}
 
 	//ライトの設定
@@ -45,69 +45,69 @@ void GameScene::LoadData()
 
 	//矢印モデルの読み込み
 	{
-		auto a = new Actor(mGame);
+		auto a = mGame->SpawnActor<Actor>();
 		a->SetScale(1.f);
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-		auto mc = new MeshComponent(a);
+		auto mc = a->CreateComponent<MeshComponent>();
 		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
 		mc->SetMesh(mesh);
 	}
 
 	//床
 	{
-		auto a = new PlaneActor(mGame);
+		auto a = mGame->SpawnActor <PlaneActor>();
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		a->SetScale(Vector3(1000.0f, 1000.0f, 1.0f));
-		auto ccm = new PlaneColliderComponent(a, false);
+		auto ccm = a->CreateComponent<PlaneColliderComponent>();
 		ccm->InitCollisionObject(Vector3::Zero, Vector2( 500.f, 500.f));
 		ccm->SetRestitution(0.75f);
 	}
 
 	//Move Floor
 	{
-		auto a = new CubeActor(mGame);
+		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(500.f, 0.f, 100.f));
 		a->SetScale(Vector3(300.0f, 300.0f, 40.0f));
-		auto ccm = new BoxColliderComponent(a, false);
+		auto ccm = a->CreateComponent<BoxColliderComponent>();
 		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
-		auto acc = new AmplitudeComponent(a);
+		auto acc = a->CreateComponent<AmplitudeComponent>();
 		acc->SetAmpitude( Vector3::UnitZ * 100.f);
 		acc->SetFrequency(0.1f);
 	}
 	{
-		auto a = new CubeActor(mGame);
+		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(900.f, 0.f, 200.f));
 		a->SetScale(Vector3(300.0f, 300.0f, 40.0f));
-		auto ccm = new BoxColliderComponent(a, false);
+		auto ccm = a->CreateComponent<BoxColliderComponent>();
 		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
-		auto acc = new AmplitudeComponent(a);
+		auto acc = a->CreateComponent<AmplitudeComponent>();
 		acc->SetAmpitude(Vector3::UnitZ * 100.f);
 		acc->SetFrequency(0.2f);
 	}
 
 	//Goal
 	{
-		auto a = new GoalActor(mGame);
+		auto a = mGame->SpawnActor<GoalActor>();
 	}
 
 	//Rotation Wall
 	{
-		auto a = new CubeActor(mGame);
+		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(0.f, 0.f, 100.f));
 		a->SetScale(Vector3(10.0f, 250.0f, 200.0f));
-		auto ccm = new BoxColliderComponent(a, false);
+		auto ccm = a->CreateComponent<BoxColliderComponent>();
 		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
-		auto mcm = new MoveComponent(a);
+		auto mcm = a->CreateComponent<MoveComponent>();
 		mcm->SetAngularSpeed(1.f);
 	}
 
 	//敵
 	{
-		auto a = new SphereActor(mGame);
+		auto a = mGame->SpawnActor<SphereActor>();
 		a->SetPosition(Vector3(0.f, 0.f, 50.f));
 		a->SetScale(50.0f);
 		//AIコントローラーコンポーネントの生成
-		auto aiCtrComp = new AIControllerComponent(a);
+		auto aiCtrComp = a->CreateComponent<AIControllerComponent>();
 		aiCtrComp->RegisterState(new EnemyAI00(aiCtrComp, a));
 		aiCtrComp->RegisterState(new EnemyAI01(aiCtrComp, a));
 		aiCtrComp->SetParam("TargetActor", mFollowActor);

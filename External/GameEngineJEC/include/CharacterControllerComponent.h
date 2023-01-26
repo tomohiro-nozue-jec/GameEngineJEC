@@ -13,7 +13,7 @@
 class CharacterControllerComponent : public ColliderComponent
 {
 public:
-	CharacterControllerComponent(class Actor* owner, bool isTrigger=false);
+	CharacterControllerComponent(class Actor* owner);
 	~CharacterControllerComponent();
 
 	void InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight= 0.5, float slopeRadians= Math::ToRadians(45.0)) override;
@@ -27,7 +27,7 @@ public:
 	void SetGravity(const Vector3& gravity);
 	bool OnGround() const;
 	void ApplyImpulse(const Vector3& v);
-
+	const Vector3& GetLinearVelocity() const;
 
 protected:
 	class btKinematicCharacterController* mpCharacterController;

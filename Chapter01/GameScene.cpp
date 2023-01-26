@@ -21,8 +21,8 @@ void GameScene::LoadData()
 
 	//ƒJƒƒ‰‚ÌÝ’è
 	{
-		auto a = new Actor(mGame);
-		auto cm = new CameraComponent(a);
+		auto a = mGame->SpawnActor<Actor>();
+		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 400.0f, 1200.0f);
 		auto camTarget = Vector3(400, 500, 0);
 		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
@@ -43,7 +43,7 @@ void GameScene::LoadData()
 
 	//–îˆóƒ‚ƒfƒ‹‚Ì“Ç‚Ýž‚Ý
 	{
-		auto a = new ArrowActor(mGame);
+		auto a = mGame->SpawnActor<ArrowActor>();
 		a->SetScale(4.f);
 	}
 }

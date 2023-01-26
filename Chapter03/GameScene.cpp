@@ -21,8 +21,8 @@ void GameScene::LoadData()
 
 	//カメラの設定
 	{
-		auto a = new Actor(mGame);
-		auto cm = new CameraComponent(a);
+		auto a = mGame->SpawnActor<Actor>();
+		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 400.0f, 1200.0f);
 		auto camTarget = Vector3(400.f, 500.f, 0);
 		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
@@ -43,15 +43,15 @@ void GameScene::LoadData()
 
 	//矢印モデルの読み込み
 	{
-		auto a = new ArrowActor(mGame);
+		auto a = mGame->SpawnActor<ArrowActor>();
 		a->SetScale(4.f);
 	}
 
 	// キューブプリミティブ
 	{
-		auto a = new Actor(mGame);
+		auto a = mGame->SpawnActor<Actor>();
 		a->SetScale(100.f);
-		auto mc = new MeshComponent(a);
+		auto mc = a->CreateComponent<MeshComponent>();
 		auto mesh = mGame->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh");
 		mc->SetMesh(mesh);
 	}

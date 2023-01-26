@@ -12,7 +12,7 @@
 class StaticPlaneColliderComponent : public ColliderComponent
 {
 public:
-	StaticPlaneColliderComponent(class Actor* owner, bool isTrigger);
+	StaticPlaneColliderComponent(class Actor* owner);
 	~StaticPlaneColliderComponent();
 
 	void InitCollisionObject(const class Vector3& center, const class Vector3& normal, float constant) override;

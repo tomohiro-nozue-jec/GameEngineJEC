@@ -6,14 +6,18 @@
 
 
 //コンストラクタ
-AnimationControllerComponent::AnimationControllerComponent(Actor* owner, int updateOrder,  Skeleton const * skeleton, SkeletalMeshComponent * skeleMechSomp)
-	:StateMachineControllerComponent(owner, updateOrder),
-	mSkeleton(skeleton),
-	mSkeleMechComp(skeleMechSomp)
+AnimationControllerComponent::AnimationControllerComponent(Actor* owner, int updateOrder)
+	:StateMachineControllerComponent(owner, updateOrder)
 {
 }
 
 //デストラクタ
 AnimationControllerComponent::~AnimationControllerComponent()
 {
+}
+
+void AnimationControllerComponent::InitAnimationController(const Skeleton* skeleton, SkeletalMeshComponent* skeleMechSomp)
+{
+	mSkeleton = skeleton;
+	mSkeleMechComp = skeleMechSomp;
 }

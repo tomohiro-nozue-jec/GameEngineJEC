@@ -13,7 +13,6 @@
 
 GameMain::GameMain():Game()
 {
-	
 }
 
 bool GameMain::Initialize()

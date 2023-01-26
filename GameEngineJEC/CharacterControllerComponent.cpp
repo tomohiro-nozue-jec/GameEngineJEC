@@ -16,8 +16,8 @@
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 #include "CharacterControllerComponent.h"
 
-CharacterControllerComponent::CharacterControllerComponent(Actor* owner, bool isTrigger)
-	:ColliderComponent(owner, isTrigger)
+CharacterControllerComponent::CharacterControllerComponent(Actor* owner)
+	:ColliderComponent(owner)
 	, mpCharacterController(nullptr)
 {
 }
@@ -110,4 +110,10 @@ bool CharacterControllerComponent::OnGround() const
 void CharacterControllerComponent::ApplyImpulse(const Vector3& v)
 {
 	mpCharacterController->applyImpulse(btVector3(v.x, v.y, v.z));
+}
+
+const Vector3& CharacterControllerComponent::GetLinearVelocity() const
+{
+	btVector3 vec= mpCharacterController->getLinearVelocity();
+	return Vector3((float)vec.getX(), (float)vec.getY(), (float)vec.getZ());
 }

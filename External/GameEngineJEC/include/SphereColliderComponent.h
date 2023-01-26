@@ -12,7 +12,7 @@
 class SphereColliderComponent : public ColliderComponent
 {
 public:
-	SphereColliderComponent(class Actor* owner, bool isTrigger);
+	SphereColliderComponent(class Actor* owner);
 	~SphereColliderComponent();
 
 	void InitCollisionObject(const class Vector3& center, float radius) override;

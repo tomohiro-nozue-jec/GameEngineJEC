@@ -15,12 +15,14 @@
 class ColliderComponent : public Component, public btActionInterface
 {
 public:
-	ColliderComponent(class Actor* owner, bool isTrigge);
+	ColliderComponent(class Actor* owner);
 	~ColliderComponent();
 
 	class btPairCachingGhostObject* GetGhostObject() { return mpGhostObject; }
 	class btCollisionShape* GetCollisionShape() { return mpColShape; }
 	void Update(float deltaTime);
+
+	void SetIsTrigger(bool isTrigger) { mIsTrigger = isTrigger; }
 	bool IsTrigger() { return mIsTrigger; }
 
 	void SetIsRigidBody(bool isRigidBody) { mIsRigidBody = isRigidBody; }

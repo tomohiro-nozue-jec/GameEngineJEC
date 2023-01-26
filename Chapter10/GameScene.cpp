@@ -19,8 +19,8 @@ void GameScene::LoadData()
 
 	//カメラの設定
 	{
-		auto a = new Actor(mGame);
-		auto cm = new CameraComponent(a);
+		auto a = mGame->SpawnActor<Actor>();
+		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 0.0f, 800.0f);
 		auto camTarget = Vector3(0, 0, 100.f);
 		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
@@ -41,42 +41,42 @@ void GameScene::LoadData()
 
 	//矢印モデルの読み込み
 	{
-		auto a = new ArrowActor(mGame);
+		auto a = mGame->SpawnActor<ArrowActor>();
 		a->SetScale(4.f);
 	}
 
 	// 平面
 	{
-		auto a = new PlaneActor(mGame);
+		auto a = mGame->SpawnActor<PlaneActor>();
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		a->SetScale(Vector3(1000.0f, 1000.0f, 1000.0f));
-		auto spcc = new PlaneColliderComponent(a, false);
+		auto spcc = a->CreateComponent<PlaneColliderComponent>();
 		spcc->InitCollisionObject(Vector3::Zero, Vector2(500.f, 500.f));
 		spcc->SetRestitution(0.75f);
 	}
 
 	// スフィア（球）プリミティブ(プレイヤー)
 	{
-		auto a = new CapsuleActor(mGame);
+		auto a = mGame->SpawnActor<CapsuleActor>();
 		a->SetName("Player");
 		a->SetPosition(Vector3(-300.0f, 10.0f, 50.0f));
 		auto scale = Vector3(50.0f, 50.0f, 100.0f);
 		a->SetScale(scale);
 #if 1
-		auto ccc = new CharacterControllerComponent(a);
+		auto ccc = a->CreateComponent<CharacterControllerComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
 		ccc->SetGravity(Vector3(0, 0, -980.f));
 		ccc->SetFallSpeed(10000.f);
 		ccc->SetRestitution(0.f);
 #else
-		auto ccc = new CapsuleColliderComponent(a, false);
+		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
-		auto rbc= new RigidBodyComponent(a);
+		auto rbc= a->CreateComponent<RigidBodyComponent>();
 		rbc->SetLinearFactor(Vector3::Zero);
 #endif
-		auto pc = new PlayerComponent(a);
+		auto pc = a->CreateComponent<PlayerComponent>();
 
-		auto a2 = new ArrowActor(mGame, a);
+		auto a2 = mGame->SpawnActor<ArrowActor>(a);
 		a2->SetName("Arrow");
 		a2->SetScale(1.5f);
 	}
@@ -111,13 +111,13 @@ void GameScene::UpdateGame()
 	//敵のランダム生成
 	if( (mTimer++)%30 == 0 )
 	{
-		auto a = new CubeActor(mGame);
+		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetName("Enemy");
 		a->SetPosition(Vector3(400.f, 300.f- rand()%600, 25.0f));
 		a->SetScale(50.f);
-		auto bcc = new BoxColliderComponent(a, false);
+		auto bcc = a->CreateComponent<BoxColliderComponent>();
 		bcc->InitCollisionObject(Vector3::Zero, Vector3(25.f, 25.f, 25.f));
-		auto pc = new EnemyComponent(a);
+		auto pc = a->CreateComponent<EnemyComponent>();
 	}
 
 	//得点表示

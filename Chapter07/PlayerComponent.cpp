@@ -25,15 +25,15 @@ void PlayerComponent::Update(float deltaTime)
 		auto vec = GetOwner()->GetForward();
 		auto pos = GetOwner()->GetPosition();
 		{
-			auto a = new SphereActor(GetOwner()->GetGame());
+			auto a = GetOwner()->GetGame()->SpawnActor<SphereActor>();
 			a->SetName("FireBall");
-			auto stk = new SelfKillTimerComponent(a);
+			auto stk = a->CreateComponent<SelfKillTimerComponent>();
 			a->SetPosition(pos + vec * 100.f);
 			a->SetScale(50.f);
-			auto scm = new SphereColliderComponent(a, false);
+			auto scm = a->CreateComponent<SphereColliderComponent>();
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
-			auto rb = new RigidBodyComponent(a);
+			auto rb = a->CreateComponent<RigidBodyComponent>();
 			rb->ApplyForce(vec * 1000000.f);
 			rb->SetGravity(Vector3::Zero);
 		}

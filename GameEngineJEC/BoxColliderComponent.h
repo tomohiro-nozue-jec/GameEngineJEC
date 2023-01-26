@@ -12,7 +12,7 @@
 class BoxColliderComponent : public ColliderComponent
 {
 public:
-	BoxColliderComponent(class Actor* owner, bool isTrigger);
+	BoxColliderComponent(class Actor* owner);
 	~BoxColliderComponent();
 
 	void InitCollisionObject(const class Vector3& center, const class Vector3& pos) override;

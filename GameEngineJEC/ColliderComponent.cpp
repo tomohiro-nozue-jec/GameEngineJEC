@@ -14,10 +14,10 @@
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
 
-ColliderComponent::ColliderComponent(Actor* owner, bool isTrigger)
+ColliderComponent::ColliderComponent(Actor* owner)
 	:Component(owner)
 	, mpGhostObject(nullptr)
-	, mIsTrigger(isTrigger)
+	, mIsTrigger(false)
 	, mIsRigidBody(false)
 	, mpColShape(nullptr)
 {

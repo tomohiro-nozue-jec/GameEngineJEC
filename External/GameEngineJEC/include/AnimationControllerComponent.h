@@ -12,7 +12,7 @@ public:
 	* @param[in] updateOrder 更新処理の優先順位
 	*/
 	// (the lower the update order, the earlier the component updates)
-	AnimationControllerComponent(Actor* owner, int updateOrder = 10, const class Skeleton * skeleton = nullptr, class SkeletalMeshComponent * skeleMechSomp = nullptr);
+	AnimationControllerComponent(Actor* owner, int updateOrder = 10);
 
 	/**
 	* デストラクタ
@@ -20,6 +20,9 @@ public:
 	* @param[out] game Gameインスタンスのポインタ
 	*/
 	virtual ~AnimationControllerComponent();
+
+	void InitAnimationController(const class Skeleton* skeleton = nullptr, class SkeletalMeshComponent* skeleMechSomp = nullptr);
+
 
 	// Setters
 	void SetSkeleton(const class Skeleton* sk) { mSkeleton = sk; }

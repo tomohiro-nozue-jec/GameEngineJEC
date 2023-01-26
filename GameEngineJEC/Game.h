@@ -32,6 +32,12 @@ public:
 	class PhysWorldEx* GetPhysWorldEx() const { return mPhysWorldEx; }
 	class InputSystem* GetInputSystem() const { return mInputSystem; }
 
+	//ActorClass* SpawnActor(class Actor* parent = nullptr) { return new ActorClass(parent); }
+	template<class TActor>
+	TActor* SpawnActor(class Actor *parent= nullptr)
+	{
+		return new TActor(this, parent);
+	}
 	void AddActor(class Actor* actor);
 	void RemoveActor(class Actor* actor);
 

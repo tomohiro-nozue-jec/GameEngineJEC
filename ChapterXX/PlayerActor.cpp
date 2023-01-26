@@ -2,12 +2,15 @@
 #include "PlayerActor.h"
 #include "PlayerAnimationStateMachine.h"
 
+#include "BulletCollision\CollisionDispatch\btGhostObject.h"
+#include "BulletDynamics\Character\btKinematicCharacterController.h"
+
 
 PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:FollowActor(game, parent)
 {
 	//スケルトンメッシュコンポーネント生成
-	mMeshComp = new SkeletalMeshComponent(this);
+	mMeshComp = CreateComponent<SkeletalMeshComponent>();
 
 	//スケルトンメッシュコンポーネントの設定
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
@@ -17,14 +20,15 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 
 	//キャラクターコントローラーコンポーネントの生成＆設定
-	mCharaCntrlComp = new CharacterControllerComponent(this, false);
+	mCharaCntrlComp = CreateComponent<CharacterControllerComponent>();
 	mCharaCntrlComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
 	mCharaCntrlComp->SetGravity(Vector3(0, 0, -980.f));
 	mCharaCntrlComp->SetFallSpeed(100000.f);
 	mCharaCntrlComp->SetRestitution(0.f);
 
 	//アニメーションコントローラーコンポーネントの生成＆設定
-	mAnimCtrComp = new AnimationControllerComponent(this, 10, game->GetSkeleton("Assets/MobManSkin001.gpskel"), mMeshComp);
+	mAnimCtrComp = CreateComponent<AnimationControllerComponent>();
+	mAnimCtrComp->InitAnimationController(game->GetSkeleton("Assets/MobManSkin001.gpskel"), mMeshComp);
 	mAnimCtrComp->RegisterState(new AniamtionIdle(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"), this));
 	mAnimCtrComp->RegisterState(new AniamtionWalk(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"), this));
 	mAnimCtrComp->RegisterState(new AniamtionRun(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"), this));
@@ -34,7 +38,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mAnimCtrComp->ChangeState("Idle");
 
 	// Add a component for the mirror camera
-	MirrorCamera* mirror = new MirrorCamera(this);
+	MirrorCamera* mirror = CreateComponent<MirrorCamera>();
 	mirror->SnapToIdeal();
 
 	SetName("Player");
@@ -77,14 +81,17 @@ void PlayerActor::UpdateActor(float deltaTime)
 		auto pos = GetPosition();
 		pos.z += 100.f;
 		{
-			auto a = new SphereActor(GetGame());
-			auto stk = new SelfKillTimerComponent(a);
+			auto a = GetGame()->SpawnActor<SphereActor>();
+			auto stk = a->CreateComponent<SelfKillTimerComponent>();
 			a->SetPosition(pos + vec * 100.f);
 			a->SetScale(50.f);
-			auto scm = new SphereColliderComponent(a, false);
+			auto scm = a->CreateComponent<SphereColliderComponent>();
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
-			auto rb = new RigidBodyComponent(a);
+			auto rb = a->CreateComponent<RigidBodyComponent>();
+
+			auto vel = mCharaCntrlComp->GetLinearVelocity();
+			rb->SetLinearVelocity(vel);
 			rb->ApplyForce(vec * 1000000.f);
 		}
 	}
