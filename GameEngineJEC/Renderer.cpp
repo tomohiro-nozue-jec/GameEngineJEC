@@ -38,6 +38,7 @@ Renderer::Renderer(Game* game)
 	, mGBuffer(nullptr)
 	, mGGlobalShader(nullptr)
 	, mGPointLightShader(nullptr)
+	, mIsDepthShadow(false)
 	, mDepthShadowShader(nullptr)
 	, mDepthShadowSkinnedShader(nullptr)
 	, mDepthShadowBuffer(0)
@@ -234,7 +235,7 @@ void Renderer::UnloadMeshData(const std::string& fileName)
 
 void Renderer::Draw()
 {
-#if 1
+	if(mIsDepthShadow) 
 	{
 		// Set the current frame buffer
 		glBindFramebuffer(GL_FRAMEBUFFER, mDepthShadowBuffer);
@@ -271,9 +272,8 @@ void Renderer::Draw()
 			}
 		}
 	}
-#endif
 
-#if 1
+	if (mIsDepthShadow)
 	{
 		// Set the current frame buffer
 		glBindFramebuffer(GL_FRAMEBUFFER, mDepthShadowBuffer2);
@@ -309,7 +309,6 @@ void Renderer::Draw()
 			}
 		}
 	}
-#endif
 
 	// Draw to the mirror texture first
 	Draw3DScene(mMirrorBuffer, mMirrorView, mProjection, 0.25f);
@@ -526,6 +525,7 @@ void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const 
 	mDepthShadowTexture->SetActive(1);
 	mMeshShader->SetMatrixUniform("uDepthVP2", mDepthShadowView * mDepthShadowProjection2 * mDepthBiasScreen);
 	mDepthShadowTexture2->SetActive(2);
+
 	// Update lighting uniforms
 	if (lit)
 	{

@@ -26,6 +26,8 @@ void GameScene::LoadData()
 	// Load English text
 	mGame->LoadText("Assets/English.gptext");
 
+	mGame->GetRenderer()->SetIsDepthShadow(true);
+
 	// Create actors
 	{
 		// Create actors
@@ -263,6 +265,8 @@ void GameScene::UnloadData()
 
 	//
 	mGame->GetAudioSystem()->SetBusPaused("event:/Music", true);
+
+	mGame->GetRenderer()->SetIsDepthShadow(true);
 }
 
 void GameScene::GenerateOutput()

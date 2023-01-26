@@ -74,6 +74,8 @@ public:
 	class GBuffer* GetGBuffer();
 	class Texture* GetDepthShadowTexture();
 	class Texture* GetDepthShadowTexture2();
+
+	void SetIsDepthShadow(bool isDepthShadow) { mIsDepthShadow = isDepthShadow; }
 private:
 	// Chapter 14 additions
 	void Draw3DScene(unsigned int framebuffer, const Matrix4& view, const Matrix4& proj, 
@@ -141,6 +143,7 @@ private:
 	class Mesh* mPointLightMesh;
 
 	// DepthShadow shader
+	bool mIsDepthShadow;
 	class Shader* mDepthShadowShader;
 	class Shader* mDepthShadowSkinnedShader;
 	Matrix4 mDepthBiasScreen;
