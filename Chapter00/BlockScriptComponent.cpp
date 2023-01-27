@@ -23,7 +23,7 @@ void BlockScriptComponent::OnCollisionEnter(const Collision& other)
 
 	mLife--;
 	if (mLife < 0) {
-		((GameMain*)mOwner->GetGame())->AddScore(1);
+		mDestroy(1);
 		mOwner->SetState(Actor::EDead);
 	}
 }

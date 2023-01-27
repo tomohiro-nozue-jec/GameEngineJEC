@@ -21,16 +21,19 @@ void TitleScene::LoadData()
 	// Load English text
 	mGame->LoadText("Assets/English.gptext");
 
+	mGame->GetRenderer()->SetIsDepthShadow(false);
+
 	Actor* a = nullptr;
 	{
 		a = mGame->SpawnActor<Actor>();
 		auto mc = a->CreateComponent<SpriteComponent>();
 		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
 		mc->SetTexture(img);
+
+		a->SetScale(0.5);
+		a->SetPosition(Vector3(100.f, 300, 0));
+		a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(10)));
 	}
-	a->SetScale(0.5);
-	a->SetPosition(Vector3(100.f, 300, 0));
-	a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(10)));
 
 	mGame->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh");
 	mGame->GetSkeleton("Assets/MobManSkin001.gpskel");

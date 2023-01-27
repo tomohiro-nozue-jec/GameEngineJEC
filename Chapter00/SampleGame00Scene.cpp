@@ -26,6 +26,8 @@ void SampleGame00Scene::LoadData()
 	// Load English text
 	mGame->LoadText("Assets/English.gptext");
 
+	mGame->GetRenderer()->SetIsDepthShadow(false);
+
 	//Arrow
 	{
 		auto a = mGame->SpawnActor<Actor>();
@@ -118,6 +120,8 @@ void SampleGame00Scene::LoadData()
 				bcm->SetFriction(0.f);
 				bcm->SetRestitution(1.0f);
 				auto bscm = a->CreateComponent<BlockScriptComponent>();
+				//gc->mDelegate.connect(boost::bind(&A::MethodA, &objA, _1, _2));
+				bscm->mDestroy.connect( boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
 			}
 		}
 	}
@@ -127,6 +131,8 @@ void SampleGame00Scene::LoadData()
 	mpScoreString->SetString("“¾“_");
 
 	((GameMain*)mGame)->SetScore(0);
+
+
 }
 
 void SampleGame00Scene::UnloadData()
