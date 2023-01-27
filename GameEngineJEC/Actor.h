@@ -69,7 +69,6 @@ public:
 
 	const std::vector<class Component*>& GetComponents() const { return mComponents; }
 
-
 	// ProcessInput function called from Game (not overridable)
 	void ProcessInput(const struct InputState& state);
 	// Any actor-specific input code (overridable)
@@ -208,7 +207,8 @@ public:
 	*
 	* @return T* 指定のコンポーネントのポインタ 
 	*/
-	template <class T> T* GetComponent(void){
+	template <class T> T* GetComponent(void) const
+	{
 		T* component;
 
 		for (auto comp : mComponents)
@@ -218,6 +218,25 @@ public:
 				return component;
 		}
 		return nullptr;
+	}
+
+	/**
+	* 指定のコンポーネントを複数取得
+	*
+	* @return T* 指定のコンポーネントのポインタが入ったVector
+	*/
+	template <class T> std::vector<T*>& GetComponents() const
+	{
+		T* component;
+		std::vector<class T*> components;
+
+		for (auto comp : mComponents)
+		{
+			component = dynamic_cast<T*>(comp);
+			if (component != nullptr)
+				components.push_back(dynamic_cast<T*>(comp));
+		}
+		return components;
 	}
 
 	/**

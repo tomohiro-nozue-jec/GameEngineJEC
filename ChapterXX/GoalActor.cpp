@@ -1,5 +1,6 @@
 #include "GameEngineJEC.h"
 #include "GoalActor.h"
+#include "GoalComponent.h"
 
 
 GoalActor::GoalActor(Game* game, Actor* parent)
@@ -14,7 +15,7 @@ GoalActor::GoalActor(Game* game, Actor* parent)
 	SetScale(Vector3(300.0f, 300.0f, 40.0f));
 
 	mBoxCollComp = CreateComponent<BoxColliderComponent>();
-	mBoxCollComp->SetIsTrigger(true);
+	mBoxCollComp->SetIsTrigger(false);
 	mBoxCollComp->InitCollisionObject(Vector3::Zero, GetScale() * 0.5f);
 }
 

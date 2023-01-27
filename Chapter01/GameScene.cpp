@@ -46,6 +46,13 @@ void GameScene::LoadData()
 		auto a = mGame->SpawnActor<ArrowActor>();
 		a->SetScale(4.f);
 	}
+
+	//–îˆóƒ‚ƒfƒ‹‚Ì“Ç‚Ýž‚Ý
+	{
+		auto a = mGame->SpawnActor<CubeActor>();
+		a->SetScale(100.f);
+	}
+
 }
 
 void GameScene::UnloadData()

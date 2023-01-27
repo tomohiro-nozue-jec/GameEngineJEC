@@ -20,4 +20,6 @@ public:
 
 	int mLife;
 
+	boost::signals2::signal<void (int)> mDestroy;
+
 };

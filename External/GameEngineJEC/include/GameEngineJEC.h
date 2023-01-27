@@ -4,6 +4,7 @@
 #include <fstream>
 #include <sstream>
 #include <rapidjson/document.h>
+#include <string>
 
 #include "Shader.h"
 #include "Game.h"
@@ -78,3 +79,7 @@
 
 #include "btBulletDynamicsCommon.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
+
+//Boost
+#include "boost\signals2.hpp"
+#include "boost\bind.hpp"
