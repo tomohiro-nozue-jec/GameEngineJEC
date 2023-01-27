@@ -100,18 +100,6 @@ void Actor::UpdateAfterComponents(float deltaTime)
 	}
 }
 
-void Actor::StartActor()
-{
-}
-
-void Actor::UpdateActor(float deltaTime)
-{
-}
-
-void Actor::UpdateAfterActor(float deltaTime)
-{
-}
-
 void Actor::ProcessInput(const struct InputState& state)
 {
 	if (mState == EActive)
@@ -124,11 +112,6 @@ void Actor::ProcessInput(const struct InputState& state)
 
 		ActorInput(state);
 	}
-}
-
-void Actor::ActorInput(const struct InputState& state)
-{
-
 }
 
 void Actor::RotateToNewForward(const Vector3& forward)

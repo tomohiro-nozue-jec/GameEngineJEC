@@ -26,8 +26,6 @@ EffectComponent::~EffectComponent()
 
 void EffectComponent::Update(float deltaTime)
 {
-	Component::Update(deltaTime);
-
 	if (mEffect>=0) {
 		//左手たけど、このエンジンに合わせて回転させておく
 		//エンジン：Ｘ軸が画面奥、Ｙ軸が画面右、Ｚ軸が画面上

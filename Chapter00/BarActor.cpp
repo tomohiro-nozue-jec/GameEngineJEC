@@ -61,5 +61,4 @@ void BarActor::OnCollisionExit(const Collision& other)
 
 void BarActor::UpdateActor(float deltaTime)
 {
-	Actor::UpdateActor(deltaTime);
 }

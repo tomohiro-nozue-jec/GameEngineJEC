@@ -27,12 +27,10 @@ public:
 	virtual ~Scene();
 
 	// Œp³æ‚ÅÀ‘•‚³‚ê‚éŠÖ”.
-	virtual void ProcessInput(const struct InputState& state);
-	//virtual void HandleKeyPress(int key);
 	virtual void UpdateGame();
 	virtual void UpdateAfterGame();
 	virtual void GenerateOutput();
-	virtual void LoadData();
+	virtual void LoadData() {};
 	virtual void UnloadData();
 	float GetDeltaTime() { return mDeltaTime; }
 

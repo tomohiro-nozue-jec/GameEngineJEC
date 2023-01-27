@@ -20,7 +20,6 @@ FollowCamera::FollowCamera(Actor* owner)
 
 void FollowCamera::Update(float deltaTime)
 {
-	CameraComponent::Update(deltaTime);
 	// Compute dampening from spring constant
 	float dampening = 2.0f * Math::Sqrt(mSpringConstant);
 	// Compute ideal position

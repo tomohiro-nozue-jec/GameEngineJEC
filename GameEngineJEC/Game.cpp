@@ -185,8 +185,6 @@ void Game::ProcessInput()
 	mInputSystem->Update();
 	const InputState& state = mInputSystem->GetState();
 
-	mNowScene->ProcessInput(state);
-
 	if (mGameState == EGameplay)
 	{
 
