@@ -4,6 +4,9 @@
 // 
 // Released under the BSD License
 // See LICENSE in root directory for full details.
+//
+// Add OnCollision* By Tomohiro Nozue
+// Add OnTrigger* By Tomohiro Nozue
 // ----------------------------------------------------------------
 
 #include "Actor.h"

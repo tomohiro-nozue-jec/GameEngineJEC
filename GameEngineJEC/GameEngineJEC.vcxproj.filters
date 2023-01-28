@@ -213,9 +213,6 @@
     <ClInclude Include="Texture.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
-    <ClInclude Include="unicode.h">
-      <Filter>ヘッダーファイル</Filter>
-    </ClInclude>
     <ClInclude Include="VertexArray.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
