@@ -4,6 +4,9 @@
 // 
 // Released under the BSD License
 // See LICENSE in root directory for full details.
+//
+// Add OnCollision* By Tomohiro Nozue
+// Add OnTrigger* By Tomohiro Nozue
 // ----------------------------------------------------------------
 
 /**
@@ -49,21 +52,21 @@ public:
 	// Starts all the components attached to the actor (not overridable)
 	void StartComponents();
 	// Any actor-specific start code (overridable)
-	virtual void StartActor();
+	virtual void StartActor() {};
 
 	// Update function called from Game (not overridable)
 	void Update(float deltaTime);
 	// Updates all the components attached to the actor (not overridable)
 	void UpdateComponents(float deltaTime);
 	// Any actor-specific update code (overridable)
-	virtual void UpdateActor(float deltaTime);
+	virtual void UpdateActor(float deltaTime) {};
 
 	// Update function called from Game (not overridable)
 	void UpdateAfter(float deltaTime);
 	// Updates all the components attached to the actor (not overridable)
 	void UpdateAfterComponents(float deltaTime);
 	// Any actor-specific update code (overridable)
-	virtual void UpdateAfterActor(float deltaTime);
+	virtual void UpdateAfterActor(float deltaTime) {};
 
 	SceneComponent* GetRootComponent() { return mRootComponent; }
 
@@ -72,7 +75,7 @@ public:
 	// ProcessInput function called from Game (not overridable)
 	void ProcessInput(const struct InputState& state);
 	// Any actor-specific input code (overridable)
-	virtual void ActorInput(const struct InputState& state);
+	virtual void ActorInput(const struct InputState& state) { };
 
 	// Getters/setters
 	/**

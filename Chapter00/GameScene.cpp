@@ -1,20 +1,12 @@
-// ----------------------------------------------------------------
-// From Game Programming in C++ by Tomohiro Nozue
-// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
-// 
-// Released under the BSD License
-// See LICENSE in root directory for full details.
-// ----------------------------------------------------------------
-
 #include "GameEngineJEC.h"
 
 #include "GameScene.h"
 #include "TitleScene.h"
 #include "SampleGame00Scene.h"
 #include "PlayerActor.h"
+#include "PlayerComponent.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
-, mFollowActor(nullptr)
 {
 }
 
@@ -59,7 +51,8 @@ void GameScene::LoadData()
 
 		// Different camera actors
 		{
-			mFollowActor = mGame->SpawnActor<PlayerActor>();
+			auto a= mGame->SpawnActor<PlayerActor>();
+			a->CreateComponent<PlayerComponent>();
 		}
 
 		// Physics Test
@@ -275,29 +268,5 @@ void GameScene::GenerateOutput()
 
 	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
 		mGame->SetScene(std::make_unique<SampleGame00Scene>(mGame));
-	}
-}
-
-void GameScene::UpdateGame()
-{
-	Scene::UpdateGame();
-
-	if (mGame->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
-	{
-		auto vec= mFollowActor->GetForward();
-		auto pos = mFollowActor->GetPosition();
-		pos.z += 100.f;
-		{
-			auto a = mGame->SpawnActor<SphereActor>();
-			auto stk = a->CreateComponent<SelfKillTimerComponent>();
-			a->SetPosition(pos + vec*100.f);
-			a->SetScale(50.f);
-			auto scm = a->CreateComponent<SphereColliderComponent>();
-			scm->InitCollisionObject(Vector3::Zero, 25.f);
-			scm->SetFriction(0.9f);
-			auto rb = a->CreateComponent<RigidBodyComponent>();
-			rb->ApplyForce(vec * 1000000.f);
-		}
-
 	}
 }

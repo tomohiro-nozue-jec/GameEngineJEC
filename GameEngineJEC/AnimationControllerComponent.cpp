@@ -1,3 +1,11 @@
+// ----------------------------------------------------------------
+// From Game Programming in C++ by Tomohiro Nozue
+// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// ----------------------------------------------------------------
+
 #include "Actor.h"
 #include "Skeleton.h"
 #include "SkeletalMeshComponent.h"

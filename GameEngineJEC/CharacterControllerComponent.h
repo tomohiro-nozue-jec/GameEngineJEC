@@ -16,7 +16,8 @@ public:
 	CharacterControllerComponent(class Actor* owner);
 	~CharacterControllerComponent();
 
-	void InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight= 0.5, float slopeRadians= Math::ToRadians(45.0)) override;
+	void InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0));
+	void InitCollisionObject(const Vector3& center, const Vector3& size, float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0));
 
 	void Update(float deltaTime) override;
 

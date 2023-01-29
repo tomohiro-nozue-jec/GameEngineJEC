@@ -21,7 +21,6 @@ GoalActor::GoalActor(Game* game, Actor* parent)
 
 void GoalActor::UpdateActor(float deltaTime)
 {
-	Actor::UpdateActor(deltaTime);
 }
 
 

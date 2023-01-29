@@ -23,8 +23,6 @@ AudioComponent::~AudioComponent()
 
 void AudioComponent::Update(float deltaTime)
 {
-	Component::Update(deltaTime);
-
 	// Remove invalid 2D events
 	auto iter = mEvents2D.begin();
 	while (iter != mEvents2D.end())

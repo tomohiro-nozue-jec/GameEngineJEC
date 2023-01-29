@@ -1,11 +1,3 @@
-// ----------------------------------------------------------------
-// From Game Programming in C++ by Tomohiro Nozue
-// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
-// 
-// Released under the BSD License
-// See LICENSE in root directory for full details.
-// ----------------------------------------------------------------
-
 #include "GameEngineJEC.h"
 
 #include "TitleScene.h"
@@ -23,16 +15,16 @@ void TitleScene::LoadData()
 
 	mGame->GetRenderer()->SetIsDepthShadow(false);
 
-	Actor* a = nullptr;
+	//スプライト
 	{
-		a = mGame->SpawnActor<Actor>();
+		auto a = mGame->SpawnActor<Actor>();
 		auto mc = a->CreateComponent<SpriteComponent>();
 		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
 		mc->SetTexture(img);
 
 		a->SetScale(0.5);
-		a->SetPosition(Vector3(100.f, 300, 0));
-		a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(10)));
+		a->SetPosition(Vector3(100.f, 300, 0.f));
+		a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(45)));
 	}
 
 	mGame->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh");

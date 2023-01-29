@@ -1,12 +1,3 @@
-
-// ----------------------------------------------------------------
-// From Game Programming in C++ by Tomohiro Nozue
-// Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
-// 
-// Released under the BSD License
-// See LICENSE in root directory for full details.
-// ----------------------------------------------------------------
-
 #include "GameEngineJEC.h"
 
 #include "SampleGame00Scene.h"
@@ -121,8 +112,8 @@ void SampleGame00Scene::LoadData()
 				bcm->SetRestitution(1.0f);
 				auto bscm = a->CreateComponent<BlockScriptComponent>();
 
-				//デリゲート「mDestroy」に得点追加のメンバー関数を追加
-				bscm->mDestroy.connect( boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
+				//イベント「mDestroyEvent」に得点追加のメンバー関数を登録
+				bscm->mDestroyEvent.connect( boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
 			}
 		}
 	}
@@ -146,23 +137,6 @@ void SampleGame00Scene::UnloadData()
 void SampleGame00Scene::UpdateGame()
 {
 	Scene::UpdateGame();
-
-	if (mGame->GetInputSystem()->GetActionMapingState("Fire") == EPressed) 
-	{
-		//ボール
-		auto a = mGame->SpawnActor<SphereActor>();
-		a->SetPosition(mpBar->GetPosition() + Vector3(0, 0, 20.f));
-		a->SetScale(Vector3(10.f, 10.f, 10.f));
-		a->SetName( "ball");
-		auto bcm = a->CreateComponent<SphereColliderComponent>();
-		bcm->InitCollisionObject(Vector3::Zero, 5.f);
-		bcm->SetFriction(0.2f);
-		bcm->SetRestitution(1.f);
-		auto rb = a->CreateComponent<RigidBodyComponent>();
-		rb->SetLinearFactor(Vector3(0.f, 1.f, 1.f));
-		rb->SetGravity(Vector3(0, 0.f, 0.f));
-		rb->ApplyForce(Vector3(0.f, 100000.f, 60000.f));
-	}
 
 	{
 		char buffer[255];

@@ -1,11 +1,3 @@
-// ----------------------------------------------------------------
-// From Game Programming in C++ by Sanjay Madhav
-// Copyright (C) 2017 Sanjay Madhav. All rights reserved.
-// 
-// Released under the BSD License
-// See LICENSE in root directory for full details.
-// ----------------------------------------------------------------
-
 #include "BlockScriptComponent.h"
 #include "Actor.h"
 #include "Game.h"
@@ -23,7 +15,7 @@ void BlockScriptComponent::OnCollisionEnter(const Collision& other)
 
 	mLife--;
 	if (mLife < 0) {
-		mDestroy(1);
+		mDestroyEvent(1);
 		mOwner->SetState(Actor::EDead);
 	}
 }

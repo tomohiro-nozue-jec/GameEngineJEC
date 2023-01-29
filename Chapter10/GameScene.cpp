@@ -1,5 +1,4 @@
 #include "GameEngineJEC.h"
-
 #include "GameScene.h"
 #include "PlayerComponent.h"
 #include "EnemyComponent.h"
@@ -117,7 +116,10 @@ void GameScene::UpdateGame()
 		a->SetScale(50.f);
 		auto bcc = a->CreateComponent<BoxColliderComponent>();
 		bcc->InitCollisionObject(Vector3::Zero, Vector3(25.f, 25.f, 25.f));
-		auto pc = a->CreateComponent<EnemyComponent>();
+		auto ec = a->CreateComponent<EnemyComponent>();
+
+		//イベント「mDestroyEvent」に得点追加のメンバー関数を登録
+		ec->mDestroyEvent.connect(boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
 	}
 
 	//得点表示

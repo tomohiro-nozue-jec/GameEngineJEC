@@ -4,6 +4,9 @@
 // 
 // Released under the BSD License
 // See LICENSE in root directory for full details.
+//
+// Add OnCollision* By Tomohiro Nozue
+// Add OnTrigger* By Tomohiro Nozue
 // ----------------------------------------------------------------
 
 #include "Actor.h"
@@ -100,18 +103,6 @@ void Actor::UpdateAfterComponents(float deltaTime)
 	}
 }
 
-void Actor::StartActor()
-{
-}
-
-void Actor::UpdateActor(float deltaTime)
-{
-}
-
-void Actor::UpdateAfterActor(float deltaTime)
-{
-}
-
 void Actor::ProcessInput(const struct InputState& state)
 {
 	if (mState == EActive)
@@ -124,11 +115,6 @@ void Actor::ProcessInput(const struct InputState& state)
 
 		ActorInput(state);
 	}
-}
-
-void Actor::ActorInput(const struct InputState& state)
-{
-
 }
 
 void Actor::RotateToNewForward(const Vector3& forward)

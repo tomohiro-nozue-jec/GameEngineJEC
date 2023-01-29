@@ -297,7 +297,6 @@
     <ClInclude Include="PrintString.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="RigitBodyComponent.h" />
-    <ClInclude Include="SampleGame00Scene.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneComponent.h" />
     <ClInclude Include="SelfKillTimerComponent.h" />
@@ -312,9 +311,7 @@
     <ClInclude Include="StaticPlaneColliderComponent.h" />
     <ClInclude Include="TargetComponent.h" />
     <ClInclude Include="Texture.h" />
-    <ClInclude Include="TitleScene.h" />
     <ClInclude Include="UIScreen.h" />
-    <ClInclude Include="unicode.h" />
     <ClInclude Include="VertexArray.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

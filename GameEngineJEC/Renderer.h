@@ -4,6 +4,10 @@
 // 
 // Released under the BSD License
 // See LICENSE.txt for full details.
+// 
+// Add SceneManager By Tomohiro Nozue
+// Add Effekseer By Tomohiro Nozue
+// Add DepthShadow By Tomohiro Nozue
 // ----------------------------------------------------------------
 
 #pragma once

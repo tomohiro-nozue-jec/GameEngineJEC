@@ -89,5 +89,8 @@ public:
 	*/
 	void OnTriggerExit(const class Collision& other) override;
 
+public:
+	boost::signals2::signal<void(int)> mDestroyEvent;
+
 protected:
 };

@@ -43,10 +43,6 @@ Scene::~Scene()
 	}
 }
 
-void Scene::ProcessInput(const struct InputState& state)
-{
-}
-
 void Scene::UpdateGame()
 {
 	// Compute delta time
@@ -159,9 +155,6 @@ void Scene::UpdateAfterGame()
 	}
 }
 
-void Scene::LoadData()
-{
-}
 
 void Scene::UnloadData()
 {

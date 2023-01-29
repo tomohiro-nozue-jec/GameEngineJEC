@@ -45,14 +45,8 @@ void EnemyComponent::OnCollisionEnter(const Collision& other)
 	if (other.mActor->GetName() == "FireBall") {
 		mOwner->SetState(Actor::EDead);
 		other.mActor->SetState(Actor::EDead);
-		((GameMain*)mOwner->GetGame())->AddScore(1);
+		mDestroyEvent(1);
 	}
-
-	if (other.mActor->GetName() == "Player") {
-		mOwner->SetState(Actor::EDead);
-		other.mActor->SetState(Actor::EDead);
-	}
-
 }
 
 //他の コライダ と接触中のときに呼び出される

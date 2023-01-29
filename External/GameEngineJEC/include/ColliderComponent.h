@@ -65,13 +65,12 @@ public:
 
 	Vector3 GetCenter() { return mCenter; }
 
-	virtual void InitCollisionObject(const class Vector3& center);
-	virtual void InitCollisionObject(const class Vector3& center, const class Vector3& size);
-	virtual void InitCollisionObject(const class Vector3& center, const class Vector2& size);
-	virtual void InitCollisionObject(const class Vector3& center, float radius);
-	virtual void InitCollisionObject(const class Vector3& center, float radius, float height);
-	virtual void InitCollisionObject(const class Vector3& center, float radius, float height, float stepHeight, float slopeRadians);
-	virtual void InitCollisionObject(const class Vector3& center, const class Vector3& normal, float constant);
+	virtual void InitCollisionObject(const class Vector3& center) {};
+	virtual void InitCollisionObject(const class Vector3& center, const class Vector3& size) {};
+	virtual void InitCollisionObject(const class Vector3& center, const class Vector2& size) {};
+	virtual void InitCollisionObject(const class Vector3& center, float radius) {};
+	virtual void InitCollisionObject(const class Vector3& center, float radius, float height) {};
+	virtual void InitCollisionObject(const class Vector3& center, const class Vector3& normal, float constant) {};
 
 	void updateAction(class btCollisionWorld* collisionWorld, btScalar deltaTimeStep)override;
 	void debugDraw(btIDebugDraw* debugDrawer) override {}

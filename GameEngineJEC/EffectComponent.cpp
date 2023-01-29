@@ -26,27 +26,12 @@ EffectComponent::~EffectComponent()
 
 void EffectComponent::Update(float deltaTime)
 {
-	Component::Update(deltaTime);
-
 	if (mEffect>=0) {
 		//¶Žè‚½‚¯‚ÇA‚±‚ÌƒGƒ“ƒWƒ“‚É‡‚í‚¹‚Ä‰ñ“]‚³‚¹‚Ä‚¨‚­
 		//ƒGƒ“ƒWƒ“F‚wŽ²‚ª‰æ–Ê‰œA‚xŽ²‚ª‰æ–Ê‰EA‚yŽ²‚ª‰æ–Êã
 		//Effekseeri¶Žè‚ÉÝ’è‚µ‚½ó‘ÔjF‚yŽ²‚ª‰æ–Ê‰œA‚wŽ²‚ª‰æ–Ê‰EA‚xŽ²‚ª‰æ–Êã
 		Effekseer::Matrix43 rotMat43;
 		rotMat43.RotationXYZ(Math::ToRadians(90.f), 0, Math::ToRadians(90.f));
-
-#if 0
-		// Set the world transform
-		auto worldMat=  mOwner->GetWorldTransform();
-		Effekseer::Matrix43 worldMat43;
-		for (int i = 0; i < 4; i++) {
-			for (int j = 0; j < 3; j++) {
-				worldMat43.Value[i][j] = worldMat.mat[i][j];
-			}
-		}
-		Effekseer::Matrix43::Multiple(worldMat43, rotMat43, worldMat43);
-		mOwner->GetGame()->GetEffectSystem()->SetEffectMatrix(mEffect, worldMat43);
-#else
 		
 		// Set the world transform
 		auto worldMat = mOwner->GetWorldTransform();
@@ -58,7 +43,6 @@ void EffectComponent::Update(float deltaTime)
 		}
 		Effekseer::Matrix43::Multiple(worldMat43, rotMat43, worldMat43);
 		mOwner->GetGame()->GetEffectSystem()->SetEffectMatrix(mEffect, worldMat43);
-#endif
 
 	}
 }

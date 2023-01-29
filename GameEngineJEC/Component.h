@@ -4,6 +4,9 @@
 // 
 // Released under the BSD License
 // See LICENSE in root directory for full details.
+//
+// Add OnCollision* By Tomohiro Nozue
+// Add OnTrigger* By Tomohiro Nozue
 // ----------------------------------------------------------------
 
 /**
@@ -38,71 +41,71 @@ public:
 	* 初期化処理
 	*
 	*/
-	virtual void Start();
+	virtual void Start() {};
 
 	/**
 	* 更新処理
 	*
 	* @param[out] deltaTime 1フレームあたりの時間経過（秒）
 	*/
-	virtual void Update(float deltaTime);
+	virtual void Update(float deltaTime) {};
 
 	/**
 	* 更新処理（後）
 	*
 	* @param[out] deltaTime 1フレームあたりの時間経過（秒）
 	*/
-	virtual void UpdateAfter(float deltaTime);
+	virtual void UpdateAfter(float deltaTime) {};
 
 	/**
 	* インプット情報
 	*
 	* @param[in] state インプット情報
 	*/
-	virtual void ProcessInput(const struct InputState& state) {}
+	virtual void ProcessInput(const struct InputState& state) {};
 
 	// Called when world transform changes
 	/**
 	* ワールド行列更新時に呼ばれる
 	*
 	*/
-	virtual void OnUpdateWorldTransform() { }
+	virtual void OnUpdateWorldTransform() {};
 
 	/**
 	* 他の コライダ と接触したときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnCollisionEnter(const class Collision& other);
+	virtual void OnCollisionEnter(const class Collision& other) {};
 	/**
 	* 他の コライダ と接触中のときに呼び出される
 	*
 	*/
-	virtual void OnCollisionStay();
+	virtual void OnCollisionStay() {};
 	/**
 	* 他の コライダ と離れたときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnCollisionExit(const class Collision& other);
+	virtual void OnCollisionExit(const class Collision& other) {};
 
 	/**
 	* 他の トリガーコリジョン と接触したときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnTriggerEnter(const class Collision& other);
+	virtual void OnTriggerEnter(const class Collision& other) {};
 	/**
 	* 他の トリガーコリジョン と接触中のときに呼び出される
 	*
 	*/
-	virtual void OnTriggerStay();
+	virtual void OnTriggerStay() {};
 	/**
 	* 他の トリガーコリジョン と離れたときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnTriggerExit(const class Collision& other);
+	virtual void OnTriggerExit(const class Collision& other) {};
 
 
 	/**

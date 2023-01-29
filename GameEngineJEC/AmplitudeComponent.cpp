@@ -20,8 +20,6 @@ AmplitudeComponent::AmplitudeComponent(class Actor* owner, int updateOrder)
 
 void AmplitudeComponent::Update(float deltaTime)
 {
-	Component::Update(deltaTime);
-
 	auto qt= mOwner->GetRotation();	
 	auto ampitude= Vector3::Transform(mAmpitude, qt);
 

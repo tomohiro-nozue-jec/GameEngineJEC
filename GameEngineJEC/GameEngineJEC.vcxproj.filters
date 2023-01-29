@@ -213,9 +213,6 @@
     <ClInclude Include="Texture.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
-    <ClInclude Include="unicode.h">
-      <Filter>ヘッダーファイル</Filter>
-    </ClInclude>
     <ClInclude Include="VertexArray.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
@@ -282,9 +279,6 @@
     <ClInclude Include="BoneTransform.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
-    <ClInclude Include="TitleScene.h">
-      <Filter>ヘッダーファイル\Scene</Filter>
-    </ClInclude>
     <ClInclude Include="PhysWorldEx.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
@@ -335,9 +329,6 @@
     </ClInclude>
     <ClInclude Include="InputSystem.h">
       <Filter>ヘッダーファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="SampleGame00Scene.h">
-      <Filter>ヘッダーファイル\Scene</Filter>
     </ClInclude>
     <ClInclude Include="SelfKillTimerComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
