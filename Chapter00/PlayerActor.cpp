@@ -1,60 +1,41 @@
 #include "GameEngineJEC.h"
 #include "PlayerActor.h"
+#include "PlayerAnimationStateMachine.h"
 
 PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:FollowActor(game, parent)
-	, mMoving(false)
 {
+	//スケルトンメッシュコンポーネント生成
 	mMeshComp = CreateComponent<SkeletalMeshComponent>();
+
+	//スケルトンメッシュコンポーネントの設定
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
 	mMeshComp->SetSkeleton(game->GetSkeleton("Assets/MobManSkin001.gpskel"));
-	mMeshComp->PlayAnimation(game->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));
-	game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim");
 	mMeshComp->SetScale(Vector3(100.f, 100.f, 100.f));
 	mMeshComp->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
 
+	//キャラクターコントローラーコンポーネントの生成＆設定
 	mCharaCntrlComp = CreateComponent<CharacterControllerComponent>();
 	mCharaCntrlComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
-
 	mCharaCntrlComp->SetGravity(Vector3(0, 0, -980.f));
-	mCharaCntrlComp->SetFallSpeed(1000.f);
+	mCharaCntrlComp->SetFallSpeed(100000.f);
+	mCharaCntrlComp->SetRestitution(0.f);
+
+	//アニメーションコントローラーコンポーネントの生成＆設定
+	mAnimCtrComp = CreateComponent<AnimationControllerComponent>();
+	mAnimCtrComp->InitAnimationController(game->GetSkeleton("Assets/MobManSkin001.gpskel"), mMeshComp);
+	mAnimCtrComp->RegisterState(new AniamtionIdle(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"), this));
+	mAnimCtrComp->RegisterState(new AniamtionWalk(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"), this));
+	mAnimCtrComp->RegisterState(new AniamtionRun(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"), this));
+	mAnimCtrComp->RegisterState(new AniamtionBack(mAnimCtrComp, game->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"), this));
+	mAnimCtrComp->SetParam("Speed", 0.f);
+	mAnimCtrComp->SetParam("IsGround", false);
+	mAnimCtrComp->ChangeState("Idle");
 
 	// Add a component for the mirror camera
 	MirrorCamera* mirror = CreateComponent<MirrorCamera>();
 	mirror->SnapToIdeal();
-}
-
-void PlayerActor::ActorInput(const struct InputState& state)
-{
-	FollowActor::ActorInput(state);
-
-	float forwardSpeed = 0.0f;
-	float angularSpeed = 0.0f;
-	forwardSpeed += 400.0f * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
-	angularSpeed += Math::Pi * GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
-
-	// Did we just start moving?
-	if (!mMoving && !Math::NearZero(forwardSpeed))
-	{
-		mMoving = true;
-		mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"), 1.5f);
-
-	}
-	// Or did we just stop moving?
-	else if (mMoving && Math::NearZero(forwardSpeed))
-	{
-		mMoving = false;
-		mMeshComp->PlayAnimation(GetGame()->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));
-	}
-
-	{
-		mCharaCntrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
-
-		// 計算は 1/120　秒で ※これ、Bullet側でどうにかする予定。CharacterControllerのバグ？
-		auto dir = GetForward() * forwardSpeed * (1 / 120.f);
-		mCharaCntrlComp->SetWalkDirection(dir);
-	}
 }
 
 void PlayerActor::SetVisible(bool visible)

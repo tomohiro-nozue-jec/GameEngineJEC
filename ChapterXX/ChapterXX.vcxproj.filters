@@ -25,6 +25,9 @@
     <ClCompile Include="EnemyAIStateMachine.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
+    <ClCompile Include="PlayerComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ソースファイル">
@@ -76,6 +79,9 @@
     </ClInclude>
     <ClInclude Include="EnemyAIStateMachine.h">
       <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

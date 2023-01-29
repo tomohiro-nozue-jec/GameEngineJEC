@@ -5,15 +5,10 @@
 class GameScene : public Scene {
 private:
 	// Game-specific code
-	class FollowActor* mFollowActor;
 
 public:
 	GameScene(class Game* game);
 	void LoadData()override;
 	void UnloadData() override;
 	void GenerateOutput()override;
-	void UpdateGame() override;
-
-	class FollowActor* GetPlayer() { return mFollowActor; }
-
 };

@@ -5,6 +5,7 @@
 #include "GoalActor.h"
 #include "AmplitudeComponent.h"
 #include "EnemyAIStateMachine.h"
+#include "PlayerComponent.h"
 
 
 GameScene::GameScene(Game* game) : Scene(game)
@@ -20,7 +21,8 @@ void GameScene::LoadData()
 
 	// Different camera actors
 	{
-		mGame->SpawnActor<PlayerActor>();
+		auto a= mGame->SpawnActor<PlayerActor>();
+		a->CreateComponent<PlayerComponent>();
 	}
 
 	//ƒ‰ƒCƒg‚Ìİ’è

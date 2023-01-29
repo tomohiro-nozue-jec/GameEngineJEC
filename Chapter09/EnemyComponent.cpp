@@ -43,7 +43,7 @@ void EnemyComponent::OnCollisionEnter(const Collision& other)
 	if (other.mActor->GetName() == "FireBall") {
 		mOwner->SetState(Actor::EDead);
 		other.mActor->SetState(Actor::EDead);
-		((GameMain*)mOwner->GetGame())->AddScore(1);
+		mDestroyEvent(1);
 	}
 }
 

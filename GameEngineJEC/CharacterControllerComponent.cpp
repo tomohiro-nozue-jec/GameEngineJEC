@@ -80,12 +80,16 @@ void CharacterControllerComponent::Update(float deltaTime)
 
 void CharacterControllerComponent::SetWalkDirection(const Vector3& walkDirection)
 {
-	mpCharacterController->setWalkDirection(btVector3(walkDirection.x, walkDirection.y, walkDirection.z));
+	//計算は1/120秒ので、バイアス0.5をかける
+	//Bullet側でどうにかする予定。CharacterControllerのバグ？
+	mpCharacterController->setWalkDirection(btVector3(walkDirection.x * 0.5f, walkDirection.y * 0.5f, walkDirection.z*0.5f));
 }
 
 void CharacterControllerComponent::SetAngularVelocity(const Vector3& velocity)
 {
-	mpCharacterController->setAngularVelocity(btVector3(velocity.x, velocity.y, velocity.z));
+	//計算は1/120秒ので、バイアス0.5をかける
+	//Bullet側でどうにかする予定。CharacterControllerのバグ？
+	mpCharacterController->setAngularVelocity(btVector3(velocity.x * 0.5f, velocity.y * 0.5f, velocity.z * 0.5f));
 }
 
 void CharacterControllerComponent::SetFallSpeed(float fallSpeed)

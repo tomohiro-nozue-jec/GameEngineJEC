@@ -29,9 +29,8 @@ void PlayerComponent::Update(float deltaTime)
 	{
 #if 1
 		// 前進
-		// ※計算は 1/120　秒で ※これ、Bullet側でどうにかする予定。CharacterControllerのバグ？
 		float forwardSpeed = 200.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
-		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime * 0.5f;
+		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime;
 		mpCharaCtrlComp->SetWalkDirection(dir);
 
 		// 旋回
@@ -40,14 +39,13 @@ void PlayerComponent::Update(float deltaTime)
 		mpCharaCtrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
 #else
 		// 前進
-		// ※計算は 1/120　秒で ※これ、Bullet側でどうにかする予定。CharacterControllerのバグ？
 		float forwardSpeed = 200.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
-		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime*0.5f;
+		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime;
 		// 横移動
 		float strafeSpeed = 200.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
-		dir += GetOwner()->GetRight() * strafeSpeed * deltaTime*0.5f;
+		dir += GetOwner()->GetRight() * strafeSpeed * deltaTime;
 
-		mpCharaCtrlComp->SetWalkDirection(dir));
+		mpCharaCtrlComp->SetWalkDirection(dir);
 #endif
 
 		// ジャンプ
@@ -111,6 +109,10 @@ void PlayerComponent::OnUpdateWorldTransform()
 //他の コライダ と接触したときに呼び出される
 void PlayerComponent::OnCollisionEnter(const Collision& other)
 {
+	if (other.mActor->GetName() == "Enemy") {
+		mOwner->SetState(Actor::EDead);
+	}
+
 }
 
 //他の コライダ と接触中のときに呼び出される

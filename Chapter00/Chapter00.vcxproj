@@ -163,6 +163,8 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_DEBUG;_CONSOLE;BT_THREADSAFE=1;BT_USE_DOUBLE_PRECISION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="PlayerActor.cpp" />
+    <ClCompile Include="PlayerAnimationStateMachine.cpp" />
+    <ClCompile Include="PlayerComponent.cpp" />
     <ClCompile Include="SampleGame00Scene.cpp" />
     <ClCompile Include="TitleScene.cpp" />
   </ItemGroup>
@@ -172,6 +174,8 @@
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="PlayerActor.h" />
+    <ClInclude Include="PlayerAnimationStateMachine.h" />
+    <ClInclude Include="PlayerComponent.h" />
     <ClInclude Include="SampleGame00Scene.h" />
     <ClInclude Include="TitleScene.h" />
   </ItemGroup>

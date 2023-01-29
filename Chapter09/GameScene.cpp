@@ -114,7 +114,9 @@ void GameScene::UpdateGame()
 		bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
 		bcc->SetFriction(0.9f);
 		auto rbc = a->CreateComponent<RigidBodyComponent>();
-		auto pc = a->CreateComponent<EnemyComponent>();
+		auto ec = a->CreateComponent<EnemyComponent>();
+		//デリゲート「mDestroyDelegate」に得点追加のメンバー関数を追加
+		ec->mDestroyEvent.connect(boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
 	}
 
 	//得点表示

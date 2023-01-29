@@ -12,6 +12,6 @@ public:
 
 	int mLife;
 
-	boost::signals2::signal<void (int)> mDestroyDelegate;
+	boost::signals2::signal<void (int)> mDestroyEvent;
 
 };
