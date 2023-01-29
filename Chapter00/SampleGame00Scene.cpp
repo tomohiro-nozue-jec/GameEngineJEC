@@ -112,8 +112,8 @@ void SampleGame00Scene::LoadData()
 				bcm->SetRestitution(1.0f);
 				auto bscm = a->CreateComponent<BlockScriptComponent>();
 
-				//デリゲート「mDestroy」に得点追加のメンバー関数を追加
-				bscm->mDestroy.connect( boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
+				//デリゲート「mDestroyDelegate」に得点追加のメンバー関数を追加
+				bscm->mDestroyDelegate.connect( boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
 			}
 		}
 	}

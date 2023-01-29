@@ -15,7 +15,7 @@ void BlockScriptComponent::OnCollisionEnter(const Collision& other)
 
 	mLife--;
 	if (mLife < 0) {
-		mDestroy(1);
+		mDestroyDelegate(1);
 		mOwner->SetState(Actor::EDead);
 	}
 }
