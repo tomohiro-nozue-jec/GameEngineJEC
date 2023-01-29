@@ -138,23 +138,6 @@ void SampleGame00Scene::UpdateGame()
 {
 	Scene::UpdateGame();
 
-	if (mGame->GetInputSystem()->GetActionMapingState("Fire") == EPressed) 
-	{
-		//ƒ{[ƒ‹
-		auto a = mGame->SpawnActor<SphereActor>();
-		a->SetPosition(mpBar->GetPosition() + Vector3(0, 0, 20.f));
-		a->SetScale(Vector3(10.f, 10.f, 10.f));
-		a->SetName( "ball");
-		auto bcm = a->CreateComponent<SphereColliderComponent>();
-		bcm->InitCollisionObject(Vector3::Zero, 5.f);
-		bcm->SetFriction(0.2f);
-		bcm->SetRestitution(1.f);
-		auto rb = a->CreateComponent<RigidBodyComponent>();
-		rb->SetLinearFactor(Vector3(0.f, 1.f, 1.f));
-		rb->SetGravity(Vector3(0, 0.f, 0.f));
-		rb->ApplyForce(Vector3(0.f, 100000.f, 60000.f));
-	}
-
 	{
 		char buffer[255];
 		sprintf_s(buffer, 255, "“¾“_ %4d", ((GameMain*)mGame)->GetScore());

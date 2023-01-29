@@ -61,6 +61,35 @@ void CharacterControllerComponent::InitCollisionObject(const Vector3& center, fl
 	mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
 }
 
+void CharacterControllerComponent::InitCollisionObject(const Vector3& center, const Vector3& size, float stepHeight, float slopeRadians)
+{
+	mCenter = center;
+
+	mpColShape = new btBoxShape(btVector3(btScalar(size.x), btScalar(size.y), btScalar(size.z)));
+
+	btTransform startTransform;
+	startTransform.setIdentity();
+	auto pos = mOwner->GetPosition() + mCenter;
+	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
+	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
+
+	mpGhostObject = new btPairCachingGhostObject;
+	mpGhostObject->setUserPointer((void*)this);
+	mpGhostObject->setCollisionShape(mpColShape);
+
+	if (mIsTrigger)
+		mpGhostObject->setCollisionFlags(mpGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT | btCollisionObject::CF_NO_CONTACT_RESPONSE);
+	else
+		mpGhostObject->setCollisionFlags(mpGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT);
+
+	mpGhostObject->setWorldTransform(startTransform);
+
+	mpCharacterController = new btKinematicCharacterController(mpGhostObject, (btConvexShape*)mpColShape, stepHeight, btVector3(0, 0, 1.0));
+	mpCharacterController->setMaxSlope(slopeRadians);
+
+	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::DefaultFilter);
+	mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
+}
 
 void CharacterControllerComponent::Update(float deltaTime)
 {

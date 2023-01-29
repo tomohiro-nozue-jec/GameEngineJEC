@@ -156,6 +156,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="BarActor.cpp" />
+    <ClCompile Include="BarComponent.cpp" />
     <ClCompile Include="BlockScriptComponent.cpp" />
     <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="GameScene.cpp" />
@@ -170,6 +171,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BarActor.h" />
+    <ClInclude Include="BarComponent.h" />
     <ClInclude Include="BlockScriptComponent.h" />
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameScene.h" />

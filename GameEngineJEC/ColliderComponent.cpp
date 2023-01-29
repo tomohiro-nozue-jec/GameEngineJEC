@@ -85,32 +85,3 @@ float ColliderComponent::GetRestitution()
 	if (mpGhostObject) return float(mpGhostObject->getRestitution());
 	else return 0.f;
 }
-
-
-void ColliderComponent::InitCollisionObject(const Vector3& center)
-{
-}
-
-void ColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& size)
-{
-}
-
-void ColliderComponent::InitCollisionObject(const Vector3& center, const Vector2& size)
-{
-}
-
-void ColliderComponent::InitCollisionObject(const Vector3& center, float radius)
-{
-}
-
-void ColliderComponent::InitCollisionObject(const Vector3& center, float radius, float height)
-{
-}
-
-void ColliderComponent::InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight, float slopeRadians)
-{
-}
-
-void ColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& normal, float constant)
-{
-}

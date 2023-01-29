@@ -31,6 +31,9 @@
     <ClCompile Include="PlayerAnimationStateMachine.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
+    <ClCompile Include="BarComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ヘッダーファイル">
@@ -88,6 +91,9 @@
     </ClInclude>
     <ClInclude Include="PlayerAnimationStateMachine.h">
       <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="BarComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
