@@ -112,7 +112,6 @@ void PlayerComponent::OnCollisionEnter(const Collision& other)
 	if (other.mActor->GetName() == "Enemy") {
 		mOwner->SetState(Actor::EDead);
 	}
-
 }
 
 //他の コライダ と接触中のときに呼び出される

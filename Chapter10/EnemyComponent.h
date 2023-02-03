@@ -93,4 +93,6 @@ public:
 	boost::signals2::signal<void(int)> mDestroyEvent;
 
 protected:
+	class CharacterControllerComponent* mpCharaCtrlComp;
+
 };

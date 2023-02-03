@@ -4,6 +4,7 @@
 //コンストラクタ
 EnemyComponent::EnemyComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
+	,mpCharaCtrlComp(nullptr)
 {
 }
 
@@ -15,13 +16,24 @@ EnemyComponent::~EnemyComponent()
 //初回処理
 void EnemyComponent::Start()
 {
+	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterControllerComponent>();
 }
 
 //更新処理
 void EnemyComponent::Update(float deltaTime)
 {
-	auto pos = GetOwner()->GetPosition();
-	GetOwner()->SetPosition(pos + Vector3::Back * 100.f * deltaTime);
+	if (mpCharaCtrlComp)
+	{
+		// 前進
+		float forwardSpeed = 200.0f;
+		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime;
+		mpCharaCtrlComp->SetWalkDirection(dir);
+
+		// 旋回
+		float angularSpeed = 0.f;
+		if (!mpCharaCtrlComp->OnGround()) { angularSpeed *= 0.25f; }
+		mpCharaCtrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
+	}
 }
 
 //更新後処理

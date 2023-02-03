@@ -61,18 +61,12 @@ void GameScene::LoadData()
 		a->SetPosition(Vector3(-300.0f, 10.0f, 50.0f));
 		auto scale = Vector3(50.0f, 50.0f, 100.0f);
 		a->SetScale(scale);
-#if 1
+
 		auto ccc = a->CreateComponent<CharacterControllerComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
 		ccc->SetGravity(Vector3(0, 0, -980.f));
 		ccc->SetFallSpeed(10000.f);
 		ccc->SetRestitution(0.f);
-#else
-		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
-		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
-		auto rbc= a->CreateComponent<RigidBodyComponent>();
-		rbc->SetLinearFactor(Vector3::Zero);
-#endif
 		auto pc = a->CreateComponent<PlayerComponent>();
 
 		auto a2 = mGame->SpawnActor<ArrowActor>(a);
@@ -110,12 +104,24 @@ void GameScene::UpdateGame()
 	//敵のランダム生成
 	if( (mTimer++)%30 == 0 )
 	{
-		auto a = mGame->SpawnActor<CubeActor>();
+		auto a = mGame->SpawnActor<CapsuleActor>();
 		a->SetName("Enemy");
-		a->SetPosition(Vector3(400.f, 300.f- rand()%600, 25.0f));
-		a->SetScale(50.f);
-		auto bcc = a->CreateComponent<BoxColliderComponent>();
-		bcc->InitCollisionObject(Vector3::Zero, Vector3(25.f, 25.f, 25.f));
+		a->SetPosition(Vector3(400.f, 300.f - rand() % 600, 25.0f));
+		a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(180.f)));
+		auto scale = Vector3(50.0f, 50.0f, 50.0f);
+		a->SetScale(scale);
+
+		auto ccc = a->CreateComponent<CharacterControllerComponent>();
+		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
+		ccc->SetGravity(Vector3(0, 0, -980.f));
+		ccc->SetFallSpeed(10000.f);
+		ccc->SetRestitution(0.f);
+
+		//auto bcc = a->CreateComponent<BoxColliderComponent>();
+		//bcc->SetIsTrigger(true);
+		//bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
+		//bcc->SetFriction(0.9f);
+
 		auto ec = a->CreateComponent<EnemyComponent>();
 
 		//イベント「mDestroyEvent」に得点追加のメンバー関数を登録
