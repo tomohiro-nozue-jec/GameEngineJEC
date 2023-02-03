@@ -24,15 +24,6 @@ void MoveTestComponent::Start()
 //更新処理
 void MoveTestComponent::Update(float deltaTime)
 {
-	////Ｚ軸90度回転
-	//Quaternion rot(Vector3::UnitZ, Math::ToRadians(45.f));
-	//mOwner->SetRotation(rot);
-
-	////Y軸に毎秒100.f 移動
-	//auto pos = mOwner->GetPosition();   //現在の位置を取得
-	//pos.y += 100.f * deltaTime;       //毎フレームY軸＋方向に毎業100cm移動
-	//mOwner->SetPosition(Vector3(0.f, 100.f, 0.f));
-
 	//回転の処理
 	if (!Math::NearZero(mAngularSpeed))
 	{
@@ -61,12 +52,5 @@ void MoveTestComponent::Update(float deltaTime)
 
 		//移動をセット
 		mOwner->SetPosition(pos);
-	}
-
-	//時間がきたら消滅
-	{
-		mLifeTimer -= deltaTime;
-		if (mLifeTimer < 0.f)
-			mOwner->SetState(Actor::EDead);
 	}
 }
