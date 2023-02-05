@@ -88,7 +88,6 @@ void PlayerComponent::Update(float deltaTime)
 			rb->SetGravity(Vector3::Zero);
 		}
 	}
-
 }
 
 //XVŒãˆ—

@@ -45,6 +45,7 @@ public:
 	const std::vector<class Actor*> &GetActors() const { return mActors; }
 	const std::vector<class Actor*> &GetPendingActors() const { return mPendingActors; }
 	const std::vector<class Actor*> &GetStartActors() const { return mStartActors; }
+	class Actor* FindActor(const std::string name) const;
 	bool GetUpdatingActors() const { return mUpdatingActors; }
 	void ClearPendingActors() { mPendingActors.clear(); }
 	void ClearStartActors() { mStartActors.clear(); }

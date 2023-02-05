@@ -2,6 +2,7 @@
 #include "GameScene.h"
 #include "PlayerComponent.h"
 #include "EnemyComponent.h"
+#include "SelfKillTimerComponent.h"
 
 
 GameScene::GameScene(Game* game) : Scene(game)
@@ -117,17 +118,14 @@ void GameScene::UpdateGame()
 		ccc->SetFallSpeed(10000.f);
 		ccc->SetRestitution(0.f);
 
-		//auto bcc = a->CreateComponent<BoxColliderComponent>();
-		//bcc->SetIsTrigger(true);
-		//bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
-		//bcc->SetFriction(0.9f);
+		auto skc= a->CreateComponent<SelfKillTimerComponent>();
 
 		auto ec = a->CreateComponent<EnemyComponent>();
 
 		//イベント「mDestroyEvent」に得点追加のメンバー関数を登録
 		ec->mDestroyEvent.connect(boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
 	}
-
+	
 	//得点表示
 	{
 		char buffer[255];
