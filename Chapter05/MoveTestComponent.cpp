@@ -7,7 +7,6 @@ MoveTestComponent::MoveTestComponent(Actor* owner, int updateOrder)
 	, mAngularSpeed(0.0f)
 	, mForwardSpeed(0.0f)
 	, mStrafeSpeed(0.f)
-	, mLifeTimer(3.f)
 {
 }
 

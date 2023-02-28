@@ -65,9 +65,9 @@ void GameScene::LoadData()
 
 	// キューブ（立方体）プリミティブ(敵)
 	{
-		for (int e = 0; e < 3; e++) {
+		for (int i = 0; i < 3; i++) {
 			auto a = mGame->SpawnActor<CubeActor>();
-			a->SetPosition(Vector3( 300.f, 300.f*e-300.f, 50.0f));
+			a->SetPosition(Vector3( 300.f, 300.f*i-300.f, 50.0f));
 			a->SetScale(100.f);
 
 			auto bcc = a->CreateComponent<BoxColliderComponent>();
