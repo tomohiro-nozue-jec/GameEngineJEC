@@ -56,7 +56,7 @@ void GameScene::LoadData()
 		spcc->SetRestitution(0.75f);
 	}
 
-	// スフィア（球）プリミティブ(プレイヤー)
+	// プレイヤー
 	{
 		auto a = mGame->SpawnActor<CapsuleActor>();
 		a->SetName("Player");
@@ -71,9 +71,8 @@ void GameScene::LoadData()
 		ccc->SetRestitution(0.f);
 		auto pc = a->CreateComponent<PlayerComponent>();
 
-		auto a2 = mGame->SpawnActor<ArrowActor>(a);
-		a2->SetName("Arrow");
-		a2->SetScale(1.5f);
+		auto ac = a->CreateComponent<ArrowComponent>();
+		ac->SetPosition(Vector3(25.f, 0.f, 0.f));
 	}
 
 	//Score
@@ -136,10 +135,9 @@ void GameScene::UpdateGame()
 		//イベント「mDestroyEvent」に得点追加のメンバー関数を登録
 		ec->mDestroyEvent.connect(boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
 
-		auto a2 = mGame->SpawnActor<ArrowActor>(a);
-		a2->SetName("Arrow");
-		a2->SetScale(0.5f);
-
+		auto ac = a->CreateComponent<ArrowComponent>();
+		ac->SetScale(Vector3(0.25f, 0.25f, 0.25f));
+		ac->SetPosition(Vector3(25.f, 0.f, 0.f));
 	}
 	
 	//得点表示

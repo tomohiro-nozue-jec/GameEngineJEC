@@ -49,6 +49,7 @@
 #include "TargetComponent.h"
 #include "AnimationControllerComponent.h"
 #include "AIControllerComponent.h"
+#include "ArrowComponent.h"
 
 #include "Renderer.h"
 #include "EffectSystem.h"

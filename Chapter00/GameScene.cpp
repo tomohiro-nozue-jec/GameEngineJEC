@@ -22,6 +22,12 @@ void GameScene::LoadData()
 
 	// Create actors
 	{
+		//–îˆóƒ‚ƒfƒ‹‚Ì“Ç‚Ýž‚Ý
+		{
+			auto a = mGame->SpawnActor<ArrowActor>();
+			a->SetScale(4.f);
+		}
+
 		// Create actors
 		Actor* a = nullptr;
 		Quaternion q;
@@ -211,14 +217,6 @@ void GameScene::LoadData()
 			//mc->SetMesh(mesh);
 			//auto bcm = a->CreateComponent<BoxColliderComponent>();
 			//bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
-		}
-
-		{
-			a = mGame->SpawnActor<Actor>();
-			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-			auto mc = a->CreateComponent<MeshComponent>();
-			auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
-			mc->SetMesh(mesh);
 		}
 	}
 

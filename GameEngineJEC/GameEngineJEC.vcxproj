@@ -193,6 +193,7 @@
       </SubType>
     </ClCompile>
     <ClCompile Include="ArrowActor.cpp" />
+    <ClCompile Include="ArrowComponent.cpp" />
     <ClCompile Include="AudioComponent.cpp" />
     <ClCompile Include="AudioSystem.cpp" />
     <ClCompile Include="BoneTransform.cpp" />
@@ -258,6 +259,7 @@
       <SubType>
       </SubType>
     </ClInclude>
+    <ClInclude Include="ArrowComponent.h" />
     <ClInclude Include="StateMachine.h" />
     <ClInclude Include="ArrowActor.h" />
     <ClInclude Include="AudioComponent.h" />
