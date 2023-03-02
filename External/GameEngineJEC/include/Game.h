@@ -80,6 +80,11 @@ public:
 		mNowScene = move(scene);
 		mNowScene->LoadData();
 	}
+	void SetTimeDilation(float timeDilation) {
+		if (mNowScene) {
+			mNowScene->SetTimeDilation(timeDilation);
+		}
+	}
 
 	class Font* GetFont(const std::string& fileName);
 

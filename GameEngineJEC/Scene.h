@@ -15,6 +15,7 @@
 class Scene {
 private:
 	float mDeltaTime;
+	float mTimeDilation;
 	Uint32 mTicksCount;
 
 protected:
@@ -33,5 +34,6 @@ public:
 	virtual void LoadData() {};
 	virtual void UnloadData();
 	float GetDeltaTime() { return mDeltaTime; }
+	void SetTimeDilation(float timeDilation) { mTimeDilation = timeDilation; }
 
 };

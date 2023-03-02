@@ -23,7 +23,8 @@
 
 Scene::Scene(Game* game)
 	:mGame(game)
-	,mDeltaTime(0)
+	,mDeltaTime(0.05f)
+	,mTimeDilation(1.f)
 {
 	mTicksCount = SDL_GetTicks();
 
@@ -50,7 +51,7 @@ void Scene::UpdateGame()
 	while (!SDL_TICKS_PASSED(SDL_GetTicks(), mTicksCount + 16))
 		;
 
-	mDeltaTime = (SDL_GetTicks() - mTicksCount) / 1000.0f;
+	mDeltaTime = (SDL_GetTicks() - mTicksCount) / 1000.0f * mTimeDilation;
 	if (mDeltaTime > 0.05f)
 	{
 		mDeltaTime = 0.05f;
