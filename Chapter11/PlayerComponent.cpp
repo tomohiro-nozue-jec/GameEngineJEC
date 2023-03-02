@@ -1,6 +1,7 @@
 #include "GameEngineJec.h"
 #include "PlayerComponent.h"
 
+
 //コンストラクタ
 PlayerComponent::PlayerComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
@@ -12,13 +13,23 @@ PlayerComponent::PlayerComponent(Actor* owner, int updateOrder)
 //デストラクタ
 PlayerComponent::~PlayerComponent()
 {
+	mRxSubscriptSpeed.clear();
 }
 
 //初回処理
 void PlayerComponent::Start()
 {
-	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterControllerComponent>();
-	mpRigitBodyComp = GetOwner()->GetComponent<RigidBodyComponent>();
+	mpCharaCtrlComp = mOwner->GetComponent<CharacterControllerComponent>();
+	mpRigitBodyComp = mOwner->GetComponent<RigidBodyComponent>();
+
+	auto period = std::chrono::milliseconds(5000);
+	mRxSubscriptSpeed = mRxSpeed.get_observable()
+		.delay(period, rxcpp::observe_on_new_thread())
+		.subscribe([this](float speed) {
+			mOwner->GetGame()->SetTimeDilation(speed);
+			mOwner->SetState(Actor::EDead);
+		}
+	);
 }
 
 //更新処理
@@ -109,7 +120,8 @@ void PlayerComponent::OnUpdateWorldTransform()
 void PlayerComponent::OnCollisionEnter(const Collision& other)
 {
 	if (other.mActor->GetName() == "Enemy") {
-		mOwner->SetState(Actor::EDead);
+		mOwner->GetGame()->SetTimeDilation(0.3f);
+		mRxSpeed.get_subscriber().on_next(1.f);
 	}
 }
 

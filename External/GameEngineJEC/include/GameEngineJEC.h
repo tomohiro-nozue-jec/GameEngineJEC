@@ -84,3 +84,12 @@
 //Boost
 #include "boost\signals2.hpp"
 #include "boost\bind.hpp"
+
+//RxCPP
+#include "rx.hpp"
+namespace Rx {
+	using namespace rxcpp;
+	using namespace rxcpp::sources;
+	using namespace rxcpp::operators;
+	using namespace rxcpp::util;
+}

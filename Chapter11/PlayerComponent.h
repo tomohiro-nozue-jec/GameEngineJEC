@@ -92,4 +92,8 @@ public:
 protected:
 	class CharacterControllerComponent* mpCharaCtrlComp;
 	class RigidBodyComponent* mpRigitBodyComp;
+
+	Rx::subjects::subject <float> mRxSpeed;
+	Rx::composite_subscription mRxSubscriptSpeed;
+
 };
