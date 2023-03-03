@@ -13,7 +13,7 @@ PlayerComponent::PlayerComponent(Actor* owner, int updateOrder)
 //デストラクタ
 PlayerComponent::~PlayerComponent()
 {
-	mRxSubscriptSpeed.clear();
+	mRxSubscriptDead.clear();
 }
 
 //初回処理
@@ -23,7 +23,8 @@ void PlayerComponent::Start()
 	mpRigitBodyComp = mOwner->GetComponent<RigidBodyComponent>();
 
 	auto period = std::chrono::milliseconds(5000);
-	mRxSubscriptSpeed = mRxSpeed.get_observable()
+	mRxObservableDead = mRxDead.get_observable();
+	mRxSubscriptDead = mRxObservableDead
 		.delay(period, rxcpp::observe_on_new_thread())
 		.subscribe([this](float speed) {
 			mOwner->GetGame()->SetTimeDilation(speed);
@@ -121,7 +122,7 @@ void PlayerComponent::OnCollisionEnter(const Collision& other)
 {
 	if (other.mActor->GetName() == "Enemy") {
 		mOwner->GetGame()->SetTimeDilation(0.3f);
-		mRxSpeed.get_subscriber().on_next(1.f);
+		mRxDead.get_subscriber().on_next(1.f);
 	}
 }
 

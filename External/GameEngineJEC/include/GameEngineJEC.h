@@ -81,10 +81,6 @@
 #include "btBulletDynamicsCommon.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 
-//Boost
-#include "boost\signals2.hpp"
-#include "boost\bind.hpp"
-
 //RxCPP
 #include "rx.hpp"
 namespace Rx {

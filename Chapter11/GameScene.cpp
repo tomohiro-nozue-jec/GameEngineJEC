@@ -132,8 +132,16 @@ void GameScene::UpdateGame()
 		auto ec = a->CreateComponent<EnemyComponent>();
 		ec->mTargetPos = a->GetForward() * 1000.f;
 
-		//イベント「mDestroyEvent」に得点追加のメンバー関数を登録
-		ec->mDestroyEvent.connect(boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
+		auto period = std::chrono::milliseconds(500);
+		ec->mRxObservableDead
+			.delay(period, rxcpp::observe_on_new_thread())
+			.subscribe([this](int score) {
+				((GameMain*)mGame)->AddScore(score);
+				mGame->SetTimeDilation(1.0);
+			}
+		);
+
+
 
 		auto ac = a->CreateComponent<ArrowComponent>();
 		ac->SetScale(Vector3(0.25f, 0.25f, 0.25f));

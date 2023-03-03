@@ -11,7 +11,4 @@ public:
 	void OnTriggerEnter(const class Collision& other) override;
 
 	int mLife;
-
-	boost::signals2::signal<void (int)> mDestroyEvent;
-
 };

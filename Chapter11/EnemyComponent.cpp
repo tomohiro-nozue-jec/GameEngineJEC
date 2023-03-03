@@ -7,6 +7,7 @@ EnemyComponent::EnemyComponent(Actor* owner, int updateOrder)
 	, mpCharaCtrlComp(nullptr)
 	, mTargetPos(Vector3::Zero)
 {
+	mRxObservableDead = mRxDead.get_observable();
 }
 
 //デストラクタ
@@ -65,7 +66,8 @@ void EnemyComponent::OnCollisionEnter(const Collision& other)
 	if (other.mActor->GetName() == "FireBall") {
 		mOwner->SetState(Actor::EDead);
 		other.mActor->SetState(Actor::EDead);
-		mDestroyEvent(1);
+		mOwner->GetGame()->SetTimeDilation(0.2f);
+		mRxDead.get_subscriber().on_next(2);
 	}
 }
 

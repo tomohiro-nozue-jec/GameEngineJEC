@@ -124,9 +124,6 @@ void GameScene::UpdateGame()
 		auto ac = a->CreateComponent<ArrowComponent>();
 		ac->SetScale(Vector3(0.25f, 0.25f, 0.25f));
 		ac->SetPosition(Vector3(25.f, 0.f, 0.f));
-
-		//イベント「mDestroyEvent」に得点追加のメンバー関数を登録
-		ec->mDestroyEvent.connect(boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
 	}
 	
 	//得点表示
