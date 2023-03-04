@@ -97,4 +97,7 @@ protected:
 	Rx::composite_subscription mRxSubscriptDead;
 	Rx::observable<float> mRxObservableDead;
 
+private:
+	float mRecastTimer;
+
 };

@@ -16,7 +16,6 @@ PlayerComponent::~PlayerComponent()
 void PlayerComponent::Start()
 {
 	mRigitBodyComponent = GetOwner()->GetComponent<RigidBodyComponent>();
-	//mRigitBodyComponent->ApplyForce(Vector3::Foward * 100000.f);
 }
 
 //更新処理
@@ -24,9 +23,9 @@ void PlayerComponent::Update(float deltaTime)
 
 {
 	float jump = 0.f;
-	if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump") ==EPressed)
+	if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump") == EPressed)
 	{
-		jump = 9.8 * 100 * 10 + 10000 * 60; //F=ma ※ m:[g], a:[cm/ss]
+		jump = 10 * 1000 * 60; //F=ma ※ m:[g], a:[cm/ss], 重さX加速度Ｘ６０フレーム（１フレームだけしか力を加えないから）
 	}
 	auto foward= GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward") * 5000.f;
 	auto right= GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight") * 5000.f;

@@ -7,6 +7,7 @@ BlockScriptComponent::BlockScriptComponent(Actor* owner, int updateOrder)
 :Component(owner, updateOrder)
 	, mLife(2)
 {
+	mRxObservableDead = mRxDead.get_observable();
 }
 
 void BlockScriptComponent::OnCollisionEnter(const Collision& other)
@@ -16,6 +17,7 @@ void BlockScriptComponent::OnCollisionEnter(const Collision& other)
 	mLife--;
 	if (mLife < 0) {
 		mOwner->SetState(Actor::EDead);
+		mRxDead.get_subscriber().on_next(1);
 	}
 }
 

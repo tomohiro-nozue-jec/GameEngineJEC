@@ -123,6 +123,7 @@ void RigidBodyComponent::SetLinearFactor(const Vector3 &vec)
 {
 	mLinearFactor = vec;
 	if (mpRigitBody) {
+		mpRigitBody->activate(true);
 		mpRigitBody->setLinearFactor(btVector3(vec.x, vec.y, vec.z));
 	}
 }
@@ -131,6 +132,7 @@ void RigidBodyComponent::SetAngularFactor(const Vector3 &vec)
 {
 	mAngularFactor = vec;
 	if (mpRigitBody) {
+		mpRigitBody->activate(true);
 		mpRigitBody->setAngularFactor(btVector3(vec.x, vec.y, vec.z));
 	}
 }
@@ -139,6 +141,7 @@ void RigidBodyComponent::SetGravity(const Vector3& vec)
 {
 	mGravity = vec;
 	if (mpRigitBody) {
+		mpRigitBody->activate(true);
 		mpRigitBody->setGravity(btVector3(vec.x, vec.y, vec.z));
 	}
 }
@@ -148,6 +151,7 @@ void RigidBodyComponent::ApplyForce(const Vector3& force, const Vector3& pos)
 	mForce = force;
 	mForcePos = pos;
 	if (mpRigitBody) {
+		mpRigitBody->activate(true);
 		mpRigitBody->applyForce(btVector3(force.x, force.y, force.z), btVector3(pos.x, pos.y, pos.z));
 	}
 }
@@ -155,6 +159,7 @@ void RigidBodyComponent::SetLinearVelocity(const Vector3& vec)
 {
 	mLinearVelocity = vec;
 	if (mpRigitBody) {
+		mpRigitBody->activate(true);
 		mpRigitBody->setLinearVelocity(btVector3(vec.x, vec.y, vec.z));
 	}
 }

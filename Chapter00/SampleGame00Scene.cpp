@@ -111,6 +111,12 @@ void SampleGame00Scene::LoadData()
 				bcm->SetFriction(0.f);
 				bcm->SetRestitution(1.0f);
 				auto bscm = a->CreateComponent<BlockScriptComponent>();
+
+				bscm->mRxObservableDead.subscribe(
+					[this](int score) {
+						((GameMain*)mGame)->AddScore(score);
+					}
+				);
 			}
 		}
 	}

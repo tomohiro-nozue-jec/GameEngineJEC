@@ -90,6 +90,10 @@ public:
 	void OnTriggerExit(const class Collision& other) override;
 
 public:
+	Rx::composite_subscription mRxSubscriptDead;
+	Rx::observable<int> mRxObservableDead;
 
 protected:
+	Rx::subjects::subject <int> mRxDead;
+	class CharacterControllerComponent* mpCharaCtrlComp;
 };

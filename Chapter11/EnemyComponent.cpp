@@ -67,7 +67,7 @@ void EnemyComponent::OnCollisionEnter(const Collision& other)
 		mOwner->SetState(Actor::EDead);
 		other.mActor->SetState(Actor::EDead);
 		mOwner->GetGame()->SetTimeDilation(0.2f);
-		mRxDead.get_subscriber().on_next(2);
+		mRxDead.get_subscriber().on_next(1);
 	}
 }
 

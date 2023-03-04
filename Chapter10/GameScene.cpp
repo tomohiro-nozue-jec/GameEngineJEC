@@ -120,6 +120,11 @@ void GameScene::UpdateGame()
 		auto skc= a->CreateComponent<SelfKillTimerComponent>();
 
 		auto ec = a->CreateComponent<EnemyComponent>();
+		ec->mRxObservableDead.subscribe(
+			[this](int score) {
+				((GameMain*)mGame)->AddScore(score);
+			}
+		);
 
 		auto ac = a->CreateComponent<ArrowComponent>();
 		ac->SetScale(Vector3(0.25f, 0.25f, 0.25f));

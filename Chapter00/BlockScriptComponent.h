@@ -11,4 +11,10 @@ public:
 	void OnTriggerEnter(const class Collision& other) override;
 
 	int mLife;
+
+	Rx::composite_subscription mRxSubscriptDead;
+	Rx::observable<int> mRxObservableDead;
+
+protected:
+	Rx::subjects::subject <int> mRxDead;
 };

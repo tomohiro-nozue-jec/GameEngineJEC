@@ -7,8 +7,8 @@
 
 
 GameScene::GameScene(Game* game) : Scene(game)
-	, mpScoreString(nullptr)
-	, mTimer(0)
+, mpScoreString(nullptr)
+, mTimer(0)
 {
 	std::srand((unsigned int)time(NULL));
 }
@@ -103,7 +103,7 @@ void GameScene::UpdateGame()
 	Scene::UpdateGame();
 
 	//敵のランダム生成
-	if( (mTimer++)%120 == 0 )
+	if ((mTimer++) % 120 == 0)
 	{
 		auto a = mGame->SpawnActor<CapsuleActor>();
 		a->SetName("Enemy");
@@ -118,7 +118,7 @@ void GameScene::UpdateGame()
 		ccc->SetFallSpeed(10000.f);
 		ccc->SetRestitution(0.f);
 
-		auto skc= a->CreateComponent<SelfKillTimerComponent>();
+		auto skc = a->CreateComponent<SelfKillTimerComponent>();
 		skc->mLifeTimer = 60 * 15;
 
 		//AIコントローラーコンポーネントの生成
@@ -135,7 +135,8 @@ void GameScene::UpdateGame()
 		auto period = std::chrono::milliseconds(500);
 		ec->mRxObservableDead
 			.delay(period, rxcpp::observe_on_new_thread())
-			.subscribe([this](int score) {
+			.subscribe(
+			[this](int score) {
 				((GameMain*)mGame)->AddScore(score);
 				mGame->SetTimeDilation(1.0);
 			}
@@ -147,7 +148,7 @@ void GameScene::UpdateGame()
 		ac->SetScale(Vector3(0.25f, 0.25f, 0.25f));
 		ac->SetPosition(Vector3(25.f, 0.f, 0.f));
 	}
-	
+
 	//得点表示
 	{
 		char buffer[255];

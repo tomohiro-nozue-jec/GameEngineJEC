@@ -7,7 +7,9 @@ PlayerComponent::PlayerComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
 	, mpCharaCtrlComp(nullptr)
 	, mpRigitBodyComp(nullptr)
+	, mRecastTimer(3.f)
 {
+	mRxObservableDead = mRxDead.get_observable();
 }
 
 //デストラクタ
@@ -23,13 +25,12 @@ void PlayerComponent::Start()
 	mpRigitBodyComp = mOwner->GetComponent<RigidBodyComponent>();
 
 	auto period = std::chrono::milliseconds(5000);
-	mRxObservableDead = mRxDead.get_observable();
 	mRxSubscriptDead = mRxObservableDead
 		.delay(period, rxcpp::observe_on_new_thread())
 		.subscribe([this](float speed) {
-			mOwner->GetGame()->SetTimeDilation(speed);
-			mOwner->SetState(Actor::EDead);
-		}
+		mOwner->GetGame()->SetTimeDilation(speed);
+	mOwner->SetState(Actor::EDead);
+			}
 	);
 }
 
@@ -47,7 +48,7 @@ void PlayerComponent::Update(float deltaTime)
 
 		// 旋回
 		float angularSpeed = Math::Pi * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
-		if(!mpCharaCtrlComp->OnGround()) { angularSpeed *= 0.25f; }
+		if (!mpCharaCtrlComp->OnGround()) { angularSpeed *= 0.25f; }
 		mpCharaCtrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
 #else
 		// 前進
@@ -61,7 +62,7 @@ void PlayerComponent::Update(float deltaTime)
 #endif
 
 		// ジャンプ
-		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump")== EPressed
+		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump") == EPressed
 			&& mpCharaCtrlComp->OnGround())
 		{
 			mpCharaCtrlComp->ApplyImpulse(Vector3(0.f, 0.f, 600.f));
@@ -82,7 +83,10 @@ void PlayerComponent::Update(float deltaTime)
 	}
 
 	//弾発射
-	if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
+	static RigidBodyComponent* prbc = nullptr;
+	static Vector3 hogeVec;
+	static float time = 0.f;
+	if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EPressed && mRecastTimer >= 0.2f)
 	{
 		auto vec = GetOwner()->GetForward();
 		auto pos = GetOwner()->GetPosition();
@@ -96,10 +100,13 @@ void PlayerComponent::Update(float deltaTime)
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = a->CreateComponent<RigidBodyComponent>();
-			rb->ApplyForce(vec * 1000000.f);
+			//rb->ApplyForce(vec * 1000.f * 10 * 60.f); // 加速度　ｘ　重さ　ｘ　60フレーム（60:１フレームだけしか力を加えないから）
+			rb->SetLinearVelocity(vec * 1000.f);
 			rb->SetGravity(Vector3::Zero);
+			mRecastTimer = 0.f;
 		}
 	}
+	mRecastTimer += deltaTime;
 }
 
 //更新後処理
