@@ -24,7 +24,12 @@ void PlayerComponent::Start()
 	mpCharaCtrlComp = mOwner->GetComponent<CharacterControllerComponent>();
 	mpRigitBodyComp = mOwner->GetComponent<RigidBodyComponent>();
 
-	auto period = std::chrono::milliseconds(5000);
+	auto period = std::chrono::seconds(3);
+	mRxSubscriptDead = mRxObservableDead
+		.subscribe([this](float) { 
+		mOwner->GetGame()->SetTimeDilation(0.3f);
+	});
+
 	mRxSubscriptDead = mRxObservableDead
 		.delay(period, rxcpp::observe_on_new_thread())
 		.subscribe([this](float speed) {
@@ -127,7 +132,6 @@ void PlayerComponent::OnUpdateWorldTransform()
 void PlayerComponent::OnCollisionEnter(const Collision& other)
 {
 	if (other.mActor->GetName() == "Enemy") {
-		mOwner->GetGame()->SetTimeDilation(0.3f);
 		mRxDead.get_subscriber().on_next(1.f);
 	}
 }
