@@ -132,17 +132,17 @@ void GameScene::UpdateGame()
 		auto ec = a->CreateComponent<EnemyComponent>();
 		ec->mTargetPos = a->GetForward() * 1000.f;
 
-		auto period = std::chrono::milliseconds(500);
+		auto period = std::chrono::milliseconds(200);
+		ec->mRxObservableDead
+			.subscribe([this](int score) {
+			((GameMain*)mGame)->AddScore(score);
+			mGame->SetTimeDilation(0.3f);
+		});
 		ec->mRxObservableDead
 			.delay(period, rxcpp::observe_on_new_thread())
-			.subscribe(
-			[this](int score) {
-				((GameMain*)mGame)->AddScore(score);
+			.subscribe([this](int score) {
 				mGame->SetTimeDilation(1.0);
-			}
-		);
-
-
+		});
 
 		auto ac = a->CreateComponent<ArrowComponent>();
 		ac->SetScale(Vector3(0.25f, 0.25f, 0.25f));

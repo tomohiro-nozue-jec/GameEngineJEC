@@ -29,9 +29,8 @@ void PlayerComponent::Start()
 		.delay(period, rxcpp::observe_on_new_thread())
 		.subscribe([this](float speed) {
 		mOwner->GetGame()->SetTimeDilation(speed);
-	mOwner->SetState(Actor::EDead);
-			}
-	);
+		mOwner->SetState(Actor::EDead);
+	});
 }
 
 //XVˆ—

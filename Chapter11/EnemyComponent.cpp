@@ -66,7 +66,6 @@ void EnemyComponent::OnCollisionEnter(const Collision& other)
 	if (other.mActor->GetName() == "FireBall") {
 		mOwner->SetState(Actor::EDead);
 		other.mActor->SetState(Actor::EDead);
-		mOwner->GetGame()->SetTimeDilation(0.2f);
 		mRxDead.get_subscriber().on_next(1);
 	}
 }
