@@ -155,6 +155,16 @@ void RigidBodyComponent::ApplyForce(const Vector3& force, const Vector3& pos)
 		mpRigitBody->applyForce(btVector3(force.x, force.y, force.z), btVector3(pos.x, pos.y, pos.z));
 	}
 }
+
+void RigidBodyComponent::ApplyCentralImpulse(const Vector3& force)
+{
+	mForce = force;
+	if (mpRigitBody) {
+		mpRigitBody->activate(true);
+		mpRigitBody->applyCentralImpulse(btVector3(force.x, force.y, force.z));
+	}
+}
+
 void RigidBodyComponent::SetLinearVelocity(const Vector3& vec)
 {
 	mLinearVelocity = vec;

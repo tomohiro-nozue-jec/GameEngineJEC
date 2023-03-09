@@ -2,52 +2,80 @@
 #include "EnemyAIStateMachine.h"
 #include "EnemyComponent.h"
 
-void EnemyAI00::Update(float deltaTime)
+void EnemyAiPatrol::Update(float deltaTime)
 {
-
 	auto targetName = mOwner->GetParam<std::string>("TargetActorName");	
 	auto target= mOwner->GetOwner()->GetGame()->FindActor(targetName);
 	if (target)
 	{
 		auto dir = (mOwner->GetOwner()->GetPosition() - target->GetPosition());
-		if (dir.Length() < 200.f)
+		if (dir.Length() < 150.f)
 		{
-			mOwner->ChangeState("AI01");
-			printf("AIState:AI01\n");
+			mOwner->ChangeState("Attack");
+			printf("AIState:Attack\n");
 		}
 	}
 }
 
-void EnemyAI00::OnEnter()
+void EnemyAiPatrol::OnEnter()
 {
 }
 
-void EnemyAI00::OnExit()
+void EnemyAiPatrol::OnExit()
 {
 }
 
-void EnemyAI01::Update(float deltaTime)
+void EnemyAiAttack::Update(float deltaTime)
 {
 	auto targetName = mOwner->GetParam<std::string>("TargetActorName");
 	auto target = mOwner->GetOwner()->GetGame()->FindActor(targetName);
 	if (target)
 	{
 		auto dir = (target->GetPosition() - mOwner->GetOwner()->GetPosition());
-		if (dir.Length() >= 200.f)
+		if (dir.Length() >= 150.f)
 		{
-			mOwner->ChangeState("AI00");
-			printf("AIState:AI00\n");
+			mOwner->ChangeState("Patrol");
+			printf("AIState:Patrol\n");
 		}
 
 		auto ec = mOwner->GetOwner()->GetComponent<EnemyComponent>();
 		ec->mTargetPos = target->GetPosition();
+
+		//弾発射
+		if (mRecastTimer >= 1.f)
+		{
+			auto vec = mOwner->GetOwner()->GetForward();
+			auto pos = mOwner->GetOwner()->GetPosition();
+			{
+				auto a = mOwner->GetOwner()->GetGame()->SpawnActor<SphereActor>();
+				a->SetName("EnemyFireBall");
+				auto stk = a->CreateComponent<SelfKillTimerComponent>();
+				a->SetPosition(pos + vec * 40.f);
+				a->SetScale(20.f);
+				auto scm = a->CreateComponent<SphereColliderComponent>();
+				scm->SetIsTrigger(false);
+				scm->InitCollisionObject(Vector3::Zero, 10.f);
+				scm->SetFriction(0.9f);
+				auto rb = a->CreateComponent<RigidBodyComponent>();
+				rb->ApplyForce(vec * 300.f * 10 * 60.f); // 方向　ｘ　加速度　ｘ　重さ　ｘ　60フレーム（60:１フレームだけしか力を加えないから）
+				rb->SetGravity(Vector3::Zero);
+				mRecastTimer = 0.f;
+			}
+		}
+		mRecastTimer += deltaTime;
+	}
+	else
+	{
+		mOwner->ChangeState("Patrol");
+		printf("AIState:Patrol\n");
 	}
 }
 
-void EnemyAI01::OnEnter()
+void EnemyAiAttack::OnEnter()
 {
+	mRecastTimer= 100.f;
 }
 
-void EnemyAI01::OnExit()
+void EnemyAiAttack::OnExit()
 {
 }

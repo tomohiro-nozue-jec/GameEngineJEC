@@ -1,10 +1,10 @@
 #pragma once
 #include "GameEngineJEC.h"
 
-class EnemyAI00 : public AIStateMachine
+class EnemyAiPatrol : public AIStateMachine
 {
 public:
-	EnemyAI00(class AIControllerComponent* owner, class Actor const* target = nullptr)
+	EnemyAiPatrol(class AIControllerComponent* owner, class Actor const* target = nullptr)
 		:AIStateMachine(owner, target)
 	{ }
 
@@ -15,14 +15,14 @@ public:
 
 	const char* GetName() const override
 	{
-		return "AI00";
+		return "Patrol";
 	}
 };
 
-class EnemyAI01 : public AIStateMachine
+class EnemyAiAttack : public AIStateMachine
 {
 public:
-	EnemyAI01(class AIControllerComponent* owner, class Actor const* target = nullptr)
+	EnemyAiAttack(class AIControllerComponent* owner, class Actor const* target = nullptr)
 		:AIStateMachine(owner, target)
 	{ }
 
@@ -33,6 +33,8 @@ public:
 
 	const char* GetName() const override
 	{
-		return "AI01";
+		return "Attack";
 	}
+
+	float mRecastTimer;
 };

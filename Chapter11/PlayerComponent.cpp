@@ -87,9 +87,6 @@ void PlayerComponent::Update(float deltaTime)
 	}
 
 	//弾発射
-	static RigidBodyComponent* prbc = nullptr;
-	static Vector3 hogeVec;
-	static float time = 0.f;
 	if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EPressed && mRecastTimer >= 0.2f)
 	{
 		auto vec = GetOwner()->GetForward();
@@ -104,11 +101,11 @@ void PlayerComponent::Update(float deltaTime)
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = a->CreateComponent<RigidBodyComponent>();
-			//rb->ApplyForce(vec * 1000.f * 10 * 60.f); // 加速度　ｘ　重さ　ｘ　60フレーム（60:１フレームだけしか力を加えないから）
-			rb->SetLinearVelocity(vec * 1000.f);
+			rb->ApplyForce(vec * 1000.f * 10 * 60.f); // 方向　ｘ　加速度　ｘ　重さ　ｘ　60フレーム（60:１フレームだけしか力を加えないから）
+			//rb->ApplyCentralImpulse(vec * 1000.f * 10.f * 60.f); //方向　ｘ　速度　ｘ　重さ　ｘ　60フレーム
+			//rb->SetLinearVelocity(vec * 1000.f);
 			rb->SetGravity(Vector3::Zero);
-			mRecastTimer = 0.f;
-		}
+			mRecastTimer = 0.f;		}
 	}
 	mRecastTimer += deltaTime;
 }
@@ -131,9 +128,12 @@ void PlayerComponent::OnUpdateWorldTransform()
 //他の コライダ と接触したときに呼び出される
 void PlayerComponent::OnCollisionEnter(const Collision& other)
 {
-	if (other.mActor->GetName() == "Enemy") {
+	if (other.mActor->GetName() == "Enemy" || other.mActor->GetName() == "EnemyFireBall")
+	{
+		other.mActor->SetState(Actor::EDead);
 		mRxDead.get_subscriber().on_next(1.f);
 	}
+
 }
 
 //他の コライダ と接触中のときに呼び出される

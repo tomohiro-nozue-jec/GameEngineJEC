@@ -123,11 +123,11 @@ void GameScene::UpdateGame()
 
 		//AIコントローラーコンポーネントの生成
 		auto aiCtrComp = a->CreateComponent<AIControllerComponent>();
-		aiCtrComp->RegisterState(new EnemyAI00(aiCtrComp, a));
-		aiCtrComp->RegisterState(new EnemyAI01(aiCtrComp, a));
+		aiCtrComp->RegisterState(new EnemyAiPatrol(aiCtrComp, a));
+		aiCtrComp->RegisterState(new EnemyAiAttack(aiCtrComp, a));
 
 		aiCtrComp->SetParam("TargetActorName", std::string("Player"));
-		aiCtrComp->ChangeState("AI00");
+		aiCtrComp->ChangeState("Patrol");
 
 		auto ec = a->CreateComponent<EnemyComponent>();
 		ec->mTargetPos = a->GetForward() * 1000.f;
