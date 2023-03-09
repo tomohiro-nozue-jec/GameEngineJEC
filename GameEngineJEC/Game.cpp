@@ -359,6 +359,18 @@ void Game::RemoveActor(Actor* actor)
 	}
 }
 
+Actor* Game::FindActor(std::string name) const 
+{
+	for (auto actor : mActors)
+	{
+		if (actor->GetName() == name)
+		{
+			return actor;
+		}
+	}
+	return nullptr;
+}
+
 void Game::PushUI(UIScreen* screen)
 {
 	mUIStack.emplace_back(screen);

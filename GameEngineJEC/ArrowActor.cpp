@@ -7,7 +7,7 @@
 // ----------------------------------------------------------------
 
 #include "ArrowActor.h"
-#include "MeshComponent.h"
+#include "ArrowComponent.h"
 #include "Game.h"
 #include "Renderer.h"
 #include "Mesh.h"
@@ -15,6 +15,5 @@
 ArrowActor::ArrowActor(Game* game, Actor* parent)
 	:Actor(game, parent)
 {
-	mMeshComp = CreateComponent<MeshComponent>();
-	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh"));
+	mArrowComp = CreateComponent<ArrowComponent>();
 }

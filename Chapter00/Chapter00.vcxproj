@@ -117,7 +117,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;BT_THREADSAFE=1;BT_USE_DOUBLE_PRECISION;_M_X64=100;BOOST_BIND_GLOBAL_PLACEHOLDERS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)External\GameEngineJEC\include\;$(SolutionDir)External\bullet\include\bullet;$(SolutionDir)External\SDL\include;$(SolutionDir)External\GL\include;$(SolutionDir)External\SOIL\include;$(SolutionDir)External\rapidjson\include;$(SolutionDir)External\FMOD\include;$(SolutionDir)External\Effekseer\include\Effekseer;$(SolutionDir)External\Effekseer\include\EffekseerRendererGL;$(SolutionDir)External\Boost\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)External\GameEngineJEC\include\;$(SolutionDir)External\bullet\include\bullet;$(SolutionDir)External\SDL\include;$(SolutionDir)External\GL\include;$(SolutionDir)External\SOIL\include;$(SolutionDir)External\rapidjson\include;$(SolutionDir)External\FMOD\include;$(SolutionDir)External\Effekseer\include\Effekseer;$(SolutionDir)External\Effekseer\include\EffekseerRendererGL;$(SolutionDir)External\rxcpp</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <DisableSpecificWarnings>4099</DisableSpecificWarnings>
     </ClCompile>

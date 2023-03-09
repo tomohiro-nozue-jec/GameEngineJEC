@@ -84,11 +84,11 @@ void PlayerComponent::Update(float deltaTime)
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = a->CreateComponent<RigidBodyComponent>();
-			rb->ApplyForce(vec * 1000000.f);
+			//rb->ApplyForce(vec * 1000.f * 10 * 60.f); // 加速度　ｘ　重さ　ｘ　60フレーム（60:１フレームだけしか力を加えないから）
+			rb->SetLinearVelocity(vec * 1000.f);
 			rb->SetGravity(Vector3::Zero);
 		}
 	}
-
 }
 
 //更新後処理
@@ -112,7 +112,6 @@ void PlayerComponent::OnCollisionEnter(const Collision& other)
 	if (other.mActor->GetName() == "Enemy") {
 		mOwner->SetState(Actor::EDead);
 	}
-
 }
 
 //他の コライダ と接触中のときに呼び出される

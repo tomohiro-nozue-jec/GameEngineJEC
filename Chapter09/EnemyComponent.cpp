@@ -5,6 +5,7 @@
 EnemyComponent::EnemyComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
 {
+	mRxObservableDead = mRxDead.get_observable();
 }
 
 //デストラクタ
@@ -43,7 +44,7 @@ void EnemyComponent::OnCollisionEnter(const Collision& other)
 	if (other.mActor->GetName() == "FireBall") {
 		mOwner->SetState(Actor::EDead);
 		other.mActor->SetState(Actor::EDead);
-		mDestroyEvent(1);
+		mRxDead.get_subscriber().on_next(1);
 	}
 }
 

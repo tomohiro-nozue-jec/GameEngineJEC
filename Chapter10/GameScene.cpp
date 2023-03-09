@@ -2,6 +2,7 @@
 #include "GameScene.h"
 #include "PlayerComponent.h"
 #include "EnemyComponent.h"
+#include "SelfKillTimerComponent.h"
 
 
 GameScene::GameScene(Game* game) : Scene(game)
@@ -54,30 +55,23 @@ void GameScene::LoadData()
 		spcc->SetRestitution(0.75f);
 	}
 
-	// スフィア（球）プリミティブ(プレイヤー)
+	// プレイヤー
 	{
 		auto a = mGame->SpawnActor<CapsuleActor>();
 		a->SetName("Player");
 		a->SetPosition(Vector3(-300.0f, 10.0f, 50.0f));
 		auto scale = Vector3(50.0f, 50.0f, 100.0f);
 		a->SetScale(scale);
-#if 1
+
 		auto ccc = a->CreateComponent<CharacterControllerComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
 		ccc->SetGravity(Vector3(0, 0, -980.f));
 		ccc->SetFallSpeed(10000.f);
 		ccc->SetRestitution(0.f);
-#else
-		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
-		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
-		auto rbc= a->CreateComponent<RigidBodyComponent>();
-		rbc->SetLinearFactor(Vector3::Zero);
-#endif
 		auto pc = a->CreateComponent<PlayerComponent>();
 
-		auto a2 = mGame->SpawnActor<ArrowActor>(a);
-		a2->SetName("Arrow");
-		a2->SetScale(1.5f);
+		auto ac = a->CreateComponent<ArrowComponent>();
+		ac->SetPosition(Vector3(25.f, 0.f, 0.f));
 	}
 
 	//Score
@@ -110,18 +104,33 @@ void GameScene::UpdateGame()
 	//敵のランダム生成
 	if( (mTimer++)%30 == 0 )
 	{
-		auto a = mGame->SpawnActor<CubeActor>();
+		auto a = mGame->SpawnActor<CapsuleActor>();
 		a->SetName("Enemy");
-		a->SetPosition(Vector3(400.f, 300.f- rand()%600, 25.0f));
-		a->SetScale(50.f);
-		auto bcc = a->CreateComponent<BoxColliderComponent>();
-		bcc->InitCollisionObject(Vector3::Zero, Vector3(25.f, 25.f, 25.f));
+		a->SetPosition(Vector3(400.f, 300.f - rand() % 600, 25.0f));
+		a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(180.f)));
+		auto scale = Vector3(50.0f, 50.0f, 50.0f);
+		a->SetScale(scale);
+
+		auto ccc = a->CreateComponent<CharacterControllerComponent>();
+		ccc->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
+		ccc->SetGravity(Vector3(0, 0, -980.f));
+		ccc->SetFallSpeed(10000.f);
+		ccc->SetRestitution(0.f);
+
+		auto skc= a->CreateComponent<SelfKillTimerComponent>();
+
 		auto ec = a->CreateComponent<EnemyComponent>();
+		ec->mRxObservableDead.subscribe(
+			[this](int score) {
+				((GameMain*)mGame)->AddScore(score);
+			}
+		);
 
-		//イベント「mDestroyEvent」に得点追加のメンバー関数を登録
-		ec->mDestroyEvent.connect(boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
+		auto ac = a->CreateComponent<ArrowComponent>();
+		ac->SetScale(Vector3(0.25f, 0.25f, 0.25f));
+		ac->SetPosition(Vector3(25.f, 0.f, 0.f));
 	}
-
+	
 	//得点表示
 	{
 		char buffer[255];

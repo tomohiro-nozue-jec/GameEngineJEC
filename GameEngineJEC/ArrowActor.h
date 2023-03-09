@@ -21,5 +21,5 @@ public:
 	ArrowActor(class Game* game, Actor* parent=nullptr);
 
 private:
-	class MeshComponent* mMeshComp;
+	class ArrowComponent* mArrowComp;
 };

@@ -16,14 +16,13 @@ public:
 	//更新処理
 	void Update(float deltaTime) override;
 
+	//各種速度の設定
 	void SetAngularSpeed(float speed) { mAngularSpeed = speed; }
 	void SetForwardSpeed(float speed) { mForwardSpeed = speed; }
 	void SetStrafeSpeed(float speed) { mStrafeSpeed = speed; }
-	void SetLifeTimer(float timer) { mLifeTimer = timer; }
 
 protected:
-	float mAngularSpeed;
-	float mForwardSpeed;
-	float mStrafeSpeed;
-	float mLifeTimer;
+	float mAngularSpeed; //角速度
+	float mForwardSpeed; //前後の速度
+	float mStrafeSpeed;  //左右の速度;
 };

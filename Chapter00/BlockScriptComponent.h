@@ -12,6 +12,9 @@ public:
 
 	int mLife;
 
-	boost::signals2::signal<void (int)> mDestroyEvent;
+	Rx::composite_subscription mRxSubscriptDead;
+	Rx::observable<int> mRxObservableDead;
 
+protected:
+	Rx::subjects::subject <int> mRxDead;
 };

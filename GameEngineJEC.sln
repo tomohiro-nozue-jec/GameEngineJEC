@@ -60,6 +60,11 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter10", "Chapter10\Chap
 		{3C90953F-ECAE-43B4-BBEC-43F9C721F78F} = {3C90953F-ECAE-43B4-BBEC-43F9C721F78F}
 	EndProjectSection
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter11", "Chapter11\Chapter11.vcxproj", "{1A018196-14FA-4CF4-8B6C-F99156AF16B2}"
+	ProjectSection(ProjectDependencies) = postProject
+		{3C90953F-ECAE-43B4-BBEC-43F9C721F78F} = {3C90953F-ECAE-43B4-BBEC-43F9C721F78F}
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -164,6 +169,14 @@ Global
 		{C97F55E5-2CB9-4D89-B60B-E066C90698CE}.Release|x64.Build.0 = Release|x64
 		{C97F55E5-2CB9-4D89-B60B-E066C90698CE}.Release|x86.ActiveCfg = Release|Win32
 		{C97F55E5-2CB9-4D89-B60B-E066C90698CE}.Release|x86.Build.0 = Release|Win32
+		{1A018196-14FA-4CF4-8B6C-F99156AF16B2}.Debug|x64.ActiveCfg = Debug|x64
+		{1A018196-14FA-4CF4-8B6C-F99156AF16B2}.Debug|x64.Build.0 = Debug|x64
+		{1A018196-14FA-4CF4-8B6C-F99156AF16B2}.Debug|x86.ActiveCfg = Debug|Win32
+		{1A018196-14FA-4CF4-8B6C-F99156AF16B2}.Debug|x86.Build.0 = Debug|Win32
+		{1A018196-14FA-4CF4-8B6C-F99156AF16B2}.Release|x64.ActiveCfg = Release|x64
+		{1A018196-14FA-4CF4-8B6C-F99156AF16B2}.Release|x64.Build.0 = Release|x64
+		{1A018196-14FA-4CF4-8B6C-F99156AF16B2}.Release|x86.ActiveCfg = Release|Win32
+		{1A018196-14FA-4CF4-8B6C-F99156AF16B2}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

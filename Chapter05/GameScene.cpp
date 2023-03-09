@@ -46,7 +46,6 @@ void GameScene::LoadData()
 		auto mtc = a->CreateComponent<MoveTestComponent>();
 		mtc->SetForwardSpeed(50.f);
 		mtc->SetAngularSpeed(Math::ToRadians(45.f));
-		mtc->SetLifeTimer(5.f);
 	}
 }
 

@@ -5,8 +5,8 @@
 #include "EnemyComponent.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
-	, mpScoreString(nullptr)
-	, mTimer(0)
+, mpScoreString(nullptr)
+, mTimer(0)
 {
 	std::srand((unsigned int)time(NULL));
 }
@@ -68,7 +68,7 @@ void GameScene::LoadData()
 		for (int e = 0; e < 3; e++) {
 			auto a = mGame->SpawnActor<CubeActor>();
 			a->SetName("Enemy");
-			a->SetPosition(Vector3( 300.f, 300.f*e-300.f, 50.0f));
+			a->SetPosition(Vector3(300.f, 300.f * e - 300.f, 50.0f));
 			a->SetScale(100.f);
 			auto bcc = a->CreateComponent<BoxColliderComponent>();
 			bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
@@ -104,19 +104,23 @@ void GameScene::UpdateGame()
 	Scene::UpdateGame();
 
 	//敵のランダム生成
-	if( (mTimer++)%30 == 0 )
+	if ((mTimer++) % 30 == 0)
 	{
 		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetName("Enemy");
-		a->SetPosition(Vector3(rand() % 200+100.f, 300.f- rand()%600, 300.0f));
+		a->SetPosition(Vector3(rand() % 200 + 100.f, 300.f - rand() % 600, 300.0f));
 		a->SetScale(100.f);
 		auto bcc = a->CreateComponent<BoxColliderComponent>();
 		bcc->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 50.f));
 		bcc->SetFriction(0.9f);
 		auto rbc = a->CreateComponent<RigidBodyComponent>();
 		auto ec = a->CreateComponent<EnemyComponent>();
-		//デリゲート「mDestroyDelegate」に得点追加のメンバー関数を追加
-		ec->mDestroyEvent.connect(boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
+
+		ec->mRxObservableDead.subscribe(
+			[this](int score) {
+				((GameMain*)mGame)->AddScore(score);
+			}
+		);
 	}
 
 	//得点表示

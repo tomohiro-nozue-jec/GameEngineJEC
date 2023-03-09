@@ -83,10 +83,10 @@ void SampleGame00Scene::LoadData()
 
 		//プッシャー
 		a = mGame->SpawnActor<CubeActor>();
-		a->SetPosition(Vector3(0.f, 0.f, -100.f));
+		a->SetPosition(Vector3(0.f, 0.f, -0.f));
 		a->SetScale(Vector3(1000.f, 1000.f, 20.f));
 		bcm = a->CreateComponent<BoxColliderComponent>();
-		bcm->SetIsTrigger(true);
+		bcm->SetIsTrigger(false);
 		bcm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
@@ -112,8 +112,11 @@ void SampleGame00Scene::LoadData()
 				bcm->SetRestitution(1.0f);
 				auto bscm = a->CreateComponent<BlockScriptComponent>();
 
-				//イベント「mDestroyEvent」に得点追加のメンバー関数を登録
-				bscm->mDestroyEvent.connect( boost::bind(&GameMain::AddScore, (GameMain*)mGame, _1));
+				bscm->mRxObservableDead.subscribe(
+					[this](int score) {
+						((GameMain*)mGame)->AddScore(score);
+					}
+				);
 			}
 		}
 	}
