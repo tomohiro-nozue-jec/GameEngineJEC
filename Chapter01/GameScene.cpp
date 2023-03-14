@@ -2,7 +2,6 @@
 #include "GameScene.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
-	, mAngle(0.f)
 {
 }
 

@@ -4,7 +4,6 @@
 // タイトルシーン内での処理を行うクラス.
 class GameScene : public Scene {
 private:
-	float mAngle;
 
 public:
 	GameScene(class Game* game);
