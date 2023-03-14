@@ -20,11 +20,6 @@ bool GameMain::Initialize()
 	Game::Initialize();
 
 	SetScene(std::make_unique<GameScene>(this));
-#if 0
-	{
-        dtNavMesh* navMesh = CreateNavMesh(1.0f, 2.0f, 3.0f, 4.0f, 5.0f);
-	}
-#endif
 
 	return true;
 }
