@@ -31,6 +31,9 @@ import json
 def generate_gpmesh_json(vert_format, flag_edge_split):
     mesh = bpy.context.active_object.data
     uv_layer = mesh.uv_layers.active.data
+    
+    vertex_groups= bpy.context.active_object.vertex_groups
+    armature = find_armature(bpy.context.active_object)
 
     gpmesh = {
         "version": 1,
@@ -44,8 +47,8 @@ def generate_gpmesh_json(vert_format, flag_edge_split):
     
 
     if flag_edge_split:
-        print("HOGE!!!!!!!!!")
         verts = [dict() for x in range(len(mesh.vertices))]
+        maxID= 0;
         for vert in mesh.vertices:
             pos = vert.co
             normal = vert.normal
@@ -55,15 +58,21 @@ def generate_gpmesh_json(vert_format, flag_edge_split):
             verts[vert.index]["weight"] = []
 
             bone_cnt= 0;
-            for vge in vert.groups:
-                #print("vindex:{0} group index:{1} weight:{2}".format(vert.index, vge.group, vge.weight))
-                verts[vert.index]["bone"].append(vge.group)
-                verts[vert.index]["weight"].append(vge.weight)
+            for vg in vert.groups:
+                vg_name = vertex_groups[vg.group].name
+                bone_idx= armature.pose.bones.find(vg_name) 
+                #print("vert_idx:{0} vg_idx:{1} vg__name:{2}, weight:{3} bone_idx:{4} :".format(vert.index, vg.group, vg_name, vg.weight, bone_idx))
+                verts[vert.index]["bone"].append(bone_idx)
+                verts[vert.index]["weight"].append(vg.weight)
                 bone_cnt+=1
+                if maxID < bone_idx:
+                    maxID= bone_idx
             for i in range( bone_cnt, 4, 1):
                 #print(i)
                 verts[vert.index]["bone"].append(1)
                 verts[vert.index]["weight"].append(0)
+
+        print("max_id:{0}".format(maxID))
 
         #print("len(mesh.uv_layers.active.data): "+ str(len(mesh.uv_layers.active.data)))
         #print("len(mesh.loops): " + str(len(mesh.loops)))

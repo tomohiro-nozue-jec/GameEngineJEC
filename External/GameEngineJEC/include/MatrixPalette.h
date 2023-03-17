@@ -9,7 +9,7 @@
 #pragma once
 #include "JecMath.h"
 
-const size_t MAX_SKELETON_BONES = 96;
+const size_t MAX_SKELETON_BONES = 128;
 
 struct MatrixPalette
 {

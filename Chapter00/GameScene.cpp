@@ -198,6 +198,45 @@ void GameScene::LoadData()
 		}
 
 		{
+#if 0
+			a = mGame->SpawnActor<Actor>();
+			a->SetRotation(Quaternion(Vector3::UnitY, Math::ToRadians(-90)));
+			a->SetPosition(Vector3(250.0f, 350.0f, 0.f));
+			auto smc = a->CreateComponent<SkeletalMeshComponent>();
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/jec_woman_Idle.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/jec_woman_Idle.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/jec_woman_IdleArmature_mixamo.com_Layer0.004.gpanim"));
+#else
+			a = mGame->SpawnActor<Actor>();
+			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
+			a->SetPosition(Vector3(250.0f, 350.0f, 0.f));
+			auto smc = a->CreateComponent<SkeletalMeshComponent>();
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver02_idle.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w001_ver02_idle.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w001_ver02_idleArmature_mixamo.com_Layer0.gpanim"));
+
+			//smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/walk03.gpmesh"));	z
+			//smc->SetSkeleton(mGame->GetSkeleton("Assets/walk03.gpskel"));
+			//smc->PlayAnimation(mGame->GetAnimation("Assets/walk03Armature_mixamo.com_Layer0.001.gpanim"));
+
+			//smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w003_Tpose.gpmesh"));
+			//smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w003_Tpose.gpskel"));
+			//smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w003_TposeArmature_mixamo.com_Layer0.gpanim"));
+
+			smc->SetScale(Vector3(100.f, 100.f, 100.f));
+#endif
+		}
+		{
+			a = mGame->SpawnActor<Actor>();
+			a->SetPosition(Vector3(250.0f, 500.0f, 0.f));
+			auto mc = a->CreateComponent<MoveComponent>();
+			mc->SetAngularSpeed(Math::ToRadians(10.f));
+			auto smc = a->CreateComponent<MeshComponent>();
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver02.gpmesh"));
+			smc->SetScale(Vector3(100.f, 100.f, 100.f));
+		}
+
+		{
 			//a = mGame->SpawnActor<CubeActor>();
 			//a->SetPosition(Vector3(-200.0f, 0.0f, 0.0f));
 			//a->SetScale(Vector3(100.f, 200.f, 200.f));
