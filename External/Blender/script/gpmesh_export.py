@@ -258,14 +258,16 @@ def generate_gpanim_json(action):
         for frame in range(frame_start, frame_end):
             bpy.context.scene.frame_set(frame)
 
-            localMat = armature.pose.bones[i].matrix
             if armature.pose.bones[i].parent:
-                localMat = armature.pose.bones[i].parent.matrix.inverted() @ armature.pose.bones[i].matrix
-            rot = localMat.to_quaternion().inverted()
-            trans = localMat.to_translation()
+                local_matrix = armature.pose.bones[i].parent.matrix.inverted() @ armature.pose.bones[i].matrix
+            else:
+                #print('bone:{}, frame{}, localMat:{}, worldMat:{}, worldMat2:{}'.format(i, frame, localMat, worldMat, worldMat2))
+                local_matrix = armature.pose.bones[i].id_data.matrix_world @ armature.pose.bones[i].matrix
+
+            rot = local_matrix.to_quaternion().inverted()
+            trans = local_matrix.to_translation()
             gpanim["sequence"]["tracks"][i]["transforms"].append({ "rot": [rot.x, -rot.y, rot.z, rot.w], "trans": [trans.x, -trans.y, trans.z] })
         
-
     return gpanim
 
 def write_to_disk(context, filepath, vert_format, flag_edge_split, export_gpmesh, export_gpskel, export_gpanim):
