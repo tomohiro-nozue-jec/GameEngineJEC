@@ -19,7 +19,11 @@
 
 SkeletalMeshComponent::SkeletalMeshComponent(Actor* owner, SceneComponent* parent)
 	:MeshComponent(owner, parent)
-	,mSkeleton(nullptr)
+	, mSkeleton(nullptr)
+	, mAnimation(nullptr)
+	, mAnimPlayRate(0.f)
+	, mAnimTime(0.f)
+	, mIsLoop(true)
 {
 	mIsSkeletal = true;
 }
@@ -53,9 +57,17 @@ void SkeletalMeshComponent::Update(float deltaTime)
 	{
 		mAnimTime += deltaTime * mAnimPlayRate;
 		// Wrap around anim time if past duration
-		while (mAnimTime > mAnimation->GetDuration())
+		if (mIsLoop)
 		{
-			mAnimTime -= mAnimation->GetDuration();
+			while (mAnimTime > mAnimation->GetDuration())
+			{
+				mAnimTime -= mAnimation->GetDuration();
+			}
+		}
+		else
+		{
+			if (mAnimTime > mAnimation->GetDuration())
+				mAnimTime = mAnimation->GetDuration();
 		}
 
 		// Recompute matrix palette
