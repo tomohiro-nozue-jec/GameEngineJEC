@@ -47,7 +47,7 @@ void PlayerComponent::Update(float deltaTime)
 		{
 			//アニメーションコントローラ用のパラメータ設定
 			mpAnimCtrComp->SetParam("Speed", forwardSpeed);
-			mpAnimCtrComp->SetParam("IsGroudn", mpCharaCtrlComp->OnGround());
+			mpAnimCtrComp->SetParam("IsGround", mpCharaCtrlComp->OnGround());
 		}
 
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EHeld)

@@ -5,8 +5,14 @@
 void AniamtionIdle::Update(float deltaTime)
 {
 	float speed = mOwner->GetParam<float>("Speed");
+	bool isGround = mOwner->GetParam<bool>("IsGround");
 
-	if (speed > 0.001f)
+	if (!isGround)
+	{
+		mOwner->ChangeState("JumpDown");
+		printf("AniamtionState:Jump\n");
+	}
+	else if (speed > 0.001f)
 	{
 		mOwner->ChangeState("Walk");
 		printf("AniamtionState:Walk\n");
@@ -50,7 +56,8 @@ void AniamtionWalk::Update(float deltaTime)
 
 void AniamtionWalk::OnEnter()
 {
-	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim);
+	float speed = mOwner->GetParam<float>("Speed");
+	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim, speed/400.f);
 }
 
 void AniamtionWalk::OnExit()
@@ -67,9 +74,11 @@ void AniamtionRun::Update(float deltaTime)
 		printf("AniamtionState:Walk\n");
 	}
 }
+
 void AniamtionRun::OnEnter()
 {
-	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim, 1.5f);
+	float speed = mOwner->GetParam<float>("Speed");
+	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim, speed / 400.f);
 }
 
 void AniamtionRun::OnExit()
@@ -85,7 +94,7 @@ void AniamtionBack::Update(float deltaTime)
 		mOwner->ChangeState("Walk");
 		printf("AniamtionState:Walk\n");
 	}
-	else if (speed > 0.f)
+	else if (speed >= -0.001f)
 	{
 		mOwner->ChangeState("Idle");
 		printf("AniamtionState:Idle\n");
@@ -93,9 +102,54 @@ void AniamtionBack::Update(float deltaTime)
 }
 void AniamtionBack::OnEnter()
 {
-	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim, 0.f);
+	float speed = mOwner->GetParam<float>("Speed");
+	if (speed < 0.f)
+		speed *= -1.f;
+	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim, speed / 400.f);
 }
 
 void AniamtionBack::OnExit()
 {
+}
+
+void AniamtionJumpUp::Update(float deltaTime)
+{
+	bool isGround = mOwner->GetParam<bool>("IsGround");
+
+	if (isGround)
+	{
+		mOwner->ChangeState("Idle");
+		mOwner->GetSkeletalMeshComponent()->SetIsLoop(true);
+		printf("AniamtionState:Idle\n");
+	}
+}
+void AniamtionJumpUp::OnEnter()
+{
+	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim);
+}
+
+void AniamtionJumpUp::OnExit()
+{
+	mOwner->GetSkeletalMeshComponent()->SetIsLoop(true);
+}
+
+void AniamtionJumpDown::Update(float deltaTime)
+{
+	bool isGround = mOwner->GetParam<bool>("IsGround");
+
+	if (isGround)
+	{
+		mOwner->ChangeState("Idle");
+		printf("AniamtionState:Idle\n");
+	}
+}
+void AniamtionJumpDown::OnEnter()
+{
+	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim);
+	mOwner->GetSkeletalMeshComponent()->SetIsLoop(false);
+}
+
+void AniamtionJumpDown::OnExit()
+{
+	mOwner->GetSkeletalMeshComponent()->SetIsLoop(true);
 }

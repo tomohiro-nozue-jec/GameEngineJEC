@@ -12,7 +12,7 @@
 // Uniforms for world transform and view-proj
 uniform mat4 uDepthVP;
 uniform mat4 uWorldTransform;
-uniform mat4 uMatrixPalette[96];
+uniform mat4 uMatrixPalette[128];
 
 // Attribute 0 is position, 1 is normal,
 // 2 is bone indices, 3 is weights,

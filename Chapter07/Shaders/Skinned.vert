@@ -13,7 +13,7 @@
 uniform mat4 uWorldTransform;
 uniform mat4 uViewProj;
 // Uniform for matrix palette
-uniform mat4 uMatrixPalette[96];
+uniform mat4 uMatrixPalette[128];
 uniform mat4 uDepthVP;
 uniform mat4 uDepthVP2;
 
