@@ -27,18 +27,16 @@ void FollowCamera::Update(float deltaTime)
 	// Compute difference between actual and ideal
 	Vector3 diff = mActualPos - idealPos;
 	// Compute acceleration of spring
-	Vector3 acel = -mSpringConstant * diff -
-		dampening * mVelocity;
+	Vector3 acel = -mSpringConstant * diff - dampening * mVelocity;
 	// Update velocity
 	mVelocity += acel * deltaTime;
 	// Update actual camera position
+
 	mActualPos += mVelocity * deltaTime;
 	// Target is target dist in front of owning actor
-	Vector3 target = mOwner->GetPosition() +
-		mOwner->GetForward() * mTargetDist;
+	Vector3 target = mOwner->GetPosition() +mOwner->GetForward() * mTargetDist;
 	// Use actual position here, not ideal
-	Matrix4 view = Matrix4::CreateLookAt(mActualPos, target,
-		Vector3::UnitZ);
+	Matrix4 view = Matrix4::CreateLookAt(mActualPos, target,Vector3::UnitZ);
 	SetViewMatrix(view);
 }
 

@@ -18,8 +18,7 @@ void GameScene::LoadData()
 		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 400.0f, 1200.0f);
 		auto camTarget = Vector3(400, 500, 0);
-		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
-		cm->SetViewMatrix(view);
+		cm->SetLookAt(camPos, camTarget);
 	}
 
 	//ƒ‰ƒCƒg‚ÌÝ’è
@@ -75,6 +74,8 @@ void GameScene::LoadData()
 			bcc->SetFriction(0.9f);
 
 			auto rbc = a->CreateComponent<RigidBodyComponent>();
+
+			auto ec = a->CreateComponent<EnemyComponent>();
 		}
 	}
 }

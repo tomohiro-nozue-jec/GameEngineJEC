@@ -22,8 +22,7 @@ void GameScene::LoadData()
 		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 0.0f, 800.0f);
 		auto camTarget = Vector3(0, 0, 100.f);
-		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
-		cm->SetViewMatrix(view);
+		cm->SetLookAt(camPos, camTarget);
 	}
 
 	//ライトの設定
@@ -54,16 +53,7 @@ void GameScene::LoadData()
 		spcc->SetRestitution(0.75f);
 	}
 
-	// スフィア（球）プリミティブ(プレイヤー)
-	{
-		auto a = mGame->SpawnActor<CubeActor>();
-		a->SetName("Player");
-		a->SetPosition(Vector3(-300.0f, 10.0f, 50.0f));
-		a->SetScale(100.f);
-		auto pc = a->CreateComponent<PlayerComponent>();
-	}
-
-	// キューブ（立方体）プリミティブ(敵)
+	// 敵
 	{
 		for (int e = 0; e < 3; e++) {
 			auto a = mGame->SpawnActor<CubeActor>();
@@ -76,6 +66,15 @@ void GameScene::LoadData()
 			auto rbc = a->CreateComponent<RigidBodyComponent>();
 			auto pc = a->CreateComponent<EnemyComponent>();
 		}
+	}
+
+	// プレイヤー
+	{
+		auto a = mGame->SpawnActor<CubeActor>();
+		a->SetName("Player");
+		a->SetPosition(Vector3(-300.0f, 10.0f, 50.0f));
+		a->SetScale(100.f);
+		auto pc = a->CreateComponent<PlayerComponent>();
 	}
 
 	//Score

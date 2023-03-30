@@ -23,8 +23,7 @@ void GameScene::LoadData()
 		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = Vector3(-800.0f, 0.0f, 800.0f);
 		auto camTarget = Vector3(0, 0, 100.f);
-		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
-		cm->SetViewMatrix(view);
+		cm->SetLookAt(camPos, camTarget);
 	}
 
 	//ƒ‰ƒCƒg‚Ìİ’è
