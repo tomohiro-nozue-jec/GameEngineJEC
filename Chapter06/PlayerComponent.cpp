@@ -22,16 +22,15 @@ void PlayerComponent::Start()
 void PlayerComponent::Update(float deltaTime)
 
 {
-	float jump = 0.f;
+	Vector3 force = Vector3::Zero;
 	if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump") == EPressed)
 	{
-		jump = 10 * 1000 * 60; //F=ma ※ m:[g], a:[cm/ss], 重さX加速度Ｘ６０フレーム（１フレームだけしか力を加えないから）
+		force.z = 10 * 1000 * 60; //F=ma ※ m:[g], a:[cm/ss], 重さX加速度Ｘ６０フレーム（１フレームだけしか力を加えないから）
 	}
-	auto foward= GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward") * 5000.f;
-	auto right= GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight") * 5000.f;
+	force.x = GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward") * 5000.f;
+	force.y = GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight") * 5000.f;
 
-	mRigitBodyComponent->ApplyForce(Vector3(foward, right, jump));  // 
-
+	mRigitBodyComponent->ApplyForce(force);  // 
 }
 
 //更新後処理

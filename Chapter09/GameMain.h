@@ -20,6 +20,6 @@ public:
 	void AddScore(int score) { mScore += score; }
 	int GetScore() { return mScore; }
 
-public:
+private:
 	int mScore;
 };

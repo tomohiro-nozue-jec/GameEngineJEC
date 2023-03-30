@@ -27,15 +27,18 @@ void PlayerComponent::Update(float deltaTime)
 		{
 			auto a = GetOwner()->GetGame()->SpawnActor<SphereActor>();
 			a->SetName("FireBall");
-			auto stk = a->CreateComponent<SelfKillTimerComponent>();
+			//auto stk = a->CreateComponent<SelfKillTimerComponent>();
 			a->SetPosition(pos + vec * 100.f);
 			a->SetScale(50.f);
 			auto scm = a->CreateComponent<SphereColliderComponent>();
 			scm->InitCollisionObject(Vector3::Zero, 25.f);
 			scm->SetFriction(0.9f);
 			auto rb = a->CreateComponent<RigidBodyComponent>();
-			//rb->ApplyForce(vec * 1000.f * 10 * 60.f); // 加速度　ｘ　重さ　ｘ　60フレーム（60:１フレームだけしか力を加えないから）
+
+			// 加速度　ｘ　重さ　ｘ　60フレーム（60:１フレームだけしか力を加えないから）
+			//rb->ApplyForce(vec * 1000.f * 10 * 60.f); 
 			rb->SetLinearVelocity(vec * 1000.f);
+
 			rb->SetGravity(Vector3::Zero);
 		}
 	}
