@@ -35,9 +35,7 @@ void SampleGame00Scene::LoadData()
 		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = a->GetPosition();
 		auto camTarget = Vector3(0, 0, 200);
-
-		Matrix4 view = Matrix4::CreateLookAt(camPos, camTarget, Vector3::UnitZ);
-		cm->SetViewMatrix(view);
+		cm->SetLookAt(camPos, camTarget);
 	}
 
 	//ƒ‰ƒCƒg‚Ìİ’è

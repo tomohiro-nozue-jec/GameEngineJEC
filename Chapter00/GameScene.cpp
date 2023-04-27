@@ -158,30 +158,91 @@ void GameScene::LoadData()
 			a->SetPosition(Vector3(380.0f, 200.0f, 0.f));
 			a->SetScale(100.f);
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
-			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
-			smc->SetSkeleton(mGame->GetSkeleton("Assets/MobManSkin001.gpskel"));
-			smc->PlayAnimation(mGame->GetAnimation("Assets/MobManSkin001Armature_mixamo.com_Layer0.001.gpanim"));
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver04.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w001_ver04_JumpDownArmature_mixamo.com_Layer0.003.gpanim"));
 		}
 		{
 			a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
-			a->SetPosition(Vector3(380.0f, 350.0f, 0.f));
-			//a->SetScale(100.f);
+			a->SetPosition(Vector3(380.0f, 200+150.0f, 0.f));
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
-			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
-			smc->SetSkeleton(mGame->GetSkeleton("Assets/MobManSkin001.gpskel"));
-			smc->PlayAnimation(mGame->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver04.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w001_ver04_JumpUpArmature_mixamo.com_Layer0.001.gpanim"));
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
 			a = mGame->SpawnActor<Actor>();
-			a->SetPosition(Vector3(380.0f, 500.0f, 0.f));
-			auto mc = a->CreateComponent<MoveComponent>();
-			mc->SetAngularSpeed(Math::ToRadians(10.f));
-			auto smc = a->CreateComponent<MeshComponent>();
-			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/MobMan001.gpmesh"));
+			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
+			a->SetPosition(Vector3(380.0f, 200+300.0f, 0.f));
+			auto smc = a->CreateComponent<SkeletalMeshComponent>();
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver04.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w001_ver04_KickArmature_mixamo.com_Layer0.008.gpanim"));
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
+		{
+			a = mGame->SpawnActor<Actor>();
+			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
+			a->SetPosition(Vector3(380.0f, 200 + 450.0f, 0.f));
+			auto smc = a->CreateComponent<SkeletalMeshComponent>();
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver04.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w001_ver04_PunchArmature_mixamo.com_Layer0.007.gpanim"));
+			smc->SetScale(Vector3(100.f, 100.f, 100.f));
+		}
+		{
+			a = mGame->SpawnActor<Actor>();
+			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
+			a->SetPosition(Vector3(380.0f, 200 + 600.0f, 0.f));
+			auto smc = a->CreateComponent<SkeletalMeshComponent>();
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver04.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w001_ver04_KneelingDownArmature_mixamo.com_Layer0.005.gpanim"));
+			smc->SetScale(Vector3(100.f, 100.f, 100.f));
+		}
+		{
+			a = mGame->SpawnActor<Actor>();
+			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
+			a->SetPosition(Vector3(380.0f, 200 + 750.0f, 0.f));
+			auto smc = a->CreateComponent<SkeletalMeshComponent>();
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver04.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w001_ver04_runArmature_mixamo.com_Layer0.gpanim"));
+			smc->SetScale(Vector3(100.f, 100.f, 100.f));
+		}
+		{
+			a = mGame->SpawnActor<Actor>();
+			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
+			a->SetPosition(Vector3(380.0f, 200 + 900.0f, 0.f));
+			auto smc = a->CreateComponent<SkeletalMeshComponent>();
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver04.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w001_ver04_WalkArmature_mixamo.com_Layer0.009.gpanim"));
+			smc->SetScale(Vector3(100.f, 100.f, 100.f));
+		}
+		{
+			a = mGame->SpawnActor<Actor>();
+			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
+			a->SetPosition(Vector3(380.0f, 200 + 1050.0f, 0.f));
+			auto smc = a->CreateComponent<SkeletalMeshComponent>();
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver04.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w001_ver04_FallDownArmature_mixamo.com_Layer0.004.gpanim"));
+			smc->SetScale(Vector3(100.f, 100.f, 100.f));
+		}
+		{
+			a = mGame->SpawnActor<Actor>();
+			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
+			a->SetPosition(Vector3(380.0f, 200 + 1200.0f, 0.f));
+			auto smc = a->CreateComponent<SkeletalMeshComponent>();
+			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/ch_w001_ver04.gpmesh"));
+			smc->SetSkeleton(mGame->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
+			smc->PlayAnimation(mGame->GetAnimation("Assets/ch_w001_ver04_DamageArmature_mixamo.com_Layer0.006.gpanim"));
+			smc->SetScale(Vector3(100.f, 100.f, 100.f));
+		}
+
 		{
 			a = mGame->SpawnActor<Actor>();
 			a->SetPosition(Vector3(450.0f, 10.0f, 50.f));
@@ -242,10 +303,10 @@ void GameScene::UnloadData()
 	Scene::UnloadData();
 
 	//Meshƒf[ƒ^íœ
-	mGame->GetRenderer()->UnloadMeshData("Assets/CatWarrior.gpmesh");
-	mGame->UnloadSkeletonData("Assets/CatWarrior.gpskel");
-	mGame->UnloadAnimationData("Assets/CatActionIdle.gpanim");
-	mGame->UnloadAnimationData("Assets/CatRunSprint.gpanim");
+	//mGame->GetRenderer()->UnloadMeshData("Assets/CatWarrior.gpmesh");
+	//mGame->UnloadSkeletonData("Assets/CatWarrior.gpskel");
+	//mGame->UnloadAnimationData("Assets/CatActionIdle.gpanim");
+	//mGame->UnloadAnimationData("Assets/CatRunSprint.gpanim");
 
 	mGame->GetRenderer()->UnloadMeshData("Assets/Target.gpmesh");
 

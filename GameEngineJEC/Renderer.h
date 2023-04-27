@@ -81,14 +81,11 @@ public:
 
 	void SetIsDepthShadow(bool isDepthShadow) { mIsDepthShadow = isDepthShadow; }
 private:
-	// Chapter 14 additions
 	void Draw3DScene(unsigned int framebuffer, const Matrix4& view, const Matrix4& proj, 
 		float viewPortScale = 1.0f, bool lit = true);
 	bool CreateMirrorTarget();
 	bool CreateDepthShadow();
 	void DrawFromGBuffer();
-	//void DrawFromGBuffer();
-	// End chapter 14 additions
 	bool LoadShaders();
 	void CreateSpriteVerts();
 	void SetLightUniforms(class Shader* shader, const Matrix4& view);

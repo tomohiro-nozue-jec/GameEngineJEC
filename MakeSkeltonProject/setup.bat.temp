@@ -1,0 +1,31 @@
+@echo off
+echo 課題番号を入力してください（例：kadai2-1）
+:loop
+set /p input=
+if "%input%"=="" (
+  echo 入力が空です。もう一度入力してください。
+  goto loop
+)
+echo 入力された課題番号は %input% です。
+
+
+xcopy .\External ..\External /Y /I /E
+xcopy .\* ..\%input%\ /-Y /I /E
+rd ..\%input%\External /S /Q
+del ..\%input%\Chapter01.vcxproj /F /Q
+del ..\%input%\setup.bat /F /Q
+
+del ..\%input%\copy2submission.bat /F /Q
+ren ..\%input%\copy2submission.bat.temp copy2submission.bat
+
+setlocal enabledelayedexpansion
+set input_proj=.\Chapter01.vcxproj
+set output_proj=..\%input%\Chapter01.vcxproj
+for /f "delims=" %%a in (%input_proj%) do (
+  set line=%%a
+  set line=!line:External=..\External!
+  echo !line! >> %output_proj%
+)
+endlocal
+
+pause

@@ -18,6 +18,13 @@ CameraComponent::CameraComponent(Actor* owner, int updateOrder)
 {
 }
 
+void CameraComponent::SetLookAt(const Vector3& pos, const Vector3& target, const Vector3& up)
+{
+	Matrix4 view = Matrix4::CreateLookAt(pos, target, up);  //ビュー行列を作成
+	SetViewMatrix(view);                                                    //ビュー行列を設定
+}
+
+
 void CameraComponent::SetViewMatrix(const Matrix4& view)
 {
 	// Pass view matrix to renderer and audio system

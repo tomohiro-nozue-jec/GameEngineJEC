@@ -78,6 +78,7 @@
 #include "Font.h"
 #include "PrintString.h"
 
+//Bullet
 #include "btBulletDynamicsCommon.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 
@@ -89,3 +90,9 @@ namespace Rx {
 	using namespace rxcpp::operators;
 	using namespace rxcpp::util;
 }
+
+//RecastNavigation
+#include "Recast.h"
+#include "DetourNavMesh.h"
+#include "DetourNavMeshBuilder.h"
+

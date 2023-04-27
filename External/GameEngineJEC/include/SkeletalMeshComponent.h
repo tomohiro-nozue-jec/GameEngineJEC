@@ -21,6 +21,7 @@ public:
 
 	// Setters
 	void SetSkeleton(const class Skeleton* sk) { mSkeleton = sk; }
+	void SetIsLoop(bool isLoop) { mIsLoop = isLoop; }
 
 	// Play an animation. Returns the length of the animation
 	float PlayAnimation(const class Animation* anim, float playRate = 1.0f);
@@ -32,4 +33,5 @@ protected:
 	const class Animation* mAnimation;
 	float mAnimPlayRate;
 	float mAnimTime;
+	bool  mIsLoop;
 };
