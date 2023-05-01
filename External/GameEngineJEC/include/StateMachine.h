@@ -11,8 +11,7 @@
 class StateMachine
 {
 public:
-	StateMachine(class Actor const* target = nullptr)
-		:mTargetActor(target)
+	StateMachine()
 	{
 	}
 
@@ -24,19 +23,15 @@ public:
 	virtual void OnExit() = 0;
 	// Getter for string name of state
 	virtual const char* GetName() const = 0;
-protected:
-	class Actor const* mTargetActor;
 
 public:
-
 };
 
 class AnimationStateMachine : public StateMachine
 {
 public:
-	AnimationStateMachine(class AnimationControllerComponent* owner, class Animation const* anim, class Actor const* target = nullptr)
-		:StateMachine(target)
-		,mOwner(owner)
+	AnimationStateMachine(class AnimationControllerComponent* owner, class Animation const* anim)
+		: mOwner(owner)
 		,mAnim(anim)
 	{
 	}
@@ -49,9 +44,8 @@ protected:
 class AIStateMachine : public StateMachine
 {
 public:
-	AIStateMachine(class AIControllerComponent* owner, class Actor const* target = nullptr)
-		:StateMachine(target)
-		, mOwner(owner)
+	AIStateMachine(class AIControllerComponent* owner)
+		: mOwner(owner)
 	{
 	}
 protected:

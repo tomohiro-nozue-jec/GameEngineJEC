@@ -116,9 +116,8 @@ void CharacterControllerComponent::SetWalkDirection(const Vector3& walkDirection
 
 void CharacterControllerComponent::SetAngularVelocity(const Vector3& velocity)
 {
-	//計算は1/120秒ので、バイアス0.5をかける
-	//Bullet側でどうにかする予定。CharacterControllerのバグ？
-	mpCharacterController->setAngularVelocity(btVector3(velocity.x * 0.5f, velocity.y * 0.5f, velocity.z * 0.5f));
+	//SetWalkDirectionとちなって、こっちは大丈夫みたい。。。
+	mpCharacterController->setAngularVelocity(btVector3(velocity.x, velocity.y, velocity.z));
 }
 
 void CharacterControllerComponent::SetFallSpeed(float fallSpeed)
