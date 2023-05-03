@@ -14,7 +14,7 @@
 class RigidBodyComponent : public Component, public btActionInterface
 {
 public:
-	RigidBodyComponent(class Actor* owner);
+	RigidBodyComponent(class Actor* owner, int updateOrder = 100);
 	~RigidBodyComponent();
 
 	class btRigidBody* GetRigitBody();

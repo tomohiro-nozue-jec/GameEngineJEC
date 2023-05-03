@@ -14,8 +14,8 @@
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
-StaticPlaneColliderComponent::StaticPlaneColliderComponent(Actor* owner)
-	:ColliderComponent(owner)
+StaticPlaneColliderComponent::StaticPlaneColliderComponent(Actor* owner, int updateOrder)
+	:ColliderComponent(owner, updateOrder)
 {
 }
 

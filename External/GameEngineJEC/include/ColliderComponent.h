@@ -15,7 +15,7 @@
 class ColliderComponent : public Component, public btActionInterface
 {
 public:
-	ColliderComponent(class Actor* owner);
+	ColliderComponent(class Actor* owner, int updateOrder = 100);
 	~ColliderComponent();
 
 	class btPairCachingGhostObject* GetGhostObject() { return mpGhostObject; }

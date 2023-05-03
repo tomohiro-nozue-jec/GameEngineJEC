@@ -14,8 +14,10 @@
 #include "VertexArray.h"
 #include "Actor.h"
 
-PointLightComponent::PointLightComponent(Actor* owner)
-	:Component(owner)
+PointLightComponent::PointLightComponent(Actor* owner, int updateOrder)
+	:Component(owner, updateOrder)
+	,mInnerRadius(0.f)
+	,mOuterRadius(0.f)
 {
 	owner->GetGame()->GetRenderer()->AddPointLight(this);
 }

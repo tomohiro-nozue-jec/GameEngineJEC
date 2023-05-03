@@ -13,7 +13,7 @@ class SelfKillTimerComponent : public Component
 {
 public:
 	// Lower update order to update first
-	SelfKillTimerComponent(class Actor* owner, int updateOrder = 10);
+	SelfKillTimerComponent(class Actor* owner, int updateOrder = 100);
 	void Update(float deltaTime) override;
 
 	float mLifeTimer;

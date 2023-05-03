@@ -12,8 +12,8 @@
 #include "EffectSystem.h"
 #include <Effekseer.h>
 
-EffectComponent::EffectComponent(Actor* owner, SceneComponent* parent)
-	:SceneComponent(owner, parent)
+EffectComponent::EffectComponent(Actor* owner, int updateOrder, SceneComponent* parent)
+	:SceneComponent(owner, updateOrder, parent)
 	,mEffect(-1)
 {
 	mOwner->GetGame()->GetEffectSystem()->AddEffectComp(this);

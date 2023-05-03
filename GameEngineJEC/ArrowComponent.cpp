@@ -15,8 +15,8 @@
 #include "Texture.h"
 #include "VertexArray.h"
 
-ArrowComponent::ArrowComponent(Actor* owner, SceneComponent* parent)
-	:MeshComponent(owner, parent)
+ArrowComponent::ArrowComponent(Actor* owner, int updateOrder, SceneComponent* parent)
+	:MeshComponent(owner, updateOrder, parent)
 {
 }
 

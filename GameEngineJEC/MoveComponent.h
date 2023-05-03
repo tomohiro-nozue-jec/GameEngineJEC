@@ -13,7 +13,7 @@ class MoveComponent : public Component
 {
 public:
 	// Lower update order to update first
-	MoveComponent(class Actor* owner, int updateOrder = 10);
+	MoveComponent(class Actor* owner, int updateOrder = 100);
 	void Update(float deltaTime) override;
 	
 	float GetAngularSpeed() const { return mAngularSpeed; }

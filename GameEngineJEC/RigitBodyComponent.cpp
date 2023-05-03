@@ -16,7 +16,7 @@
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 
-RigidBodyComponent::RigidBodyComponent(Actor* owner)
+RigidBodyComponent::RigidBodyComponent(Actor* owner, int updateOrder)
 	:Component(owner)
 	, mpMyMotionState(nullptr)
 	, mpRigitBody(nullptr)

@@ -13,7 +13,7 @@
 #include "Game.h"
 #include "HUD.h"
 
-TargetComponent::TargetComponent(Actor * owner)
+TargetComponent::TargetComponent(Actor * owner, int updateOrder)
 	:Component(owner)
 {
 	mOwner->GetGame()->GetHUD()->AddTargetComponent(this);

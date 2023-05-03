@@ -15,7 +15,7 @@
 class AudioComponent : public Component
 {
 public:
-	AudioComponent(class Actor* owner, int updateOrder = 200);
+	AudioComponent(class Actor* owner, int updateOrder = 100);
 	~AudioComponent();
 
 	void Update(float deltaTime) override;

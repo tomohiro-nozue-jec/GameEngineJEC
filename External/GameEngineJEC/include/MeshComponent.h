@@ -14,7 +14,7 @@
 class MeshComponent : public SceneComponent
 {
 public:
-	MeshComponent(class Actor* owner, SceneComponent *parent= nullptr);
+	MeshComponent(class Actor* owner, int updateOrder = 100, SceneComponent *parent= nullptr);
 	~MeshComponent();
 
 	void Start() override;

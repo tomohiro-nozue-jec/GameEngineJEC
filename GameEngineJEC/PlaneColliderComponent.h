@@ -12,7 +12,7 @@
 class PlaneColliderComponent : public ColliderComponent
 {
 public:
-	PlaneColliderComponent(class Actor* owner);
+	PlaneColliderComponent(class Actor* owner, int updateOrder = 100);
 	~PlaneColliderComponent();
 
 	void InitCollisionObject(const class Vector3& center, const class Vector2& size) override;

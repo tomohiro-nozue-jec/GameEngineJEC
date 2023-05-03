@@ -11,7 +11,7 @@ public:
 	* @param[in] updateOrder 更新処理の優先順位
 	*/
 	// (the lower the update order, the earlier the component updates)
-	PlayerComponent(class Actor* owner, int updateOrder = 10);
+	PlayerComponent(class Actor* owner, int updateOrder = 100);
 
 	/**
 	* デストラクタ

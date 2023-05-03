@@ -11,8 +11,8 @@
 #include "Game.h"
 
 
-SceneComponent::SceneComponent(Actor* owner,class SceneComponent* parent)
-	:Component(owner)
+SceneComponent::SceneComponent(Actor* owner, int updateOrder,class SceneComponent* parent)
+	:Component(owner, updateOrder)
 	,mRecomputeWorldTransform(true)
 	,mPosition(Vector3::Zero)
 	,mRotation(Quaternion::Identity)

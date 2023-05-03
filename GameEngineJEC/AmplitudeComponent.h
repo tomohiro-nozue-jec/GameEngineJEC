@@ -13,7 +13,7 @@ class AmplitudeComponent : public Component
 {
 public:
 	// Lower update order to update first
-	AmplitudeComponent(class Actor* owner, int updateOrder = 10);
+	AmplitudeComponent(class Actor* owner, int updateOrder = 100);
 
 	void Update(float deltaTime) override;
 

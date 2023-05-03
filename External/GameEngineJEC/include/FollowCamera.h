@@ -12,7 +12,7 @@
 class FollowCamera : public CameraComponent
 {
 public:
-	FollowCamera(class Actor* owner);
+	FollowCamera(class Actor* owner, int updateOrder = 100);
 
 	void Update(float deltaTime) override;
 	

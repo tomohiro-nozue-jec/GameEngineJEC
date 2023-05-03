@@ -9,8 +9,8 @@
 #include "FollowCamera.h"
 #include "Actor.h"
 
-FollowCamera::FollowCamera(Actor* owner)
-	:CameraComponent(owner)
+FollowCamera::FollowCamera(Actor* owner, int updateOrder)
+	:CameraComponent(owner, updateOrder)
 	,mHorzDist(350.0f)
 	,mVertDist(250.0f)
 	,mTargetDist(100.0f)

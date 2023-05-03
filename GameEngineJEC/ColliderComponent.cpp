@@ -14,8 +14,8 @@
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
 
-ColliderComponent::ColliderComponent(Actor* owner)
-	:Component(owner)
+ColliderComponent::ColliderComponent(Actor* owner, int updateOrder)
+	:Component(owner, updateOrder)
 	, mpGhostObject(nullptr)
 	, mIsTrigger(false)
 	, mIsRigidBody(false)

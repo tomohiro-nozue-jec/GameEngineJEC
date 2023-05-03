@@ -13,7 +13,7 @@
 class PointLightComponent : public Component
 {
 public:
-	PointLightComponent(class Actor* owner);
+	PointLightComponent(class Actor* owner, int updateOrder = 100);
 	~PointLightComponent();
 
 	// Draw this point light as geometry

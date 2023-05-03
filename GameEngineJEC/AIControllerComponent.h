@@ -19,7 +19,7 @@ public:
 	* @param[in] updateOrder 更新処理の優先順位
 	*/
 	// (the lower the update order, the earlier the component updates)
-	AIControllerComponent(class Actor* owner, int updateOrder = 10);
+	AIControllerComponent(class Actor* owner, int updateOrder = 100);
 
 	/**
 	* デストラクタ
