@@ -186,9 +186,15 @@ public:
 	class Game* GetGame() { return mGame; }
 
 	template<class TComponent>
-	TComponent* CreateComponent()
+	TComponent* CreateComponent(int updateOrder = 100)
 	{
-		return new TComponent(this);
+		return new TComponent(this, updateOrder);
+	}
+
+	template<class TComponent>
+	TComponent* CreateComponent(int updateOrder, class SceneComponent* parent = nullptr)
+	{
+		return new TComponent(this, updateOrder, parent);
 	}
 
 	// Add/remove components
