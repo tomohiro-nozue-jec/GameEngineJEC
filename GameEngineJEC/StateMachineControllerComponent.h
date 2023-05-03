@@ -33,6 +33,11 @@ public:
 	*/
 	virtual ~StateMachineControllerComponent();
 
+	/**
+	* 初期化処理
+	*
+	*/
+	void Start()  override;
 
 	/**
 	* 更新処理
@@ -56,6 +61,10 @@ public:
 protected:
 	// Maps name of state to AIState instance
 	std::unordered_map<std::string, class StateMachine*> mStateMap;
+
 	// Current state we're in
 	class StateMachine* mCurrentState;
+
+	//Startの前にChageStateを開始させてないため用
+	std::string mChangeStateNameAtStart;
 };

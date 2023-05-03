@@ -14,9 +14,17 @@
 
 //コンストラクタ
 StateMachineControllerComponent::StateMachineControllerComponent(Actor* owner, int updateOrder)
-	:Component(owner, updateOrder),
-	mCurrentState(nullptr)
+	:Component(owner, updateOrder)
+	, mCurrentState(nullptr)
+	, mChangeStateNameAtStart("DumyState")
 {
+}
+
+//初期化処理
+void StateMachineControllerComponent::Start()
+{
+	if(mChangeStateNameAtStart.compare("DumyState") != 0)
+		ChangeState(mChangeStateNameAtStart);
 }
 
 //更新処理
@@ -31,6 +39,12 @@ void StateMachineControllerComponent::Update(float deltaTime)
 
 void StateMachineControllerComponent::ChangeState(const std::string& name)
 {
+	if (mChangeStateNameAtStart.compare("DumyState") == 0)
+	{
+		mChangeStateNameAtStart = name;
+		return;
+	}
+
 	// First exit the current state
 	if (mCurrentState)
 	{
