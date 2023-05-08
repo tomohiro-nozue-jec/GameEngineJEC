@@ -157,6 +157,12 @@ public:
 	* @return Vector 右方向のベクトル
 	*/
 	Vector3 GetRight() const { return Vector3::Transform(Vector3::Right, mRootComponent->GetRotation()); }
+	/**
+	* 上方向のベクトルを取得
+	*
+	* @return Vector3 前方向のベクトル
+	*/
+	Vector3 GetUp() const { return Vector3::Transform(Vector3::Up, mRootComponent->GetRotation()); }
 
 	/**
 	* 指定方向に回転
@@ -192,7 +198,7 @@ public:
 	}
 
 	template<class TComponent>
-	TComponent* CreateComponent(int updateOrder, class SceneComponent* parent)
+	TComponent* CreateComponent(int updateOrder, class SceneComponent* parent = nullptr)
 	{
 		return new TComponent(this, updateOrder, parent);
 	}

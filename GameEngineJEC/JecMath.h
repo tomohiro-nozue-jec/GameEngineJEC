@@ -406,6 +406,22 @@ public:
 	// Transform a Vector3 by a quaternion
 	static Vector3 Transform(const Vector3& v, const class Quaternion& q);
 
+	static float CalcAngle(const Vector3& nowDir, const Vector3& targetDir, const Vector3& up)
+	{
+		auto tDir = targetDir;
+		tDir.Normalize();
+		auto nDir = nowDir;
+		nDir.Normalize();
+
+		auto dot = Vector3::Dot(nDir, tDir);
+		auto cross = Vector3::Cross(nDir, tDir);
+		auto angle = Math::Acos(dot);
+		if (Vector3::Dot(up, cross) < 0.f)
+			angle *= -1.f;
+		return angle;
+	}
+
+
 	static const Vector3 Zero;
 	static const Vector3 UnitX;
 	static const Vector3 UnitY;
