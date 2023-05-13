@@ -14,9 +14,6 @@ SampleGame00Scene::SampleGame00Scene(Game* game) : Scene(game)
 
 void SampleGame00Scene::LoadData()
 {
-	// Load English text
-	mGame->LoadText("Assets/English.gptext");
-
 	mGame->GetRenderer()->SetIsDepthShadow(false);
 
 	//Arrow

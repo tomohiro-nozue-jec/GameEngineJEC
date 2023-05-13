@@ -115,6 +115,9 @@ bool Game::Initialize()
 	GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh");
 	GetRenderer()->GetMesh("Assets/3dpg_plane.gpmesh");
 
+	// Load English text
+	LoadText("Assets/English.gptext");
+
 	return true;
 }
 

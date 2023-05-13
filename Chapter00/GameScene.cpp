@@ -15,9 +15,6 @@ void GameScene::LoadData()
 {
 	new HUD(mGame);
 
-	// Load English text
-	mGame->LoadText("Assets/English.gptext");
-
 	mGame->GetRenderer()->SetIsDepthShadow(true);
 
 	// Create actors

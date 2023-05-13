@@ -10,9 +10,6 @@ TitleScene::TitleScene(Game* game) : Scene(game)
 
 void TitleScene::LoadData()
 {
-	// Load English text
-	mGame->LoadText("Assets/English.gptext");
-
 	mGame->GetRenderer()->SetIsDepthShadow(false);
 
 	//スプライト

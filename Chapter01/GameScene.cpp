@@ -7,9 +7,6 @@ GameScene::GameScene(Game* game) : Scene(game)
 
 void GameScene::LoadData()
 {
-	// Load English text
-	mGame->LoadText("Assets/English.gptext");
-
 	//ƒJƒƒ‰‚ÌÝ’è
 	{
 		auto a = mGame->SpawnActor<Actor>();

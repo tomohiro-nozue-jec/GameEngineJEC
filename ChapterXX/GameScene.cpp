@@ -16,9 +16,6 @@ GameScene::GameScene(Game* game) : Scene(game)
 
 void GameScene::LoadData()
 {
-	// Load English text
-	mGame->LoadText("Assets/English.gptext");
-
 	// Different camera actors
 	{
 		auto a= mGame->SpawnActor<PlayerActor>();
