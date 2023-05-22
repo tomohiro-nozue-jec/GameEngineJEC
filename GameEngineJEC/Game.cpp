@@ -188,20 +188,7 @@ void Game::ProcessInput()
 	mInputSystem->Update();
 	const InputState& state = mInputSystem->GetState();
 
-	if (mGameState == EGameplay)
-	{
-
-		SetUpdatingActors(true);
-		for (auto actor : mActors)
-		{
-			if (actor->GetState() == Actor::EActive)
-			{
-				actor->ProcessInput(state);
-			}
-		}
-		SetUpdatingActors(false);
-	}
-	else if (!mUIStack.empty())
+	if (!mUIStack.empty())
 	{
 		mUIStack.back()->ProcessInput(state);
 	}

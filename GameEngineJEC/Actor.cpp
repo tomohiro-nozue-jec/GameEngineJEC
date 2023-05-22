@@ -103,20 +103,6 @@ void Actor::UpdateAfterComponents(float deltaTime)
 	}
 }
 
-void Actor::ProcessInput(const struct InputState& state)
-{
-	if (mState == EActive)
-	{
-		// First process input for components
-		for (auto comp : mComponents)
-		{
-			comp->ProcessInput(state);
-		}
-
-		ActorInput(state);
-	}
-}
-
 void Actor::RotateToNewForward(const Vector3& forward)
 {
 	// Figure out difference between original (unit x) and new

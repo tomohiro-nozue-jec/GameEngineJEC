@@ -72,11 +72,6 @@ public:
 
 	const std::vector<class Component*>& GetComponents() const { return mComponents; }
 
-	// ProcessInput function called from Game (not overridable)
-	void ProcessInput(const struct InputState& state);
-	// Any actor-specific input code (overridable)
-	virtual void ActorInput(const struct InputState& state) { };
-
 	// Getters/setters
 	/**
 	* ˆÊ’uî•ñ‚ğæ“¾
