@@ -6,10 +6,24 @@ class GameScene : public Scene {
 private:
 
 public:
+	//コンストラクター
 	GameScene(class Game* game);
+
+	//デストラクター
+	~GameScene();
+
+	//データのロード（シーン切り替え時の始めに実行）
 	void LoadData()override;
+
+	//データのアンロード（シーン切り替え時の終わりに実行）
 	void UnloadData() override;
-	void GenerateOutput()override;
+
+	//更新処理
 	void UpdateGame() override;
 
+	//更新処理（UpdateGame()がすべて終わった後に行われる）
+	void UpdateAfterGame() override;
+
+	//画面出力
+	void GenerateOutput()override;
 };

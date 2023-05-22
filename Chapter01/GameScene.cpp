@@ -1,10 +1,17 @@
 #include "GameEngineJEC.h"
 #include "GameScene.h"
 
+//コンストラクター
 GameScene::GameScene(Game* game) : Scene(game)
 {
 }
 
+//デストラクター
+GameScene::~GameScene()
+{
+}
+
+//データのロード（シーン切り替え時の始めに実行）
 void GameScene::LoadData()
 {
 	//カメラの設定
@@ -35,11 +42,25 @@ void GameScene::LoadData()
 	}
 }
 
+//データのアンロード（シーン切り替え時の終わりに実行）
 void GameScene::UnloadData()
 {
 	Scene::UnloadData();
 }
 
+//更新処理
+void GameScene::UpdateGame()
+{
+	Scene::UpdateGame();
+}
+
+//更新処理（UpdateGame()がすべて終わった後に行われる）
+void GameScene::UpdateAfterGame()
+{
+	Scene::UpdateAfterGame();
+}
+
+//画面出力
 void GameScene::GenerateOutput()
 {
 	Scene::GenerateOutput();
@@ -47,10 +68,4 @@ void GameScene::GenerateOutput()
 	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
 		mGame->SetScene(std::make_unique<GameScene>(mGame));
 	}
-}
-
-
-void GameScene::UpdateGame()
-{
-	Scene::UpdateGame();
 }
