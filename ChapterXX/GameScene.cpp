@@ -98,11 +98,11 @@ void GameScene::LoadData()
 		a->SetPosition(Vector3(0.f, 0.f, 50.f));
 		a->SetScale(50.0f);
 		//AIコントローラーコンポーネントの生成
-		auto aiCtrComp = a->CreateComponent<AIControllerComponent>();
-		aiCtrComp->RegisterState(new EnemyAI00(aiCtrComp));
-		aiCtrComp->RegisterState(new EnemyAI01(aiCtrComp));
-		aiCtrComp->SetParam("TargetActor", mFollowActor);
-		aiCtrComp->ChangeState("AI01");
+		auto aiCtrlComp = a->CreateComponent<AIControllerComponent>();
+		aiCtrlComp->CreateStateMachine<EnemyAI00>();
+		aiCtrlComp->CreateStateMachine<EnemyAI01>();
+		aiCtrlComp->SetParam("TargetActor", mFollowActor);
+		aiCtrlComp->ChangeState("AI01");
 	}
 }
 

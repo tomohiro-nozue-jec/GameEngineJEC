@@ -13,5 +13,5 @@ public:
 	void OnCollisionStay() override;
 	void OnCollisionExit(const class Collision& other) override;
 private:
-	class AnimationControllerComponent* mAnimCtrComp;
+	class AnimationControllerComponent* mAnimCtrlComp;
 };

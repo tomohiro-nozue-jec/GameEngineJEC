@@ -23,17 +23,17 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mCharaCtrlComp->SetRestitution(0.f);
 
 	//アニメーションコントローラーコンポーネントの生成＆設定
-	mAnimCtrComp = CreateComponent<AnimationControllerComponent>();
-	mAnimCtrComp->InitAnimationController(game->GetSkeleton("Assets/MobManSkin001.gpskel"), mMeshComp);
-	mAnimCtrComp->RegisterState(new AniamtionIdle(mAnimCtrComp, game->GetAnimation("Assets/ch_w001_ver04_idleArmature_mixamo.com_Layer0.001.gpanim")));
-	mAnimCtrComp->RegisterState(new AniamtionWalk(mAnimCtrComp, game->GetAnimation("Assets/ch_w001_ver04_WalkArmature_mixamo.com_Layer0.009.gpanim")));
-	mAnimCtrComp->RegisterState(new AniamtionRun(mAnimCtrComp, game->GetAnimation("Assets/ch_w001_ver04_runArmature_mixamo.com_Layer0.gpanim")));
-	mAnimCtrComp->RegisterState(new AniamtionBack(mAnimCtrComp, game->GetAnimation("Assets/ch_w001_ver04_runBackArmature_mixamo.com_Layer0.010.gpanim")));
-	mAnimCtrComp->RegisterState(new AniamtionJumpUp(mAnimCtrComp, game->GetAnimation("Assets/ch_w001_ver04_JumpUpArmature_mixamo.com_Layer0.001.gpanim")));
-	mAnimCtrComp->RegisterState(new AniamtionJumpDown(mAnimCtrComp, game->GetAnimation("Assets/ch_w001_ver04_JumpDownArmature_mixamo.com_Layer0.003.gpanim")));
-	mAnimCtrComp->SetParam("Speed", 0.f);
-	mAnimCtrComp->SetParam("IsGround", false);
-	mAnimCtrComp->ChangeState("Idle");
+	mAnimCtrlComp = CreateComponent<AnimationControllerComponent>();
+	mAnimCtrlComp->InitAnimationController(game->GetSkeleton("Assets/MobManSkin001.gpskel"), mMeshComp);
+	mAnimCtrlComp->CreateStateMachine<AniamtionIdle>(game->GetAnimation("Assets/ch_w001_ver04_idleArmature_mixamo.com_Layer0.001.gpanim"));
+	mAnimCtrlComp->CreateStateMachine<AniamtionWalk>(game->GetAnimation("Assets/ch_w001_ver04_WalkArmature_mixamo.com_Layer0.009.gpanim"));
+	mAnimCtrlComp->CreateStateMachine<AniamtionRun>(game->GetAnimation("Assets/ch_w001_ver04_runArmature_mixamo.com_Layer0.gpanim"));
+	mAnimCtrlComp->CreateStateMachine<AniamtionBack>(game->GetAnimation("Assets/ch_w001_ver04_runBackArmature_mixamo.com_Layer0.010.gpanim"));
+	mAnimCtrlComp->CreateStateMachine<AniamtionJumpUp>(game->GetAnimation("Assets/ch_w001_ver04_JumpUpArmature_mixamo.com_Layer0.001.gpanim"));
+	mAnimCtrlComp->CreateStateMachine<AniamtionJumpDown>(game->GetAnimation("Assets/ch_w001_ver04_JumpDownArmature_mixamo.com_Layer0.003.gpanim"));
+	mAnimCtrlComp->SetParam("Speed", 0.f);
+	mAnimCtrlComp->SetParam("IsGround", false);
+	mAnimCtrlComp->ChangeState("Idle");
 
 	// Add a component for the mirror camera
 	MirrorCamera* mirror = CreateComponent<MirrorCamera>();

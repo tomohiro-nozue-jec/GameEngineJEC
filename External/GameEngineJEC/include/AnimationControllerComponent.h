@@ -38,6 +38,13 @@ public:
 	const class Skeleton* GetSkeleton() { return mSkeleton; }
 	class SkeletalMeshComponent* GetSkeletalMeshComponent() { return mSkeleMechComp; }
 
+	template<class TStateMachine>
+	void CreateStateMachine(class Animation const* anim)
+	{
+		this->RegisterState(new TStateMachine(this, anim));
+
+	}
+
 protected:
 	const class Skeleton* mSkeleton;	//アニメーションブレンド機能追加時に必要のため、現状はまだ未使用。
 	class SkeletalMeshComponent* mSkeleMechComp;

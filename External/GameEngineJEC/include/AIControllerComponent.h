@@ -28,6 +28,12 @@ public:
 	*/
 	virtual ~AIControllerComponent();
 
+	template<class TStateMachine>
+	void CreateStateMachine()
+	{
+		this->RegisterState(new TStateMachine(this));
+	}
+
 protected:
 
 };
