@@ -1,4 +1,4 @@
-
+﻿
 ///	DDS file support, does decoding, _not_ direct uploading
 ///	(use SOIL for that ;-)
 

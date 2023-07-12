@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -25,6 +25,6 @@ protected:
 	Vector3		mPos;
 	float		mTimer;
 
-	float		mFrequency;	//U“®”i‚P•bŠÔ‚É‰•œ‚·‚é‰ñ”j
-	Vector3		mAmpitude;	//U•
+	float		mFrequency;	//æŒ¯å‹•æ•°ï¼ˆï¼‘ç§’é–“ã«å¾€å¾©ã™ã‚‹å›æ•°ï¼‰
+	Vector3		mAmpitude;	//æŒ¯å¹…
 };

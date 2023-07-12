@@ -1,20 +1,20 @@
-#include "GameEngineJEC.h"
+ï»¿#include "GameEngineJEC.h"
 #include "GameScene.h"
 
-//ƒRƒ“ƒXƒgƒ‰ƒNƒ^[
+//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ãƒ¼
 GameScene::GameScene(Game* game) : Scene(game)
 {
 }
 
-//ƒfƒXƒgƒ‰ƒNƒ^[
+//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ãƒ¼
 GameScene::~GameScene()
 {
 }
 
-//ƒf[ƒ^‚Ìƒ[ƒhiƒV[ƒ“Ø‚è‘Ö‚¦‚Ìn‚ß‚ÉÀsj
+//ãƒ‡ãƒ¼ã‚¿ã®ãƒ­ãƒ¼ãƒ‰ï¼ˆã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆæ™‚ã®å§‹ã‚ã«å®Ÿè¡Œï¼‰
 void GameScene::LoadData()
 {
-	//ƒJƒƒ‰‚Ìİ’è
+	//ã‚«ãƒ¡ãƒ©ã®è¨­å®š
 	{
 		auto a = mGame->SpawnActor<Actor>();
 		auto cm = a->CreateComponent<CameraComponent>();
@@ -23,44 +23,44 @@ void GameScene::LoadData()
 		cm->SetLookAt(camPos, camTarget);
 	}
 
-	//ƒ‰ƒCƒg‚Ìİ’è
+	//ãƒ©ã‚¤ãƒˆã®è¨­å®š
 	{
-		//ŠÂ‹«Œõ
+		//ç’°å¢ƒå…‰
 		mGame->GetRenderer()->SetAmbientLight(Vector3(0.4f, 0.4f, 0.4f));
 
-		//•½sŒõŒ¹
+		//å¹³è¡Œå…‰æº
 		DirectionalLight& dir = mGame->GetRenderer()->GetDirectionalLight();
 		dir.mDirection = Vector3(0.0f, -0.707f, -0.707f);
 		dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
 		dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
 	}
 
-	//–îˆóƒ‚ƒfƒ‹‚Ì“Ç‚İ‚İ
+	//çŸ¢å°ãƒ¢ãƒ‡ãƒ«ã®èª­ã¿è¾¼ã¿
 	{
 		auto a = mGame->SpawnActor<ArrowActor>();
 		a->SetScale(4.f);
 	}
 }
 
-//ƒf[ƒ^‚ÌƒAƒ“ƒ[ƒhiƒV[ƒ“Ø‚è‘Ö‚¦‚ÌI‚í‚è‚ÉÀsj
+//ãƒ‡ãƒ¼ã‚¿ã®ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ï¼ˆã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆæ™‚ã®çµ‚ã‚ã‚Šã«å®Ÿè¡Œï¼‰
 void GameScene::UnloadData()
 {
 	Scene::UnloadData();
 }
 
-//XVˆ—
+//æ›´æ–°å‡¦ç†
 void GameScene::UpdateGame()
 {
 	Scene::UpdateGame();
 }
 
-//XVˆ—iUpdateGame()‚ª‚·‚×‚ÄI‚í‚Á‚½Œã‚És‚í‚ê‚éj
+//æ›´æ–°å‡¦ç†ï¼ˆUpdateGame()ãŒã™ã¹ã¦çµ‚ã‚ã£ãŸå¾Œã«è¡Œã‚ã‚Œã‚‹ï¼‰
 void GameScene::UpdateAfterGame()
 {
 	Scene::UpdateAfterGame();
 }
 
-//‰æ–Êo—Í
+//ç”»é¢å‡ºåŠ›
 void GameScene::GenerateOutput()
 {
 	Scene::GenerateOutput();

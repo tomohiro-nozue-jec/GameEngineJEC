@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -109,14 +109,14 @@ void CharacterControllerComponent::Update(float deltaTime)
 
 void CharacterControllerComponent::SetWalkDirection(const Vector3& walkDirection)
 {
-	//ŒvŽZ‚Í1/120•b‚Ì‚ÅAƒoƒCƒAƒX0.5‚ð‚©‚¯‚é
-	//Bullet‘¤‚Å‚Ç‚¤‚É‚©‚·‚é—\’èBCharacterController‚ÌƒoƒOH
+	//è¨ˆç®—ã¯1/120ç§’ã®ã§ã€ãƒã‚¤ã‚¢ã‚¹0.5ã‚’ã‹ã‘ã‚‹
+	//Bulletå´ã§ã©ã†ã«ã‹ã™ã‚‹äºˆå®šã€‚CharacterControllerã®ãƒã‚°ï¼Ÿ
 	mpCharacterController->setWalkDirection(btVector3(walkDirection.x * 0.5f, walkDirection.y * 0.5f, walkDirection.z*0.5f));
 }
 
 void CharacterControllerComponent::SetAngularVelocity(const Vector3& velocity)
 {
-	//SetWalkDirection‚Æ‚¿‚È‚Á‚ÄA‚±‚Á‚¿‚Í‘åä•v‚Ý‚½‚¢BBB
+	//SetWalkDirectionã¨ã¡ãªã£ã¦ã€ã“ã£ã¡ã¯å¤§ä¸ˆå¤«ã¿ãŸã„ã€‚ã€‚ã€‚
 	mpCharacterController->setAngularVelocity(btVector3(velocity.x, velocity.y, velocity.z));
 }
 

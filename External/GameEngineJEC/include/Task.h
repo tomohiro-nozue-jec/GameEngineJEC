@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <coroutine>
 #include <memory>
 
@@ -15,7 +15,7 @@ namespace detail
 		std::uint32_t count;
 	};
 	/// <summary>
-	/// ƒ^ƒXƒN—pƒCƒ“ƒ^[ƒtƒF[ƒX
+	/// ã‚¿ã‚¹ã‚¯ç”¨ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
 	/// </summary>
 	struct ITask
 	{
@@ -24,12 +24,12 @@ namespace detail
 	};
 }
 /// <summary>
-/// ƒ^ƒXƒN
+/// ã‚¿ã‚¹ã‚¯
 /// </summary>
 template <class T = void>
 struct Task : detail::ITask
 {
-	struct promise_type; // coroutine_traits‚ğ“Áê‰»‚µ‚Ä‚È‚¢‚Ì‚ÅƒXƒlƒCƒNƒP[ƒX
+	struct promise_type; // coroutine_traitsã‚’ç‰¹æ®ŠåŒ–ã—ã¦ãªã„ã®ã§ã‚¹ãƒã‚¤ã‚¯ã‚±ãƒ¼ã‚¹
 	using Handle = std::coroutine_handle<promise_type>;
 	struct PromiseValue
 	{
@@ -110,7 +110,7 @@ struct Task : detail::ITask
 		}
 	}
 	/// <summary>
-	/// ÄŠJ
+	/// å†é–‹
 	/// </summary>
 	/// <returns></returns>
 	bool moveNext() const override
@@ -125,11 +125,11 @@ struct Task : detail::ITask
 		{
 			auto& yield = coro.promise().yield;
 			if (yield.count > 0 && yield.count-- > 0) {
-				// ƒJƒEƒ“ƒ^‚ªc‚Á‚Ä‚é‚È‚ç
+				// ã‚«ã‚¦ãƒ³ã‚¿ãŒæ®‹ã£ã¦ã‚‹ãªã‚‰
 				return true;
 			}
 		}
-		// Š„‚è‚İ•Êƒ^ƒXƒN
+		// å‰²ã‚Šè¾¼ã¿åˆ¥ã‚¿ã‚¹ã‚¯
 		{
 			auto& next = coro.promise().next;
 			if (next) {
@@ -145,7 +145,7 @@ struct Task : detail::ITask
 		return !coro.done();
 	}
 	/// <summary>
-	/// Š®—¹‚µ‚½‚©
+	/// å®Œäº†ã—ãŸã‹
 	/// </summary>
 	/// <returns></returns>
 	[[nodiscard]] bool isDone()const
@@ -156,7 +156,7 @@ struct Task : detail::ITask
 		return coro.done();
 	}
 	/// <summary>
-	/// æ“¾
+	/// å–å¾—
 	/// </summary>
 	/// <returns></returns>
 	[[nodiscard]] decltype(auto) get() const
@@ -166,7 +166,7 @@ struct Task : detail::ITask
 private:
 	Handle coro;
 };
-// void“Áê‰»
+// voidç‰¹æ®ŠåŒ–
 template<>
 struct Task<void>::PromiseValue
 {

@@ -1,4 +1,4 @@
-/*
+﻿/*
     fmod_studio_common.h
     Copyright (c), Firelight Technologies Pty, Ltd. 2017.
 

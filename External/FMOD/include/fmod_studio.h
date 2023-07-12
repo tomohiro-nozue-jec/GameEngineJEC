@@ -1,4 +1,4 @@
-/*$ preserve start $*/
+﻿/*$ preserve start $*/
 
 /*
     fmod_studio.h - FMOD Studio API

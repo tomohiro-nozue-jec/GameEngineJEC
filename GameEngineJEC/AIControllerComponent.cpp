@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -10,13 +10,13 @@
 #include "StateMachine.h"
 #include "AIControllerComponent.h"
 
-//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 AIControllerComponent::AIControllerComponent(Actor* owner, int updateOrder)
 	:StateMachineControllerComponent(owner, updateOrder)
 {
 }
 
-//ƒfƒXƒgƒ‰ƒNƒ^
+//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 AIControllerComponent::~AIControllerComponent()
 {
 }

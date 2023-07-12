@@ -1,4 +1,4 @@
-/// @file Built-In Matrix-Vector functions
+﻿/// @file Built-In Matrix-Vector functions
 #ifndef IDMATVEC_HPP_
 #define IDMATVEC_HPP_
 

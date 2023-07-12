@@ -1,37 +1,37 @@
-#include "GameEngineJec.h"
+ï»¿#include "GameEngineJec.h"
 #include "BarComponent.h"
 
-//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 BarComponent::BarComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
 	, mpCharaCtrlComp(nullptr)
 {
 }
 
-//ƒfƒXƒgƒ‰ƒNƒ^
+//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 BarComponent::~BarComponent()
 {
 }
 
-//‰‰ñˆ—
+//åˆå›å‡¦ç†
 void BarComponent::Start()
 {
 	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterControllerComponent>();
 }
 
-//XVˆ—
+//æ›´æ–°å‡¦ç†
 void BarComponent::Update(float deltaTime)
 {
 	if (mpCharaCtrlComp)
 	{
-		// ¶‰E
+		// å·¦å³
 		float strafeSpeed = 400.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
 		auto dir = GetOwner()->GetRight() * strafeSpeed * deltaTime;
 		mpCharaCtrlComp->SetWalkDirection(dir);
 
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
 		{
-			//ƒ{[ƒ‹
+			//ãƒœãƒ¼ãƒ«
 			auto a = GetOwner()->GetGame()->SpawnActor<SphereActor>();
 			a->SetPosition(GetOwner()->GetPosition() + Vector3(0, 0, 20.f));
 			a->SetScale(Vector3(10.f, 10.f, 10.f));
@@ -48,47 +48,47 @@ void BarComponent::Update(float deltaTime)
 	}
 }
 
-//XVŒãˆ—
+//æ›´æ–°å¾Œå‡¦ç†
 void BarComponent::UpdateAfter(float deltaTime)
 {
 }
 
-//ƒCƒ“ƒvƒbƒgî•ñ
+//ã‚¤ãƒ³ãƒ—ãƒƒãƒˆæƒ…å ±
 void BarComponent::ProcessInput(const InputState& state)
 {
 }
 
-//ƒ[ƒ‹ƒhs—ñXV‚ÉŒÄ‚Î‚ê‚é
+//ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—æ›´æ–°æ™‚ã«å‘¼ã°ã‚Œã‚‹
 void BarComponent::OnUpdateWorldTransform()
 {
 }
 
-//‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚ÆÚG‚µ‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨æ¥è§¦ã—ãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void BarComponent::OnCollisionEnter(const Collision& other)
 {
 }
 
-//‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚ÆÚG’†‚Ì‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨æ¥è§¦ä¸­ã®ã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void BarComponent::OnCollisionStay()
 {
 }
 
-//‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚Æ—£‚ê‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨é›¢ã‚ŒãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void BarComponent::OnCollisionExit(const Collision& other)
 {
 }
 
-//‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚ÆÚG‚µ‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨æ¥è§¦ã—ãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void BarComponent::OnTriggerEnter(const Collision& other)
 {
 }
 
-//‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚ÆÚG’†‚Ì‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨æ¥è§¦ä¸­ã®ã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void BarComponent::OnTriggerStay()
 {
 }
 
-//‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚Æ—£‚ê‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨é›¢ã‚ŒãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void BarComponent::OnTriggerExit(const Collision& other)
 {
 }

@@ -1,4 +1,4 @@
-#ifndef INVDYNEIGENINTERFACE_HPP_
+﻿#ifndef INVDYNEIGENINTERFACE_HPP_
 #define INVDYNEIGENINTERFACE_HPP_
 #include "../IDConfig.hpp"
 namespace btInverseDynamics

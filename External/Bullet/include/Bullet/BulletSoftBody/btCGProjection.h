@@ -1,4 +1,4 @@
-/*
+﻿/*
  Written by Xuchen Han <xuchenhan2015@u.northwestern.edu>
  
  Bullet Continuous Collision Detection and Physics Library

@@ -1,28 +1,28 @@
-#include "GameEngineJEC.h"
+ï»¿#include "GameEngineJEC.h"
 #include "PlayerActor.h"
 #include "PlayerAnimationStateMachine.h"
 
 PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:FollowActor(game, parent)
 {
-	//ƒXƒPƒ‹ƒgƒ“ƒƒbƒVƒ…ƒRƒ“ƒ|[ƒlƒ“ƒg¶¬
+	//ã‚¹ã‚±ãƒ«ãƒˆãƒ³ãƒ¡ãƒƒã‚·ãƒ¥ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆç”Ÿæˆ
 	mMeshComp = CreateComponent<SkeletalMeshComponent>();
 
-	//ƒXƒPƒ‹ƒgƒ“ƒƒbƒVƒ…ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìİ’è
+	//ã‚¹ã‚±ãƒ«ãƒˆãƒ³ãƒ¡ãƒƒã‚·ãƒ¥ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®è¨­å®š
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
 	mMeshComp->SetSkeleton(game->GetSkeleton("Assets/MobManSkin001.gpskel"));
 	mMeshComp->SetScale(Vector3(100.f, 100.f, 100.f));
 	mMeshComp->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 	SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 
-	//ƒLƒƒƒ‰ƒNƒ^[ƒRƒ“ƒgƒ[ƒ‰[ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì¶¬•İ’è
+	//ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ç”Ÿæˆï¼†è¨­å®š
 	mCharaCtrlComp = CreateComponent<CharacterControllerComponent>();
 	mCharaCtrlComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
 	mCharaCtrlComp->SetGravity(Vector3(0, 0, -980.f));
 	mCharaCtrlComp->SetFallSpeed(100000.f);
 	mCharaCtrlComp->SetRestitution(0.f);
 
-	//ƒAƒjƒ[ƒVƒ‡ƒ“ƒRƒ“ƒgƒ[ƒ‰[ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì¶¬•İ’è
+	//ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ç”Ÿæˆï¼†è¨­å®š
 	mAnimCtrlComp = CreateComponent<AnimationControllerComponent>();
 	mAnimCtrlComp->InitAnimationController(game->GetSkeleton("Assets/MobManSkin001.gpskel"), mMeshComp);
 	mAnimCtrlComp->CreateStateMachine<AniamtionIdle>(game->GetAnimation("Assets/MobManSkin002Armature_mixamo.com_Layer0.gpanim"));

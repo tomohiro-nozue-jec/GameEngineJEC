@@ -1,4 +1,4 @@
-//
+﻿//
 //  DeformableBodyInplaceSolverIslandCallback.h
 //  BulletSoftBody
 //

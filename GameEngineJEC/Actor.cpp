@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -32,9 +32,9 @@ Actor::Actor(Game* game, Actor *parent)
 
 Actor::~Actor()
 {
-	//e‚ª‚¢‚½‚çŽ©•ªiŽqj‚ðe‚©‚ç•ª—£
+	//è¦ªãŒã„ãŸã‚‰è‡ªåˆ†ï¼ˆå­ï¼‰ã‚’è¦ªã‹ã‚‰åˆ†é›¢
 	mRootComponent->ClearParent();
-	//Žq‚ÌƒAƒNƒ^[‚ª‚¢‚½‚çAŽq‚ÌƒAƒNƒ^[‚ÍØ‚è—£‚·
+	//å­ã®ã‚¢ã‚¯ã‚¿ãƒ¼ãŒã„ãŸã‚‰ã€å­ã®ã‚¢ã‚¯ã‚¿ãƒ¼ã¯åˆ‡ã‚Šé›¢ã™
 	mRootComponent->ClearChilds();
 
 	mGame->RemoveActor(this);

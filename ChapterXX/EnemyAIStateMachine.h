@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "GameEngineJEC.h"
 
 class EnemyAI00 : public AIStateMachine

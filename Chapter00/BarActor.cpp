@@ -1,4 +1,4 @@
-#include "GameEngineJEC.h"
+ï»¿#include "GameEngineJEC.h"
 #include "BarActor.h"
 #include "BarComponent.h"
 
@@ -11,7 +11,7 @@ BarActor::BarActor(Game* game, Actor* parent)
 	SetPosition(Vector3(0.f, 0.f, 10.f));
 	SetScale(Vector3(20.f, 100.f, 20.f));
 
-	//ƒLƒƒƒ‰ƒNƒ^[ƒRƒ“ƒgƒ[ƒ‰[ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì¶¬•İ’è
+	//ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ç”Ÿæˆï¼†è¨­å®š
 	mCharaCtrlComp = CreateComponent<CharacterControllerComponent>();
 	mCharaCtrlComp->InitCollisionObject(Vector3::Zero, GetScale() * 0.5f);
 	mCharaCtrlComp->SetGravity(Vector3(0, 0, 0.f));

@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -11,7 +11,7 @@
 
 /**
 * @file component.h
-* @brief ƒRƒ“ƒ|[ƒlƒ“ƒg
+* @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 * @author  Sanjay Madhav
 */
 
@@ -22,103 +22,103 @@ class Component
 {
 public:
 	/**
-	* ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	* ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] owner ƒAƒNƒ^[ƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
-	* @param[in] updateOrder XVˆ—‚Ì—Dæ‡ˆÊ
+	* @param[out] owner ã‚¢ã‚¯ã‚¿ãƒ¼ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
+	* @param[in] updateOrder æ›´æ–°å‡¦ç†ã®å„ªå…ˆé †ä½
 	*/
 	// (the lower the update order, the earlier the component updates)
 	Component(class Actor* owner, int updateOrder = 100);
 
 	/**
-	* ƒfƒXƒgƒ‰ƒNƒ^
+	* ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] game GameƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
+	* @param[out] game Gameã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
 	*/
 	virtual ~Component();
 
 	/**
-	* ‰Šú‰»ˆ—
+	* åˆæœŸåŒ–å‡¦ç†
 	*
 	*/
 	virtual void Start() {};
 
 	/**
-	* XVˆ—
+	* æ›´æ–°å‡¦ç†
 	*
-	* @param[out] deltaTime 1ƒtƒŒ[ƒ€‚ ‚½‚è‚ÌŠÔŒo‰ßi•bj
+	* @param[out] deltaTime 1ãƒ•ãƒ¬ãƒ¼ãƒ ã‚ãŸã‚Šã®æ™‚é–“çµŒéï¼ˆç§’ï¼‰
 	*/
 	virtual void Update(float deltaTime) {};
 
 	/**
-	* XVˆ—iŒãj
+	* æ›´æ–°å‡¦ç†ï¼ˆå¾Œï¼‰
 	*
-	* @param[out] deltaTime 1ƒtƒŒ[ƒ€‚ ‚½‚è‚ÌŠÔŒo‰ßi•bj
+	* @param[out] deltaTime 1ãƒ•ãƒ¬ãƒ¼ãƒ ã‚ãŸã‚Šã®æ™‚é–“çµŒéï¼ˆç§’ï¼‰
 	*/
 	virtual void UpdateAfter(float deltaTime) {};
 
 	/**
-	* ƒCƒ“ƒvƒbƒgî•ñ
+	* ã‚¤ãƒ³ãƒ—ãƒƒãƒˆæƒ…å ±
 	*
-	* @param[in] state ƒCƒ“ƒvƒbƒgî•ñ
+	* @param[in] state ã‚¤ãƒ³ãƒ—ãƒƒãƒˆæƒ…å ±
 	*/
 	virtual void ProcessInput(const struct InputState& state) {};
 
 	// Called when world transform changes
 	/**
-	* ƒ[ƒ‹ƒhs—ñXV‚ÉŒÄ‚Î‚ê‚é
+	* ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—æ›´æ–°æ™‚ã«å‘¼ã°ã‚Œã‚‹
 	*
 	*/
 	virtual void OnUpdateWorldTransform() {};
 
 	/**
-	* ‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚ÆÚG‚µ‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨æ¥è§¦ã—ãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	virtual void OnCollisionEnter(const class Collision& other) {};
 	/**
-	* ‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚ÆÚG’†‚Ì‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨æ¥è§¦ä¸­ã®ã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
 	*/
 	virtual void OnCollisionStay() {};
 	/**
-	* ‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚Æ—£‚ê‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨é›¢ã‚ŒãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	virtual void OnCollisionExit(const class Collision& other) {};
 
 	/**
-	* ‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚ÆÚG‚µ‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨æ¥è§¦ã—ãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	virtual void OnTriggerEnter(const class Collision& other) {};
 	/**
-	* ‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚ÆÚG’†‚Ì‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨æ¥è§¦ä¸­ã®ã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
 	*/
 	virtual void OnTriggerStay() {};
 	/**
-	* ‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚Æ—£‚ê‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨é›¢ã‚ŒãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	virtual void OnTriggerExit(const class Collision& other) {};
 
 
 	/**
-	* •ÛÒ‚Å‚ ‚éƒAƒNƒ^[‚Ìƒ|ƒCƒ“ƒ^[‚ğæ“¾
+	* ä¿æŒè€…ã§ã‚ã‚‹ã‚¢ã‚¯ã‚¿ãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼ã‚’å–å¾—
 	*
-	* @return Actor* •ÛÒ‚Å‚ ‚éƒAƒNƒ^[‚Ìƒ|ƒCƒ“ƒ^[
+	* @return Actor* ä¿æŒè€…ã§ã‚ã‚‹ã‚¢ã‚¯ã‚¿ãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼
 	*/
 	class Actor* GetOwner() { return mOwner; }
 
 	/**
-	* •ÛÒ‚Å‚ ‚éƒAƒNƒ^[‚Ìƒ|ƒCƒ“ƒ^[‚ğæ“¾
+	* ä¿æŒè€…ã§ã‚ã‚‹ã‚¢ã‚¯ã‚¿ãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼ã‚’å–å¾—
 	*
-	* @return int XVˆ—‚Ì—Dæ‡ˆÊ
+	* @return int æ›´æ–°å‡¦ç†ã®å„ªå…ˆé †ä½
 	*/
 	int GetUpdateOrder() const { return mUpdateOrder; }
 

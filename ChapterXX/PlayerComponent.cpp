@@ -1,7 +1,7 @@
-#include "GameEngineJec.h"
+ï»¿#include "GameEngineJec.h"
 #include "PlayerComponent.h"
 
-//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 PlayerComponent::PlayerComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
 	, mpCharaCtrlComp(nullptr)
@@ -9,34 +9,34 @@ PlayerComponent::PlayerComponent(Actor* owner, int updateOrder)
 {
 }
 
-//ƒfƒXƒgƒ‰ƒNƒ^
+//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 PlayerComponent::~PlayerComponent()
 {
 }
 
-//‰‰ñˆ—
+//åˆå›å‡¦ç†
 void PlayerComponent::Start()
 {
 	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterControllerComponent>();
 	mpAnimCtrComp = GetOwner()->GetComponent<AnimationControllerComponent>();
 }
 
-//XVˆ—
+//æ›´æ–°å‡¦ç†
 void PlayerComponent::Update(float deltaTime)
 {
 	if (mpCharaCtrlComp)
 	{
-		// ‘Oi
+		// å‰é€²
 		float forwardSpeed = 400.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
 		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime;
 		mpCharaCtrlComp->SetWalkDirection(dir);
 
-		// ù‰ñ
+		// æ—‹å›
 		float angularSpeed = Math::Pi * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
 		if (!mpCharaCtrlComp->OnGround()) { angularSpeed *= 0.25f; }
 		mpCharaCtrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
 
-		// ƒWƒƒƒ“ƒv
+		// ã‚¸ãƒ£ãƒ³ãƒ—
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump")
 			== EPressed && mpCharaCtrlComp->OnGround())
 		{
@@ -45,7 +45,7 @@ void PlayerComponent::Update(float deltaTime)
 
 		if (mpAnimCtrComp)
 		{
-			//ƒAƒjƒ[ƒVƒ‡ƒ“ƒRƒ“ƒgƒ[ƒ‰—p‚Ìƒpƒ‰ƒ[ƒ^İ’è
+			//ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ç”¨ã®ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿è¨­å®š
 			mpAnimCtrComp->SetParam("Speed", forwardSpeed);
 			mpAnimCtrComp->SetParam("IsGroudn", mpCharaCtrlComp->OnGround());
 		}
@@ -73,47 +73,47 @@ void PlayerComponent::Update(float deltaTime)
 	}
 }
 
-//XVŒãˆ—
+//æ›´æ–°å¾Œå‡¦ç†
 void PlayerComponent::UpdateAfter(float deltaTime)
 {
 }
 
-//ƒCƒ“ƒvƒbƒgî•ñ
+//ã‚¤ãƒ³ãƒ—ãƒƒãƒˆæƒ…å ±
 void PlayerComponent::ProcessInput(const InputState& state)
 {
 }
 
-//ƒ[ƒ‹ƒhs—ñXV‚ÉŒÄ‚Î‚ê‚é
+//ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—æ›´æ–°æ™‚ã«å‘¼ã°ã‚Œã‚‹
 void PlayerComponent::OnUpdateWorldTransform()
 {
 }
 
-//‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚ÆÚG‚µ‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨æ¥è§¦ã—ãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void PlayerComponent::OnCollisionEnter(const Collision& other)
 {
 }
 
-//‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚ÆÚG’†‚Ì‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨æ¥è§¦ä¸­ã®ã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void PlayerComponent::OnCollisionStay()
 {
 }
 
-//‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚Æ—£‚ê‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨é›¢ã‚ŒãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void PlayerComponent::OnCollisionExit(const Collision& other)
 {
 }
 
-//‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚ÆÚG‚µ‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨æ¥è§¦ã—ãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void PlayerComponent::OnTriggerEnter(const Collision& other)
 {
 }
 
-//‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚ÆÚG’†‚Ì‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨æ¥è§¦ä¸­ã®ã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void PlayerComponent::OnTriggerStay()
 {
 }
 
-//‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚Æ—£‚ê‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+//ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨é›¢ã‚ŒãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 void PlayerComponent::OnTriggerExit(const Collision& other)
 {
 }

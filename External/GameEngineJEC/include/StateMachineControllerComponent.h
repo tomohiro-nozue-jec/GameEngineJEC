@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -18,31 +18,31 @@ class StateMachineControllerComponent : public Component
 {
 public:
 	/**
-	* ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	* ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] owner ƒAƒNƒ^[ƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
-	* @param[in] updateOrder XVˆ—‚Ì—Dæ‡ˆÊ
+	* @param[out] owner ã‚¢ã‚¯ã‚¿ãƒ¼ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
+	* @param[in] updateOrder æ›´æ–°å‡¦ç†ã®å„ªå…ˆé †ä½
 	*/
 	// (the lower the update order, the earlier the component updates)
 	StateMachineControllerComponent(Actor* owner, int updateOrder = 100);
 
 	/**
-	* ƒfƒXƒgƒ‰ƒNƒ^
+	* ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] game GameƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
+	* @param[out] game Gameã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
 	*/
 	virtual ~StateMachineControllerComponent();
 
 	/**
-	* ‰Šú‰»ˆ—
+	* åˆæœŸåŒ–å‡¦ç†
 	*
 	*/
 	void Start()  override;
 
 	/**
-	* XVˆ—
+	* æ›´æ–°å‡¦ç†
 	*
-	* @param[out] deltaTime 1ƒtƒŒ[ƒ€‚ ‚½‚è‚ÌŠÔŒo‰ßi•bj
+	* @param[out] deltaTime 1ãƒ•ãƒ¬ãƒ¼ãƒ ã‚ãŸã‚Šã®æ™‚é–“çµŒéï¼ˆç§’ï¼‰
 	*/
 	void Update(float deltaTime) override;
 
@@ -65,6 +65,6 @@ protected:
 	// Current state we're in
 	class StateMachine* mCurrentState;
 
-	//Start‚Ì‘O‚ÉChageState‚ğŠJn‚³‚¹‚Ä‚È‚¢‚½‚ß—p
+	//Startã®å‰ã«ChageStateã‚’é–‹å§‹ã•ã›ã¦ãªã„ãŸã‚ç”¨
 	std::string mChangeStateNameAtStart;
 };

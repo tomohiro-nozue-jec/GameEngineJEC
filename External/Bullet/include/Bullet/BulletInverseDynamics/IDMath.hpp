@@ -1,4 +1,4 @@
-/// @file Math utility functions used in inverse dynamics library.
+﻿/// @file Math utility functions used in inverse dynamics library.
 ///	   Defined here as they may not be provided by the math library.
 
 #ifndef IDMATH_HPP_

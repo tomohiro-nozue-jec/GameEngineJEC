@@ -1,4 +1,4 @@
-
+﻿
 #ifndef B3_CONSTRAINT4_h
 #define B3_CONSTRAINT4_h
 #include "Bullet3Common/b3Vector3.h"

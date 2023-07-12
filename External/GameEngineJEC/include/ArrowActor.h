@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+Ôªø// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -8,7 +8,7 @@
 
 /**
 * @file ArrowActor.h
-* @brief ñÓàÛÅiXYZÅjÉAÉNÉ^Å[
+* @brief Áü¢Âç∞ÔºàXYZÔºâ„Ç¢„ÇØ„Çø„Éº
 * @author Tomohiro Nozue
 */
 

@@ -1,4 +1,4 @@
-#ifndef B3_FLOAT4_H
+﻿#ifndef B3_FLOAT4_H
 #define B3_FLOAT4_H
 
 #include "Bullet3Common/shared/b3PlatformDefinitions.h"

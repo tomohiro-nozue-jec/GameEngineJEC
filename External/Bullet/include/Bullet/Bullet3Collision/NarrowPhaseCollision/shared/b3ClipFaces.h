@@ -1,4 +1,4 @@
-#ifndef B3_CLIP_FACES_H
+﻿#ifndef B3_CLIP_FACES_H
 #define B3_CLIP_FACES_H
 
 #include "Bullet3Common/shared/b3Int4.h"

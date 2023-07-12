@@ -1,91 +1,91 @@
-#pragma once
+ï»¿#pragma once
 #include "Component.h"
 
 class PlayerComponent : public Component
 {
 public:
 	/**
-	* ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	* ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] owner ƒAƒNƒ^[ƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
-	* @param[in] updateOrder XVˆ—‚Ì—Dæ‡ˆÊ
+	* @param[out] owner ã‚¢ã‚¯ã‚¿ãƒ¼ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
+	* @param[in] updateOrder æ›´æ–°å‡¦ç†ã®å„ªå…ˆé †ä½
 	*/
 	// (the lower the update order, the earlier the component updates)
 	PlayerComponent(class Actor* owner, int updateOrder = 100);
 
 	/**
-	* ƒfƒXƒgƒ‰ƒNƒ^
+	* ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] game GameƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
+	* @param[out] game Gameã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
 	*/
 	virtual ~PlayerComponent();
 
 	/**
-	* ‰‰ñˆ—
+	* åˆå›å‡¦ç†
 	*
 	*/
 	void Start() override;
 
 	/**
-	* XVˆ—
+	* æ›´æ–°å‡¦ç†
 	*
-	* @param[out] deltaTime 1ƒtƒŒ[ƒ€‚ ‚½‚è‚ÌŠÔŒo‰ßi•bj
+	* @param[out] deltaTime 1ãƒ•ãƒ¬ãƒ¼ãƒ ã‚ãŸã‚Šã®æ™‚é–“çµŒéï¼ˆç§’ï¼‰
 	*/
 	void Update(float deltaTime) override;
 
 	/**
-	* XVŒãˆ—
+	* æ›´æ–°å¾Œå‡¦ç†
 	*
-	* @param[out] deltaTime 1ƒtƒŒ[ƒ€‚ ‚½‚è‚ÌŠÔŒo‰ßi•bj
+	* @param[out] deltaTime 1ãƒ•ãƒ¬ãƒ¼ãƒ ã‚ãŸã‚Šã®æ™‚é–“çµŒéï¼ˆç§’ï¼‰
 	*/
 	void UpdateAfter(float deltaTime) override;
 
 	/**
-	* ƒCƒ“ƒvƒbƒgî•ñ
+	* ã‚¤ãƒ³ãƒ—ãƒƒãƒˆæƒ…å ±
 	*
-	* @param[in] state ƒCƒ“ƒvƒbƒgî•ñ
+	* @param[in] state ã‚¤ãƒ³ãƒ—ãƒƒãƒˆæƒ…å ±
 	*/
 	void ProcessInput(const struct InputState& state) override;
 
 	/**
-	* ƒ[ƒ‹ƒhs—ñXV‚ÉŒÄ‚Î‚ê‚é
+	* ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—æ›´æ–°æ™‚ã«å‘¼ã°ã‚Œã‚‹
 	*
 	*/
 	void OnUpdateWorldTransform() override;
 
 	/**
-	* ‘¼‚ÌƒRƒ‰ƒCƒ_‚ÆÚG‚µ‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã®ã‚³ãƒ©ã‚¤ãƒ€ã¨æ¥è§¦ã—ãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	void OnCollisionEnter(const class Collision& other) override;
 	/**
-	* ‘¼‚ÌƒRƒ‰ƒCƒ_‚ÆÚG’†‚Ì‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã®ã‚³ãƒ©ã‚¤ãƒ€ã¨æ¥è§¦ä¸­ã®ã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
 	*/	
 	void OnCollisionStay() override;
 	/**
-	* ‘¼‚ÌƒRƒ‰ƒCƒ_‚Æ—£‚ê‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã®ã‚³ãƒ©ã‚¤ãƒ€ã¨é›¢ã‚ŒãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	void OnCollisionExit(const class Collision& other) override;
 
 	/**
-	* ‘¼‚ÌƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“‚ÆÚG‚µ‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã®ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ã¨æ¥è§¦ã—ãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	void OnTriggerEnter(const class Collision& other) override;
 	/**
-	* ‘¼‚ÌƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“‚ÆÚG’†‚Ì‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã®ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ã¨æ¥è§¦ä¸­ã®ã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
 	*/
 	void OnTriggerStay() override;
 	/**
-	* ‘¼‚ÌƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“‚Æ—£‚ê‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã®ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ã¨é›¢ã‚ŒãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	void OnTriggerExit(const class Collision& other) override;
 

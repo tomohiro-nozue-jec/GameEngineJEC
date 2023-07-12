@@ -1,4 +1,4 @@
-#ifndef B3_OPENCL_ARRAY_H
+﻿#ifndef B3_OPENCL_ARRAY_H
 #define B3_OPENCL_ARRAY_H
 
 #include "Bullet3Common/b3AlignedObjectArray.h"

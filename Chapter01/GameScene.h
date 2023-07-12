@@ -1,29 +1,29 @@
-#pragma once
+ï»¿#pragma once
 #include "GameEngineJEC.h"
 
-// ƒ^ƒCƒgƒ‹ƒV[ƒ““à‚Å‚Ìˆ—‚ğs‚¤ƒNƒ‰ƒX.
+// ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³å†…ã§ã®å‡¦ç†ã‚’è¡Œã†ã‚¯ãƒ©ã‚¹.
 class GameScene : public Scene {
 private:
 
 public:
-	//ƒRƒ“ƒXƒgƒ‰ƒNƒ^[
+	//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ãƒ¼
 	GameScene(class Game* game);
 
-	//ƒfƒXƒgƒ‰ƒNƒ^[
+	//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ãƒ¼
 	~GameScene();
 
-	//ƒf[ƒ^‚Ìƒ[ƒhiƒV[ƒ“Ø‚è‘Ö‚¦‚Ìn‚ß‚ÉÀsj
+	//ãƒ‡ãƒ¼ã‚¿ã®ãƒ­ãƒ¼ãƒ‰ï¼ˆã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆæ™‚ã®å§‹ã‚ã«å®Ÿè¡Œï¼‰
 	void LoadData()override;
 
-	//ƒf[ƒ^‚ÌƒAƒ“ƒ[ƒhiƒV[ƒ“Ø‚è‘Ö‚¦‚ÌI‚í‚è‚ÉÀsj
+	//ãƒ‡ãƒ¼ã‚¿ã®ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ï¼ˆã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆæ™‚ã®çµ‚ã‚ã‚Šã«å®Ÿè¡Œï¼‰
 	void UnloadData() override;
 
-	//XVˆ—
+	//æ›´æ–°å‡¦ç†
 	void UpdateGame() override;
 
-	//XVˆ—iUpdateGame()‚ª‚·‚×‚ÄI‚í‚Á‚½Œã‚És‚í‚ê‚éj
+	//æ›´æ–°å‡¦ç†ï¼ˆUpdateGame()ãŒã™ã¹ã¦çµ‚ã‚ã£ãŸå¾Œã«è¡Œã‚ã‚Œã‚‹ï¼‰
 	void UpdateAfterGame() override;
 
-	//‰æ–Êo—Í
+	//ç”»é¢å‡ºåŠ›
 	void GenerateOutput()override;
 };

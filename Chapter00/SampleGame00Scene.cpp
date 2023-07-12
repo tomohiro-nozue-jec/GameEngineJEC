@@ -1,4 +1,4 @@
-#include "GameEngineJEC.h"
+ï»¿#include "GameEngineJEC.h"
 
 #include "SampleGame00Scene.h"
 #include "GameScene.h"
@@ -35,21 +35,21 @@ void SampleGame00Scene::LoadData()
 		cm->SetLookAt(camPos, camTarget);
 	}
 
-	//ƒ‰ƒCƒg‚ÌÝ’è
+	//ãƒ©ã‚¤ãƒˆã®è¨­å®š
 	{
-		//ŠÂ‹«Œõ
+		//ç’°å¢ƒå…‰
 		mGame->GetRenderer()->SetAmbientLight(Vector3(0.4f, 0.4f, 0.4f));
 
-		//•½sŒõŒ¹
+		//å¹³è¡Œå…‰æº
 		DirectionalLight& dir = mGame->GetRenderer()->GetDirectionalLight();
 		dir.mDirection = Vector3(0.0f, -0.707f, -0.707f);
 		dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
 		dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
 	}
 
-	//•Ç
+	//å£
 	{
-		//¶
+		//å·¦
 		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(0.f, -180.f, 200.f));
 		a->SetScale(Vector3(20.f, 20.f, 400.f));
@@ -58,7 +58,7 @@ void SampleGame00Scene::LoadData()
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
 
-		//‰E
+		//å³
 		a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(0.f, 180.f, 200.f));
 		a->SetScale(Vector3(20.f, 20.f, 400.f));
@@ -67,7 +67,7 @@ void SampleGame00Scene::LoadData()
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
 
-		//“Vˆä
+		//å¤©äº•
 		a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(0.f, 0.f, 400.f));
 		a->SetScale(Vector3(20.f, 380.f, 20.f));
@@ -76,7 +76,7 @@ void SampleGame00Scene::LoadData()
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
 
-		//ƒvƒbƒVƒƒ[
+		//ãƒ—ãƒƒã‚·ãƒ£ãƒ¼
 		a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(0.f, 0.f, -0.f));
 		a->SetScale(Vector3(1000.f, 1000.f, 20.f));
@@ -92,7 +92,7 @@ void SampleGame00Scene::LoadData()
 		mpBar = mGame->SpawnActor<BarActor>();
 	}
 
-	//ƒuƒƒbƒN
+	//ãƒ–ãƒ­ãƒƒã‚¯
 	{
 		int numY = 7;
 		int numZ = 7;
@@ -118,7 +118,7 @@ void SampleGame00Scene::LoadData()
 
 	//Score
 	mpScoreString = new PrintString( mGame);
-	mpScoreString->SetString("“¾“_");
+	mpScoreString->SetString("å¾—ç‚¹");
 
 	((GameMain*)mGame)->SetScore(0);
 
@@ -138,7 +138,7 @@ void SampleGame00Scene::UpdateGame()
 
 	{
 		char buffer[255];
-		sprintf_s(buffer, 255, "“¾“_ %4d", ((GameMain*)mGame)->GetScore());
+		sprintf_s(buffer, 255, "å¾—ç‚¹ %4d", ((GameMain*)mGame)->GetScore());
 		mpScoreString->SetString(buffer, Vector2(20.f, 20.f), Color::Red, 64);
 	}
 }

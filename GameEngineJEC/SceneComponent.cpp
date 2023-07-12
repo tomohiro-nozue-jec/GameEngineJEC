@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -50,7 +50,7 @@ void SceneComponent::ComputeWorldTransform( bool force)
 		else
 			mWorldTransform = localTransform;
 
-		//e‚ª•ÏX‚³‚ê‚½‚çAŽq‚Ìƒ}ƒgƒŠƒbƒNƒX‚à‹­§“I‚ÉÄŒvŽZ
+		//è¦ªãŒå¤‰æ›´ã•ã‚ŒãŸã‚‰ã€å­ã®ãƒžãƒˆãƒªãƒƒã‚¯ã‚¹ã‚‚å¼·åˆ¶çš„ã«å†è¨ˆç®—
 		for (auto child : mChilds)
 		{
 			child->ComputeWorldTransform(true);
@@ -106,9 +106,9 @@ void SceneComponent::ClearChilds()
 {
 	for (auto child : mChilds)
 	{
-		//Actor‚ÌeŽqŠÖŒW‚¾‚¯Ø‚è—£‚·B
-		//¦Ž©g‚É‚Ô‚ç‰º‚ª‚Á‚Ä‚¢‚éi‚Â‚Ü‚è“¯‚¶Actor‚ðe‚Æ‚·‚éjSceneƒRƒ“ƒ|[ƒlƒ“ƒg‚Í
-		//@‚»‚Ì‚Ü‚Ü‚É‚µ‚Ä‚¨‚­BDelete‚Å‚æ‚Î‚ê‚é‚Ì‚Å
+		//Actorã®è¦ªå­é–¢ä¿‚ã ã‘åˆ‡ã‚Šé›¢ã™ã€‚
+		//â€»è‡ªèº«ã«ã¶ã‚‰ä¸‹ãŒã£ã¦ã„ã‚‹ï¼ˆã¤ã¾ã‚ŠåŒã˜Actorã‚’è¦ªã¨ã™ã‚‹ï¼‰Sceneã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã¯
+		//ã€€ãã®ã¾ã¾ã«ã—ã¦ãŠãã€‚Deleteã§ã‚ˆã°ã‚Œã‚‹ã®ã§
 		if (child->GetOwner()->GetRootComponent() != this)
 			child->SetParent(nullptr);
 	}

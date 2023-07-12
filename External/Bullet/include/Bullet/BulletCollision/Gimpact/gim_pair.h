@@ -1,4 +1,4 @@
-#ifndef GIM_PAIR_H
+﻿#ifndef GIM_PAIR_H
 #define GIM_PAIR_H
 
 

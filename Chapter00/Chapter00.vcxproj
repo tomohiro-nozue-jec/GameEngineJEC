@@ -166,6 +166,10 @@
     <ClCompile Include="PlayerActor.cpp" />
     <ClCompile Include="PlayerAnimationStateMachine.cpp" />
     <ClCompile Include="PlayerComponent.cpp" />
+    <ClCompile Include="SampleActor.cpp">
+      <SubType>
+      </SubType>
+    </ClCompile>
     <ClCompile Include="SampleGame00Scene.cpp" />
     <ClCompile Include="TitleScene.cpp" />
   </ItemGroup>
@@ -178,6 +182,10 @@
     <ClInclude Include="PlayerActor.h" />
     <ClInclude Include="PlayerAnimationStateMachine.h" />
     <ClInclude Include="PlayerComponent.h" />
+    <ClInclude Include="SampleActor.h">
+      <SubType>
+      </SubType>
+    </ClInclude>
     <ClInclude Include="SampleGame00Scene.h" />
     <ClInclude Include="TitleScene.h" />
   </ItemGroup>

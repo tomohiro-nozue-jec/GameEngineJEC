@@ -1,4 +1,4 @@
-
+﻿
 #ifndef B3_SUPPORT_MAPPINGS_H
 #define B3_SUPPORT_MAPPINGS_H
 

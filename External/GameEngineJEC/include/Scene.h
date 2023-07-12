@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2021 Tomohiro Nozue. All rights reserved.
 // 
@@ -22,12 +22,12 @@ protected:
 	class Game* mGame;
 	std::vector<class PrintString*> mDebugPrints;
 
-	// ƒVƒXƒeƒ€ŠÔ‚ğæ“¾‚µ‚Ä‚¨‚­
+	// ã‚·ã‚¹ãƒ†ãƒ æ™‚é–“ã‚’å–å¾—ã—ã¦ãŠã
 public:
 	Scene(class Game* game);
 	virtual ~Scene();
 
-	// Œp³æ‚ÅÀ‘•‚³‚ê‚éŠÖ”.
+	// ç¶™æ‰¿å…ˆã§å®Ÿè£…ã•ã‚Œã‚‹é–¢æ•°.
 	virtual void UpdateGame();
 	virtual void UpdateAfterGame();
 	virtual void GenerateOutput();

@@ -1,4 +1,4 @@
-#ifndef B3_GPU_SAP_BROADPHASE_H
+﻿#ifndef B3_GPU_SAP_BROADPHASE_H
 #define B3_GPU_SAP_BROADPHASE_H
 
 #include "Bullet3OpenCL/ParallelPrimitives/b3OpenCLArray.h"

@@ -1,4 +1,4 @@
-#ifndef B3_VECTOR_FLOAT4_H
+﻿#ifndef B3_VECTOR_FLOAT4_H
 #define B3_VECTOR_FLOAT4_H
 
 #include "Bullet3Common/b3Transform.h"

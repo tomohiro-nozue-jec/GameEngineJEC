@@ -1,4 +1,4 @@
-// poly34.h : solution of cubic and quartic equation
+﻿// poly34.h : solution of cubic and quartic equation
 // (c) Khashin S.I. http://math.ivanovo.ac.ru/dalgebra/Khashin/index.html
 // khash2 (at) gmail.com
 

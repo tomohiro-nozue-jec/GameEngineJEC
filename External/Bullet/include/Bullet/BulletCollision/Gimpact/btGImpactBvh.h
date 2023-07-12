@@ -1,4 +1,4 @@
-#ifndef BT_GIMPACT_BVH_H_INCLUDED
+﻿#ifndef BT_GIMPACT_BVH_H_INCLUDED
 #define BT_GIMPACT_BVH_H_INCLUDED
 
 /*! \file gim_box_set.h

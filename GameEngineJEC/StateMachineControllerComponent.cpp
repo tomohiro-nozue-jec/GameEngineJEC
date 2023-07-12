@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -12,7 +12,7 @@
 #include "StateMachine.h"
 #include "StateMachineControllerComponent.h"
 
-//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 StateMachineControllerComponent::StateMachineControllerComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
 	, mCurrentState(nullptr)
@@ -20,14 +20,14 @@ StateMachineControllerComponent::StateMachineControllerComponent(Actor* owner, i
 {
 }
 
-//‰Šú‰»ˆ—
+//åˆæœŸåŒ–å‡¦ç†
 void StateMachineControllerComponent::Start()
 {
 	if(mChangeStateNameAtStart.compare("DumyState") != 0)
 		ChangeState(mChangeStateNameAtStart);
 }
 
-//XVˆ—
+//æ›´æ–°å‡¦ç†
 void StateMachineControllerComponent::Update(float deltaTime)
 {
 	if (mCurrentState)
@@ -72,7 +72,7 @@ void StateMachineControllerComponent::RegisterState(StateMachine* state)
 }
 
 
-//ƒfƒXƒgƒ‰ƒNƒ^
+//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 StateMachineControllerComponent::~StateMachineControllerComponent()
 {
 	for (auto it = mStateMap.begin(); it != mStateMap.end(); it++)

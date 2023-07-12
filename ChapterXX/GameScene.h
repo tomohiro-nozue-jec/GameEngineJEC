@@ -1,7 +1,7 @@
-#pragma once
+ï»¿#pragma once
 #include "GameEngineJEC.h"
 
-// ƒ^ƒCƒgƒ‹ƒV[ƒ““à‚Å‚Ìˆ—‚ğs‚¤ƒNƒ‰ƒX.
+// ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³å†…ã§ã®å‡¦ç†ã‚’è¡Œã†ã‚¯ãƒ©ã‚¹.
 class GameScene : public Scene {
 private:
 	float mAngle;

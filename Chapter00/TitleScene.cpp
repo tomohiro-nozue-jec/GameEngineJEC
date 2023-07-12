@@ -1,4 +1,4 @@
-#include "GameEngineJEC.h"
+ï»¿#include "GameEngineJEC.h"
 
 #include "TitleScene.h"
 #include "GameScene.h"
@@ -12,7 +12,7 @@ void TitleScene::LoadData()
 {
 	mGame->GetRenderer()->SetIsDepthShadow(false);
 
-	//ƒXƒvƒ‰ƒCƒg
+	//ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆ
 	{
 		auto a = mGame->SpawnActor<Actor>();
 		auto mc = a->CreateComponent<SpriteComponent>();
