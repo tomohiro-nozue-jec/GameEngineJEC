@@ -1,4 +1,4 @@
-/*
+﻿/*
   Simple DirectMedia Layer
   Copyright (C) 1997-2020 Sam Lantinga <slouken@libsdl.org>
 
@@ -431,7 +431,7 @@ extern DECLSPEC void SDLCALL SDL_PauseAudioDevice(SDL_AudioDeviceID dev,
  *
  *  Supported are RIFF WAVE files with the formats PCM (8, 16, 24, and 32 bits),
  *  IEEE Float (32 bits), Microsoft ADPCM and IMA ADPCM (4 bits), and A-law and
- *  µ-law (8 bits). Other formats are currently unsupported and cause an error.
+ *  ﾂｵ-law (8 bits). Other formats are currently unsupported and cause an error.
  *
  *  If this function succeeds, the pointer returned by it is equal to \c spec
  *  and the pointer to the audio data allocated by the function is written to

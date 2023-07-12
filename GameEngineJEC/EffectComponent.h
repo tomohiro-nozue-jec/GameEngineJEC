@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2021 Tomohiro Nozue. All rights reserved.
 // 
@@ -13,7 +13,7 @@
 class EffectComponent : public SceneComponent
 {
 public:
-	EffectComponent(class Actor* owner, SceneComponent* parent = nullptr);
+	EffectComponent(class Actor* owner, int updateOrder = 100, SceneComponent* parent = nullptr);
 	~EffectComponent();
 
 	void Update(float deltaTime) override;

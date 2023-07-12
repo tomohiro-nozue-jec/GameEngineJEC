@@ -1,11 +1,11 @@
-#pragma once
+﻿#pragma once
 #include "GameEngineJEC.h"
 
 class EnemyAI00 : public AIStateMachine
 {
 public:
-	EnemyAI00(class AIControllerComponent* owner, class Actor const* target = nullptr)
-		:AIStateMachine(owner, target)
+	EnemyAI00(class AIControllerComponent* owner)
+		:AIStateMachine(owner)
 	{ }
 
 	// Override with behaviors for this state
@@ -22,8 +22,8 @@ public:
 class EnemyAI01 : public AIStateMachine
 {
 public:
-	EnemyAI01(class AIControllerComponent* owner, class Actor const* target = nullptr)
-		:AIStateMachine(owner, target)
+	EnemyAI01(class AIControllerComponent* owner)
+		:AIStateMachine(owner)
 	{ }
 
 	// Override with behaviors for this state

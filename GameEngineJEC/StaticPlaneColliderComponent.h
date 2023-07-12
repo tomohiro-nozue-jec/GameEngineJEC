@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -12,7 +12,7 @@
 class StaticPlaneColliderComponent : public ColliderComponent
 {
 public:
-	StaticPlaneColliderComponent(class Actor* owner);
+	StaticPlaneColliderComponent(class Actor* owner, int updateOrder = 100);
 	~StaticPlaneColliderComponent();
 
 	void InitCollisionObject(const class Vector3& center, const class Vector3& normal, float constant) override;

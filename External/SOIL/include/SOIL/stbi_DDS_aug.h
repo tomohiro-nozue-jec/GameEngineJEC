@@ -1,4 +1,4 @@
-/*
+﻿/*
 	adding DDS loading support to stbi
 */
 

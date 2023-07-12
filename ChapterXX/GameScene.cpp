@@ -1,4 +1,4 @@
-#include "GameEngineJEC.h"
+ï»¿#include "GameEngineJEC.h"
 
 #include "GameScene.h"
 #include "PlayerActor.h"
@@ -16,28 +16,25 @@ GameScene::GameScene(Game* game) : Scene(game)
 
 void GameScene::LoadData()
 {
-	// Load English text
-	mGame->LoadText("Assets/English.gptext");
-
 	// Different camera actors
 	{
 		auto a= mGame->SpawnActor<PlayerActor>();
 		a->CreateComponent<PlayerComponent>();
 	}
 
-	//ƒ‰ƒCƒg‚ÌÝ’è
+	//ãƒ©ã‚¤ãƒˆã®è¨­å®š
 	{
-		//ŠÂ‹«Œõ
+		//ç’°å¢ƒå…‰
 		mGame->GetRenderer()->SetAmbientLight(Vector3(0.2f, 0.2f, 0.2f));
 
-		//•½sŒõŒ¹
+		//å¹³è¡Œå…‰æº
 		DirectionalLight& dir = mGame->GetRenderer()->GetDirectionalLight();
 		dir.mDirection = Vector3(-0.207f, -0.6f, -0.707f);
 		dir.mDiffuseColor = Vector3(1.0f, 1.0f, 1.0f);
 		dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
 	}
 
-	//–îˆóƒ‚ƒfƒ‹‚Ì“Ç‚Ýž‚Ý
+	//çŸ¢å°ãƒ¢ãƒ‡ãƒ«ã®èª­ã¿è¾¼ã¿
 	{
 		auto a = mGame->SpawnActor<Actor>();
 		a->SetScale(1.f);
@@ -47,7 +44,7 @@ void GameScene::LoadData()
 		mc->SetMesh(mesh);
 	}
 
-	//°
+	//åºŠ
 	{
 		auto a = mGame->SpawnActor <PlaneActor>();
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
@@ -95,17 +92,17 @@ void GameScene::LoadData()
 		mcm->SetAngularSpeed(1.f);
 	}
 
-	//“G
+	//æ•µ
 	{
 		auto a = mGame->SpawnActor<SphereActor>();
 		a->SetPosition(Vector3(0.f, 0.f, 50.f));
 		a->SetScale(50.0f);
-		//AIƒRƒ“ƒgƒ[ƒ‰[ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì¶¬
-		auto aiCtrComp = a->CreateComponent<AIControllerComponent>();
-		aiCtrComp->RegisterState(new EnemyAI00(aiCtrComp, a));
-		aiCtrComp->RegisterState(new EnemyAI01(aiCtrComp, a));
-		aiCtrComp->SetParam("TargetActor", mFollowActor);
-		aiCtrComp->ChangeState("AI01");
+		//AIã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ç”Ÿæˆ
+		auto aiCtrlComp = a->CreateComponent<AIControllerComponent>();
+		aiCtrlComp->CreateStateMachine<EnemyAI00>();
+		aiCtrlComp->CreateStateMachine<EnemyAI01>();
+		aiCtrlComp->SetParam("TargetActor", mFollowActor);
+		aiCtrlComp->ChangeState("AI01");
 	}
 }
 

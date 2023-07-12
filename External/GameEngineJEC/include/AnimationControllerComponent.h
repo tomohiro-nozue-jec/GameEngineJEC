@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -13,18 +13,18 @@ class AnimationControllerComponent : public StateMachineControllerComponent
 {
 public:
 	/**
-	* ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	* ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] owner ƒAƒNƒ^[ƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
-	* @param[in] updateOrder XVˆ—‚Ì—Dæ‡ˆÊ
+	* @param[out] owner ã‚¢ã‚¯ã‚¿ãƒ¼ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
+	* @param[in] updateOrder æ›´æ–°å‡¦ç†ã®å„ªå…ˆé †ä½
 	*/
 	// (the lower the update order, the earlier the component updates)
-	AnimationControllerComponent(Actor* owner, int updateOrder = 10);
+	AnimationControllerComponent(Actor* owner, int updateOrder = 100);
 
 	/**
-	* ƒfƒXƒgƒ‰ƒNƒ^
+	* ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] game GameƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
+	* @param[out] game Gameã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
 	*/
 	virtual ~AnimationControllerComponent();
 
@@ -38,7 +38,14 @@ public:
 	const class Skeleton* GetSkeleton() { return mSkeleton; }
 	class SkeletalMeshComponent* GetSkeletalMeshComponent() { return mSkeleMechComp; }
 
+	template<class TStateMachine>
+	void CreateStateMachine(class Animation const* anim)
+	{
+		this->RegisterState(new TStateMachine(this, anim));
+
+	}
+
 protected:
-	const class Skeleton* mSkeleton;	//ƒAƒjƒ[ƒVƒ‡ƒ“ƒuƒŒƒ“ƒh‹@”\’Ç‰Á‚É•K—v‚Ì‚½‚ßAŒ»ó‚Í‚Ü‚¾–¢g—pB
+	const class Skeleton* mSkeleton;	//ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ–ãƒ¬ãƒ³ãƒ‰æ©Ÿèƒ½è¿½åŠ æ™‚ã«å¿…è¦ã®ãŸã‚ã€ç¾çŠ¶ã¯ã¾ã æœªä½¿ç”¨ã€‚
 	class SkeletalMeshComponent* mSkeleMechComp;
 };

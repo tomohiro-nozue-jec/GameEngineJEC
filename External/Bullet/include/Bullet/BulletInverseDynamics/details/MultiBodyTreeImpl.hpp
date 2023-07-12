@@ -1,4 +1,4 @@
-// The structs and classes defined here provide a basic inverse fynamics implementation used
+﻿// The structs and classes defined here provide a basic inverse fynamics implementation used
 // by MultiBodyTree
 // User interaction should be through MultiBodyTree
 

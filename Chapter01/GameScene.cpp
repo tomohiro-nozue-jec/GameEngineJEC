@@ -1,16 +1,20 @@
-#include "GameEngineJEC.h"
+﻿#include "GameEngineJEC.h"
 #include "GameScene.h"
 
+//コンストラクター
 GameScene::GameScene(Game* game) : Scene(game)
 {
 }
 
+//デストラクター
+GameScene::~GameScene()
+{
+}
+
+//データのロード（シーン切り替え時の始めに実行）
 void GameScene::LoadData()
 {
-	// Load English text
-	mGame->LoadText("Assets/English.gptext");
-
-	//�J�����̐ݒ�
+	//カメラの設定
 	{
 		auto a = mGame->SpawnActor<Actor>();
 		auto cm = a->CreateComponent<CameraComponent>();
@@ -19,30 +23,44 @@ void GameScene::LoadData()
 		cm->SetLookAt(camPos, camTarget);
 	}
 
-	//���C�g�̐ݒ�
+	//ライトの設定
 	{
-		//����
+		//環境光
 		mGame->GetRenderer()->SetAmbientLight(Vector3(0.4f, 0.4f, 0.4f));
 
-		//���s����
+		//平行光源
 		DirectionalLight& dir = mGame->GetRenderer()->GetDirectionalLight();
 		dir.mDirection = Vector3(0.0f, -0.707f, -0.707f);
 		dir.mDiffuseColor = Vector3(0.78f, 0.88f, 1.0f);
 		dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
 	}
 
-	//��󃂃f���̓ǂݍ���
+	//矢印モデルの読み込み
 	{
 		auto a = mGame->SpawnActor<ArrowActor>();
 		a->SetScale(4.f);
 	}
 }
 
+//データのアンロード（シーン切り替え時の終わりに実行）
 void GameScene::UnloadData()
 {
 	Scene::UnloadData();
 }
 
+//更新処理
+void GameScene::UpdateGame()
+{
+	Scene::UpdateGame();
+}
+
+//更新処理（UpdateGame()がすべて終わった後に行われる）
+void GameScene::UpdateAfterGame()
+{
+	Scene::UpdateAfterGame();
+}
+
+//画面出力
 void GameScene::GenerateOutput()
 {
 	Scene::GenerateOutput();
@@ -50,10 +68,4 @@ void GameScene::GenerateOutput()
 	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
 		mGame->SetScene(std::make_unique<GameScene>(mGame));
 	}
-}
-
-
-void GameScene::UpdateGame()
-{
-	Scene::UpdateGame();
 }

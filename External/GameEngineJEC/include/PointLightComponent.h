@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -13,7 +13,7 @@
 class PointLightComponent : public Component
 {
 public:
-	PointLightComponent(class Actor* owner);
+	PointLightComponent(class Actor* owner, int updateOrder = 100);
 	~PointLightComponent();
 
 	// Draw this point light as geometry

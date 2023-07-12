@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -11,7 +11,7 @@
 
 /**
 * @file Actor.h
-* @brief ƒAƒNƒ^[
+* @brief ã‚¢ã‚¯ã‚¿ãƒ¼
 * @author  Sanjay Madhav
 */
 
@@ -27,23 +27,23 @@ class Actor
 {
 public:
 
-	/** ƒAƒNƒ^[‚Ìó‘Ô */
+	/** ã‚¢ã‚¯ã‚¿ãƒ¼ã®çŠ¶æ…‹ */
 	enum State
 	{
-		EActive,	/**< “®ì’† */
-		EPaused,	/**< ˆê’â~ */
-		EDead		/**< Á–Å */
+		EActive,	/**< å‹•ä½œä¸­ */
+		EPaused,	/**< ä¸€æ™‚åœæ­¢ */
+		EDead		/**< æ¶ˆæ»… */
 	};
 
 	/**
-	* ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	* ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] game GameƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
+	* @param[out] game Gameã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
 	*/
 	Actor(class Game* game, class Actor *parent= nullptr);
 
 	/**
-	* ƒfƒXƒgƒ‰ƒNƒ^
+	* ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
 	*/
 	virtual ~Actor();
@@ -72,143 +72,150 @@ public:
 
 	const std::vector<class Component*>& GetComponents() const { return mComponents; }
 
-	// ProcessInput function called from Game (not overridable)
-	void ProcessInput(const struct InputState& state);
-	// Any actor-specific input code (overridable)
-	virtual void ActorInput(const struct InputState& state) { };
-
 	// Getters/setters
 	/**
-	* ˆÊ’uî•ñ‚ğæ“¾
+	* ä½ç½®æƒ…å ±ã‚’å–å¾—
 	*
-	* @return Vector3 ƒAƒNƒ^[‚ÌˆÊ’uî•ñ
+	* @return Vector3 ã‚¢ã‚¯ã‚¿ãƒ¼ã®ä½ç½®æƒ…å ±
 	*/
 	const Vector3& GetPosition() const { return mRootComponent->GetPosition(); }
 	/**
-	* ˆÊ’uî•ñ‚ğİ’è
-	* @param[in] pos ˆÊ’uî•ñ
+	* ä½ç½®æƒ…å ±ã‚’è¨­å®š
+	* @param[in] pos ä½ç½®æƒ…å ±
 	* @return
 	*/
 	void SetPosition(const Vector3& pos) { mRootComponent->SetPosition(pos); mRecomputeWorldTransform = true; }
 
 	/**
-	* ƒXƒP[ƒ‹‚Ì’·‚³‚ğæ“¾
+	* ã‚¹ã‚±ãƒ¼ãƒ«ã®é•·ã•ã‚’å–å¾—
 	* 
-	* @return float ƒXƒP[ƒ‹‚Ì’·‚³
+	* @return float ã‚¹ã‚±ãƒ¼ãƒ«ã®é•·ã•
 	*/
 	float GetScaleLength() const { return mRootComponent->GetScale().Length(); }
 	/**
-	* ƒXƒP[ƒ‹‚ğæ“¾
+	* ã‚¹ã‚±ãƒ¼ãƒ«ã‚’å–å¾—
 	*
-	* @return Vector3 ƒXƒP[ƒ‹
+	* @return Vector3 ã‚¹ã‚±ãƒ¼ãƒ«
 	*/
 	const Vector3& GetScale() const { return mRootComponent->GetScale(); }
 
 	/**
-	* ƒXƒP[ƒ‹‚ğİ’è
+	* ã‚¹ã‚±ãƒ¼ãƒ«ã‚’è¨­å®š
 	* 
-	* @param[in] ƒXƒP[ƒ‹
+	* @param[in] ã‚¹ã‚±ãƒ¼ãƒ«
 	* @return
 	*/
 	virtual void SetScale(Vector3 scale) { mRootComponent->SetScale(scale); mRecomputeWorldTransform = true; }
 	/**
-	* ƒXƒP[ƒ‹‚ğİ’è
+	* ã‚¹ã‚±ãƒ¼ãƒ«ã‚’è¨­å®š
 	*
-	* @param[in] scale ƒXƒP[ƒ‹
+	* @param[in] scale ã‚¹ã‚±ãƒ¼ãƒ«
 	* @return
 	*/
 	void SetScale(float scale) { mRootComponent->SetScale( Vector3(scale, scale, scale)); mRecomputeWorldTransform = true; }
 	
 	/**
-	* ‰ñ“]iƒNƒH[ƒ^ƒjƒIƒ“j‚ğæ“¾
+	* å›è»¢ï¼ˆã‚¯ã‚©ãƒ¼ã‚¿ãƒ‹ã‚ªãƒ³ï¼‰ã‚’å–å¾—
 	*
-	* @return Quaternion ƒNƒH[ƒ^ƒjƒIƒ“
+	* @return Quaternion ã‚¯ã‚©ãƒ¼ã‚¿ãƒ‹ã‚ªãƒ³
 	*/
 	const Quaternion& GetRotation() const { return mRootComponent->GetRotation(); }
 	/**
-	* ‰ñ“]iƒNƒH[ƒ^ƒjƒIƒ“j‚ğİ’è
+	* å›è»¢ï¼ˆã‚¯ã‚©ãƒ¼ã‚¿ãƒ‹ã‚ªãƒ³ï¼‰ã‚’è¨­å®š
 	*
-	* @param rotation ƒNƒH[ƒ^ƒjƒIƒ“
+	* @param rotation ã‚¯ã‚©ãƒ¼ã‚¿ãƒ‹ã‚ªãƒ³
 	*/
 	void SetRotation(const Quaternion& rotation) { mRootComponent->SetRotation(rotation); mRecomputeWorldTransform = true; }
 	
 	/**
-	* ƒ[ƒ‹ƒhs—ñ‚ğŒvZ
+	* ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã‚’è¨ˆç®—
 	*
 	* @return
 	*/
 	void ComputeWorldTransform();
 	/**
-	* ƒ[ƒ‹ƒhs—ñ‚ğæ“¾
+	* ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã‚’å–å¾—
 	*
-	* @return Matrix4 ƒ[ƒ‹ƒhs—ñ
+	* @return Matrix4 ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
 	*/
 	const Matrix4& GetWorldTransform() const { return mRootComponent->GetWorldTransform(); }
 
 	/**
-	* ‘O•ûŒü‚ÌƒxƒNƒgƒ‹‚ğæ“¾
+	* å‰æ–¹å‘ã®ãƒ™ã‚¯ãƒˆãƒ«ã‚’å–å¾—
 	*
-	* @return Vector3 ‘O•ûŒü‚ÌƒxƒNƒgƒ‹
+	* @return Vector3 å‰æ–¹å‘ã®ãƒ™ã‚¯ãƒˆãƒ«
 	*/
 	Vector3 GetForward() const { return Vector3::Transform(Vector3::Foward, mRootComponent->GetRotation()); }
 	/**
-	* ‰E•ûŒü‚ÌƒxƒNƒgƒ‹‚ğæ“¾
+	* å³æ–¹å‘ã®ãƒ™ã‚¯ãƒˆãƒ«ã‚’å–å¾—
 	*
-	* @return Vector ‰E•ûŒü‚ÌƒxƒNƒgƒ‹
+	* @return Vector å³æ–¹å‘ã®ãƒ™ã‚¯ãƒˆãƒ«
 	*/
 	Vector3 GetRight() const { return Vector3::Transform(Vector3::Right, mRootComponent->GetRotation()); }
+	/**
+	* ä¸Šæ–¹å‘ã®ãƒ™ã‚¯ãƒˆãƒ«ã‚’å–å¾—
+	*
+	* @return Vector3 å‰æ–¹å‘ã®ãƒ™ã‚¯ãƒˆãƒ«
+	*/
+	Vector3 GetUp() const { return Vector3::Transform(Vector3::Up, mRootComponent->GetRotation()); }
 
 	/**
-	* w’è•ûŒü‚É‰ñ“]
+	* æŒ‡å®šæ–¹å‘ã«å›è»¢
 	*
-	* @param[in] forwad Œü‚«‚½‚¢•ûŒü
+	* @param[in] forwad å‘ããŸã„æ–¹å‘
 	*/
 	void RotateToNewForward(const Vector3& forward);
 
 	/**
-	* ó‘Ô‚ğæ“¾
+	* çŠ¶æ…‹ã‚’å–å¾—
 	*
-	* @return State ó‘Ô
+	* @return State çŠ¶æ…‹
 	*/
 	State GetState() const { return mState; }
 	/**
-	* ó‘Ô‚ğİ’è
+	* çŠ¶æ…‹ã‚’è¨­å®š
 	*
-	* @param[in] state ó‘Ô
+	* @param[in] state çŠ¶æ…‹
 	*/
 	void SetState(State state) { mState = state; }
 
 	/**
-	* Game‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚ğæ“¾
+	* Gameã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’å–å¾—
 	*
-	* @return Game GameƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
+	* @return Game Gameã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
 	*/
 	class Game* GetGame() { return mGame; }
 
 	template<class TComponent>
-	TComponent* CreateComponent()
+	TComponent* CreateComponent(int updateOrder = 100)
 	{
-		return new TComponent(this);
+		return new TComponent(this, updateOrder);
+	}
+
+	template<class TComponent>
+	TComponent* CreateComponent(int updateOrder, class SceneComponent* parent = nullptr)
+	{
+		return new TComponent(this, updateOrder, parent);
 	}
 
 	// Add/remove components
 	/**
-	* ƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ’Ç‰Á
+	* ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’è¿½åŠ 
 	*
-	* @param[out] component ’Ç‰Á‚·‚éƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìƒ|ƒCƒ“ƒ^
+	* @param[out] component è¿½åŠ ã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒã‚¤ãƒ³ã‚¿
 	*/
 	void AddComponent(class Component* component);
 	/**
-	* ƒRƒ“ƒ|[ƒlƒ“ƒg‚ğíœ
+	* ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å‰Šé™¤
 	*
-	* @param[out] component íœ‚·‚é‚·‚éƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìƒ|ƒCƒ“ƒ^
+	* @param[out] component å‰Šé™¤ã™ã‚‹ã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒã‚¤ãƒ³ã‚¿
 	*/
 	void RemoveComponent(class Component* component);
 
 	/**
-	* w’è‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ“¾
+	* æŒ‡å®šã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–å¾—
 	*
-	* @return T* w’è‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìƒ|ƒCƒ“ƒ^ 
+	* @return T* æŒ‡å®šã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒã‚¤ãƒ³ã‚¿ 
 	*/
 	template <class T> T* GetComponent(void) const
 	{
@@ -224,9 +231,9 @@ public:
 	}
 
 	/**
-	* w’è‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ•¡”æ“¾
+	* æŒ‡å®šã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’è¤‡æ•°å–å¾—
 	*
-	* @return T* w’è‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìƒ|ƒCƒ“ƒ^‚ª“ü‚Á‚½Vector
+	* @return T* æŒ‡å®šã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãŒå…¥ã£ãŸVector
 	*/
 	template <class T> std::vector<T*>& GetComponents() const
 	{
@@ -243,58 +250,58 @@ public:
 	}
 
 	/**
-	* ƒŒƒCƒ„[‚ğæ“¾
+	* ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å–å¾—
 	*
-	* @return std::string ƒŒƒCƒ„[‚ğæ“¾
+	* @return std::string ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å–å¾—
 	*/
 	std::string GetLayer() { return mLayer; }
 
 	/**
-	* ‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚ÆÚG‚µ‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨æ¥è§¦ã—ãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	* 
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	virtual void OnCollisionEnter(const class Collision &other);
 	/**
-	* ‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚ÆÚG’†‚Ì‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨æ¥è§¦ä¸­ã®ã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
 	*/
 	virtual void OnCollisionStay();
 	/**
-	* ‘¼‚Ì ƒRƒ‰ƒCƒ_ ‚Æ—£‚ê‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ã‚³ãƒ©ã‚¤ãƒ€ ã¨é›¢ã‚ŒãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	virtual void OnCollisionExit(const class Collision &other);
 
 	/**
-	* ‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚ÆÚG‚µ‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨æ¥è§¦ã—ãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	virtual void OnTriggerEnter(const class Collision& other);
 	/**
-	* ‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚ÆÚG’†‚Ì‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨æ¥è§¦ä¸­ã®ã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
 	*/
 	virtual void OnTriggerStay();
 	/**
-	* ‘¼‚Ì ƒgƒŠƒK[ƒRƒŠƒWƒ‡ƒ“ ‚Æ—£‚ê‚½‚Æ‚«‚ÉŒÄ‚Ño‚³‚ê‚é
+	* ä»–ã® ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒªã‚¸ãƒ§ãƒ³ ã¨é›¢ã‚ŒãŸã¨ãã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 	*
-	* @param[out] other Õ“ËƒCƒxƒ“ƒg‚ÆŠÖ˜A‚·‚é Collision ƒf[ƒ^
+	* @param[out] other è¡çªã‚¤ãƒ™ãƒ³ãƒˆã¨é–¢é€£ã™ã‚‹ Collision ãƒ‡ãƒ¼ã‚¿
 	*/
 	virtual void OnTriggerExit(const class Collision& other);
 
 	/**
-	* –¼‘O‚ğİ’è
+	* åå‰ã‚’è¨­å®š
 	*
-	* @param[in] name –¼‘O‚ğİ’è
+	* @param[in] name åå‰ã‚’è¨­å®š
 	*/
 	void SetName(const std::string name) { mName = name; }
 	/**
-	* –¼‘O‚ğæ“¾
+	* åå‰ã‚’å–å¾—
 	*
-	* @return std::string –¼‘O‚ğæ“¾
+	* @return std::string åå‰ã‚’å–å¾—
 	*/
 	std::string GetName() { return mName; }
 

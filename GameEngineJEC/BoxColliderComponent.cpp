@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -14,8 +14,8 @@
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
-BoxColliderComponent::BoxColliderComponent(Actor* owner)
-	:ColliderComponent(owner)
+BoxColliderComponent::BoxColliderComponent(Actor* owner, int updateOrder)
+	:ColliderComponent(owner, updateOrder)
 {
 }
 

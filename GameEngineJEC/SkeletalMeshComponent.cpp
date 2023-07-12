@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -17,8 +17,8 @@
 #include "Animation.h"
 #include "Skeleton.h"
 
-SkeletalMeshComponent::SkeletalMeshComponent(Actor* owner, SceneComponent* parent)
-	:MeshComponent(owner, parent)
+SkeletalMeshComponent::SkeletalMeshComponent(Actor* owner, int updateOrder, SceneComponent* parent)
+	:MeshComponent(owner, updateOrder, parent)
 	, mSkeleton(nullptr)
 	, mAnimation(nullptr)
 	, mAnimPlayRate(0.f)

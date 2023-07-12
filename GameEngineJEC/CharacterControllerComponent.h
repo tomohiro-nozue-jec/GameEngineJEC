@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -13,7 +13,7 @@
 class CharacterControllerComponent : public ColliderComponent
 {
 public:
-	CharacterControllerComponent(class Actor* owner);
+	CharacterControllerComponent(class Actor* owner, int updateOrder = 100);
 	~CharacterControllerComponent();
 
 	void InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0));
@@ -28,7 +28,7 @@ public:
 	void SetGravity(const Vector3& gravity);
 	bool OnGround() const;
 	void ApplyImpulse(const Vector3& v);
-	const Vector3& GetLinearVelocity() const;
+	const Vector3 GetLinearVelocity() const;
 
 protected:
 	class btKinematicCharacterController* mpCharacterController;

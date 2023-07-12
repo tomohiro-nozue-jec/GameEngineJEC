@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -11,8 +11,8 @@
 #include "Game.h"
 #include "Renderer.h"
 
-MirrorCamera::MirrorCamera(Actor* owner)
-	:CameraComponent(owner)
+MirrorCamera::MirrorCamera(Actor* owner, int updateOrder)
+	:CameraComponent(owner, updateOrder)
 	,mHorzDist(150.0f)
 	,mVertDist(200.0f)
 	,mTargetDist(400.0f)

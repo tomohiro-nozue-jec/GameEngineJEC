@@ -1,4 +1,4 @@
-///@file Configuration for Inverse Dynamics Library without external dependencies
+﻿///@file Configuration for Inverse Dynamics Library without external dependencies
 #ifndef INVDYNCONFIG_BUILTIN_HPP_
 #define INVDYNCONFIG_BUILTIN_HPP_
 #define btInverseDynamics btInverseDynamicsBuiltin

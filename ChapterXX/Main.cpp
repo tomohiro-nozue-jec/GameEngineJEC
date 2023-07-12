@@ -1,19 +1,19 @@
-#include "GameEngineJEC.h"
+ï»¿#include "GameEngineJEC.h"
 
 int main(int argc, char** argv)
 {
 	GameMain game;
 
-	//‘Oˆ—
+	//å‰å‡¦ç†
 	bool success = game.Initialize();
 
-	//åˆ—
+	//ä¸»å‡¦ç†
 	if (success)
 	{
 		game.RunLoop();
 	}
 
-	//Œãˆ—
+	//å¾Œå‡¦ç†
 	game.Shutdown();
 
 	return 0;

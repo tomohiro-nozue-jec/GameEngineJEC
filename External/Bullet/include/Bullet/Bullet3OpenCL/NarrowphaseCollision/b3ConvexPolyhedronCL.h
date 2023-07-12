@@ -1,4 +1,4 @@
-#ifndef CONVEX_POLYHEDRON_CL
+﻿#ifndef CONVEX_POLYHEDRON_CL
 #define CONVEX_POLYHEDRON_CL
 
 #include "Bullet3Common/b3Transform.h"

@@ -1,4 +1,4 @@
-/*
+﻿/*
     fmod_studio.hpp - FMOD Studio API
     Copyright (c), Firelight Technologies Pty, Ltd. 2017.
 

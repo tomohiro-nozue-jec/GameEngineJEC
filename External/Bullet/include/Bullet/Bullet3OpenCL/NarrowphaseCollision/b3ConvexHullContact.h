@@ -1,4 +1,4 @@
-
+﻿
 #ifndef _CONVEX_HULL_CONTACT_H
 #define _CONVEX_HULL_CONTACT_H
 

@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -15,7 +15,7 @@
 class SceneComponent : public Component
 {
 public:
-	SceneComponent(class Actor* owner, class SceneComponent *parent= nullptr);
+	SceneComponent(class Actor* owner, int updateOrder = 100, class SceneComponent *parent= nullptr);
 	~SceneComponent();
 
 	void ComputeWorldTransform( bool force= false);

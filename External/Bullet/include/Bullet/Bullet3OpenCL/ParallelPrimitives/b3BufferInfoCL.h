@@ -1,4 +1,4 @@
-
+﻿
 #ifndef B3_BUFFER_INFO_CL_H
 #define B3_BUFFER_INFO_CL_H
 

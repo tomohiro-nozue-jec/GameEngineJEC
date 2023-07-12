@@ -1,5 +1,5 @@
-/*! \file btGImpactShape.h
-\author Francisco Len N�jera
+﻿/*! \file btGImpactShape.h
+\author Francisco Len Nﾟjera
 */
 /*
 This source file is part of GIMPACT Library.

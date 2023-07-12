@@ -1,4 +1,4 @@
-//
+﻿//
 //  btModifiedGramSchmidt.h
 //  LinearMath
 //

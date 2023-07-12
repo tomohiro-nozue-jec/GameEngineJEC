@@ -1,4 +1,4 @@
-/*
+﻿/*
     Jonathan Dummer
 
     Image helper functions

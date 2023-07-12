@@ -1,4 +1,4 @@
-
+﻿
 #ifndef B3_GPU_JACOBI_CONTACT_SOLVER_H
 #define B3_GPU_JACOBI_CONTACT_SOLVER_H
 #include "Bullet3OpenCL/Initialize/b3OpenCLInclude.h"

@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -13,7 +13,7 @@
 #include "Game.h"
 #include "HUD.h"
 
-TargetComponent::TargetComponent(Actor * owner)
+TargetComponent::TargetComponent(Actor * owner, int updateOrder)
 	:Component(owner)
 {
 	mOwner->GetGame()->GetHUD()->AddTargetComponent(this);

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "GameEngineJEC.h"
 
 class BarActor : public Actor

@@ -1,4 +1,4 @@
-//
+﻿//
 //  btReducedVectors.h
 //  BulletLinearMath
 //

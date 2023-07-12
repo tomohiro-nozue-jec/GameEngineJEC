@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -541,7 +541,7 @@ void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const 
 	}
 
 	// Finish to rendering effects
-	// ƒGƒtƒFƒNƒg‚Ì•`‰æI—¹ˆ—‚ğs‚¤B
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®æç”»çµ‚äº†å‡¦ç†ã‚’è¡Œã†ã€‚
 	mGame->GetEffectSystem()->SetProjectionMatrix(proj);
 	mGame->GetEffectSystem()->SetCameraMatrix(view);
 	mGame->GetEffectSystem()->Draw();
@@ -612,7 +612,7 @@ bool Renderer::CreateDepthShadow()
 		// Attach mirror texture as the output target for the frame buffer
 		glFramebufferTexture(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, mDepthShadowTexture->GetTextureID(), 0);
 
-		glDrawBuffer(GL_NONE); // ƒJƒ‰[ƒoƒbƒtƒ@‚ª•`‰æ‚³‚ê‚È‚¢
+		glDrawBuffer(GL_NONE); // ã‚«ãƒ©ãƒ¼ãƒãƒƒãƒ•ã‚¡ãŒæç”»ã•ã‚Œãªã„
 
 		// Make sure everything worked
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
@@ -649,7 +649,7 @@ bool Renderer::CreateDepthShadow()
 		// Attach mirror texture as the output target for the frame buffer
 		glFramebufferTexture(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, mDepthShadowTexture2->GetTextureID(), 0);
 
-		glDrawBuffer(GL_NONE); // ƒJƒ‰[ƒoƒbƒtƒ@‚ª•`‰æ‚³‚ê‚È‚¢
+		glDrawBuffer(GL_NONE); // ã‚«ãƒ©ãƒ¼ãƒãƒƒãƒ•ã‚¡ãŒæç”»ã•ã‚Œãªã„
 
 		// Make sure everything worked
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)

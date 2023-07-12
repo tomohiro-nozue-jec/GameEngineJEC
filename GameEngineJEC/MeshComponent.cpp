@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -15,8 +15,8 @@
 #include "Texture.h"
 #include "VertexArray.h"
 
-MeshComponent::MeshComponent(Actor* owner, SceneComponent* parent)
-	:SceneComponent(owner, parent)
+MeshComponent::MeshComponent(Actor* owner, int updateOrder, SceneComponent* parent)
+	:SceneComponent(owner, updateOrder, parent)
 	,mMesh(nullptr)
 	,mTextureIndex(0)
 	,mVisible(true)

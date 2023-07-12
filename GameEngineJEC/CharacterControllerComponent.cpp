@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -16,8 +16,8 @@
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 #include "CharacterControllerComponent.h"
 
-CharacterControllerComponent::CharacterControllerComponent(Actor* owner)
-	:ColliderComponent(owner)
+CharacterControllerComponent::CharacterControllerComponent(Actor* owner, int updateOrder)
+	:ColliderComponent(owner, updateOrder)
 	, mpCharacterController(nullptr)
 {
 }
@@ -109,16 +109,15 @@ void CharacterControllerComponent::Update(float deltaTime)
 
 void CharacterControllerComponent::SetWalkDirection(const Vector3& walkDirection)
 {
-	//ŒvŽZ‚Í1/120•b‚Ì‚ÅAƒoƒCƒAƒX0.5‚ð‚©‚¯‚é
-	//Bullet‘¤‚Å‚Ç‚¤‚É‚©‚·‚é—\’èBCharacterController‚ÌƒoƒOH
+	//è¨ˆç®—ã¯1/120ç§’ã®ã§ã€ãƒã‚¤ã‚¢ã‚¹0.5ã‚’ã‹ã‘ã‚‹
+	//Bulletå´ã§ã©ã†ã«ã‹ã™ã‚‹äºˆå®šã€‚CharacterControllerã®ãƒã‚°ï¼Ÿ
 	mpCharacterController->setWalkDirection(btVector3(walkDirection.x * 0.5f, walkDirection.y * 0.5f, walkDirection.z*0.5f));
 }
 
 void CharacterControllerComponent::SetAngularVelocity(const Vector3& velocity)
 {
-	//ŒvŽZ‚Í1/120•b‚Ì‚ÅAƒoƒCƒAƒX0.5‚ð‚©‚¯‚é
-	//Bullet‘¤‚Å‚Ç‚¤‚É‚©‚·‚é—\’èBCharacterController‚ÌƒoƒOH
-	mpCharacterController->setAngularVelocity(btVector3(velocity.x * 0.5f, velocity.y * 0.5f, velocity.z * 0.5f));
+	//SetWalkDirectionã¨ã¡ãªã£ã¦ã€ã“ã£ã¡ã¯å¤§ä¸ˆå¤«ã¿ãŸã„ã€‚ã€‚ã€‚
+	mpCharacterController->setAngularVelocity(btVector3(velocity.x, velocity.y, velocity.z));
 }
 
 void CharacterControllerComponent::SetFallSpeed(float fallSpeed)
@@ -145,7 +144,7 @@ void CharacterControllerComponent::ApplyImpulse(const Vector3& v)
 	mpCharacterController->applyImpulse(btVector3(v.x, v.y, v.z));
 }
 
-const Vector3& CharacterControllerComponent::GetLinearVelocity() const
+const Vector3 CharacterControllerComponent::GetLinearVelocity() const
 {
 	btVector3 vec= mpCharacterController->getLinearVelocity();
 	return Vector3((float)vec.getX(), (float)vec.getY(), (float)vec.getZ());

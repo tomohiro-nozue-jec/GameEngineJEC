@@ -1,4 +1,4 @@
-#include "GameEngineJEC.h"
+ï»¿#include "GameEngineJEC.h"
 
 #include "TitleScene.h"
 #include "GameScene.h"
@@ -10,12 +10,9 @@ TitleScene::TitleScene(Game* game) : Scene(game)
 
 void TitleScene::LoadData()
 {
-	// Load English text
-	mGame->LoadText("Assets/English.gptext");
-
 	mGame->GetRenderer()->SetIsDepthShadow(false);
 
-	//ƒXƒvƒ‰ƒCƒg
+	//ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆ
 	{
 		auto a = mGame->SpawnActor<Actor>();
 		auto mc = a->CreateComponent<SpriteComponent>();

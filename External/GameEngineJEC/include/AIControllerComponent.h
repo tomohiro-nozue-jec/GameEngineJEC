@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -13,20 +13,26 @@ class AIControllerComponent : public StateMachineControllerComponent
 {
 public:
 	/**
-	* ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	* ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] owner ƒAƒNƒ^[ƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
-	* @param[in] updateOrder XVˆ—‚Ì—Dæ‡ˆÊ
+	* @param[out] owner ã‚¢ã‚¯ã‚¿ãƒ¼ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
+	* @param[in] updateOrder æ›´æ–°å‡¦ç†ã®å„ªå…ˆé †ä½
 	*/
 	// (the lower the update order, the earlier the component updates)
-	AIControllerComponent(class Actor* owner, int updateOrder = 10);
+	AIControllerComponent(class Actor* owner, int updateOrder = 100);
 
 	/**
-	* ƒfƒXƒgƒ‰ƒNƒ^
+	* ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	*
-	* @param[out] game GameƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^
+	* @param[out] game Gameã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
 	*/
 	virtual ~AIControllerComponent();
+
+	template<class TStateMachine>
+	void CreateStateMachine()
+	{
+		this->RegisterState(new TStateMachine(this));
+	}
 
 protected:
 

@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -12,7 +12,7 @@
 class MirrorCamera : public CameraComponent
 {
 public:
-	MirrorCamera(class Actor* owner);
+	MirrorCamera(class Actor* owner, int updateOrder = 100);
 
 	void Update(float deltaTime) override;
 	

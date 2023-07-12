@@ -1,4 +1,4 @@
-#ifndef B3_FILL_CL_H
+﻿#ifndef B3_FILL_CL_H
 #define B3_FILL_CL_H
 
 #include "b3OpenCLArray.h"

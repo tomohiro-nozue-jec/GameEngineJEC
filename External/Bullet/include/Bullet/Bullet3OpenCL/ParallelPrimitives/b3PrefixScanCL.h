@@ -1,4 +1,4 @@
-
+﻿
 #ifndef B3_PREFIX_SCAN_CL_H
 #define B3_PREFIX_SCAN_CL_H
 

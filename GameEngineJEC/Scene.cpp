@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -146,7 +146,7 @@ void Scene::UpdateAfterGame()
 		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetActors())
 		{
-			//‚Ü‚¾–¢ŽÀ‘•A‚ ‚Æ‚Å‘Î‰žBBB
+			//ã¾ã æœªå®Ÿè£…ã€ã‚ã¨ã§å¯¾å¿œã€‚ã€‚ã€‚
 			actor->UpdateAfter(mDeltaTime);
 		}
 		mGame->SetUpdatingActors(false);
@@ -159,9 +159,9 @@ void Scene::UpdateAfterGame()
 
 void Scene::UnloadData()
 {
-	// ‚±‚±‚ÅÄ“xActor::Start()‚ðŽÀs‚µ‚Ä‚¢‚È‚¢‚ÆA
-	// ƒV[ƒ“Ø‚è‘Ö‚¦Žž‚É•¨—ƒGƒ“ƒWƒ“‚Ì‚Æ‚±‚ë‚ÅƒGƒ‰[‚ª‚¨‚«‚é
-	// ¦Œ´ˆö‚ÍRigidBodyComponent::Start()‚Å•¨—ŠÖ˜A‚Ì‰Šú‰»‚ð‚µ‚Ä‚¢‚é‚©‚çB
+	// ã“ã“ã§å†åº¦Actor::Start()ã‚’å®Ÿè¡Œã—ã¦ã„ãªã„ã¨ã€
+	// ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆæ™‚ã«ç‰©ç†ã‚¨ãƒ³ã‚¸ãƒ³ã®ã¨ã“ã‚ã§ã‚¨ãƒ©ãƒ¼ãŒãŠãã‚‹
+	// â€»åŽŸå› ã¯RigidBodyComponent::Start()ã§ç‰©ç†é–¢é€£ã®åˆæœŸåŒ–ã‚’ã—ã¦ã„ã‚‹ã‹ã‚‰ã€‚
 	mGame->SetUpdatingActors(true);
 	for (auto actor : mGame->GetStartActors())
 	{

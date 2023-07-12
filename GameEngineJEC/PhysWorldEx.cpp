@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -174,14 +174,14 @@ static bool ContactDestroyedCallBack(void* userPersistentData)
 
 bool PhysWorldEx::Initialize()
 {
-	// Õ“ËŒŸo•û–@‚Ì‘I‘ð(ƒfƒtƒHƒ‹ƒg‚ð‘I‘ð)
+	// è¡çªæ¤œå‡ºæ–¹æ³•ã®é¸æŠž(ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚’é¸æŠž)
 	mpCollisionConfiguration = new btDefaultCollisionConfiguration();
 	mpDispatcher = new btCollisionDispatcher(mpCollisionConfiguration);
 
-	// ƒuƒ[ƒhƒtƒF[ƒY–@‚ÌÝ’è(Dynamic AABB tree method)
+	// ãƒ–ãƒ­ãƒ¼ãƒ‰ãƒ•ã‚§ãƒ¼ã‚ºæ³•ã®è¨­å®š(Dynamic AABB tree method)
 	mpBroadphase = new btDbvtBroadphase();
 
-	// S‘©(„‘ÌŠÔƒŠƒ“ƒN)‚Ìƒ\ƒ‹ƒoÝ’è
+	// æ‹˜æŸ(å‰›ä½“é–“ãƒªãƒ³ã‚¯)ã®ã‚½ãƒ«ãƒè¨­å®š
 	mpSolver = new btSequentialImpulseConstraintSolver();
 
 	mpWorld = new btDiscreteDynamicsWorld(mpDispatcher, mpBroadphase, mpSolver, mpCollisionConfiguration);
@@ -214,7 +214,7 @@ void PhysWorldEx::Update(float deltaTime)
 #if 0
 	mpWorld->stepSimulation(deltaTime, 10);
 #else
-	// ŒvŽZ‚Í1/120@•b‚Å
+	// è¨ˆç®—ã¯1/120ã€€ç§’ã§
 	mpWorld->stepSimulation(deltaTime, 10, 1.f / 120.f);
 #endif
 

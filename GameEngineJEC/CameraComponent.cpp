@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -20,8 +20,8 @@ CameraComponent::CameraComponent(Actor* owner, int updateOrder)
 
 void CameraComponent::SetLookAt(const Vector3& pos, const Vector3& target, const Vector3& up)
 {
-	Matrix4 view = Matrix4::CreateLookAt(pos, target, up);  //ƒrƒ…[s—ñ‚ğì¬
-	SetViewMatrix(view);                                                    //ƒrƒ…[s—ñ‚ğİ’è
+	Matrix4 view = Matrix4::CreateLookAt(pos, target, up);  //ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—ã‚’ä½œæˆ
+	SetViewMatrix(view);                                                    //ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—ã‚’è¨­å®š
 }
 
 

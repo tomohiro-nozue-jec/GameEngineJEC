@@ -1,4 +1,4 @@
-///@file error message utility functions
+﻿///@file error message utility functions
 #ifndef IDUTILS_HPP_
 #define IDUTILS_HPP_
 #include <cstring>

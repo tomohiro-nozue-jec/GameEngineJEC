@@ -1,4 +1,4 @@
-#include "GameEngineJec.h"
+﻿#include "GameEngineJec.h"
 #include "PlayerAnimationStateMachine.h"
 
 
@@ -10,7 +10,7 @@ void AniamtionIdle::Update(float deltaTime)
 	if (!isGround)
 	{
 		mOwner->ChangeState("JumpDown");
-		printf("AniamtionState:Jump\n");
+		printf("AniamtionState:Jumpうほ\n");
 	}
 	else if (speed > 0.001f)
 	{

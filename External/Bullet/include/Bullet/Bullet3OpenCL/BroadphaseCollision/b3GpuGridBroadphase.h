@@ -1,4 +1,4 @@
-#ifndef B3_GPU_GRID_BROADPHASE_H
+﻿#ifndef B3_GPU_GRID_BROADPHASE_H
 #define B3_GPU_GRID_BROADPHASE_H
 
 #include "b3GpuBroadphaseInterface.h"

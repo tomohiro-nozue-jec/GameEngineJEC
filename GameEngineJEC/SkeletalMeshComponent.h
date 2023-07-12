@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -13,7 +13,7 @@
 class SkeletalMeshComponent : public MeshComponent
 {
 public:
-	SkeletalMeshComponent(class Actor* owner, SceneComponent* parent = nullptr);
+	SkeletalMeshComponent(class Actor* owner, int updateOrder = 100, SceneComponent* parent = nullptr);
 	// Draw this mesh component
 	void Draw(class Shader* shader) override;
 

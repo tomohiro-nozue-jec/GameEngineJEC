@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -28,18 +28,18 @@ EffectSystem::~EffectSystem()
 bool EffectSystem::Initialize()
 {
 	// Create a renderer of effects
-	// ƒGƒtƒFƒNƒg‚ÌƒŒƒ“ƒ_ƒ‰[‚Ìì¬
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼ã®ä½œæˆ
 	mRenderer = EffekseerRendererGL::Renderer::Create(8000, EffekseerRendererGL::OpenGLDeviceType::OpenGL3);
 
 	// Create a manager of effects
-	// ƒGƒtƒFƒNƒg‚Ìƒ}ƒl[ƒWƒƒ[‚Ìì¬
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã®ä½œæˆ
 	mManager = Effekseer::Manager::Create(8000);
 
-	//¶èŒn‚Ìİ’è
+	//å·¦æ‰‹ç³»ã®è¨­å®š
 	mManager->SetCoordinateSystem(Effekseer::CoordinateSystem::LH);
 
 	// Sprcify rendering modules
-	// •`‰æƒ‚ƒWƒ…[ƒ‹‚Ìİ
+	// æç”»ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ã®è¨­
 	mManager->SetSpriteRenderer(mRenderer->CreateSpriteRenderer());
 	mManager->SetRibbonRenderer(mRenderer->CreateRibbonRenderer());
 	mManager->SetRingRenderer(mRenderer->CreateRingRenderer());
@@ -48,8 +48,8 @@ bool EffectSystem::Initialize()
 
 	// Specify a texture, model, curve and material loader
 	// It can be extended by yourself. It is loaded from a file on now.
-	// ƒeƒNƒXƒ`ƒƒAƒ‚ƒfƒ‹AƒJ[ƒuAƒ}ƒeƒŠƒAƒ‹ƒ[ƒ_[‚Ìİ’è‚·‚éB
-	// ƒ†[ƒU[‚ª“Æ©‚ÅŠg’£‚Å‚«‚éBŒ»İ‚Íƒtƒ@ƒCƒ‹‚©‚ç“Ç‚İ‚ñ‚Å‚¢‚éB
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã€ãƒ¢ãƒ‡ãƒ«ã€ã‚«ãƒ¼ãƒ–ã€ãƒãƒ†ãƒªã‚¢ãƒ«ãƒ­ãƒ¼ãƒ€ãƒ¼ã®è¨­å®šã™ã‚‹ã€‚
+	// ãƒ¦ãƒ¼ã‚¶ãƒ¼ãŒç‹¬è‡ªã§æ‹¡å¼µã§ãã‚‹ã€‚ç¾åœ¨ã¯ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰èª­ã¿è¾¼ã‚“ã§ã„ã‚‹ã€‚
 	mManager->SetTextureLoader(mRenderer->CreateTextureLoader());
 	mManager->SetModelLoader(mRenderer->CreateModelLoader());
 	mManager->SetMaterialLoader(mRenderer->CreateMaterialLoader());
@@ -60,10 +60,10 @@ bool EffectSystem::Initialize()
 
 void EffectSystem::Shutdown()
 {
-	// ƒ}ƒl[ƒWƒƒ[‚Ì”jŠü
+	// ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã®ç ´æ£„
 	mManager.Reset();
 
-	// ƒŒƒ“ƒ_ƒ‰[‚Ì”jŠü
+	// ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼ã®ç ´æ£„
 	mRenderer.Reset();
 }
 

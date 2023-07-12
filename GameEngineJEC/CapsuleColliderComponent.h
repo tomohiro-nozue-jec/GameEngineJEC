@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -12,7 +12,7 @@
 class CapsuleColliderComponent : public ColliderComponent
 {
 public:
-	CapsuleColliderComponent(class Actor* owner);
+	CapsuleColliderComponent(class Actor* owner, int updateOrder = 100);
 	~CapsuleColliderComponent();
 
 	void InitCollisionObject(const class Vector3& size, float radius, float height) override;

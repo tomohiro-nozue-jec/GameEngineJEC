@@ -1,4 +1,4 @@
-#ifndef MINISDF_H
+﻿#ifndef MINISDF_H
 #define MINISDF_H
 
 #include "LinearMath/btVector3.h"

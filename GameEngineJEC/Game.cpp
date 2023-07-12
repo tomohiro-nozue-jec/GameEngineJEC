@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+ï»¿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -43,14 +43,14 @@ Game::Game()
 
 bool Game::Initialize()
 {
-	//SDLƒ‰ƒCƒuƒ‰ƒŠ‚Ì‰Šú‰»
+	//SDLãƒ©ã‚¤ãƒ–ãƒ©ãƒªã®åˆæœŸåŒ–
 	if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0)
 	{
 		SDL_Log("Unable to initialize SDL: %s", SDL_GetError());
 		return false;
 	}
 
-	// •`‰æ‚Ì‰Šú‰»
+	// æç”»ã®åˆæœŸåŒ–
 	mRenderer = new Renderer(this);
 	if (!mRenderer->Initialize(1024.0f, 768.0f))
 	{
@@ -60,7 +60,7 @@ bool Game::Initialize()
 		return false;
 	}
 
-	// ƒI[ƒfƒBƒI‚Ì‰Šú‰»
+	// ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªã®åˆæœŸåŒ–
 	mAudioSystem = new AudioSystem(this);
 	if (!mAudioSystem->Initialize())
 	{
@@ -71,7 +71,7 @@ bool Game::Initialize()
 		return false;
 	}
 
-	// ƒGƒtƒFƒNƒgƒVƒXƒeƒ€‚Ì‰Šú‰»
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚·ã‚¹ãƒ†ãƒ ã®åˆæœŸåŒ–
 	mEffectSystem = new EffectSystem(this);
 	if (!mEffectSystem->Initialize())
 	{
@@ -82,7 +82,7 @@ bool Game::Initialize()
 		return false;
 	}
 
-	// •¨—ƒGƒ“ƒWƒ“‚Ì‰Šú‰»
+	// ç‰©ç†ã‚¨ãƒ³ã‚¸ãƒ³ã®åˆæœŸåŒ–
 	mPhysWorldEx = new PhysWorldEx(this);
 	if (!mPhysWorldEx->Initialize())
 	{
@@ -93,7 +93,7 @@ bool Game::Initialize()
 		return false;
 	}
 
-	// ƒCƒ“ƒvƒbƒgƒVƒXƒeƒ€‚Ì‰Šú‰»
+	// ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚·ã‚¹ãƒ†ãƒ ã®åˆæœŸåŒ–
 	mInputSystem = new InputSystem();
 	if (!mInputSystem->Initialize())
 	{
@@ -101,19 +101,22 @@ bool Game::Initialize()
 		return false;
 	}
 
-	// TrueTypeƒtƒHƒ“ƒgAPI‚Ì‰Šú‰»
+	// TrueTypeãƒ•ã‚©ãƒ³ãƒˆAPIã®åˆæœŸåŒ–
 	if (TTF_Init() != 0)
 	{
 		SDL_Log("Failed to initialize SDL_ttf");
 		return false;
 	}
 	
-	//ƒfƒtƒHƒ‹ƒg‚ÌMesh“Ç‚Ýž‚Ý
+	//ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®Meshèª­ã¿è¾¼ã¿
 	GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
 	GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh");
 	GetRenderer()->GetMesh("Assets/3dpg_cylinder.gpmesh");
 	GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh");
 	GetRenderer()->GetMesh("Assets/3dpg_plane.gpmesh");
+
+	// Load English text
+	LoadText("Assets/English.gptext");
 
 	return true;
 }
@@ -122,16 +125,16 @@ void Game::RunLoop()
 {
 	while (mGameState != EQuit)
 	{
-		//“ü—Íî•ñXV
+		//å…¥åŠ›æƒ…å ±æ›´æ–°
 		ProcessInput();
 
-		//Œ»Ý‚ÌƒV[ƒ“‚ðXV
+		//ç¾åœ¨ã®ã‚·ãƒ¼ãƒ³ã‚’æ›´æ–°
 		mNowScene->UpdateGame();
 
-		//Œ»Ý‚ÌƒV[ƒ“‚ðŒãXV
+		//ç¾åœ¨ã®ã‚·ãƒ¼ãƒ³ã‚’å¾Œæ›´æ–°
 		mNowScene->UpdateAfterGame();
 
-		//Œ»Ý‚ÌƒV[ƒ“‚ð•`‰æ
+		//ç¾åœ¨ã®ã‚·ãƒ¼ãƒ³ã‚’æç”»
 		mNowScene->GenerateOutput();
 	}
 }
@@ -185,20 +188,7 @@ void Game::ProcessInput()
 	mInputSystem->Update();
 	const InputState& state = mInputSystem->GetState();
 
-	if (mGameState == EGameplay)
-	{
-
-		SetUpdatingActors(true);
-		for (auto actor : mActors)
-		{
-			if (actor->GetState() == Actor::EActive)
-			{
-				actor->ProcessInput(state);
-			}
-		}
-		SetUpdatingActors(false);
-	}
-	else if (!mUIStack.empty())
+	if (!mUIStack.empty())
 	{
 		mUIStack.back()->ProcessInput(state);
 	}
@@ -251,55 +241,55 @@ void Game::HandleKeyPress(int key)
 
 void Game::Shutdown()
 {
-	//ƒfƒtƒHƒ‹ƒg‚ÌMeshƒf[ƒ^íœ
+	//ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®Meshãƒ‡ãƒ¼ã‚¿å‰Šé™¤
 	GetRenderer()->UnloadMeshData("Assets/xyz_arrow_100.gpmesh");
 	GetRenderer()->UnloadMeshData("Assets/3pg_cube.gpmesh");
 	GetRenderer()->UnloadMeshData("Assets/3pg_cylinder.gpmesh");
 	GetRenderer()->UnloadMeshData("Assets/3pg_sphere.gpmesh");
 	GetRenderer()->UnloadMeshData("Assets/3pg_plane.gpmesh");
 
-	//ƒV[ƒ“‚ÅŽg—p‚µ‚½ƒŠƒ\[ƒX‚Ì‰ð•ú
+	//ã‚·ãƒ¼ãƒ³ã§ä½¿ç”¨ã—ãŸãƒªã‚½ãƒ¼ã‚¹ã®è§£æ”¾
 	mNowScene->UnloadData();
 
-	//TrueTypeƒtƒHƒ“ƒgAPI‚ÌŒãˆ—
+	//TrueTypeãƒ•ã‚©ãƒ³ãƒˆAPIã®å¾Œå‡¦ç†
 	TTF_Quit();
 
-	//ƒCƒ“ƒvƒbƒgƒVƒXƒeƒ€ƒ“‚ÌŒãˆ—
+	//ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚·ã‚¹ãƒ†ãƒ ãƒ³ã®å¾Œå‡¦ç†
 	if (mInputSystem) 
 	{
 		mInputSystem->Shutdown();
 		delete mInputSystem;
 	}
 
-	//•¨—ƒGƒ“ƒWƒ“‚ÌŒãˆ—
+	//ç‰©ç†ã‚¨ãƒ³ã‚¸ãƒ³ã®å¾Œå‡¦ç†
 	if (mPhysWorldEx)
 	{
 		mPhysWorldEx->Shutdown();
 		delete mPhysWorldEx;
 	}
 
-	//ƒGƒtƒFƒNƒgƒVƒXƒeƒ€‚ÌŒãˆ—
+	//ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚·ã‚¹ãƒ†ãƒ ã®å¾Œå‡¦ç†
 	if (mEffectSystem)
 	{
 		mEffectSystem->Shutdown();
 		delete mEffectSystem;
 	}
 
-	//•`‰æ‚ÌŒãˆ—
+	//æç”»ã®å¾Œå‡¦ç†
 	if (mRenderer)
 	{
 		mRenderer->Shutdown();
 		delete mRenderer;
 	}
 
-	//ƒI[ƒfƒBƒIƒVƒXƒeƒ€‚ÌŒãˆ—
+	//ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªã‚·ã‚¹ãƒ†ãƒ ã®å¾Œå‡¦ç†
 	if (mAudioSystem)
 	{
 		mAudioSystem->Shutdown();
 		delete mAudioSystem;
 	}
 
-	//SDLƒ‰ƒCƒuƒ‰ƒŠ‚ÌŒãˆ—
+	//SDLãƒ©ã‚¤ãƒ–ãƒ©ãƒªã®å¾Œå‡¦ç†
 	SDL_Quit();
 }
 

@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -14,7 +14,7 @@
 class MeshComponent : public SceneComponent
 {
 public:
-	MeshComponent(class Actor* owner, SceneComponent *parent= nullptr);
+	MeshComponent(class Actor* owner, int updateOrder = 100, SceneComponent *parent= nullptr);
 	~MeshComponent();
 
 	void Start() override;

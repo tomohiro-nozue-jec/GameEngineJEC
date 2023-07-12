@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2022 Tomohiro Nozue. All rights reserved.
 // 
@@ -15,7 +15,7 @@
 class ColliderComponent : public Component, public btActionInterface
 {
 public:
-	ColliderComponent(class Actor* owner);
+	ColliderComponent(class Actor* owner, int updateOrder = 100);
 	~ColliderComponent();
 
 	class btPairCachingGhostObject* GetGhostObject() { return mpGhostObject; }

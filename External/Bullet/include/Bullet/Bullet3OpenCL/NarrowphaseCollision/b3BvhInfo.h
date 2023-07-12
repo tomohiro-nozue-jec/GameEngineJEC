@@ -1,4 +1,4 @@
-#ifndef B3_BVH_INFO_H
+﻿#ifndef B3_BVH_INFO_H
 #define B3_BVH_INFO_H
 
 #include "Bullet3Common/b3Vector3.h"

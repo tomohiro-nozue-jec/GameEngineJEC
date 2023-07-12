@@ -1,4 +1,4 @@
-#ifndef B3_GPU_RAYCAST_H
+﻿#ifndef B3_GPU_RAYCAST_H
 #define B3_GPU_RAYCAST_H
 
 #include "Bullet3Common/b3Vector3.h"

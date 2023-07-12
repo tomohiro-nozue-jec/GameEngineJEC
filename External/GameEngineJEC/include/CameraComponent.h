@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -13,7 +13,7 @@
 class CameraComponent : public Component
 {
 public:
-	CameraComponent(class Actor* owner, int updateOrder = 200);
+	CameraComponent(class Actor* owner, int updateOrder = 100);
 	void SetLookAt(const Vector3& pos, const Vector3& target, const Vector3& up=Vector3::UnitZ);
 	void SetViewMatrix(const Matrix4& view);
 };

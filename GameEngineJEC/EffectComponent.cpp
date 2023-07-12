@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Tomohiro Nozue
 // Copyright (C) 2021 Tomohiro Nozue. All rights reserved.
 // 
@@ -12,8 +12,8 @@
 #include "EffectSystem.h"
 #include <Effekseer.h>
 
-EffectComponent::EffectComponent(Actor* owner, SceneComponent* parent)
-	:SceneComponent(owner, parent)
+EffectComponent::EffectComponent(Actor* owner, int updateOrder, SceneComponent* parent)
+	:SceneComponent(owner, updateOrder, parent)
 	,mEffect(-1)
 {
 	mOwner->GetGame()->GetEffectSystem()->AddEffectComp(this);
@@ -27,9 +27,9 @@ EffectComponent::~EffectComponent()
 void EffectComponent::Update(float deltaTime)
 {
 	if (mEffect>=0) {
-		//���肽���ǁA���̃G���W���ɍ��킹�ĉ�]�����Ă���
-		//�G���W���F�w������ʉ��A�x������ʉE�A�y������ʏ�
-		//Effekseer�i����ɐݒ肵����ԁj�F�y������ʉ��A�w������ʉE�A�x������ʏ�
+		//左手たけど、このエンジンに合わせて回転させておく
+		//エンジン：Ｘ軸が画面奥、Ｙ軸が画面右、Ｚ軸が画面上
+		//Effekseer（左手に設定した状態）：Ｚ軸が画面奥、Ｘ軸が画面右、Ｙ軸が画面上
 		Effekseer::Matrix43 rotMat43;
 		rotMat43.RotationXYZ(Math::ToRadians(90.f), 0, Math::ToRadians(90.f));
 		
@@ -50,9 +50,9 @@ void EffectComponent::Update(float deltaTime)
 void EffectComponent::OnUpdateWorldTransform()
 {
 	if (mEffect >= 0) {
-		//���ł����ǁA���̃G���W���ɍ��킹�ĉ�]�����Ă���
-		//�G���W���F�w������ʉ��A�x������ʉE�A�y������ʏ�
-		//Effekseer�i����ɐݒ肵����ԁj�F�y������ʉ��A�w������ʉE�A�x������ʏ�
+		//左でたけど、このエンジンに合わせて回転させておく
+		//エンジン：Ｘ軸が画面奥、Ｙ軸が画面右、Ｚ軸が画面上
+		//Effekseer（左手に設定した状態）：Ｚ軸が画面奥、Ｘ軸が画面右、Ｙ軸が画面上
 		Effekseer::Matrix43 rotMat43;
 		rotMat43.RotationXYZ(Math::ToRadians(90.f), 0, Math::ToRadians(90.f));
 

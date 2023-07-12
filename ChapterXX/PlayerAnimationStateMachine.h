@@ -1,11 +1,11 @@
-#pragma once
+﻿#pragma once
 #include "GameEngineJEC.h"
 
 class AniamtionIdle : public AnimationStateMachine
 {
 public:
-	AniamtionIdle(class AnimationControllerComponent* owner, class Animation const* anim, class Actor const* target = nullptr)
-		:AnimationStateMachine(owner, anim, target)
+	AniamtionIdle(class AnimationControllerComponent* owner, class Animation const* anim)
+		:AnimationStateMachine(owner, anim)
 	{ }
 
 	// Override with behaviors for this state
@@ -23,8 +23,8 @@ public:
 class AniamtionWalk : public AnimationStateMachine
 {
 public:
-	AniamtionWalk(class AnimationControllerComponent* owner, class Animation const* anim, class Actor const* target = nullptr)
-		:AnimationStateMachine(owner, anim, target)
+	AniamtionWalk(class AnimationControllerComponent* owner, class Animation const* anim)
+		:AnimationStateMachine(owner, anim)
 	{ }
 
 	// Override with behaviors for this state
@@ -42,8 +42,8 @@ public:
 class AniamtionRun : public AnimationStateMachine
 {
 public:
-	AniamtionRun(class AnimationControllerComponent* owner, class Animation const* anim, class Actor const* target = nullptr)
-		:AnimationStateMachine(owner, anim, target)
+	AniamtionRun(class AnimationControllerComponent* owner, class Animation const* anim)
+		:AnimationStateMachine(owner, anim)
 	{ }
 
 	// Override with behaviors for this state
@@ -61,8 +61,8 @@ public:
 class AniamtionBack : public AnimationStateMachine
 {
 public:
-	AniamtionBack(class AnimationControllerComponent* owner, class Animation const* anim, class Actor const* target = nullptr)
-		:AnimationStateMachine(owner, anim, target)
+	AniamtionBack(class AnimationControllerComponent* owner, class Animation const* anim)
+		:AnimationStateMachine(owner, anim)
 	{ }
 
 	// Override with behaviors for this state

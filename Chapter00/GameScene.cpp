@@ -1,4 +1,4 @@
-#include "GameEngineJEC.h"
+ï»¿#include "GameEngineJEC.h"
 
 #include "GameScene.h"
 #include "TitleScene.h"
@@ -15,14 +15,11 @@ void GameScene::LoadData()
 {
 	new HUD(mGame);
 
-	// Load English text
-	mGame->LoadText("Assets/English.gptext");
-
 	mGame->GetRenderer()->SetIsDepthShadow(true);
 
 	// Create actors
 	{
-		//–îˆóƒ‚ƒfƒ‹‚Ì“Ç‚Ýž‚Ý
+		//çŸ¢å°ãƒ¢ãƒ‡ãƒ«ã®èª­ã¿è¾¼ã¿
 		{
 			auto a = mGame->SpawnActor<ArrowActor>();
 			a->SetScale(4.f);
@@ -151,7 +148,7 @@ void GameScene::LoadData()
 #endif
 		}
 
-		//ƒAƒjƒ[ƒVƒ‡ƒ“‚ÌŒŸØ—p
+		//ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®æ¤œè¨¼ç”¨
 		{
 			a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
@@ -302,7 +299,7 @@ void GameScene::UnloadData()
 {
 	Scene::UnloadData();
 
-	//Meshƒf[ƒ^íœ
+	//Meshãƒ‡ãƒ¼ã‚¿å‰Šé™¤
 	//mGame->GetRenderer()->UnloadMeshData("Assets/CatWarrior.gpmesh");
 	//mGame->UnloadSkeletonData("Assets/CatWarrior.gpskel");
 	//mGame->UnloadAnimationData("Assets/CatActionIdle.gpanim");
@@ -310,9 +307,9 @@ void GameScene::UnloadData()
 
 	mGame->GetRenderer()->UnloadMeshData("Assets/Target.gpmesh");
 
-	//ƒeƒNƒXƒ`ƒƒƒf[ƒ^ƒf[ƒ^íœ
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ‡ãƒ¼ã‚¿ãƒ‡ãƒ¼ã‚¿å‰Šé™¤
 
-	//Effekseeríœ
+	//Effekseerå‰Šé™¤
 	mGame->GetEffectSystem()->UnloadData("Assets/Effekseer/MagmaEffect.efk");
 
 	//

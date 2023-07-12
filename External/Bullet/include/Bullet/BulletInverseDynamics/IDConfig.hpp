@@ -1,4 +1,4 @@
-///@file Configuration for Inverse Dynamics Library,
+﻿///@file Configuration for Inverse Dynamics Library,
 ///	  such as choice of linear algebra library and underlying scalar type
 #ifndef IDCONFIG_HPP_
 #define IDCONFIG_HPP_
