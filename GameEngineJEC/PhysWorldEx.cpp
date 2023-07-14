@@ -7,7 +7,7 @@
 // ----------------------------------------------------------------
 
 #include "PhysWorldEx.h"
-#include "RigitBodyComponent.h"
+#include "RigidBodyComponent.h"
 #include "ColliderComponent.h"
 #include "Actor.h"
 #include "btBulletDynamicsCommon.h"

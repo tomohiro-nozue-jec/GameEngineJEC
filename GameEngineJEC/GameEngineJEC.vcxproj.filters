@@ -103,7 +103,7 @@
     <ClCompile Include="BoxColliderComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
-    <ClCompile Include="RigitBodyComponent.cpp">
+    <ClCompile Include="RigidBodyComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
     <ClCompile Include="CharacterControllerComponent.cpp">
@@ -306,7 +306,7 @@
     <ClInclude Include="SphereColliderComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
-    <ClInclude Include="RigitBodyComponent.h">
+    <ClInclude Include="RigidBodyComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
     <ClInclude Include="CylinderActor.h">

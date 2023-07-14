@@ -40,7 +40,7 @@
 #include "MoveComponent.h"
 #include "PlaneColliderComponent.h"
 #include "PointLightComponent.h"
-#include "RigitBodyComponent.h"
+#include "RigidBodyComponent.h"
 #include "SelfKillTimerComponent.h"
 #include "SkeletalMeshComponent.h"
 #include "SphereColliderComponent.h"
