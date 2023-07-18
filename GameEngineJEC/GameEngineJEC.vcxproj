@@ -119,7 +119,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;BT_THREADSAFE=1;BT_USE_DOUBLE_PRECISION;BOOST_BIND_GLOBAL_PLACEHOLDERS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)External\bullet\include\bullet;$(SolutionDir)External\SDL\include;$(SolutionDir)External\GL\include;$(SolutionDir)External\SOIL\include;$(SolutionDir)External\rapidjson\include;$(SolutionDir)External\FMOD\include;$(SolutionDir)External\Effekseer\include\Effekseer;$(SolutionDir)External\Effekseer\include\EffekseerRendererGL;$(SolutionDir)External\Boost\include;$(SolutionDir)External\rxcpp;$(SolutionDir)External\recastnavigation\include\recastnavigation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)External\bullet\include\bullet;$(SolutionDir)External\SDL\include;$(SolutionDir)External\GL\include;$(SolutionDir)External\SOIL\include;$(SolutionDir)External\rapidjson\include;$(SolutionDir)External\FMOD\include;$(SolutionDir)External\Effekseer\include\Effekseer;$(SolutionDir)External\Effekseer\include\EffekseerRendererGL;$(SolutionDir)External\Boost\include;$(SolutionDir)External\rxcpp;$(SolutionDir)External\recastnavigation\include\recastnavigation;$(SolutionDir)External\box2d\include\box2d;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
@@ -202,6 +202,7 @@
     <ClCompile Include="CapsuleActor.cpp" />
     <ClCompile Include="CapsuleColliderComponent.cpp" />
     <ClCompile Include="CharacterControllerComponent.cpp" />
+    <ClCompile Include="Collider2DComponent.cpp" />
     <ClCompile Include="ColliderComponent.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="CubeActor.cpp" />
@@ -223,12 +224,14 @@
     <ClCompile Include="MirrorCamera.cpp" />
     <ClCompile Include="MoveComponent.cpp" />
     <ClCompile Include="PauseMenu.cpp" />
+    <ClCompile Include="PhysBox2D.cpp" />
     <ClCompile Include="PhysWorldEx.cpp" />
     <ClCompile Include="PlaneActor.cpp" />
     <ClCompile Include="PlaneColliderComponent.cpp" />
     <ClCompile Include="PointLightComponent.cpp" />
     <ClCompile Include="PrintString.cpp" />
     <ClCompile Include="Renderer.cpp" />
+    <ClCompile Include="RigidBody2DComponent.cpp" />
     <ClCompile Include="RigidBodyComponent.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneComponent.cpp" />
@@ -260,6 +263,9 @@
       </SubType>
     </ClInclude>
     <ClInclude Include="ArrowComponent.h" />
+    <ClInclude Include="Collider2DComponent.h" />
+    <ClInclude Include="PhysBox2D.h" />
+    <ClInclude Include="RigidBody2DComponent.h" />
     <ClInclude Include="StateMachine.h" />
     <ClInclude Include="ArrowActor.h" />
     <ClInclude Include="AudioComponent.h" />

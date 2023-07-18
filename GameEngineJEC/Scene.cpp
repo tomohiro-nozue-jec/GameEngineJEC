@@ -16,6 +16,7 @@
 #include <Effekseer.h>
 #include "AudioSystem.h"
 #include "PhysWorldEx.h"
+#include "PhysBox2D.h"
 #include <SDL/SDL.h>
 #include <SDL/SDL_ttf.h>
 #include "PrintString.h"
@@ -60,6 +61,11 @@ void Scene::UpdateGame()
 
 	if (mGame->GetState() == Game::EGameplay)
 	{
+		mGame->SetUpdatingActors(true);
+		if (mGame->GetPhysBox2D()) {
+			mGame->GetPhysBox2D()->Update(mDeltaTime);
+		}
+		mGame->SetUpdatingActors(false);
 
 		mGame->SetUpdatingActors(true);
 		if (mGame->GetPhysWorldEx()) {

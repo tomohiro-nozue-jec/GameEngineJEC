@@ -33,6 +33,7 @@
 #include "CapsuleColliderComponent.h"
 #include "CharacterControllerComponent.h"
 #include "ColliderComponent.h"
+#include "Collider2DComponent.h"
 #include "CylinderColliderComponent.h"
 #include "DialogBox.h"
 #include "EffectComponent.h"
@@ -41,6 +42,7 @@
 #include "PlaneColliderComponent.h"
 #include "PointLightComponent.h"
 #include "RigidBodyComponent.h"
+#include "RigidBody2DComponent.h"
 #include "SelfKillTimerComponent.h"
 #include "SkeletalMeshComponent.h"
 #include "SphereColliderComponent.h"
@@ -72,6 +74,7 @@
 #include "HUD.h"
 
 #include "PhysWorldEx.h"
+#include "PhysBox2D.h"
 
 #include "SoundEvent.h"
 
