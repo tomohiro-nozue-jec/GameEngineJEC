@@ -17,6 +17,7 @@
 #include "SoundEvent.h"
 #include <SDL/SDL_types.h>
 #include "Scene.h"
+#include "Renderer.h"
 
 class Game
 {
@@ -30,6 +31,7 @@ public:
 	class AudioSystem* GetAudioSystem() const { return mAudioSystem; }
 	class EffectSystem* GetEffectSystem() const { return mEffectSystem; }
 	class PhysWorldEx* GetPhysWorldEx() const { return mPhysWorldEx; }
+	class PhysBox2D* GetPhysBox2D() const { return mPhysBox2D; }
 	class InputSystem* GetInputSystem() const { return mInputSystem; }
 
 	//ActorClass* SpawnActor(class Actor* parent = nullptr) { return new ActorClass(parent); }
@@ -125,6 +127,7 @@ private:
 	class AudioSystem* mAudioSystem;
 	class EffectSystem* mEffectSystem;
 	class PhysWorldEx* mPhysWorldEx;
+	class PhysBox2D* mPhysBox2D;
 	class HUD* mHUD;
 
 	class InputSystem* mInputSystem;

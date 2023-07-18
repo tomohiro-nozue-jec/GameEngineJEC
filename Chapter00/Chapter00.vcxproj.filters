@@ -34,6 +34,9 @@
     <ClCompile Include="BarComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
+    <ClCompile Include="SampleComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ヘッダーファイル">
@@ -93,6 +96,9 @@
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
     <ClInclude Include="BarComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="SampleComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>

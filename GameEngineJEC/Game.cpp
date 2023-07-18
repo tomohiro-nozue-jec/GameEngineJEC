@@ -13,6 +13,7 @@
 #include "AudioSystem.h"
 #include "EffectSystem.h"
 #include "PhysWorldEx.h"
+#include "PhysBox2D.h"
 #include "Actor.h"
 #include "UIScreen.h"
 #include "HUD.h"
@@ -90,6 +91,17 @@ bool Game::Initialize()
 		mPhysWorldEx->Shutdown();
 		delete mPhysWorldEx;
 		mPhysWorldEx = nullptr;
+		return false;
+	}
+
+	// Box2Dエンジンの初期化
+	mPhysBox2D = new PhysBox2D(this);
+	if (!mPhysBox2D->Initialize())
+	{
+		SDL_Log("Failed to initialize bullet system");
+		mPhysBox2D->Shutdown();
+		delete mPhysBox2D;
+		mPhysBox2D = nullptr;
 		return false;
 	}
 
@@ -259,6 +271,13 @@ void Game::Shutdown()
 	{
 		mInputSystem->Shutdown();
 		delete mInputSystem;
+	}
+
+	// Box2Dエンジンの後処理
+	if (mPhysBox2D)
+	{
+		mPhysBox2D->Shutdown();
+		delete mPhysBox2D;
 	}
 
 	//物理エンジンの後処理

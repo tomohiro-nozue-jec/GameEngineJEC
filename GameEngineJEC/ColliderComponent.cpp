@@ -47,11 +47,7 @@ void ColliderComponent::updateAction(btCollisionWorld* collisionWorld, btScalar 
 void ColliderComponent::Update(float deltaTime)
 {
 	// Base class update moves based on forward speed
-#if 0
-	if (mpGhostObject) {
-#else
 	if (!mIsRigidBody) {
-#endif
 		btTransform startTransform;
 		startTransform.setIdentity();
 		auto pos = mOwner->GetPosition() + mCenter;

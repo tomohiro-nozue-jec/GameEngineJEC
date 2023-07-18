@@ -103,7 +103,7 @@
     <ClCompile Include="BoxColliderComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
-    <ClCompile Include="RigitBodyComponent.cpp">
+    <ClCompile Include="RigidBodyComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
     <ClCompile Include="CharacterControllerComponent.cpp">
@@ -176,6 +176,15 @@
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
     <ClCompile Include="ArrowComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="PhysBox2D.cpp">
+      <Filter>ソースファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Collider2DComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="RigidBody2DComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
   </ItemGroup>
@@ -306,7 +315,7 @@
     <ClInclude Include="SphereColliderComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
-    <ClInclude Include="RigitBodyComponent.h">
+    <ClInclude Include="RigidBodyComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
     <ClInclude Include="CylinderActor.h">
@@ -361,6 +370,15 @@
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
     <ClInclude Include="ArrowComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="Collider2DComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysBox2D.h">
+      <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="RigidBody2DComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>
