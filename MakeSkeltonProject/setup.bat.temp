@@ -15,9 +15,6 @@ rd ..\%input%\External /S /Q
 del ..\%input%\Chapter01.vcxproj /F /Q
 del ..\%input%\setup.bat /F /Q
 
-del ..\%input%\copy2submission.bat /F /Q
-ren ..\%input%\copy2submission.bat.temp copy2submission.bat
-
 setlocal enabledelayedexpansion
 set input_proj=.\Chapter01.vcxproj
 set output_proj=..\%input%\Chapter01.vcxproj
@@ -27,5 +24,8 @@ for /f "delims=" %%a in (%input_proj%) do (
   echo !line! >> %output_proj%
 )
 endlocal
+
+del ..\%input%\copy2submission.bat /F /Q
+ren ..\%input%\copy2submission.bat.temp copy2submission.bat
 
 pause

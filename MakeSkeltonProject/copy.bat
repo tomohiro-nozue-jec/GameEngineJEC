@@ -13,10 +13,10 @@ xcopy .\GameEngineJEC.sln        ..\GameEngineJEC-Skelton\ /Y
 xcopy .\copy2submission.bat.temp ..\GameEngineJEC-Skelton\ /Y
 xcopy .\setup.bat.temp           ..\GameEngineJEC-Skelton\ /Y
 
-del ..\GameEngineJEC-Skelton\setup.bat /F /S
-ren ..\GameEngineJEC-Skelton\setup.bat.temp setup.bat
-
 rem çÌèú
 del ..\GameEngineJEC-Skelton\External\*.pdb /F /S
+
+del ..\GameEngineJEC-Skelton\setup.bat /F /S
+ren ..\GameEngineJEC-Skelton\setup.bat.temp setup.bat
 
 pause
