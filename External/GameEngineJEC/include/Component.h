@@ -17,6 +17,8 @@
 
 #pragma once
 #include <cstdint>
+#include <string>
+
 
 class Component
 {
@@ -121,6 +123,22 @@ public:
 	* @return int 更新処理の優先順位
 	*/
 	int GetUpdateOrder() const { return mUpdateOrder; }
+
+	/**
+	* 名前を設定
+	*
+	* @param[in] name 名前を設定
+	*/
+	void SetName(const std::string name) { mName = name; }
+	/**
+	* 名前を取得
+	*
+	* @return std::string 名前を取得
+	*/
+	std::string GetName() { return mName; }
+
+private:
+	std::string mName;
 
 protected:
 	// Owning actor

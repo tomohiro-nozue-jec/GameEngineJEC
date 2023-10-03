@@ -379,7 +379,7 @@ static std::map<std::string, std::vector<_InputActionMap>> actionMappings =
 static std::map<std::string, std::vector<_InputAxisMap>> axisMappings =
 {
 	{
-		"MoveFoward",
+		"MoveForward",
 		{
 			{EKeyboard,SDL_SCANCODE_W,1.f},
 			{EKeyboard,SDL_SCANCODE_S,-1.f},

@@ -145,7 +145,7 @@ public:
 	*
 	* @return Vector3 前方向のベクトル
 	*/
-	Vector3 GetForward() const { return Vector3::Transform(Vector3::Foward, mRootComponent->GetRotation()); }
+	Vector3 GetForward() const { return Vector3::Transform(Vector3::Forward, mRootComponent->GetRotation()); }
 	/**
 	* 右方向のベクトルを取得
 	*

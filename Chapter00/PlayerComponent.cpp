@@ -27,7 +27,7 @@ void PlayerComponent::Update(float deltaTime)
 	if (mpCharaCtrlComp)
 	{
 		// 前進
-		float forwardSpeed = 400.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveFoward");
+		float forwardSpeed = 400.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveForward");
 		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime;
 		mpCharaCtrlComp->SetWalkDirection(dir);
 
