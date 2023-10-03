@@ -12,6 +12,7 @@ xcopy .\Chapter01.vcxproj*       ..\GameEngineJEC-Skelton\ /Y
 xcopy .\GameEngineJEC.sln        ..\GameEngineJEC-Skelton\ /Y
 xcopy .\copy2submission.bat.temp ..\GameEngineJEC-Skelton\ /Y
 xcopy .\setup.bat.temp           ..\GameEngineJEC-Skelton\ /Y
+xcopy .\update.bat.temp           ..\GameEngineJEC-Skelton\ /Y
 
 rem çÌèú
 del ..\GameEngineJEC-Skelton\External\*.pdb /F /S
