@@ -9,6 +9,7 @@
 #pragma once
 #include "Component.h"
 #include "JecMath.h"
+#include <algorithm>
 #include <vector>
 #include <cstddef>
 
