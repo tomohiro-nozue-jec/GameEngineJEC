@@ -47,6 +47,8 @@ public:
 	void RemoveCollisionObject(class btCollisionObject* pCollisionObject);
 	void AddAction(class btActionInterface* controller);
 	void RemoveAction(class btActionInterface* controller);
+	void RayTest(Vector3& from, Vector3& to);
+
 private:
 	class Game* mGame;
 	std::vector<class RigidBodyComponent*> mpRigitBodyComponents;

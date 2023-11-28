@@ -14,6 +14,8 @@
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 
+#include "BulletCollision\NarrowPhaseCollision\btRaycastCallback.h"
+
 PhysWorldEx::PhysWorldEx(Game* game)
 	:mGame(game)
 	, mpCollisionConfiguration(nullptr)
@@ -304,4 +306,22 @@ void PhysWorldEx::RemoveAction(btActionInterface* controller)
 	mpWorld->removeAction(controller);
 }
 
+void PhysWorldEx::RayTest(Vector3& _from, Vector3& _to)
+{
+	btVector3 from( _from.x, _from.y, _from.z);
+	btVector3 to(_to.x, _to.y, _to.z);
+	btCollisionWorld::AllHitsRayResultCallback  rayCallback( from, to);
 
+	rayCallback.m_flags |= btTriangleRaycastCallback::kF_KeepUnflippedNormal;
+	rayCallback.m_flags |= btTriangleRaycastCallback::kF_UseSubSimplexConvexCastRaytest;
+
+	mpWorld->rayTest(from, to, rayCallback);
+
+	for (int i = 0; i < rayCallback.m_hitFractions.size(); i++)
+	{
+		printf("rayCallback.hasHit()\n");
+
+		ColliderComponent* cc= (ColliderComponent*)rayCallback.m_collisionObjects[i]->getUserPointer();
+		auto a= cc->GetOwner();
+	}
+}

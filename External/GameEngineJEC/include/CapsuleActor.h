@@ -13,7 +13,7 @@ class CapsuleActor : public Actor
 {
 public:
 	CapsuleActor(class Game* game, Actor* parent = nullptr);
-	void SetScale(Vector3 scale) override;
+	void InitObject( float radius, float height);
 
 private:
 	class MeshComponent* mSphereTopMeshComp;

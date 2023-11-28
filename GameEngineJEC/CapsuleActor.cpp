@@ -26,17 +26,19 @@ CapsuleActor::CapsuleActor(Game* game, Actor* parent)
 
 	mCylinderMeshComp = CreateComponent<MeshComponent>();
 	mCylinderMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cylinder.gpmesh"));
+
+	InitObject(0.5f, 1.f);
 }
 
-void CapsuleActor::SetScale(Vector3 scale) 
+void CapsuleActor::InitObject(float radius, float height)
 {
-	mSphereTopMeshComp->SetScale(Vector3( scale.x, scale.y, scale.x));
-	mSphereBottomMeshComp->SetScale(Vector3(scale.x, scale.y, scale.x));
+	mSphereTopMeshComp->SetScale(Vector3(radius*2.f, radius * 2.f, radius * 2.f));
+	mSphereBottomMeshComp->SetScale(Vector3(radius * 2.f, radius * 2.f, radius * 2.f));
 
-	mSphereTopMeshComp->SetPosition(Vector3(0.f, 0.f, scale.z/2.f));
-	mSphereBottomMeshComp->SetPosition(Vector3(0.f, 0.f, -scale.z /2.f));
+	mSphereTopMeshComp->SetPosition(Vector3(0.f, 0.f, height/2));
+	mSphereBottomMeshComp->SetPosition(Vector3(0.f, 0.f, -height/2));
 
-	mCylinderMeshComp->SetScale(Vector3(scale.x, scale.y, scale.z));
+	mCylinderMeshComp->SetScale(Vector3(radius * 2.f, radius * 2.f, height));
 
 	mRecomputeWorldTransform = true;
 }
