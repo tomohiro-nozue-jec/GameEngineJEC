@@ -18,7 +18,7 @@ void GameScene::LoadData()
 {
 	// Different camera actors
 	{
-		auto a= mGame->SpawnActor<PlayerActor>();
+		auto a = mGame->SpawnActor<PlayerActor>();
 		a->CreateComponent<PlayerComponent>();
 	}
 
@@ -65,6 +65,7 @@ void GameScene::LoadData()
 		acc->SetAmpitude( Vector3::UnitZ * 100.f);
 		acc->SetFrequency(0.1f);
 	}
+
 	{
 		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(900.f, 0.f, 200.f));
@@ -83,13 +84,38 @@ void GameScene::LoadData()
 
 	//Rotation Wall
 	{
-		auto a = mGame->SpawnActor<CubeActor>();
+		auto a = mGame->SpawnActor<CapsuleActor>();
+		a->SetName("FugaFuga");
 		a->SetPosition(Vector3(0.f, 0.f, 100.f));
-		a->SetScale(Vector3(10.0f, 250.0f, 200.0f));
-		auto ccm = a->CreateComponent<BoxColliderComponent>();
-		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
-		auto mcm = a->CreateComponent<MoveComponent>();
-		mcm->SetAngularSpeed(1.f);
+		a->InitObject(50.f, 100.f);
+		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
+		ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
+#if 0
+		auto acc = a->CreateComponent<AmplitudeComponent>();
+or3::UnitY * 100.f);		acc->SetAmpitude(Vector3::UnitY * 100.f);
+		acc->SetFrequency(0.2f);
+#else
+		auto mc= a->CreateComponent<MoveComponent>();
+		mc->SetAngularSpeed(Math::Pi*0.2);	
+#endif
+		{
+			auto aa = mGame->SpawnActor<CapsuleActor>(a);
+			aa->SetName("HogeHoge");
+			aa->SetPosition(Vector3(0.f, 200.f, 100.f));
+			aa->InitObject(50.f, 100.f);
+			auto ccc = aa->CreateComponent<CapsuleColliderComponent>();
+			ccc->InitCollisionObject(Vector3::Zero , 50.f, 100.f);
+
+			{
+				auto aaa = mGame->SpawnActor<CapsuleActor>(aa);
+				aaa->SetName("HogeHoge");
+				aaa->SetPosition(Vector3(0.f, 200.f, 100.f));
+				aaa->InitObject(50.f, 100.f);
+				auto ccc = aaa->CreateComponent<CapsuleColliderComponent>();
+				ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
+			}
+
+		}
 	}
 
 	//敵
