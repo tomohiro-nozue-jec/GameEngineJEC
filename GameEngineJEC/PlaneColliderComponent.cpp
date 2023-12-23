@@ -23,12 +23,11 @@ PlaneColliderComponent::~PlaneColliderComponent()
 {
 }
 
-
-void PlaneColliderComponent::InitCollisionObject(const Vector3& center, const Vector2& size)
+void PlaneColliderComponent::InitCollisionObject(const Vector3& center, float x, float y)
 {
 	mCenter = center;
 
-	mpColShape = new btBoxShape(btVector3(btScalar(size.x), btScalar(size.y), 0.001));
+	mpColShape = new btBoxShape(btVector3(btScalar(x*0.5f), btScalar(y*0.5f), 0.001));
 
 	btTransform startTransform;
 	startTransform.setIdentity();

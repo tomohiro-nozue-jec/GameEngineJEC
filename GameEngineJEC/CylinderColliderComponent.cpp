@@ -23,12 +23,11 @@ CylinderColliderComponent::~CylinderColliderComponent()
 {
 }
 
-
-void CylinderColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& size )
+void CylinderColliderComponent::InitCollisionObject(const Vector3& center, float radius, float height)
 {
 	mCenter = center;
 
-	mpColShape = new btCylinderShapeZ(btVector3(size.x, size.y, size.z));
+	mpColShape = new btCylinderShapeZ(btVector3(radius, radius, height*0.5f));
 
 	btTransform startTransform;
 	startTransform.setIdentity();
@@ -48,5 +47,4 @@ void CylinderColliderComponent::InitCollisionObject(const Vector3& center, const
 	mpGhostObject->setWorldTransform(startTransform);
 
 	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject);
-
 }

@@ -18,3 +18,10 @@ CylinderActor::CylinderActor(Game* game, Actor* parent)
 	mMeshComp = CreateComponent<MeshComponent>();
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cylinder.gpmesh"));
 }
+
+
+void CylinderActor::InitObject(float radius, float height)
+{
+	mMeshComp->SetScale(Vector3(radius*2.f, radius*2.f, height));
+	mRecomputeWorldTransform = true;
+}

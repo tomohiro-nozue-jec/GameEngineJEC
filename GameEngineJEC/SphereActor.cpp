@@ -18,3 +18,9 @@ SphereActor::SphereActor(Game* game, Actor* parent)
 	mMeshComp = CreateComponent<MeshComponent>();
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh"));
 }
+
+void SphereActor::InitObject(float radius)
+{
+	mMeshComp->SetScale(Vector3(radius*2.f, radius * 2.f, radius * 2.f));
+	mRecomputeWorldTransform = true;
+}
