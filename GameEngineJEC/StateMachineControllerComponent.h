@@ -47,7 +47,7 @@ public:
 	void Update(float deltaTime) override;
 
 	//
-	void ChangeState(const std::string& name);
+	int ChangeState(const std::string& name);
 
 	// Add a new state to the map
 	void RegisterState(class StateMachine* state);
