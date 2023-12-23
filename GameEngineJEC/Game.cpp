@@ -23,6 +23,7 @@
 #include "Animation.h"
 #include "PointLightComponent.h"
 #include "InputSystem.h"
+#include "PrintString.h"
 #include <algorithm>
 #include <SDL/SDL.h>
 #include <SDL/SDL_ttf.h>
@@ -383,6 +384,12 @@ Actor* Game::FindActor(std::string name) const
 void Game::PushUI(UIScreen* screen)
 {
 	mUIStack.emplace_back(screen);
+}
+
+
+PrintString* Game::CreatePrintText(void)
+{
+	return new PrintString(this);
 }
 
 void Game::AddPrintString(PrintString* printString)
