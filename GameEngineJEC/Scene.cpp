@@ -30,7 +30,7 @@ Scene::Scene(Game* game)
 	mTicksCount = SDL_GetTicks();
 
 	for (int i = 0; i < 16; i++) {
-		auto debugsPrint = new PrintString(mGame);
+		auto debugsPrint= mGame->CreatePrintText();
 		mDebugPrints.push_back(debugsPrint);
 	}
 }
