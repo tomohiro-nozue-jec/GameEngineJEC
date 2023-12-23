@@ -19,6 +19,7 @@ public:
 	~ColliderComponent();
 
 	class btPairCachingGhostObject* GetGhostObject() { return mpGhostObject; }
+	void RemoveGhostObject();
 	class btCollisionShape* GetCollisionShape() { return mpColShape; }
 	void Update(float deltaTime);
 
@@ -70,6 +71,7 @@ public:
 	virtual void InitCollisionObject(const class Vector3& center, const class Vector2& size) {};
 	virtual void InitCollisionObject(const class Vector3& center, float radius) {};
 	virtual void InitCollisionObject(const class Vector3& center, float radius, float height) {};
+	virtual void InitCollisionObject(const class Vector3& center, float height, float width, float depth) {};
 	virtual void InitCollisionObject(const class Vector3& center, const class Vector3& normal, float constant) {};
 
 	void updateAction(class btCollisionWorld* collisionWorld, btScalar deltaTimeStep)override;

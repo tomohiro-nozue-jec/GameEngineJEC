@@ -40,6 +40,12 @@ ColliderComponent::~ColliderComponent()
 	mCount.clear();
 }
 
+void ColliderComponent::RemoveGhostObject()
+{
+	delete mpGhostObject;
+	mpGhostObject = nullptr;
+}
+
 void ColliderComponent::updateAction(btCollisionWorld* collisionWorld, btScalar deltaTime)
 {
 }
