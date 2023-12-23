@@ -13,6 +13,7 @@ class CubeActor : public Actor
 {
 public:
 	CubeActor(class Game* game, Actor* parent = nullptr);
+	void InitObject(float x, float y, float z);
 
 private:
 	class MeshComponent* mMeshComp;

@@ -18,3 +18,10 @@ CubeActor::CubeActor(Game* game, Actor* parent)
 	mMeshComp = CreateComponent<MeshComponent>();
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
 }
+
+
+void CubeActor::InitObject(float x, float y, float z)
+{
+	mMeshComp->SetScale(Vector3(x, y, z));
+	mRecomputeWorldTransform = true;
+}

@@ -4,7 +4,6 @@
 #include "PlayerActor.h"
 #include "GoalActor.h"
 #include "AmplitudeComponent.h"
-#include "EnemyAIStateMachine.h"
 #include "PlayerComponent.h"
 
 
@@ -37,7 +36,6 @@ void GameScene::LoadData()
 	//矢印モデルの読み込み
 	{
 		auto a = mGame->SpawnActor<Actor>();
-		a->SetScale(1.f);
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		auto mc = a->CreateComponent<MeshComponent>();
 		auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
@@ -48,30 +46,29 @@ void GameScene::LoadData()
 	{
 		auto a = mGame->SpawnActor <PlaneActor>();
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-		a->SetScale(Vector3(1000.0f, 1000.0f, 1.0f));
-		auto ccm = a->CreateComponent<PlaneColliderComponent>();
-		ccm->InitCollisionObject(Vector3::Zero, Vector2( 500.f, 500.f));
-		ccm->SetRestitution(0.75f);
+		a->InitObject(1000.f, 1000.f);
+		auto pcc = a->CreateComponent<PlaneColliderComponent>();
+		pcc->InitCollisionObject(Vector3::Zero, 1000.f, 1000.f);
+		pcc->SetRestitution(0.75f);
 	}
 
 	//Move Floor
 	{
 		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(500.f, 0.f, 100.f));
-		a->SetScale(Vector3(300.0f, 300.0f, 40.0f));
-		auto ccm = a->CreateComponent<BoxColliderComponent>();
-		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
+		a->InitObject(300.f, 300.f, 40.f);
+		auto bcc = a->CreateComponent<BoxColliderComponent>();
+		bcc->InitCollisionObject(Vector3::Zero, 300.f, 300.f, 40.f);
 		auto acc = a->CreateComponent<AmplitudeComponent>();
 		acc->SetAmpitude( Vector3::UnitZ * 100.f);
 		acc->SetFrequency(0.1f);
 	}
-
 	{
 		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(900.f, 0.f, 200.f));
-		a->SetScale(Vector3(300.0f, 300.0f, 40.0f));
-		auto ccm = a->CreateComponent<BoxColliderComponent>();
-		ccm->InitCollisionObject(Vector3::Zero, a->GetScale() * 0.5f);
+		a->InitObject(100.f, 300.f, 40.f);
+		auto bcc = a->CreateComponent<BoxColliderComponent>();
+		bcc->InitCollisionObject(Vector3::Zero, 100.f, 300.f, 40.f);
 		auto acc = a->CreateComponent<AmplitudeComponent>();
 		acc->SetAmpitude(Vector3::UnitZ * 100.f);
 		acc->SetFrequency(0.2f);
@@ -82,6 +79,18 @@ void GameScene::LoadData()
 		auto a = mGame->SpawnActor<GoalActor>();
 	}
 
+	{
+		auto a = mGame->SpawnActor<CapsuleActor>();
+		a->SetName("FugaFuga");
+		a->SetPosition(Vector3(0.f, -300.f, 100.f));
+		a->InitObject(50.f, 100.f);
+
+		auto ccc = a->CreateComponent<CharacterControllerComponent>();
+		ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
+		ccc->SetGravity(Vector3(0, 0, -980.f));
+		ccc->SetFallSpeed(10000.f);
+	}
+
 	//Rotation Wall
 	{
 		auto a = mGame->SpawnActor<CapsuleActor>();
@@ -90,21 +99,16 @@ void GameScene::LoadData()
 		a->InitObject(50.f, 100.f);
 		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
-#if 0
-		auto acc = a->CreateComponent<AmplitudeComponent>();
-or3::UnitY * 100.f);		acc->SetAmpitude(Vector3::UnitY * 100.f);
-		acc->SetFrequency(0.2f);
-#else
 		auto mc= a->CreateComponent<MoveComponent>();
 		mc->SetAngularSpeed(Math::Pi*0.2);	
-#endif
+
 		{
-			auto aa = mGame->SpawnActor<CapsuleActor>(a);
+			auto aa = mGame->SpawnActor<CubeActor>(a);
 			aa->SetName("HogeHoge");
 			aa->SetPosition(Vector3(0.f, 200.f, 100.f));
-			aa->InitObject(50.f, 100.f);
-			auto ccc = aa->CreateComponent<CapsuleColliderComponent>();
-			ccc->InitCollisionObject(Vector3::Zero , 50.f, 100.f);
+			aa->InitObject(100.f, 100.f, 200.f);
+			auto bcc = aa->CreateComponent<BoxColliderComponent>();
+			bcc->InitCollisionObject(Vector3::Zero , 100.f, 100.f, 200.f);
 
 			{
 				auto aaa = mGame->SpawnActor<CapsuleActor>(aa);
@@ -114,21 +118,7 @@ or3::UnitY * 100.f);		acc->SetAmpitude(Vector3::UnitY * 100.f);
 				auto ccc = aaa->CreateComponent<CapsuleColliderComponent>();
 				ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
 			}
-
 		}
-	}
-
-	//敵
-	{
-		auto a = mGame->SpawnActor<SphereActor>();
-		a->SetPosition(Vector3(0.f, 0.f, 50.f));
-		a->SetScale(50.0f);
-		//AIコントローラーコンポーネントの生成
-		auto aiCtrlComp = a->CreateComponent<AIControllerComponent>();
-		aiCtrlComp->CreateStateMachine<EnemyAI00>();
-		aiCtrlComp->CreateStateMachine<EnemyAI01>();
-		aiCtrlComp->SetParam("TargetActor", mFollowActor);
-		aiCtrlComp->ChangeState("AI01");
 	}
 }
 

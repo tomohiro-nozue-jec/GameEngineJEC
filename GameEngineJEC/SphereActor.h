@@ -13,6 +13,7 @@ class SphereActor : public Actor
 {
 public:
 	SphereActor(class Game* game, Actor* parent = nullptr);
+	void InitObject(float radius);
 
 private:
 	class MeshComponent* mMeshComp;

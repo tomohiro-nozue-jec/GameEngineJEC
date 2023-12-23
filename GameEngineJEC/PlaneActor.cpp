@@ -18,3 +18,9 @@ PlaneActor::PlaneActor(Game* game, Actor* parent)
 	mMeshComp = CreateComponent<MeshComponent>();
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_plane.gpmesh"));
 }
+
+void PlaneActor::InitObject(float x, float y)
+{
+	mMeshComp->SetScale(Vector3(x, y, 1.f));
+	mRecomputeWorldTransform = true;
+}

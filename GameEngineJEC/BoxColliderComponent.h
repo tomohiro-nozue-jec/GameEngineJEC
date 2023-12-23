@@ -15,7 +15,7 @@ public:
 	BoxColliderComponent(class Actor* owner, int updateOrder = 100);
 	~BoxColliderComponent();
 
-	void InitCollisionObject(const class Vector3& center, const class Vector3& pos) override;
+	void InitCollisionObject(const class Vector3& center, float x, float y, float z) override;
 
 private:
 };

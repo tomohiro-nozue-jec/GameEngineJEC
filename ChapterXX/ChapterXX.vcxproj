@@ -155,7 +155,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="EnemyAIStateMachine.cpp" />
     <ClCompile Include="GoalActor.cpp" />
     <ClCompile Include="GoalComponent.cpp" />
     <ClCompile Include="GameMain.cpp" />
@@ -174,7 +173,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="EnemyAIStateMachine.h" />
     <ClInclude Include="GoalActor.h" />
     <ClInclude Include="GoalComponent.h" />
     <ClInclude Include="GameMain.h" />

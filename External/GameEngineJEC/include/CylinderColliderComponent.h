@@ -15,7 +15,7 @@ public:
 	CylinderColliderComponent(class Actor* owner, int updateOrder = 100);
 	~CylinderColliderComponent();
 
-	void InitCollisionObject(const class Vector3& center, const class Vector3& size) override;
+	void InitCollisionObject(const class Vector3& size, float radius, float height) override;
 
 private:
 };

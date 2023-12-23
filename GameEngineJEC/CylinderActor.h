@@ -13,6 +13,7 @@ class CylinderActor : public Actor
 {
 public:
 	CylinderActor(class Game* game, Actor* parent = nullptr);
+	void InitObject(float radius, float height);
 
 private:
 	class MeshComponent* mMeshComp;

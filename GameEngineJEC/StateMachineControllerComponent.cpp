@@ -11,6 +11,7 @@
 #include "SkeletalMeshComponent.h"
 #include "StateMachine.h"
 #include "StateMachineControllerComponent.h"
+#include <SDL/SDL_log.h>
 
 //コンストラクタ
 StateMachineControllerComponent::StateMachineControllerComponent(Actor* owner, int updateOrder)
@@ -37,19 +38,17 @@ void StateMachineControllerComponent::Update(float deltaTime)
 }
 
 
-void StateMachineControllerComponent::ChangeState(const std::string& name)
+int  StateMachineControllerComponent::ChangeState(const std::string& name)
 {
 	if (mChangeStateNameAtStart.compare("DumyState") == 0)
 	{
 		mChangeStateNameAtStart = name;
-		return;
+		return 0;
 	}
 
 	// First exit the current state
-	if (mCurrentState)
-	{
+	if( mCurrentState)
 		mCurrentState->OnExit();
-	}
 
 	// Try to find the new state from the map
 	auto iter = mStateMap.find(name);
@@ -58,12 +57,16 @@ void StateMachineControllerComponent::ChangeState(const std::string& name)
 		mCurrentState = iter->second;
 		// We're entering the new state
 		mCurrentState->OnEnter();
+
+		return 0;
 	}
 	else
 	{
-		//SDL_Log("Could not find AIState %s in state map", name.c_str());
+		SDL_Log("Could not find AIState %s in state map", name.c_str());
 		mCurrentState = nullptr;
 	}
+
+	return -1;
 }
 
 void StateMachineControllerComponent::RegisterState(StateMachine* state)

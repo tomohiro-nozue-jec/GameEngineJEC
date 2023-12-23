@@ -13,6 +13,7 @@ class PlaneActor : public Actor
 {
 public:
 	PlaneActor(class Game* game, Actor* parent = nullptr);
+	void InitObject(float x, float y);
 
 private:
 	class MeshComponent* mMeshComp;

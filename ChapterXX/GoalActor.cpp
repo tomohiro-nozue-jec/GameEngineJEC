@@ -16,7 +16,7 @@ GoalActor::GoalActor(Game* game, Actor* parent)
 
 	mBoxCollComp = CreateComponent<BoxColliderComponent>();
 	mBoxCollComp->SetIsTrigger(false);
-	mBoxCollComp->InitCollisionObject(Vector3::Zero, GetScale() * 0.5f);
+	mBoxCollComp->InitCollisionObject(Vector3::Zero, 300.f, 300.f, 40.f);
 }
 
 void GoalActor::UpdateActor(float deltaTime)

@@ -51,7 +51,7 @@ void Collider2DComponent::Update(float deltaTime)
 	if (!mIsRigidBody) {
 		auto pos = mOwner->GetPosition() + mCenter;
 		auto qt = mOwner->GetRotation();
-		mpBody->SetTransform(b2Vec2(pos.x * 0.01, pos.y * 0.01), 2.f * atan2(qt.z, qt.w));
+		mpBody->SetTransform(b2Vec2(pos.x * 0.01f, pos.y * 0.01f), 2.f * atan2(qt.z, qt.w));
 	}
 }
 
@@ -62,7 +62,7 @@ void Collider2DComponent::InitCollisionObject(const class Vector3& center, const
 
 	b2BodyDef bodyDef;
 	bodyDef.type = b2_staticBody;
-	auto pos = (mOwner->GetPosition() + mCenter) * 0.01;
+	auto pos = (mOwner->GetPosition() + mCenter) * 0.01f;
 	bodyDef.position.Set(pos.x, pos.y);
 	mpBody = mOwner->GetGame()->GetPhysBox2D()->AddRigidBody2D(&bodyDef);
 

@@ -23,12 +23,11 @@ BoxColliderComponent::~BoxColliderComponent()
 {
 }
 
-
-void BoxColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& size)
+void BoxColliderComponent::InitCollisionObject(const Vector3& center, float x, float y, float z)
 {
 	mCenter = center;
 
-	mpColShape = new btBoxShape(btVector3(btScalar(size.x), btScalar(size.y), btScalar(size.z)));
+	mpColShape = new btBoxShape(btVector3(btScalar(x * 0.5f), btScalar(y * 0.5f), btScalar(z * 0.5f)));
 
 	btTransform startTransform;
 	startTransform.setIdentity();
@@ -50,3 +49,4 @@ void BoxColliderComponent::InitCollisionObject(const Vector3& center, const Vect
 	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject);
 
 }
+

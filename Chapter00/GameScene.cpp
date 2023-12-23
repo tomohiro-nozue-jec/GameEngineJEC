@@ -47,8 +47,6 @@ void GameScene::LoadData()
 				auto ec = a->CreateComponent<EffectComponent>();
 				ec->SetEffect(mGame->GetEffectSystem()->GetEffect(efks[i]));
 			}
-			//auto scm = CreateComponent<SphereColliderComponent>();
-			//scm->SetCollisionObject(Vector3::Zero, 120.f);
 		}
 #endif
 
@@ -60,9 +58,9 @@ void GameScene::LoadData()
 
 		// Physics Test
 		{
-			a = mGame->SpawnActor<SphereActor>();
+			auto a = mGame->SpawnActor<SphereActor>();
 			a->SetPosition(Vector3(0.0f, 10.0f, 550.0f));
-			a->SetScale(100.f);
+			a->InitObject(50.f);
 			auto scm = a->CreateComponent<SphereColliderComponent>();
 			scm->InitCollisionObject(Vector3::Zero, 50.f);
 			scm->SetFriction(0.9f);
@@ -71,33 +69,30 @@ void GameScene::LoadData()
 
 		{
 			{
-				a = mGame->SpawnActor<CylinderActor>();
+				auto a = mGame->SpawnActor<CylinderActor>();
 				a->SetPosition(Vector3(0.0f, -400.0f, 700.0f));
-				auto scale = Vector3(100.0f, 100.0f, 300.0f);
-				a->SetScale(scale);
+				a->InitObject(100.f, 300.f);
 				auto ccm = a->CreateComponent<CylinderColliderComponent>();
-				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x / 2.f, scale.z/2.f));
+				ccm->InitCollisionObject(Vector3::Zero, 100.f, 300.f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 			}
 			{
-				a = mGame->SpawnActor<CylinderActor>();
+				auto a = mGame->SpawnActor<CylinderActor>();
 				a->SetPosition(Vector3(0.0f, -400.0f, 500.0f));
-				auto scale = Vector3(20.0f, 20.0f, 100.0f);
-				a->SetScale(scale);
+				a->InitObject(20.0f,100.0f);
 				auto ccm = a->CreateComponent<CylinderColliderComponent>();
-				ccm->InitCollisionObject(Vector3::Zero, Vector3(scale.x / 2.f, scale.x / 2.f, scale.z / 2.f));
+				ccm->InitCollisionObject(Vector3::Zero, 20.0f,100.0f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 			}
 
 			{
-				a = mGame->SpawnActor<SphereActor>();
+				auto a = mGame->SpawnActor<SphereActor>();
 				a->SetPosition(Vector3(0.0f, -400.0f, 200.0f));
-				auto scale = 100.0f;
-				a->SetScale(scale);
+				a->InitObject(50.f);
 				auto ccm = a->CreateComponent<SphereColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 50.f);
 				ccm->SetFriction(1.f);
@@ -109,21 +104,19 @@ void GameScene::LoadData()
 			{
 				auto a = mGame->SpawnActor<CapsuleActor>();
 				a->SetPosition(Vector3(0.0f, 400.0f, 600.0f));
-				auto scale = Vector3(100.0f, 100.0f, 300.0f);
-				a->SetScale(scale);
+				a->InitObject(100.0f, 300.0f);
 				auto ccm = a->CreateComponent<CapsuleColliderComponent>();
-				ccm->InitCollisionObject(Vector3::Zero, scale.x / 2.f, scale.z);
+				ccm->InitCollisionObject(Vector3::Zero, 100.0f, 300.0f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 			}
 			{
-				a = mGame->SpawnActor<SphereActor>();
+				auto a = mGame->SpawnActor<SphereActor>();
 				a->SetPosition(Vector3(0.0f, 410.0f, 200.0f));
-				auto scale = 100.f;
-				a->SetScale(scale);
+				a->InitObject(50.f);
 				auto ccm = a->CreateComponent<SphereColliderComponent>();
-				ccm->InitCollisionObject(Vector3::Zero, scale / 2.f);
+				ccm->InitCollisionObject(Vector3::Zero, 50.f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
 				auto rb = a->CreateComponent<RigidBodyComponent>();
@@ -131,26 +124,17 @@ void GameScene::LoadData()
 		}
 
 		{
-#if 1
-			a = mGame->SpawnActor<PlaneActor>();
+			auto a = mGame->SpawnActor<PlaneActor>();
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-			a->SetScale(Vector3(100000.0f, 100000.0f, 1.f));
+			a->InitObject(100000.f, 100000.f);
 			auto ccm = a->CreateComponent<StaticPlaneColliderComponent>();
 			ccm->InitCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 			ccm->SetRestitution(0.75f);
-#else
-			a = mGame->SpawnActor<PlaneActor>();
-			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
-			a->SetScale(Vector3(1.0f, 1.0f, 1.0f));
-			a->SetRotation(Quaternion(Vector3::UnitX, Math::ToRadians(20)));
-			auto ccm = a->CreateComponent<PlaneColliderComponent>();
-			ccm->SetCollisionObject(Vector3::Zero, Vector2(2000, 2000));
-#endif
 		}
 
 		//アニメーションの検証用
 		{
-			a = mGame->SpawnActor<Actor>();
+			auto a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(380.0f, 200.0f, 0.f));
 			a->SetScale(100.f);
@@ -170,7 +154,7 @@ void GameScene::LoadData()
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
-			a = mGame->SpawnActor<Actor>();
+			auto a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(380.0f, 200+300.0f, 0.f));
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
@@ -180,7 +164,7 @@ void GameScene::LoadData()
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
-			a = mGame->SpawnActor<Actor>();
+			auto a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(380.0f, 200 + 450.0f, 0.f));
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
@@ -190,7 +174,7 @@ void GameScene::LoadData()
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
-			a = mGame->SpawnActor<Actor>();
+			auto a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(380.0f, 200 + 600.0f, 0.f));
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
@@ -200,7 +184,7 @@ void GameScene::LoadData()
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
-			a = mGame->SpawnActor<Actor>();
+			auto a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(380.0f, 200 + 750.0f, 0.f));
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
@@ -210,7 +194,7 @@ void GameScene::LoadData()
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
-			a = mGame->SpawnActor<Actor>();
+			auto a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(380.0f, 200 + 900.0f, 0.f));
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
@@ -220,7 +204,7 @@ void GameScene::LoadData()
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
-			a = mGame->SpawnActor<Actor>();
+			auto a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(380.0f, 200 + 1050.0f, 0.f));
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
@@ -230,7 +214,7 @@ void GameScene::LoadData()
 			smc->SetScale(Vector3(100.f, 100.f, 100.f));
 		}
 		{
-			a = mGame->SpawnActor<Actor>();
+			auto a = mGame->SpawnActor<Actor>();
 			a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 			a->SetPosition(Vector3(380.0f, 200 + 1200.0f, 0.f));
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
@@ -241,7 +225,7 @@ void GameScene::LoadData()
 		}
 
 		{
-			a = mGame->SpawnActor<Actor>();
+			auto a = mGame->SpawnActor<Actor>();
 			a->SetPosition(Vector3(450.0f, 10.0f, 50.f));
 			a->SetScale(50.f);
 			auto smc = a->CreateComponent<SkeletalMeshComponent>();
@@ -253,28 +237,6 @@ void GameScene::LoadData()
 			//bcm->SetFriction(1.f);
 			//auto rb = a->CreateComponent<RigidBodyComponent>();
 			//rb->SetRigitBody();
-		}
-
-		{
-			//a = mGame->SpawnActor<CubeActor>();
-			//a->SetPosition(Vector3(-200.0f, 0.0f, 0.0f));
-			//a->SetScale(Vector3(100.f, 200.f, 200.f));
-			//auto bcm = a->CreateComponent<BoxColliderComponent>();
-			//bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 100, 100));
-			//bcm->SetRestitution(0.9f);
-			//auto rb = a->CreateComponent<RigidBodyComponent>();
-			//rb->SetRigitBody();
-		}
-
-		{
-			//a = mGame->SpawnActor<Actor>();
-			//a->SetPosition(Vector3(0.0f, 120.0f, -80.0f));
-			//a->SetRotation(Quaternion(Vector3::UnitX, Math::ToRadians(30)));
-			//auto mc = a->CreateComponent<MeshComponent>();
-			//auto mesh = mGame->GetRenderer()->GetMesh("Assets/xyz_cube_100.gpmesh");
-			//mc->SetMesh(mesh);
-			//auto bcm = a->CreateComponent<BoxColliderComponent>();
-			//bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
 		}
 	}
 
