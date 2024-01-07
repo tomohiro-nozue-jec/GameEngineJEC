@@ -49,8 +49,8 @@ Actor::~Actor()
 
 void Actor::Start()
 {
-	StartComponents();
 	StartActor();
+	StartComponents();
 }
 
 void Actor::Update(float deltaTime)
