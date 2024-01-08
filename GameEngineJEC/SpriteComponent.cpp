@@ -12,6 +12,8 @@
 #include "Actor.h"
 #include "Game.h"
 #include "Renderer.h"
+#include "VertexArray.h"
+
 
 SpriteComponent::SpriteComponent(Actor* owner, int drawOrder)
 	:Component(owner)
@@ -20,17 +22,24 @@ SpriteComponent::SpriteComponent(Actor* owner, int drawOrder)
 	,mWidth(0)
 	,mHeight(0)
 	,mVisible(true)
+	,mSpriteVerts(nullptr)
 {
 	mOwner->GetGame()->GetRenderer()->AddSprite(this);
+
 }
 
 SpriteComponent::~SpriteComponent()
 {
+	if(mSpriteVerts)
+		delete mSpriteVerts;
 	mOwner->GetGame()->GetRenderer()->RemoveSprite(this);
 }
 
 void SpriteComponent::Draw(Shader* shader)
 {
+	if(mSpriteVerts)
+		mSpriteVerts->SetActive();
+
 	if (mTexture)
 	{
 		// Scale the quad by the width/height of texture
@@ -48,6 +57,7 @@ void SpriteComponent::Draw(Shader* shader)
 		shader->SetMatrixUniform("uWorldTransform", world);
 		// Set current texture
 		mTexture->SetActive();
+
 		// Draw quad
 		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
 	}
@@ -58,4 +68,25 @@ void SpriteComponent::SetTexture(Texture* texture)
 	mTexture = texture;
 	mWidth = static_cast<float>(texture->GetWidth());
 	mHeight = static_cast<float>(texture->GetHeight());
+}
+
+void SpriteComponent::SetRect(float width, float height, const Vector2& topLeft, const Vector2& bottomRight)
+{
+	mWidth = width;
+	mHeight = height;
+
+	float vertices[] = {
+		-0.5f, 0.5f, 0.f, 0.f, 0.f, 0.0f, topLeft.x, topLeft.y, // top left
+		0.5f, 0.5f, 0.f, 0.f, 0.f, 0.0f, bottomRight.x, topLeft.y, // top right
+		0.5f,-0.5f, 0.f, 0.f, 0.f, 0.0f, bottomRight.x, bottomRight.y, // bottom right
+		-0.5f,-0.5f, 0.f, 0.f, 0.f, 0.0f, topLeft.x, bottomRight.y  // bottom left
+	};
+
+	unsigned int indices[] = {
+		0, 1, 2,
+		2, 3, 0
+	};
+
+	if (mSpriteVerts == nullptr)
+		mSpriteVerts = new VertexArray(vertices, 4, VertexArray::PosNormTex, indices, 6);
 }

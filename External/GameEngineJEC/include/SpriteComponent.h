@@ -9,6 +9,8 @@
 #pragma once
 #include "Component.h"
 #include "SDL/SDL.h"
+#include "JecMath.h"
+
 class SpriteComponent : public Component
 {
 public:
@@ -25,6 +27,8 @@ public:
 	bool GetVisible() const { return mVisible; }
 
 	void SetRect(float width, float height) { mWidth = width; mHeight = height; }
+	void SetRect(float width, float height, const Vector2 &topLeft, const Vector2 &bottomRight);
+
 
 protected:
 	class Texture* mTexture;
@@ -32,4 +36,6 @@ protected:
 	float mWidth;
 	float mHeight;
 	bool mVisible;
+
+	class VertexArray* mSpriteVerts;
 };

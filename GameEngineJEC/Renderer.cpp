@@ -340,12 +340,16 @@ void Renderer::Draw()
 		}
 	}
 
+	mSpriteShader->SetActive();
+	mSpriteVerts->SetActive();
 	// Draw any UI screens
 	for (auto ui : mGame->GetUIStack())
 	{
 		ui->Draw(mSpriteShader);
 	}
 
+	mSpriteShader->SetActive();
+	mSpriteVerts->SetActive();
 	// Draw any UI screens
 	for (auto ps : mGame->GetPrintStrings())
 	{
