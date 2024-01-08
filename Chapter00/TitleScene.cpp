@@ -11,44 +11,51 @@ TitleScene::TitleScene(Game* game) : Scene(game)
 
 void TitleScene::LoadData()
 {
+	Scene::LoadData();
+
 	// Load English text
 	mGame->LoadText("Assets/English.gptext");
 
 	mGame->GetRenderer()->SetIsDepthShadow(false);
 
-	//ƒXƒvƒ‰ƒCƒg
+	//タイトルロゴ
 	{
 		auto a = mGame->SpawnActor<Actor>();
-		auto mc = a->CreateComponent<SpriteComponent>();
+		a->SetName("Title");
+		auto sc = a->CreateComponent<SpriteComponent>();
 		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
-		mc->SetTexture(img);
+		sc->SetTexture(img);
+		sc->SetRect(img->GetWidth() * 0.5f, img->GetHeight() * 0.5f);
 
-		a->SetScale(0.5);
 		a->SetPosition(Vector3(0.f, -500.f, 0.f));
 		a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(15.f)));
 
 		auto c2dc = a->CreateComponent<Collider2DComponent>();
-		c2dc->InitCollisionObject(Vector3::Zero, Vector2(img->GetWidth() * 0.5f * 0.5f, img->GetHeight() * 0.5f * 0.5f));
+		/*c2dc->SetIsTrigger(true);*/
+		c2dc->InitCollisionObject(Vector3::Zero, img->GetWidth() * 0.5f, img->GetHeight() * 0.5f);
 
-		auto sc = a->CreateComponent<SampleComponent>();
 	}
 
-	//ƒXƒvƒ‰ƒCƒg
-	for (int i = 0; i < 3; i++)
+#if 1
+	//スプライトのテスト
+	for (int i = 0; i < 100; i++)
 	{
 		auto a = mGame->SpawnActor<Actor>();
+		std::string str = std::to_string(i);
+		a->SetName("Sprite" + str);
 		auto mc = a->CreateComponent<SpriteComponent>();
 		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
 		mc->SetTexture(img);
+		mc->SetRect(img->GetWidth() *0.25f, img->GetHeight() * 0.25f);
 
-		a->SetScale(0.25);
 		a->SetPosition(Vector3(0.f, 500.f + img->GetHeight() * i * 0.25f, 0.f));
 
 		auto c2dc = a->CreateComponent<Collider2DComponent>();
-		c2dc->InitCollisionObject(Vector3::Zero, Vector2(img->GetWidth() * 0.5f * 0.25f, img->GetHeight() * 0.5f * 0.25f));
+		c2dc->InitCollisionObject(Vector3::Zero, img->GetWidth() * 0.25f, img->GetHeight() * 0.25f);
 
 		auto rb2dc = a->CreateComponent<RigidBody2DComponent>();
 	}
+#endif
 }
 
 void TitleScene::UnloadData()
@@ -62,5 +69,6 @@ void TitleScene::GenerateOutput()
 
 	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
 		mGame->SetScene(std::make_unique<GameScene>(mGame));
+		//mGame->SetScene(std::make_unique<TitleScene>(mGame));
 	}
 }

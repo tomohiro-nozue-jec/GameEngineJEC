@@ -49,8 +49,8 @@ Actor::~Actor()
 
 void Actor::Start()
 {
-	StartComponents();
 	StartActor();
+	StartComponents();
 }
 
 void Actor::Update(float deltaTime)
@@ -221,4 +221,36 @@ void Actor::OnTriggerExit(const Collision& other)
 	}
 }
 
+void Actor::OnCollisionEnter(const Collision2D& other)
+{
+	for (auto comp : mComponents)
+	{
+		comp->OnCollisionEnter(other);
+	}
+}
+
+void Actor::OnCollisionExit(const Collision2D& other)
+{
+	for (auto comp : mComponents)
+	{
+		comp->OnCollisionExit(other);
+	}
+
+}
+
+void Actor::OnTriggerEnter(const Collision2D& other)
+{
+	for (auto comp : mComponents)
+	{
+		comp->OnTriggerEnter(other);
+	}
+}
+
+void Actor::OnTriggerExit(const Collision2D& other)
+{
+	for (auto comp : mComponents)
+	{
+		comp->OnTriggerExit(other);
+	}
+}
 

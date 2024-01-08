@@ -61,7 +61,6 @@ void RigidBodyComponent::Start()
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(cc);
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(cc->GetGhostObject());
 		cc->SetIsRigidBody(true);
-		cc->RemoveGhostObject();
 	}
 
 	/// Create Dynamic Objects

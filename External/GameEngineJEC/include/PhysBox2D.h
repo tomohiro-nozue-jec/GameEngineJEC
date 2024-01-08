@@ -12,6 +12,7 @@
 #include <functional>
 #include "JecMath.h"
 
+
 class PhysBox2D
 {
 public:
@@ -40,4 +41,28 @@ private:
 
 	//Box2Dの初期化
 	class b2World *mpWorld;
+
+
+	class MyContactListener *mpContactListener;
+};
+
+
+class Collision2D {
+public:
+	class b2Fixture* mFixture;
+	Vector3 mPoint;
+	Vector3 mNormal;
+	class Actor* mActor;
+	class RigidBody2DComponent* mRBComponet;
+	Matrix4 mTransform;
+};
+
+
+#include "box2d.h"
+class MyContactListener : public b2ContactListener
+{
+public:
+	void BeginContact(b2Contact* contact) override;
+	bool StayContact(b2Contact* contact);
+	void EndContact(b2Contact* contact) override;
 };

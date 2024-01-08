@@ -13,6 +13,8 @@ GameScene::GameScene(Game* game) : Scene(game)
 
 void GameScene::LoadData()
 {
+	Scene::LoadData();
+
 	new HUD(mGame);
 
 	mGame->GetRenderer()->SetIsDepthShadow(true);

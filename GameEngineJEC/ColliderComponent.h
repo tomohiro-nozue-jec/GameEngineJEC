@@ -19,7 +19,6 @@ public:
 	~ColliderComponent();
 
 	class btPairCachingGhostObject* GetGhostObject() { return mpGhostObject; }
-	void RemoveGhostObject();
 	class btCollisionShape* GetCollisionShape() { return mpColShape; }
 	void Update(float deltaTime);
 

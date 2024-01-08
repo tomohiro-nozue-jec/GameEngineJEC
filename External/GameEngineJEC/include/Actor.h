@@ -292,6 +292,34 @@ public:
 	*/
 	virtual void OnTriggerExit(const class Collision& other);
 
+
+	/**
+	* 他の コライダ と接触したときに呼び出される
+	*
+	* @param[out] other 衝突イベントと関連する Collision データ
+	*/
+	virtual void OnCollisionEnter(const class Collision2D& other);
+	/**
+	* 他の コライダ と離れたときに呼び出される
+	*
+	* @param[out] other 衝突イベントと関連する Collision データ
+	*/
+	virtual void OnCollisionExit(const class Collision2D& other);
+
+	/**
+	* 他の トリガーコリジョン と接触したときに呼び出される
+	*
+	* @param[out] other 衝突イベントと関連する Collision データ
+	*/
+	virtual void OnTriggerEnter(const class Collision2D& other);
+	/**
+	* 他の トリガーコリジョン と離れたときに呼び出される
+	*
+	* @param[out] other 衝突イベントと関連する Collision データ
+	*/
+	virtual void OnTriggerExit(const class Collision2D& other);
+
+
 	/**
 	* 名前を設定
 	*
