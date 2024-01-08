@@ -22,27 +22,19 @@ Collider2DComponent::Collider2DComponent(Actor* owner, int updateOrder)
 	, mpBody(nullptr)
 {
 	mOwner->GetGame()->GetPhysBox2D()->AddCollider2DComponent(this);
+	mCount.clear();
 }
 
 Collider2DComponent::~Collider2DComponent()
 {
-	//if (mpGhostObject) {
-	//	mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(this);
-	//	mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(mpGhostObject);
-	//	delete mpGhostObject;
-	//}
-
-	//if (mpColShape) delete mpColShape;
-
-	//mOwner->GetGame()->GetPhysWorldEx()->RemoveColliderComponent(this);
-	//mCount.clear();
-
 	if (mpBody)
 	{
 		mOwner->GetGame()->GetPhysBox2D()->RemoveCollider2DComponent(this);
 		//delete mpBody;
 	}
 	mOwner->GetGame()->GetPhysBox2D()->RemoveRigidBody2D(mpBody);
+
+	mCount.clear();
 }
 
 void Collider2DComponent::Update(float deltaTime)
@@ -53,10 +45,12 @@ void Collider2DComponent::Update(float deltaTime)
 		auto qt = mOwner->GetRotation();
 		mpBody->SetTransform(b2Vec2(pos.x * 0.01f, pos.y * 0.01f), 2.f * atan2(qt.z, qt.w));
 	}
+
+	mIsStayEx.clear();
 }
 
 
-void Collider2DComponent::InitCollisionObject(const class Vector3& center, const class Vector2& size)
+void Collider2DComponent::InitCollisionObject(const class Vector3& center, float width, float height)
 {
 	mCenter = center;
 
@@ -64,6 +58,9 @@ void Collider2DComponent::InitCollisionObject(const class Vector3& center, const
 	bodyDef.type = b2_staticBody;
 	auto pos = (mOwner->GetPosition() + mCenter) * 0.01f;
 	bodyDef.position.Set(pos.x, pos.y);
+	bodyDef.position.Set(pos.x, pos.y);
+	bodyDef.userData.pointer = reinterpret_cast<uintptr_t>(this);
+
 	mpBody = mOwner->GetGame()->GetPhysBox2D()->AddRigidBody2D(&bodyDef);
 
 	//b2MassData mass;
@@ -71,7 +68,7 @@ void Collider2DComponent::InitCollisionObject(const class Vector3& center, const
 	//mpBody->SetMassData(&mass);
 
 	b2PolygonShape shape;
-	shape.SetAsBox(size.x * 0.01f, size.y * 0.01f);
+	shape.SetAsBox(width * 0.01f * 0.5f, height * 0.01f * 0.5f);
 
 	b2FixtureDef fixture;
 	fixture.shape = &shape;

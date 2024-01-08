@@ -9,7 +9,7 @@
 #pragma once
 #include "Component.h"
 #include "JecMath.h"
-//#include <map>
+#include <map>
 
 class Collider2DComponent : public Component
 {
@@ -29,36 +29,36 @@ public:
 
 	void SetIsRigidBody(bool isRigidBody) { mIsRigidBody = isRigidBody; }
 
-	//bool IsStayEx(class btCollisionObject* pco) { return mIsStayEx[pco]; }
-	//void SetIsStayEx(class btCollisionObject* pco, bool isStay) { mIsStayEx[pco]= isStay; }
+	bool IsStayEx(class b2Body* pco) { return mIsStayEx[pco]; }
+	void SetIsStayEx(class b2Body* pco, bool isStay) { mIsStayEx[pco]= isStay; }
 
-	//bool IsEnter(class btCollisionObject* pco) {
-	//	if (mCount[pco] == 0) {
-	//		return true;
-	//	}
-	//	else {
-	//		return false;
-	//	}
-	//}
-	//bool IsStay(class btCollisionObject* pco) {
-	//	if (mCount[pco] > 0) {
-	//		return true;
-	//	}
-	//	else {
-	//		return false;
-	//	}
-	//}
+	bool IsEnter(class b2Body* pco) {
+		if (mCount[pco] == 0) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
+	bool IsStay(class b2Body* pco) {
+		if (mCount[pco] > 0) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
 
-	//bool IsExit(class btCollisionObject* pco) {
-	//	if (mCount[pco] > 0) {
-	//		return true;
-	//	}
-	//	else {
-	//		return false;
-	//	}
-	//}
-	//void IncCount(class btCollisionObject* pco) { mCount[pco]++; }
-	//void ClearCount(class btCollisionObject* pco) { mCount[pco]= 0; }
+	bool IsExit(class b2Body* pco) {
+		if (mCount[pco] > 0) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
+	void IncCount(class b2Body* pco) { mCount[pco]++; }
+	void ClearCount(class b2Body* pco) { mCount[pco]= 0; }
 
 	//void SetFriction(float f);
 	//float GetFriction();
@@ -67,15 +67,7 @@ public:
 
 	Vector3 GetCenter() { return mCenter; }
 
-	//virtual void InitCollisionObject(const class Vector3& center) {};
-	//virtual void InitCollisionObject(const class Vector3& center, const class Vector3& size) {};
-	void InitCollisionObject(const class Vector3& center, const class Vector2& size);
-	//virtual void InitCollisionObject(const class Vector3& center, float radius) {};
-	//virtual void InitCollisionObject(const class Vector3& center, float radius, float height) {};
-	//virtual void InitCollisionObject(const class Vector3& center, const class Vector3& normal, float constant) {};
-
-	//void updateAction(class btCollisionWorld* collisionWorld, btScalar deltaTimeStep)override;
-	//void debugDraw(btIDebugDraw* debugDrawer) override {}
+	void InitCollisionObject(const class Vector3& center, float width, float height);
 
 protected:
 
@@ -84,6 +76,6 @@ protected:
 	Vector3 mCenter;
 	bool mIsTrigger;
 	bool mIsRigidBody;
-	//std::map<class btCollisionObject *, bool> mIsStayEx;
-	//std::map<class btCollisionObject*, int> mCount;
+	std::map<class b2Body*, bool> mIsStayEx;
+	std::map<class b2Body*, int> mCount;
 };

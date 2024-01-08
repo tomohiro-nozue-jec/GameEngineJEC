@@ -85,12 +85,6 @@ static  bool ContactProcessedCallBack(btManifoldPoint& cp, void* body0, void* bo
 	ColliderComponent* cc0 = (ColliderComponent*)((btCollisionObject*)body0)->getUserPointer();
 	ColliderComponent* cc1 = (ColliderComponent*)((btCollisionObject*)body1)->getUserPointer();
 
-	//struct Collider cc0
-	{
-		auto actor = cc1->GetOwner();
-		//auto rigitbody = cc1->GetRigitBody();
-		auto isTrigger = cc1->IsTrigger();
-	}
 	if (!cc0->IsStayEx((btCollisionObject*)body1)) {
 		if (cc0->IsTrigger()) {
 			cc0->GetOwner()->OnTriggerStay();

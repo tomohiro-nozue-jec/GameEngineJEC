@@ -20,15 +20,16 @@ public:
 	virtual void SetTexture(class Texture* texture);
 
 	int GetDrawOrder() const { return mDrawOrder; }
-	int GetTexHeight() const { return mTexHeight; }
-	int GetTexWidth() const { return mTexWidth; }
 
 	void SetVisible(bool visible) { mVisible = visible; }
 	bool GetVisible() const { return mVisible; }
+
+	void SetRect(float width, float height) { mWidth = width; mHeight = height; }
+
 protected:
 	class Texture* mTexture;
 	int mDrawOrder;
-	int mTexWidth;
-	int mTexHeight;
+	float mWidth;
+	float mHeight;
 	bool mVisible;
 };

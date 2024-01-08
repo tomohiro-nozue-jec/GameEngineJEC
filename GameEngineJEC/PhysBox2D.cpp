@@ -12,10 +12,14 @@
 #include "Actor.h"
 #include "box2d.h"
 #include "Collider2DComponent.h"
+#include "RigidBody2DComponent.h"
+
+
 
 PhysBox2D::PhysBox2D(Game* game)
 	:mGame(game)
 	, mpWorld(nullptr)
+	, mpContactListener(nullptr)
 {
 }
 
@@ -27,23 +31,8 @@ bool PhysBox2D::Initialize()
 	// 物理世界の作成
 	mpWorld = new b2World(gravity);
 
-	//地面（テスト）
-	//{
-	//	b2EdgeShape ground;
-	//	ground.SetTwoSided(
-	//		b2Vec2(-1000.0f * 0.01f, -768.f * 0.5f * 0.01f),
-	//		b2Vec2( 1000.0f * 0.01f, -768.f * 0.5f * 0.01f)
-	//	);
-
-	//	b2FixtureDef groundFixture;
-	//	groundFixture.shape = &ground;
-
-	//	b2BodyDef groundBodyDef;
-	//	groundBodyDef.position.Set(0.0f, 0.0f);
-
-	//	b2Body* groundBody = mpWorld->CreateBody(&groundBodyDef);
-	//	groundBody->CreateFixture(&groundFixture);
-	//}
+	mpContactListener = new MyContactListener();
+	mpWorld->SetContactListener(mpContactListener);
 
 	return true;
 }
@@ -52,12 +41,21 @@ void PhysBox2D::Shutdown()
 {
 	if (mpWorld)
 		delete mpWorld;
+
+	if(mpContactListener)
+		delete mpContactListener;
 }
 
 void PhysBox2D::Update(float deltaTime)
 {
 	// 物理世界の更新
 	mpWorld->Step(deltaTime, 10, 4);
+
+	for (b2Contact* contact = mpWorld->GetContactList(); contact; contact = contact->GetNext()) {
+		if (contact->IsTouching()) {
+			mpContactListener->StayContact(contact);
+		}
+	}
 }
 
 b2Body* PhysBox2D::AddRigidBody2D(b2BodyDef* pRigidBody2DDef)
@@ -88,4 +86,143 @@ void PhysBox2D::RemoveCollider2DComponent(Collider2DComponent* pCollider2DCompon
 }
 
 
+void MyContactListener::BeginContact(b2Contact* contact)
+{
+	//printf("BeginContact\n");
 
+	b2Fixture* fixture0 = contact->GetFixtureA();
+	b2Fixture* fixture1 = contact->GetFixtureB();
+	b2Body* body0 = contact->GetFixtureA()->GetBody();
+	b2Body* body1 = contact->GetFixtureB()->GetBody();
+
+	// ユーザーデータを独自のデータ型にキャスト
+	Collider2DComponent* cc0= (Collider2DComponent*)(body0->GetUserData().pointer);
+	Collider2DComponent* cc1= (Collider2DComponent*)(body1->GetUserData().pointer);
+
+	b2WorldManifold worldManifold;
+	contact->GetWorldManifold(&worldManifold);
+	// 衝突点
+	b2Vec2 point = worldManifold.points[0];
+	// 衝突時の法線
+	auto normal= worldManifold.normal;
+
+
+	if (cc0->IsEnter(body1)) {
+		Collision2D other;
+		other.mFixture = fixture1;
+		other.mPoint= Vector3(point.x*100.f, point.y*100.f, 0.f);
+		other.mNormal = Vector3(normal.x, normal.y, 0.f);
+		other.mActor = cc1->GetOwner();
+		other.mRBComponet = cc1->GetOwner()->GetComponent<RigidBody2DComponent>();
+		other.mTransform = cc1->GetOwner()->GetWorldTransform();
+
+		if (cc0->IsTrigger()) {
+			cc0->GetOwner()->OnTriggerEnter(other);
+		}
+		else {
+			cc0->GetOwner()->OnCollisionEnter(other);
+		}
+		cc0->IncCount(body1);
+	}
+
+	if (cc1->IsEnter(body0)) {
+		Collision2D other;
+		other.mFixture = fixture0;
+		other.mPoint = Vector3(point.x * 100.f, point.y * 100.f, 0.f);
+		other.mNormal = Vector3(-normal.x, -normal.y, 0.f);
+		other.mActor = cc0->GetOwner();
+		other.mRBComponet = cc0->GetOwner()->GetComponent<RigidBody2DComponent>();
+		other.mTransform = cc0->GetOwner()->GetWorldTransform();
+
+		if (cc1->IsTrigger()) {
+			cc1->GetOwner()->OnTriggerEnter(other);
+		}
+		else {
+			cc1->GetOwner()->OnCollisionEnter(other);
+		}
+		cc1->IncCount(body0);
+	}
+}
+
+
+bool MyContactListener::StayContact(b2Contact* contact)
+{
+	//printf("StayContact\n");
+
+	b2Fixture* fixture0 = contact->GetFixtureA();
+	b2Fixture* fixture1 = contact->GetFixtureB();
+	b2Body* body0 = fixture0->GetBody();
+	b2Body* body1 = fixture1->GetBody();
+
+	// ユーザーデータを独自のデータ型にキャスト
+	Collider2DComponent* cc0 = (Collider2DComponent*)(body0->GetUserData().pointer);
+	Collider2DComponent* cc1 = (Collider2DComponent*)(body1->GetUserData().pointer);
+
+	if (!cc0->IsStayEx( body1)) {
+		if (cc0->IsTrigger()) {
+			cc0->GetOwner()->OnTriggerStay();
+		}
+		else {
+			cc0->GetOwner()->OnCollisionStay();
+		}
+		cc0->SetIsStayEx( body1, true);
+	}
+
+	if (!cc1->IsStayEx( body0)) {
+		//printf("Processed cc1\n");
+		if (cc1->IsTrigger()) {
+			cc1->GetOwner()->OnTriggerStay();
+		}
+		else {
+			cc1->GetOwner()->OnCollisionStay();
+		}
+		cc1->SetIsStayEx( body0, true);
+	}
+
+	return true;
+}
+
+
+void MyContactListener::EndContact(b2Contact* contact)
+{
+	//printf("EndContact\n");
+
+	b2Fixture* fixture0 = contact->GetFixtureA();
+	b2Fixture* fixture1 = contact->GetFixtureB();
+	b2Body* body0 = fixture0->GetBody();
+	b2Body* body1 = fixture1->GetBody();
+
+	// ユーザーデータを独自のデータ型にキャスト
+	Collider2DComponent* cc0 = (Collider2DComponent*)(body0->GetUserData().pointer);
+	Collider2DComponent* cc1 = (Collider2DComponent*)(body1->GetUserData().pointer);
+
+	if (cc0->IsExit(body1)) {
+		Collision2D other;
+		other.mFixture = fixture1;
+		other.mActor = cc1->GetOwner();
+		other.mRBComponet = cc1->GetOwner()->GetComponent<RigidBody2DComponent>();
+
+		if (cc0->IsTrigger()) {
+			cc0->GetOwner()->OnTriggerExit(other);
+		}
+		else {
+			cc0->GetOwner()->OnCollisionExit(other);
+		}
+		cc0->ClearCount(body1);
+	}
+
+	if (cc1->IsExit(body0)) {
+		Collision2D other;
+		other.mFixture = fixture0;
+		other.mActor = cc0->GetOwner();
+		other.mRBComponet = cc0->GetOwner()->GetComponent<RigidBody2DComponent>();
+
+		if (cc1->IsTrigger()) {
+			cc1->GetOwner()->OnTriggerExit(other);
+		}
+		else {
+			cc1->GetOwner()->OnCollisionExit(other);
+		}
+		cc1->ClearCount(body0);
+	}
+}

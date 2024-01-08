@@ -17,8 +17,8 @@ SpriteComponent::SpriteComponent(Actor* owner, int drawOrder)
 	:Component(owner)
 	,mTexture(nullptr)
 	,mDrawOrder(drawOrder)
-	,mTexWidth(0)
-	,mTexHeight(0)
+	,mWidth(0)
+	,mHeight(0)
 	,mVisible(true)
 {
 	mOwner->GetGame()->GetRenderer()->AddSprite(this);
@@ -35,8 +35,8 @@ void SpriteComponent::Draw(Shader* shader)
 	{
 		// Scale the quad by the width/height of texture
 		Matrix4 scaleMat = Matrix4::CreateScale(
-			static_cast<float>(mTexWidth),
-			static_cast<float>(mTexHeight),
+			mWidth,
+			mHeight,
 			1.0f);
 		
 		Matrix4 world = scaleMat * mOwner->GetWorldTransform();
@@ -56,7 +56,6 @@ void SpriteComponent::Draw(Shader* shader)
 void SpriteComponent::SetTexture(Texture* texture)
 {
 	mTexture = texture;
-	// Set width/height
-	mTexWidth = texture->GetWidth();
-	mTexHeight = texture->GetHeight();
+	mWidth = static_cast<float>(texture->GetWidth());
+	mHeight = static_cast<float>(texture->GetHeight());
 }
