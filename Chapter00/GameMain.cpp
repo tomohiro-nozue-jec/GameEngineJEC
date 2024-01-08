@@ -11,6 +11,7 @@
 #include "GameEngineJec.h"
 #include "GameScene.h"
 #include "SampleGame00Scene.h"
+#include "TitleScene.h"
 
 GameMain::GameMain():Game()
 	, mScore(0)
@@ -22,7 +23,7 @@ bool GameMain::Initialize()
 {
 	Game::Initialize();
 
-	SetScene(std::make_unique<SampleGame00Scene>(this));
+	SetScene(std::make_unique<TitleScene>(this));
 
 	return true;
 }

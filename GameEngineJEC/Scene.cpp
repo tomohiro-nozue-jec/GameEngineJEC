@@ -26,23 +26,18 @@ Scene::Scene(Game* game)
 	:mGame(game)
 	,mDeltaTime(0.05f)
 	,mTimeDilation(1.f)
+	,mDebugPrint(nullptr)
 {
 	mTicksCount = SDL_GetTicks();
-
-	for (int i = 0; i < 16; i++) {
-		auto debugsPrint= mGame->CreatePrintText();
-		mDebugPrints.push_back(debugsPrint);
-	}
 }
 
 Scene::~Scene()
 {
-	while (!mDebugPrints.empty())
-	{
-		delete mDebugPrints.back();
-		mDebugPrints.pop_back();
+}
 
-	}
+void Scene::LoadData()
+{
+	mDebugPrint = mGame->CreatePrintText();
 }
 
 void Scene::UpdateGame()
@@ -143,6 +138,29 @@ void Scene::UpdateGame()
 			++iter;
 		}
 	}
+
+
+	//Debug Print
+	{
+		int countActor = 0;
+		int countComponent = 0;
+
+		countActor = (int)(mGame)->GetActors().size();
+
+		countComponent = 0;
+		{
+			for (auto actor : mGame->GetActors())
+			{
+				countComponent += (int)(actor->GetComponents().size());
+			}
+		}
+
+		char buffer[255];
+		sprintf_s(buffer, 255, "Actor: % 4d Component: % 4d", countActor, countComponent);
+
+		mDebugPrint->SetString(buffer, Vector2(0.f, 0.f), Color::Red, 32);
+	}
+
 }
 
 void Scene::UpdateAfterGame()
@@ -189,28 +207,16 @@ void Scene::UnloadData()
 		delete mGame->GetUIStack().back();
 		mGame->GetUIStack().pop_back();
 	}
+
+	// Clear PrintStrings
+	while (!mGame->GetPrintStrings().empty())
+	{
+		delete mGame->GetPrintStrings().back();
+	}
+
 }
 
 void Scene::GenerateOutput()
 {
 	mGame->GetRenderer()->Draw();
-	{
-		int countActor = 0;
-		int countComponent = 0;
-
-		countActor = (int)(mGame)->GetActors().size();
-
-		countComponent = 0;
-		{
-			for (auto actor : mGame->GetActors())
-			{
-				countComponent += (int)(actor->GetComponents().size());
-			}
-		}
-
-		char buffer[255];
-		sprintf_s(buffer, 255, "Actor: % 4d Component: % 4d", countActor, countComponent);
-
-		mDebugPrints[0]->SetString(buffer, Vector2(0.f, 0.f), Color::Red, 32);
-	}
 }

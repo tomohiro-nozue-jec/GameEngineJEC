@@ -27,7 +27,7 @@ void SampleComponent::Update(float deltaTime)
 	{
 		auto pos = c2dcm->GetBody()->GetPosition();
 		auto vec = c2dcm->GetBody()->GetLinearVelocity();
-		printf("pos.x=%f,pos.y=%f vec.x= %f, vec.y= %f\n", pos.x, pos.y, vec.x, vec.y);
+		printf("pos.x=%f,pos.y=%f vec.x= %f, vec.y= %f\n", pos.x * 100.f, pos.y * 100.f, vec.x * 100.f, vec.y * 100.f);
 	}
 }
 

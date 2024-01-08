@@ -28,7 +28,6 @@ PrintString::PrintString(Game* game)
 PrintString::~PrintString()
 {
 	mGame->RemovePrintString(this);
-
 	if (mText)
 	{
 		mText->Unload();

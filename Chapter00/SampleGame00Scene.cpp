@@ -14,6 +14,8 @@ SampleGame00Scene::SampleGame00Scene(Game* game) : Scene(game)
 
 void SampleGame00Scene::LoadData()
 {
+	Scene::LoadData();
+
 	mGame->GetRenderer()->SetIsDepthShadow(false);
 
 	//Arrow
@@ -81,7 +83,7 @@ void SampleGame00Scene::LoadData()
 		a->SetPosition(Vector3(0.f, 0.f, -0.f));
 		a->InitObject(1000.f, 1000.f, 20.f);
 		bcm = a->CreateComponent<BoxColliderComponent>();
-		bcm->SetIsTrigger(false);
+		bcm->SetIsTrigger(true);
 		bcm->InitCollisionObject(Vector3::Zero,1000.f, 1000.f, 20.f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
@@ -117,19 +119,17 @@ void SampleGame00Scene::LoadData()
 	}
 
 	//Score
-	mpScoreString = new PrintString( mGame);
-	mpScoreString->SetString("得点");
+	{
+		mpScoreString = mGame->CreatePrintText();
+		mpScoreString->SetString("得点");
 
-	((GameMain*)mGame)->SetScore(0);
-
-
+		((GameMain*)mGame)->SetScore(0);
+	}
 }
 
 void SampleGame00Scene::UnloadData()
 {
 	Scene::UnloadData();
-
-	if (mpScoreString) delete mpScoreString;
 }
 
 void SampleGame00Scene::UpdateGame()
@@ -141,6 +141,7 @@ void SampleGame00Scene::UpdateGame()
 		sprintf_s(buffer, 255, "得点 %4d", ((GameMain*)mGame)->GetScore());
 		mpScoreString->SetString(buffer, Vector2(20.f, 20.f), Color::Red, 64);
 	}
+
 }
 
 void SampleGame00Scene::GenerateOutput()

@@ -20,7 +20,7 @@ private:
 
 protected:
 	class Game* mGame;
-	std::vector<class PrintString*> mDebugPrints;
+	class PrintString *mDebugPrint;
 
 	// システム時間を取得しておく
 public:
@@ -31,7 +31,7 @@ public:
 	virtual void UpdateGame();
 	virtual void UpdateAfterGame();
 	virtual void GenerateOutput();
-	virtual void LoadData() {};
+	virtual void LoadData();
 	virtual void UnloadData();
 	float GetDeltaTime() { return mDeltaTime; }
 	void SetTimeDilation(float timeDilation) { mTimeDilation = timeDilation; }

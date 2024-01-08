@@ -56,7 +56,7 @@ public:
 	std::vector<class UIScreen*>& GetUIStack() { return mUIStack; }
 	void PushUI(class UIScreen* screen);
 
-	PrintString* CreatePrintText(void);
+	class PrintString* CreatePrintText(void);
 	std::vector<class PrintString*>& GetPrintStrings() { return mPrintStrings; }
 	void AddPrintString(class PrintString* printString);
 	void RemovePrintString(class PrintString* printString);
