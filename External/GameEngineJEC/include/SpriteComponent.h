@@ -27,7 +27,7 @@ public:
 	bool GetVisible() const { return mVisible; }
 
 	void SetRect(float width, float height) { mWidth = width; mHeight = height; }
-	void SetRect(float width, float height, const Vector2 &topLeft, const Vector2 &bottomRight);
+	void SetRect(float width, float height, const Vector2 &textTopLeft, const Vector2 &TexWidth);
 
 
 protected:
@@ -36,6 +36,9 @@ protected:
 	float mWidth;
 	float mHeight;
 	bool mVisible;
+
+	float mTexWidth;
+	float mTexHeight;
 
 	class VertexArray* mSpriteVerts;
 };

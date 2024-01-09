@@ -117,10 +117,10 @@ void MyContactListener::BeginContact(b2Contact* contact)
 		other.mTransform = cc1->GetOwner()->GetWorldTransform();
 
 		if (cc0->IsTrigger()) {
-			cc0->GetOwner()->OnTriggerEnter(other);
+			cc0->GetOwner()->OnTriggerEnter2D(other);
 		}
 		else {
-			cc0->GetOwner()->OnCollisionEnter(other);
+			cc0->GetOwner()->OnCollisionEnter2D(other);
 		}
 		cc0->IncCount(body1);
 	}
@@ -135,10 +135,10 @@ void MyContactListener::BeginContact(b2Contact* contact)
 		other.mTransform = cc0->GetOwner()->GetWorldTransform();
 
 		if (cc1->IsTrigger()) {
-			cc1->GetOwner()->OnTriggerEnter(other);
+			cc1->GetOwner()->OnTriggerEnter2D(other);
 		}
 		else {
-			cc1->GetOwner()->OnCollisionEnter(other);
+			cc1->GetOwner()->OnCollisionEnter2D(other);
 		}
 		cc1->IncCount(body0);
 	}
@@ -160,10 +160,10 @@ bool MyContactListener::StayContact(b2Contact* contact)
 
 	if (!cc0->IsStayEx( body1)) {
 		if (cc0->IsTrigger()) {
-			cc0->GetOwner()->OnTriggerStay();
+			cc0->GetOwner()->OnTriggerStay2D();
 		}
 		else {
-			cc0->GetOwner()->OnCollisionStay();
+			cc0->GetOwner()->OnCollisionStay2D();
 		}
 		cc0->SetIsStayEx( body1, true);
 	}
@@ -171,10 +171,10 @@ bool MyContactListener::StayContact(b2Contact* contact)
 	if (!cc1->IsStayEx( body0)) {
 		//printf("Processed cc1\n");
 		if (cc1->IsTrigger()) {
-			cc1->GetOwner()->OnTriggerStay();
+			cc1->GetOwner()->OnTriggerStay2D();
 		}
 		else {
-			cc1->GetOwner()->OnCollisionStay();
+			cc1->GetOwner()->OnCollisionStay2D();
 		}
 		cc1->SetIsStayEx( body0, true);
 	}
@@ -203,10 +203,10 @@ void MyContactListener::EndContact(b2Contact* contact)
 		other.mRBComponet = cc1->GetOwner()->GetComponent<RigidBody2DComponent>();
 
 		if (cc0->IsTrigger()) {
-			cc0->GetOwner()->OnTriggerExit(other);
+			cc0->GetOwner()->OnTriggerExit2D(other);
 		}
 		else {
-			cc0->GetOwner()->OnCollisionExit(other);
+			cc0->GetOwner()->OnCollisionExit2D(other);
 		}
 		cc0->ClearCount(body1);
 	}
@@ -218,10 +218,10 @@ void MyContactListener::EndContact(b2Contact* contact)
 		other.mRBComponet = cc0->GetOwner()->GetComponent<RigidBody2DComponent>();
 
 		if (cc1->IsTrigger()) {
-			cc1->GetOwner()->OnTriggerExit(other);
+			cc1->GetOwner()->OnTriggerExit2D(other);
 		}
 		else {
-			cc1->GetOwner()->OnCollisionExit(other);
+			cc1->GetOwner()->OnCollisionExit2D(other);
 		}
 		cc1->ClearCount(body0);
 	}

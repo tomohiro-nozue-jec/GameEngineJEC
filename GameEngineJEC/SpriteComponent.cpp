@@ -66,20 +66,30 @@ void SpriteComponent::Draw(Shader* shader)
 void SpriteComponent::SetTexture(Texture* texture)
 {
 	mTexture = texture;
-	mWidth = static_cast<float>(texture->GetWidth());
-	mHeight = static_cast<float>(texture->GetHeight());
+
+	mTexWidth = static_cast<float>(texture->GetWidth());
+	mTexHeight = static_cast<float>(texture->GetHeight());
+
+	mWidth= mTexWidth;
+	mHeight = mTexHeight;
 }
 
-void SpriteComponent::SetRect(float width, float height, const Vector2& topLeft, const Vector2& bottomRight)
+void SpriteComponent::SetRect(float width, float height, const Vector2& texTopLeft, const Vector2& texWidth)
 {
 	mWidth = width;
 	mHeight = height;
 
-	float vertices[] = {
-		-0.5f, 0.5f, 0.f, 0.f, 0.f, 0.0f, topLeft.x, topLeft.y, // top left
-		0.5f, 0.5f, 0.f, 0.f, 0.f, 0.0f, bottomRight.x, topLeft.y, // top right
-		0.5f,-0.5f, 0.f, 0.f, 0.f, 0.0f, bottomRight.x, bottomRight.y, // bottom right
-		-0.5f,-0.5f, 0.f, 0.f, 0.f, 0.0f, topLeft.x, bottomRight.y  // bottom left
+	float texSX= texTopLeft.x / mTexWidth;
+	float texSY= texTopLeft.y / mTexHeight;
+
+	float texEX= (texTopLeft.x + texWidth.x) / mTexWidth;
+	float texEY= (texTopLeft.y + texWidth.y) / mTexHeight;
+
+ 	float vertices[] = {
+		-0.5f, 0.5f, 0.f, 0.f, 0.f, 0.0f, texSX, texSY, // top left
+	 	 0.5f, 0.5f, 0.f, 0.f, 0.f, 0.0f, texEX, texSY, // top right
+		 0.5f,-0.5f, 0.f, 0.f, 0.f, 0.0f, texEX, texEY, // bottom right
+		-0.5f,-0.5f, 0.f, 0.f, 0.f, 0.0f, texSX, texEY  // bottom left
 	};
 
 	unsigned int indices[] = {
