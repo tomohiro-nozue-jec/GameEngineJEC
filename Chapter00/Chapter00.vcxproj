@@ -158,6 +158,10 @@
     <ClCompile Include="BarActor.cpp" />
     <ClCompile Include="BarComponent.cpp" />
     <ClCompile Include="BlockScriptComponent.cpp" />
+    <ClCompile Include="Box2DTestScene.cpp">
+      <SubType>
+      </SubType>
+    </ClCompile>
     <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="Main.cpp">
@@ -171,12 +175,20 @@
       </SubType>
     </ClCompile>
     <ClCompile Include="SampleGame00Scene.cpp" />
+    <ClCompile Include="SpriteTestScene.cpp">
+      <SubType>
+      </SubType>
+    </ClCompile>
     <ClCompile Include="TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BarActor.h" />
     <ClInclude Include="BarComponent.h" />
     <ClInclude Include="BlockScriptComponent.h" />
+    <ClInclude Include="Box2DTestScene.h">
+      <SubType>
+      </SubType>
+    </ClInclude>
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="PlayerActor.h" />
@@ -187,6 +199,10 @@
       </SubType>
     </ClInclude>
     <ClInclude Include="SampleGame00Scene.h" />
+    <ClInclude Include="SpriteTestScene.h">
+      <SubType>
+      </SubType>
+    </ClInclude>
     <ClInclude Include="TitleScene.h" />
   </ItemGroup>
   <ItemGroup>

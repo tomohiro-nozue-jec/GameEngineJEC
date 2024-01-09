@@ -221,36 +221,52 @@ void Actor::OnTriggerExit(const Collision& other)
 	}
 }
 
-void Actor::OnCollisionEnter(const Collision2D& other)
+void Actor::OnCollisionEnter2D(const Collision2D& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnCollisionEnter(other);
+		comp->OnCollisionEnter2D(other);
 	}
 }
 
-void Actor::OnCollisionExit(const Collision2D& other)
+void Actor::OnCollisionStay2D()
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnCollisionExit(other);
+		comp->OnCollisionStay2D();
+	}
+}
+
+void Actor::OnCollisionExit2D(const Collision2D& other)
+{
+	for (auto comp : mComponents)
+	{
+		comp->OnCollisionExit2D(other);
 	}
 
 }
 
-void Actor::OnTriggerEnter(const Collision2D& other)
+void Actor::OnTriggerEnter2D(const Collision2D& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnTriggerEnter(other);
+		comp->OnTriggerEnter2D(other);
 	}
 }
 
-void Actor::OnTriggerExit(const Collision2D& other)
+void Actor::OnTriggerStay2D()
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnTriggerExit(other);
+		comp->OnTriggerStay2D();
+	}
+}
+
+void Actor::OnTriggerExit2D(const Collision2D& other)
+{
+	for (auto comp : mComponents)
+	{
+		comp->OnTriggerExit2D(other);
 	}
 }
 

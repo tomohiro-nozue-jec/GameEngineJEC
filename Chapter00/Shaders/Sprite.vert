@@ -13,6 +13,9 @@
 uniform mat4 uWorldTransform;
 uniform mat4 uViewProj;
 
+// Uniform for UV offset
+uniform vec2 uUvOffset;
+
 // Attribute 0 is position, 1 is normal, 2 is tex coords.
 layout(location = 0) in vec3 inPosition;
 layout(location = 1) in vec3 inNormal;
@@ -29,5 +32,5 @@ void main()
 	gl_Position = pos * uWorldTransform * uViewProj;
 
 	// Pass along the texture coordinate to frag shader
-	fragTexCoord = inTexCoord;
+	fragTexCoord = inTexCoord  + uUvOffset;
 }
