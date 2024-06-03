@@ -15,6 +15,8 @@ GameScene::GameScene(Game* game) : Scene(game)
 
 void GameScene::LoadData()
 {
+	Scene::LoadData();
+
 	// Different camera actors
 	{
 		auto a = mGame->SpawnActor<PlayerActor>();
