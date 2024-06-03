@@ -29,7 +29,6 @@ Scene::Scene(Game* game)
 	,mDebugPrint(nullptr)
 {
 	mTicksCount = SDL_GetTicks();
-	mDebugPrint = mGame->CreatePrintText();
 }
 
 Scene::~Scene()
@@ -38,6 +37,7 @@ Scene::~Scene()
 
 void Scene::LoadData()
 {
+	mDebugPrint = mGame->CreatePrintText();
 }
 
 void Scene::UpdateGame()
@@ -157,7 +157,6 @@ void Scene::UpdateGame()
 
 		char buffer[255];
 		sprintf_s(buffer, 255, "Actor: % 4d Component: % 4d", countActor, countComponent);
-
 		mDebugPrint->SetString(buffer, Vector2(0.f, 0.f), Color::Red, 32);
 	}
 
