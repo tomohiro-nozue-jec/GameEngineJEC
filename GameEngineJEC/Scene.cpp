@@ -29,6 +29,7 @@ Scene::Scene(Game* game)
 	,mDebugPrint(nullptr)
 {
 	mTicksCount = SDL_GetTicks();
+	mDebugPrint = mGame->CreatePrintText();
 }
 
 Scene::~Scene()
@@ -37,7 +38,6 @@ Scene::~Scene()
 
 void Scene::LoadData()
 {
-	mDebugPrint = mGame->CreatePrintText();
 }
 
 void Scene::UpdateGame()
