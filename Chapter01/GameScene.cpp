@@ -15,6 +15,7 @@ GameScene::~GameScene()
 void GameScene::LoadData()
 {
 	Scene::LoadData();
+
 	//カメラの設定
 	{
 		auto a = mGame->SpawnActor<Actor>();
