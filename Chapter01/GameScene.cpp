@@ -14,6 +14,7 @@ GameScene::~GameScene()
 //データのロード（シーン切り替え時の始めに実行）
 void GameScene::LoadData()
 {
+	Scene::LoadData();
 	//カメラの設定
 	{
 		auto a = mGame->SpawnActor<Actor>();
