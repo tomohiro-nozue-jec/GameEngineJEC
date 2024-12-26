@@ -65,7 +65,7 @@ void CharacterControllerComponent::InitCollisionObject(const Vector3& center, co
 {
 	mCenter = center;
 
-	mpColShape = new btBoxShape(btVector3(btScalar(size.x), btScalar(size.y), btScalar(size.z)));
+	mpColShape = new btBoxShape(btVector3(btScalar(size.x * 0.5f), btScalar(size.y * 0.5f), btScalar(size.z * 0.5f)));
 
 	btTransform startTransform;
 	startTransform.setIdentity();
@@ -87,7 +87,7 @@ void CharacterControllerComponent::InitCollisionObject(const Vector3& center, co
 	mpCharacterController = new btKinematicCharacterController(mpGhostObject, (btConvexShape*)mpColShape, stepHeight, btVector3(0, 0, 1.0));
 	mpCharacterController->setMaxSlope(slopeRadians);
 
-	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::DefaultFilter);
+	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::CharacterFilter | btBroadphaseProxy::DefaultFilter);
 	mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
 }
 

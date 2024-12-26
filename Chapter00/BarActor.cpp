@@ -13,7 +13,7 @@ BarActor::BarActor(Game* game, Actor* parent)
 
 	//キャラクターコントローラーコンポーネントの生成＆設定
 	mCharaCtrlComp = CreateComponent<CharacterControllerComponent>();
-	mCharaCtrlComp->InitCollisionObject(Vector3::Zero, GetScale() * 0.5f);
+	mCharaCtrlComp->InitCollisionObject(Vector3::Zero, GetScale());
 	mCharaCtrlComp->SetGravity(Vector3(0, 0, 0.f));
 	mCharaCtrlComp->SetFallSpeed(0.f);
 	mCharaCtrlComp->SetRestitution(1.f);
