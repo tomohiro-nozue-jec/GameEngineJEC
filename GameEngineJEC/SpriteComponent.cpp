@@ -22,6 +22,8 @@ SpriteComponent::SpriteComponent(Actor* owner, int drawOrder)
 	,mWidth(0)
 	,mHeight(0)
 	,mVisible(true)
+	,mTexWidth(0)
+	,mTexHeight(0)
 	,mSpriteVerts(nullptr)
 {
 	mOwner->GetGame()->GetRenderer()->AddSprite(this);
