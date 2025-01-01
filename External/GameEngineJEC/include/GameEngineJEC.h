@@ -22,6 +22,10 @@
 #include "SphereActor.h"
 #include "TargetActor.h"
 #include "FollowActor.h"
+#include "ControllerActor.h"
+#include "AIControllerActor.h"
+#include "PlayerControllerActor.h"
+#include "PawnActor.h"
 
 //Component
 #include "Component.h"
@@ -52,6 +56,8 @@
 #include "AnimationControllerComponent.h"
 #include "AIControllerComponent.h"
 #include "ArrowComponent.h"
+#include "CharacterMoveComponent.h"
+
 
 #include "Renderer.h"
 #include "EffectSystem.h"

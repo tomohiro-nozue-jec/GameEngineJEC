@@ -88,6 +88,12 @@ public:
 			mNowScene->SetTimeDilation(timeDilation);
 		}
 	}
+	float  GetDeltaTime() {
+		if (mNowScene) {
+			return mNowScene->GetDeltaTime();
+		}
+		return 0.f;
+	}
 
 	class Font* GetFont(const std::string& fileName);
 
