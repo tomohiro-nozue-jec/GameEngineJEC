@@ -10,11 +10,11 @@
 #include "ColliderComponent.h"
 #include "JecMath.h"
 
-class CharacterControllerComponent : public ColliderComponent
+class CharacterMoveComponent : public ColliderComponent
 {
 public:
-	CharacterControllerComponent(class Actor* owner, int updateOrder = 100);
-	~CharacterControllerComponent();
+	CharacterMoveComponent(class Actor* owner, int updateOrder = 100);
+	~CharacterMoveComponent();
 
 	void InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0));
 	void InitCollisionObject(const Vector3& center, const Vector3& size, float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0));

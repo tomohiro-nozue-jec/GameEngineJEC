@@ -7,22 +7,21 @@
 // ----------------------------------------------------------------
 
 #include "ColliderComponent.h"
-#include "CharacterControllerComponent.h"
+#include "CharacterMoveComponent.h"
 #include "Actor.h"
 #include "Game.h"
 #include "PhysWorldEx.h"
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
-#include "CharacterControllerComponent.h"
 
-CharacterControllerComponent::CharacterControllerComponent(Actor* owner, int updateOrder)
+CharacterMoveComponent::CharacterMoveComponent(Actor* owner, int updateOrder)
 	:ColliderComponent(owner, updateOrder)
 	, mpCharacterController(nullptr)
 {
 }
 
-CharacterControllerComponent::~CharacterControllerComponent()
+CharacterMoveComponent::~CharacterMoveComponent()
 {
 	if (mpCharacterController) {
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(mpCharacterController);
@@ -31,7 +30,7 @@ CharacterControllerComponent::~CharacterControllerComponent()
 
 }
 
-void CharacterControllerComponent::InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight, float slopeRadians)
+void CharacterMoveComponent::InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight, float slopeRadians)
 {
 	mCenter = center;
 
@@ -61,7 +60,7 @@ void CharacterControllerComponent::InitCollisionObject(const Vector3& center, fl
 	mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
 }
 
-void CharacterControllerComponent::InitCollisionObject(const Vector3& center, const Vector3& size, float stepHeight, float slopeRadians)
+void CharacterMoveComponent::InitCollisionObject(const Vector3& center, const Vector3& size, float stepHeight, float slopeRadians)
 {
 	mCenter = center;
 
@@ -91,7 +90,7 @@ void CharacterControllerComponent::InitCollisionObject(const Vector3& center, co
 	mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
 }
 
-void CharacterControllerComponent::Update(float deltaTime)
+void CharacterMoveComponent::Update(float deltaTime)
 {
 	btTransform trans = mpGhostObject->getWorldTransform();
 
@@ -107,44 +106,44 @@ void CharacterControllerComponent::Update(float deltaTime)
 	mOwner->SetRotation(qt);
 }
 
-void CharacterControllerComponent::SetWalkDirection(const Vector3& walkDirection)
+void CharacterMoveComponent::SetWalkDirection(const Vector3& walkDirection)
 {
 	//計算は1/120秒ので、バイアス0.5をかける
 	//Bullet側でどうにかする予定。CharacterControllerのバグ？
 	mpCharacterController->setWalkDirection(btVector3(walkDirection.x * 0.5f, walkDirection.y * 0.5f, walkDirection.z*0.5f));
 }
 
-void CharacterControllerComponent::SetAngularVelocity(const Vector3& velocity)
+void CharacterMoveComponent::SetAngularVelocity(const Vector3& velocity)
 {
 	//SetWalkDirectionとちなって、こっちは大丈夫みたい。。。
 	mpCharacterController->setAngularVelocity(btVector3(velocity.x, velocity.y, velocity.z));
 }
 
-void CharacterControllerComponent::SetFallSpeed(float fallSpeed)
+void CharacterMoveComponent::SetFallSpeed(float fallSpeed)
 {
 	mpCharacterController->setFallSpeed(fallSpeed);
 }
-void CharacterControllerComponent::SetRestitution(float rest)
+void CharacterMoveComponent::SetRestitution(float rest)
 {
 	mpCharacterController->getGhostObject()->setRestitution(rest);
 }
-void CharacterControllerComponent::SetGravity(const Vector3& gravity)
+void CharacterMoveComponent::SetGravity(const Vector3& gravity)
 {
 	mpCharacterController->setGravity(btVector3(gravity.x, gravity.y, gravity.z));
 }
 
 
-bool CharacterControllerComponent::OnGround() const
+bool CharacterMoveComponent::OnGround() const
 {
 	return mpCharacterController->onGround();
 }
 
-void CharacterControllerComponent::ApplyImpulse(const Vector3& v)
+void CharacterMoveComponent::ApplyImpulse(const Vector3& v)
 {
 	mpCharacterController->applyImpulse(btVector3(v.x, v.y, v.z));
 }
 
-const Vector3 CharacterControllerComponent::GetLinearVelocity() const
+const Vector3 CharacterMoveComponent::GetLinearVelocity() const
 {
 	btVector3 vec= mpCharacterController->getLinearVelocity();
 	return Vector3((float)vec.getX(), (float)vec.getY(), (float)vec.getZ());
