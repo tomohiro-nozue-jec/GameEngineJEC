@@ -12,11 +12,11 @@ BarActor::BarActor(Game* game, Actor* parent)
 	SetScale(Vector3(20.f, 100.f, 20.f));
 
 	//キャラクターコントローラーコンポーネントの生成＆設定
-	mCharaCtrlComp = CreateComponent<CharacterControllerComponent>();
-	mCharaCtrlComp->InitCollisionObject(Vector3::Zero, GetScale());
-	mCharaCtrlComp->SetGravity(Vector3(0, 0, 0.f));
-	mCharaCtrlComp->SetFallSpeed(0.f);
-	mCharaCtrlComp->SetRestitution(1.f);
+	mCharMoveComp = CreateComponent<CharacterMoveComponent>();
+	mCharMoveComp->InitCollisionObject(Vector3::Zero, GetScale());
+	mCharMoveComp->SetGravity(Vector3(0, 0, 0.f));
+	mCharMoveComp->SetFallSpeed(0.f);
+	mCharMoveComp->SetRestitution(1.f);
 
 	auto bc = CreateComponent<BarComponent>();
 }
