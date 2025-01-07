@@ -89,5 +89,9 @@ public:
 	*/
 	void OnTriggerExit(const class Collision& other) override;
 
+public:
+	Rx::observable<int> mRxObservableDead;
+
 protected:
+	Rx::subjects::subject <int> mRxDead;
 };

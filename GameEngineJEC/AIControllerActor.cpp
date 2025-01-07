@@ -18,5 +18,4 @@ AIControllerActor::~AIControllerActor()
 void AIControllerActor::UnPossess()
 {
 	ControllerActor::UnPossess();
-	this->SetState(Actor::EDead);
 }

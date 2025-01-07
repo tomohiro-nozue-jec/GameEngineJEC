@@ -6,6 +6,7 @@
 //コンストラクタ
 ControllerActor::ControllerActor(Game* game, Actor* parent)
 	:Actor(game, parent)
+	, mpControlledPawn(nullptr)
 {
 }
 

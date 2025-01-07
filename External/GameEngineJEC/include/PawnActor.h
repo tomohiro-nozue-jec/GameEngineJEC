@@ -20,7 +20,7 @@ public:
 	*/
 	~PawnActor();
 
-	void SetController(class ControllerActor * pController) { mpController = pController; }
+	void SetController(class ControllerActor * pController) { mpControllerActor = pController; }
 
 	void InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0)) {
 		mpCharMoveCom->InitCollisionObject(center, radius, height, stepHeight, slopeRadians);
@@ -38,12 +38,9 @@ public:
 	void ApplyImpulse(const Vector3& v) { mpCharMoveCom->ApplyImpulse(v); }
 	const Vector3 GetLinearVelocity() const { return mpCharMoveCom->GetLinearVelocity(); }
 
-	class InputComponent* GetInputComponent();
-
 private:
 	class CharacterMoveComponent* mpCharMoveCom;
-	class ControllerActor * mpController;
+	class ControllerActor* mpControllerActor;
 
 protected:
-	class InputComponent* mpInputCom;
 };

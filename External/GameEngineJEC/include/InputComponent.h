@@ -66,21 +66,16 @@ public:
 
 public:
 	std::map<std::string, Rx::observable<float>> mRxObservableAxisValues;
-
-	//std::map<std::string, Rx::observable<float>> mRxObservableActionNones;
 	std::map<std::string, Rx::observable<bool>> mRxObservableActionPresseds;
-	//std::map<std::string, Rx::observable<float>> mRxObservableActionRelased;
-	//std::map<std::string, Rx::observable<float>> mRxObservableActionHeld;
+	std::map<std::string, Rx::observable<bool>> mRxObservableActionRelased;
+	std::map<std::string, Rx::observable<bool>> mRxObservableActionHeld;
 
 	void BindAxis(std::string name, std::function<void(float)> func);
 	void BindAction(std::string name, std::function<void(bool)> func);
 
 protected:
 	std::map<std::string, Rx::subjects::subject<float>*> mRxAxisValues;
-	//std::map<std::string, Rx::subjects::subject<float>*> mRxActionNones;
 	std::map<std::string, Rx::subjects::subject<bool>*> mRxActionPresseds;
-	//std::map<std::string, Rx::subjects::subject<float>*> mRxActionRelaseds;
-	//std::map<std::string, Rx::subjects::subject<float>*> mRxActionHelds;
-
-
+	std::map<std::string, Rx::subjects::subject<bool>*> mRxActionRelaseds;
+	std::map<std::string, Rx::subjects::subject<bool>*> mRxActionHelds;
 };

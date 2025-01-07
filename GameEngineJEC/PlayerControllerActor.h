@@ -34,4 +34,6 @@ public:
 private:
 	float	mForwardSpeed;
 	float	mAngularSpeed;
+
+	class InputComponent* mpInputCom;
 };

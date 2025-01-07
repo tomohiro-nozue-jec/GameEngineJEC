@@ -5,6 +5,7 @@
 PlayerComponent::PlayerComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
 {
+	mRxObservableDead = mRxDead.get_observable();
 }
 
 //デストラクタ
@@ -41,10 +42,12 @@ void PlayerComponent::OnUpdateWorldTransform()
 void PlayerComponent::OnCollisionEnter(const Collision& other)
 {
 	if (other.mActor->GetName() == "Enemy") {
+		mRxDead.get_subscriber().on_next(0);
 		mOwner->SetState(Actor::EDead);
 	}
 	if (other.mActor->GetName() == "EnemyFireBall")
 	{
+		mRxDead.get_subscriber().on_next(0);
 		mOwner->SetState(Actor::EDead);
 		other.mActor->SetState(Actor::EDead);
 	}

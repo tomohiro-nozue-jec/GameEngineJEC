@@ -14,7 +14,9 @@ PlayerControllerActor::PlayerControllerActor(Game* game, Actor* parent)
 	:ControllerActor(game, parent)
 	, mForwardSpeed(0.f)
 	, mAngularSpeed(0.f)
+	, mpInputCom(nullptr)
 {
+	mpInputCom = CreateComponent<InputComponent>();
 }
 
 //デストラクタ
@@ -26,28 +28,30 @@ void PlayerControllerActor::StartActor()
 {
 	ControllerActor::StartActor();
 
-	GetPawn()->GetInputComponent()->BindAxis(
+	mpInputCom->BindAxis(
 		"MoveForward", [this](float value) {
-			if (mpControlledPawn) {
-				float forwardSpeed = mForwardSpeed * value;
-				auto dir = mpControlledPawn->GetForward() * forwardSpeed * GetGame()->GetDeltaTime();
-				mpControlledPawn->SetWalkDirection(dir);
-			}
+			if (!mpControlledPawn) return;
+
+			float forwardSpeed = mForwardSpeed * value;
+			auto dir = mpControlledPawn->GetForward() * forwardSpeed * GetGame()->GetDeltaTime();
+			mpControlledPawn->SetWalkDirection(dir);
 		}
 	);
 
-	GetPawn()->GetInputComponent()->BindAxis(
+	mpInputCom->BindAxis(
 		"MoveRight", [this](float value) {
-			if (mpControlledPawn) {
-				float angle = mAngularSpeed * GetGame()->GetDeltaTime() * Math::Pi * value;
-				if (!(mpControlledPawn->OnGround())) { angle *= 0.25f; }
-				mpControlledPawn->SetAngularVelocity(Vector3(0, 0, angle));
-			}
+			if (!mpControlledPawn) return;
+
+			float angle = mAngularSpeed * GetGame()->GetDeltaTime() * Math::Pi * value;
+			if (!(mpControlledPawn->OnGround())) { angle *= 0.25f; }
+			mpControlledPawn->SetAngularVelocity(Vector3(0, 0, angle));
 		}
 	);
 
-	GetPawn()->GetInputComponent()->BindAction(
-		"Fire",  [this](bool state) {
+	mpInputCom->BindAction(
+		"Fire", [this](bool state) {
+			if (!mpControlledPawn) return;
+
 			auto vec = mpControlledPawn->GetForward();
 			auto pos = mpControlledPawn->GetPosition();
 			{
@@ -65,9 +69,9 @@ void PlayerControllerActor::StartActor()
 		}
 	);
 
-	GetPawn()->GetInputComponent()->BindAction(
+	mpInputCom->BindAction(
 		"Jump", [this](bool state) {
-			if ( mpControlledPawn->OnGround())
+			if (mpControlledPawn->OnGround())
 			{
 				mpControlledPawn->ApplyImpulse(Vector3(0.f, 0.f, 600.f));
 			}

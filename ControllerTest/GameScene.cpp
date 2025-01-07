@@ -79,7 +79,7 @@ void GameScene::LoadData()
 			mpAICtrlActors[i]->CreateStateMachine<EnemyAttackAIStateMachine>();
 
 			//AI用パラメータ設定
-			mpAICtrlActors[i]->SetParam("TargetActorName", std::string("Player"));
+			mpAICtrlActors[i]->SetParam("TargetActorName", std::string("Player1"));
 
 			//AI用初期ステート設定
 			mpAICtrlActors[i]->ChangeState("EnemyIdleAIStateMachine");
@@ -104,8 +104,9 @@ void GameScene::LoadData()
 
 			//エネミーが死んだ時にスコア加算を登録
 			ec->mRxObservableDead.subscribe(
-				[this](int score) {
+				[this,i](int score) {
 					((GameMain*)mGame)->AddScore(score);
+					mpAICtrlActors[i]->SetState(Actor::EDead);
 				}
 			);
 
@@ -117,11 +118,13 @@ void GameScene::LoadData()
 		}
 	}
 
-#if 1
 	// カプセルプリミティブ(プレイヤー)
 	for (int i = 0; i < 2; i++) {
 		mpPlayers[i] = mGame->SpawnActor<PawnActor>();
-		mpPlayers[i]->SetName("Player");
+		if( i == 0)
+			mpPlayers[i]->SetName("Player1");
+		else
+			mpPlayers[i]->SetName("Player2");
 		mpPlayers[i]->SetPosition(Vector3(-400.0f, i * 200 - 100.f, 50.0f));
 		mpPlayers[i]->InitCollisionObject(Vector3::Zero, 25.f, 100.f);
 		mpPlayers[i]->SetGravity(Vector3(0, 0, -980.f));
@@ -138,30 +141,15 @@ void GameScene::LoadData()
 		auto a = mGame->SpawnActor<CapsuleActor>(mpPlayers[i]);
 		a->SetName("DebugCollision");
 		a->InitObject(25.f, 100.f);
+
+		//プレイヤーが死んだ時
+		pc->mRxObservableDead.subscribe(
+			[this, i](int score) {
+				mpPlayerCtrlActor->UnPossess();
+				mpPlayers[i] = nullptr;
+			}
+		);
 	}
-#else
-	// カプセルプリミティブ(プレイヤー)
-	for (int i = 0; i < 2; i++) {
-		mpPlayers[i] = mGame->SpawnActor<PawnActor>();
-		mpPlayers[i]->SetName("Player");
-		mpPlayers[i]->SetPosition(Vector3(-400.0f, i * 200 - 100.f, 50.0f));
-		mpPlayers[i]->InitCollisionObject(Vector3::Zero, Vector3(50.f, 50.f, 100.f));
-		mpPlayers[i]->SetGravity(Vector3(0, 0, -980.f));
-		mpPlayers[i]->SetFallSpeed(10000.f);
-
-		//プレイヤーコントローラーを持たせる
-		if (i == 0)
-			mpPlayerCtrlActor->Possess(mpPlayers[i]);
-
-		auto ac = mpPlayers[i]->CreateComponent<ArrowComponent>();
-
-		auto a = mGame->SpawnActor<CubeActor>(mpPlayers[i]);
-		a->SetName("DebugCollision");
-		a->InitObject(50.f, 50.f, 100.f);
-
-		auto pc = mpPlayers[i]->CreateComponent<PlayerComponent>();
-	}
-#endif
 
 	//Score
 	mpScoreString = mGame->CreatePrintText();
@@ -192,12 +180,14 @@ void GameScene::UpdateGame()
 	if (mGame->GetInputSystem()->GetState().Keyboard.GetKeyState(SDL_SCANCODE_1) == EPressed) {
 		//プレイヤーコントローラーを持たせる
 		mpPlayerCtrlActor->UnPossess();
-		mpPlayerCtrlActor->Possess(mpPlayers[0]);
+		if(mpPlayers[0])
+			mpPlayerCtrlActor->Possess(mpPlayers[0]);
 	}
 	if (mGame->GetInputSystem()->GetState().Keyboard.GetKeyState(SDL_SCANCODE_2) == EPressed) {
 		//プレイヤーコントローラーを持たせる
 		mpPlayerCtrlActor->UnPossess();
-		mpPlayerCtrlActor->Possess(mpPlayers[1]);
+		if(mpPlayers[1])
+			mpPlayerCtrlActor->Possess(mpPlayers[1]);
 	}
 
 	//得点表示

@@ -5,23 +5,12 @@
 //コンストラクタ
 PawnActor::PawnActor(Game* game, Actor* parent)
 	:Actor(game, parent)
-	, mpController(nullptr)
-	, mpInputCom(nullptr)
+	, mpControllerActor(nullptr)
 {
 	mpCharMoveCom = CreateComponent<CharacterMoveComponent>();
-	mpInputCom = CreateComponent<InputComponent>();
 }
 
 //デストラクタ
 PawnActor::~PawnActor()
 {
-	if (mpController) {
-		mpController->UnPossess();
-		mpController = nullptr;
-	}
-}
-
-InputComponent* PawnActor::GetInputComponent()
-{
-	return mpInputCom;
 }

@@ -41,8 +41,15 @@ void EnemyComponent::OnUpdateWorldTransform()
 //他の コライダ と接触したときに呼び出される
 void EnemyComponent::OnCollisionEnter(const Collision& other)
 {
-	if (other.mActor->GetName() == "Player")
+	if (other.mActor->GetName() == "Player1") {
+		mRxDead.get_subscriber().on_next(10);
 		mOwner->SetState(Actor::EDead);
+	}
+
+	if (other.mActor->GetName() == "Player2") {
+		mRxDead.get_subscriber().on_next(10);
+		mOwner->SetState(Actor::EDead);
+	}
 
 	if (other.mActor->GetName() == "FireBall") {
 		mRxDead.get_subscriber().on_next(10);
