@@ -152,7 +152,7 @@ void GameScene::LoadData()
 	}
 
 	//Score
-	mpScoreString = mGame->CreatePrintText();
+	mpScoreString = mGame->CreatePrintString();
 	mpScoreString->SetString("得点", Vector2(40.f, 40.f), Color::Yellow, 64);
 
 	static_cast<GameMain*>(mGame)->SetScore(0);

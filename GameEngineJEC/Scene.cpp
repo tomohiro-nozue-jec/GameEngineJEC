@@ -37,7 +37,7 @@ Scene::~Scene()
 
 void Scene::LoadData()
 {
-	mDebugPrint = mGame->CreatePrintText();
+	mDebugPrint = mGame->CreatePrintString();
 }
 
 void Scene::UpdateGame()
