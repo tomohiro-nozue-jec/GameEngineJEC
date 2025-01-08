@@ -12,22 +12,20 @@
 #include "GameScene.h"
 #include "SampleGame00Scene.h"
 #include "TitleScene.h"
-#include "GameScene.h"
-#include "SampleGame00Scene.h"
 #include "Box2DTestScene.h"
 #include "SpriteTestScene.h"
 
 GameMain::GameMain():Game()
 	, mScore(0)
 {
-	
+
 }
 
 bool GameMain::Initialize()
 {
 	Game::Initialize();
 
-	SetScene(std::make_unique<TitleScene>(this));
+	SetScene(std::make_unique<GameScene>(this));
 
 	return true;
 }
