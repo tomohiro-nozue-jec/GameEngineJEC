@@ -58,7 +58,9 @@ public:
 };
 
 
+#pragma warning(disable : 4099)
 #include "box2d.h"
+#pragma warning(default : 4099)
 class MyContactListener : public b2ContactListener
 {
 public:

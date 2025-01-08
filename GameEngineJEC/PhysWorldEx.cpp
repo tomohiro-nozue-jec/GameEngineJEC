@@ -10,11 +10,13 @@
 #include "RigidBodyComponent.h"
 #include "ColliderComponent.h"
 #include "Actor.h"
+
+#pragma warning(disable : 4099)
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
-
 #include "BulletCollision\NarrowPhaseCollision\btRaycastCallback.h"
+#pragma warning(default : 4099)
 
 PhysWorldEx::PhysWorldEx(Game* game)
 	:mGame(game)

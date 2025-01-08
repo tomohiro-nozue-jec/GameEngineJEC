@@ -80,7 +80,9 @@
 #include "HUD.h"
 
 #include "PhysWorldEx.h"
+#pragma warning(disable : 4099)
 #include "PhysBox2D.h"
+#pragma warning(default : 4099)
 
 #include "SoundEvent.h"
 
@@ -88,8 +90,11 @@
 #include "PrintString.h"
 
 //Bullet
+#pragma warning(disable : 4099)
 #include "btBulletDynamicsCommon.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
+#pragma warning(default : 4099)
+
 
 //RxCPP
 #include "rx.hpp"
