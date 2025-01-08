@@ -10,13 +10,13 @@
 #include "FollowCamera.h"
 #include "MeshComponent.h"
 #include "SkeletalMeshComponent.h"
-#include "CharacterControllerComponent.h"
+#include "CharacterMoveComponent.h"
 #include "FollowActor.h"
 
 FollowActor::FollowActor(Game* game, Actor* parent)
 	:Actor(game, parent)
 	,mMeshComp(nullptr)
-	,mCharaCtrlComp(nullptr)
+	,mCharMoveComp(nullptr)
 {
 	mCameraComp = CreateComponent<FollowCamera>();
 	mCameraComp->SnapToIdeal();

@@ -16,11 +16,11 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 
 	//キャラクターコントローラーコンポーネントの生成＆設定
-	mCharaCtrlComp = CreateComponent<CharacterControllerComponent>();
-	mCharaCtrlComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
-	mCharaCtrlComp->SetGravity(Vector3(0, 0, -980.f));
-	mCharaCtrlComp->SetFallSpeed(100000.f);
-	mCharaCtrlComp->SetRestitution(0.f);
+	mCharMoveComp = CreateComponent<CharacterMoveComponent>();
+	mCharMoveComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
+	mCharMoveComp->SetGravity(Vector3(0, 0, -980.f));
+	mCharMoveComp->SetFallSpeed(100000.f);
+	mCharMoveComp->SetRestitution(0.f);
 
 	//アニメーションコントローラーコンポーネントの生成＆設定
 	mAnimCtrlComp = CreateComponent<AnimationControllerComponent>();

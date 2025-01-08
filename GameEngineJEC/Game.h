@@ -56,7 +56,7 @@ public:
 	std::vector<class UIScreen*>& GetUIStack() { return mUIStack; }
 	void PushUI(class UIScreen* screen);
 
-	class PrintString* CreatePrintText(void);
+	class PrintString* CreatePrintString(void);
 	std::vector<class PrintString*>& GetPrintStrings() { return mPrintStrings; }
 	void AddPrintString(class PrintString* printString);
 	void RemovePrintString(class PrintString* printString);
@@ -87,6 +87,12 @@ public:
 		if (mNowScene) {
 			mNowScene->SetTimeDilation(timeDilation);
 		}
+	}
+	float  GetDeltaTime() {
+		if (mNowScene) {
+			return mNowScene->GetDeltaTime();
+		}
+		return 0.f;
 	}
 
 	class Font* GetFont(const std::string& fileName);

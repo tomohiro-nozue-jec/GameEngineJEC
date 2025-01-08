@@ -6,15 +6,18 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-#include "BulletDynamics\Dynamics\btActionInterface.h"
+
 #include "RigidBodyComponent.h"
 #include "ColliderComponent.h"
 #include "Actor.h"
 #include "Game.h"
 #include "PhysWorldEx.h"
+#pragma warning(disable : 4099)
+#include "BulletDynamics\Dynamics\btActionInterface.h"
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
+#pragma warning(default : 4099)
 
 RigidBodyComponent::RigidBodyComponent(Actor* owner, int updateOrder)
 	:Component(owner)

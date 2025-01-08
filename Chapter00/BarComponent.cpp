@@ -16,7 +16,7 @@ BarComponent::~BarComponent()
 //初回処理
 void BarComponent::Start()
 {
-	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterControllerComponent>();
+	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponent>();
 }
 
 //更新処理

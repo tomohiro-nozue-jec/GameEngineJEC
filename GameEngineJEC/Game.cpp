@@ -387,7 +387,7 @@ void Game::PushUI(UIScreen* screen)
 }
 
 
-PrintString* Game::CreatePrintText(void)
+PrintString* Game::CreatePrintString(void)
 {
 	return new PrintString(this);
 }

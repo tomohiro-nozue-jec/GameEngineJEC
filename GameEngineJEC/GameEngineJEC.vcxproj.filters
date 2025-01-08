@@ -106,7 +106,7 @@
     <ClCompile Include="RigidBodyComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
-    <ClCompile Include="CharacterControllerComponent.cpp">
+    <ClCompile Include="CharacterMoveComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
     <ClCompile Include="StaticPlaneColliderComponent.cpp">
@@ -185,6 +185,21 @@
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
     <ClCompile Include="RigidBody2DComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="AIControllerActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerControllerActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="ControllerActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="PawnActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="InputComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
   </ItemGroup>
@@ -300,7 +315,7 @@
     <ClInclude Include="BoxColliderComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
-    <ClInclude Include="CharacterControllerComponent.h">
+    <ClInclude Include="CharacterMoveComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
     <ClInclude Include="StaticPlaneColliderComponent.h">
@@ -379,6 +394,21 @@
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
     <ClInclude Include="RigidBody2DComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="AIControllerActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="ControllerActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerControllerActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="PawnActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="InputComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>

@@ -22,6 +22,10 @@
 #include "SphereActor.h"
 #include "TargetActor.h"
 #include "FollowActor.h"
+#include "ControllerActor.h"
+#include "AIControllerActor.h"
+#include "PlayerControllerActor.h"
+#include "PawnActor.h"
 
 //Component
 #include "Component.h"
@@ -52,6 +56,8 @@
 #include "AnimationControllerComponent.h"
 #include "AIControllerComponent.h"
 #include "ArrowComponent.h"
+#include "CharacterMoveComponent.h"
+
 
 #include "Renderer.h"
 #include "EffectSystem.h"
@@ -74,7 +80,9 @@
 #include "HUD.h"
 
 #include "PhysWorldEx.h"
+#pragma warning(disable : 4099)
 #include "PhysBox2D.h"
+#pragma warning(default : 4099)
 
 #include "SoundEvent.h"
 
@@ -82,8 +90,11 @@
 #include "PrintString.h"
 
 //Bullet
+#pragma warning(disable : 4099)
 #include "btBulletDynamicsCommon.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
+#pragma warning(default : 4099)
+
 
 //RxCPP
 #include "rx.hpp"

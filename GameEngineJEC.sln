@@ -20,6 +20,11 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Chapter01", "Chapter01\Chap
 		{3C90953F-ECAE-43B4-BBEC-43F9C721F78F} = {3C90953F-ECAE-43B4-BBEC-43F9C721F78F}
 	EndProjectSection
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ControllerTest", "ControllerTest\ControllerTest.vcxproj", "{6A9DB425-454D-4234-8726-0828B530C7B3}"
+	ProjectSection(ProjectDependencies) = postProject
+		{3C90953F-ECAE-43B4-BBEC-43F9C721F78F} = {3C90953F-ECAE-43B4-BBEC-43F9C721F78F}
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -60,6 +65,14 @@ Global
 		{9641A23B-F838-4F35-9E7E-DFEC8A343F21}.Release|x64.Build.0 = Release|x64
 		{9641A23B-F838-4F35-9E7E-DFEC8A343F21}.Release|x86.ActiveCfg = Release|Win32
 		{9641A23B-F838-4F35-9E7E-DFEC8A343F21}.Release|x86.Build.0 = Release|Win32
+		{6A9DB425-454D-4234-8726-0828B530C7B3}.Debug|x64.ActiveCfg = Debug|x64
+		{6A9DB425-454D-4234-8726-0828B530C7B3}.Debug|x64.Build.0 = Debug|x64
+		{6A9DB425-454D-4234-8726-0828B530C7B3}.Debug|x86.ActiveCfg = Debug|Win32
+		{6A9DB425-454D-4234-8726-0828B530C7B3}.Debug|x86.Build.0 = Debug|Win32
+		{6A9DB425-454D-4234-8726-0828B530C7B3}.Release|x64.ActiveCfg = Release|x64
+		{6A9DB425-454D-4234-8726-0828B530C7B3}.Release|x64.Build.0 = Release|x64
+		{6A9DB425-454D-4234-8726-0828B530C7B3}.Release|x86.ActiveCfg = Release|Win32
+		{6A9DB425-454D-4234-8726-0828B530C7B3}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -120,7 +120,7 @@ void SampleGame00Scene::LoadData()
 
 	//Score
 	{
-		mpScoreString = mGame->CreatePrintText();
+		mpScoreString = mGame->CreatePrintString();
 		mpScoreString->SetString("得点");
 
 		((GameMain*)mGame)->SetScore(0);
