@@ -26,14 +26,8 @@ public:
 	*
 	*/
 	void UpdateActor(float deltaTime) override;
+	virtual void SetUpInputComponent() {}
 
-	void SetForwardSpeed(const float forwardSpeed) { mForwardSpeed = forwardSpeed; }
-	const float GetForwardSpeed() const { return mForwardSpeed; }
-	void SetAngularSpeed(const float angularSpeed) { mAngularSpeed = angularSpeed; }
-
-private:
-	float	mForwardSpeed;
-	float	mAngularSpeed;
-
+protected:
 	class InputComponent* mpInputCom;
 };

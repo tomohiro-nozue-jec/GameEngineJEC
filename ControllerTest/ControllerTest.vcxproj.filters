@@ -31,6 +31,9 @@
     <ClCompile Include="PlayerActor.cpp">
       <Filter>ソースファイル\Actor</Filter>
     </ClCompile>
+    <ClCompile Include="MyPlayerControllerActor.cpp">
+      <Filter>ソースファイル\Actor</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ソースファイル">
@@ -93,6 +96,9 @@
       <Filter>ヘッダーファイル\AIStateMachine</Filter>
     </ClInclude>
     <ClInclude Include="PlayerActor.h">
+      <Filter>ヘッダーファイル\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="MyPlayerControllerActor.h">
       <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
   </ItemGroup>

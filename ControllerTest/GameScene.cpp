@@ -9,6 +9,7 @@
 #include "PlayerControllerActor.h"
 #include "AIControllerActor.h"
 #include "InputComponent.h"
+#include "MyPlayerControllerActor.h"
 
 //↓↓↓　ライブラリ化したら、GameEngineJEC.hに記述するので削除予定
 #include "PawnActor.h"
@@ -62,7 +63,7 @@ void GameScene::LoadData()
 
 	//プレイヤーコントローラーアクターの生成
 	{
-		mpPlayerCtrlActor = mGame->SpawnActor<PlayerControllerActor>();
+		mpPlayerCtrlActor = mGame->SpawnActor<MyPlayerControllerActor>();
 		mpPlayerCtrlActor->SetForwardSpeed(200.f);
 		mpPlayerCtrlActor->SetAngularSpeed(45.f);
 	}

@@ -6,7 +6,7 @@ class GameScene : public Scene {
 private:
 	class PrintString* mpScoreString;
 
-	class PlayerControllerActor* mpPlayerCtrlActor;
+	class MyPlayerControllerActor* mpPlayerCtrlActor;
 	class AIControllerActor* mpAICtrlActors[3];
 
 	class PawnActor* mpPlayers[2];
