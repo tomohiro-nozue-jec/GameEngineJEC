@@ -31,7 +31,7 @@ void MyPlayerControllerActor::SetUpInputComponent()
 	);
 
 	mpInputCom->BindAction(
-		"Fire", EHeld, [this](bool state) {
+		"Fire", EPressed, [this](bool state) {
 			if (!mpControlledPawn) return;
 			static_cast<PlayerActor*>(mpControlledPawn)->Attack();
 		}

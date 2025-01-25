@@ -1,11 +1,30 @@
 ﻿#include "GameEngineJEC.h"
 #include "PlayerActor.h"
+#include "PlayerComponent.h"
 
 
 //コンストラクタ
 PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:PawnActor(game, parent)
+	, mForwardSpeed(0.f)
+	, mAngularSpeed(0.f)
 {
+	auto mc = CreateComponent<MeshComponent>();
+	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
+	mc->SetScale(Vector3(50.f, 50.f, 150.f));
+
+	auto pc = CreateComponent<PlayerComponent>();
+	auto ac = CreateComponent<ArrowComponent>();
+
+	//プレイヤーが死んだ時
+	pc->mRxObservableDead.subscribe(
+		[this](int score) {
+			if (GetController())
+				GetController()->UnPossess();
+			printf("Player is Dead\n");
+		}
+	);
+
 }
 
 //デストラクタ
@@ -106,7 +125,7 @@ void PlayerActor::MoveForward(float forwad)
 
 void PlayerActor::MoveRight(float right)
 {
-	float angle = mAngularSpeed * GetGame()->GetDeltaTime() * Math::Pi * right;
+	float angle = mAngularSpeed * GetGame()->GetDeltaTime() * right;
 	if (!(OnGround())) { angle *= 0.25f; }
 	SetAngularVelocity(Vector3(0, 0, angle));
 }
@@ -118,6 +137,7 @@ void PlayerActor::Attack()
 	{
 		auto a = GetGame()->SpawnActor<SphereActor>();
 		a->SetName("FireBall");
+		auto stk = a->CreateComponent<SelfKillTimerComponent>();
 		a->SetPosition(pos + vec * 100.f);
 		a->InitObject(25.f);
 		auto scm = a->CreateComponent<SphereColliderComponent>();

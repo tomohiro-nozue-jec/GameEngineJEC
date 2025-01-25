@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "PawnActor.h"
+#include "GameEngineJEC.h"
 
 class PlayerActor : public PawnActor
 {
