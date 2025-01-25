@@ -83,11 +83,10 @@ void InputComponent::BindAxis(std::string name, std::function<void(float)> func)
 }
 
 
-void InputComponent::BindAction(std::string name, std::function<void(bool)> func)
+void InputComponent::BindAction(std::string name, ButtonState state, std::function<void(bool)> func)
 {
 	// すでに登録されているか確認
-	{
-		switch (1) {
+	switch (state) {
 		case EPressed:
 		{
 			auto it = mRxActionPresseds.find(name);
@@ -121,6 +120,5 @@ void InputComponent::BindAction(std::string name, std::function<void(bool)> func
 			}
 		}
 		break;
-		}
 	}
 }

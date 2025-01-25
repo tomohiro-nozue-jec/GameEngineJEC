@@ -9,7 +9,7 @@ private:
 	class MyPlayerControllerActor* mpPlayerCtrlActor;
 	class AIControllerActor* mpAICtrlActors[3];
 
-	class PawnActor* mpPlayers[2];
+	class PlayerActor* mpPlayers[2];
 	class PawnActor* mpEnemies[3];
 
 public:

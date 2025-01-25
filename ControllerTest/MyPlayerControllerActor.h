@@ -19,11 +19,5 @@ public:
 
 	virtual void SetUpInputComponent() override;
 
-	void SetForwardSpeed(const float forwardSpeed) { mForwardSpeed = forwardSpeed; }
-	const float GetForwardSpeed() const { return mForwardSpeed; }
-	void SetAngularSpeed(const float angularSpeed) { mAngularSpeed = angularSpeed; }
-
 private:
-	float	mForwardSpeed;
-	float	mAngularSpeed;
 };

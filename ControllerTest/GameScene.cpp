@@ -10,6 +10,7 @@
 #include "AIControllerActor.h"
 #include "InputComponent.h"
 #include "MyPlayerControllerActor.h"
+#include "PlayerActor.h"
 
 //↓↓↓　ライブラリ化したら、GameEngineJEC.hに記述するので削除予定
 #include "PawnActor.h"
@@ -64,8 +65,6 @@ void GameScene::LoadData()
 	//プレイヤーコントローラーアクターの生成
 	{
 		mpPlayerCtrlActor = mGame->SpawnActor<MyPlayerControllerActor>();
-		mpPlayerCtrlActor->SetForwardSpeed(200.f);
-		mpPlayerCtrlActor->SetAngularSpeed(45.f);
 	}
 
 	for (int i = 0; i < 3; i++) {
@@ -121,7 +120,7 @@ void GameScene::LoadData()
 
 	// カプセルプリミティブ(プレイヤー)
 	for (int i = 0; i < 2; i++) {
-		mpPlayers[i] = mGame->SpawnActor<PawnActor>();
+		mpPlayers[i] = mGame->SpawnActor<PlayerActor>();
 		if( i == 0)
 			mpPlayers[i]->SetName("Player1");
 		else
@@ -130,6 +129,9 @@ void GameScene::LoadData()
 		mpPlayers[i]->InitCollisionObject(Vector3::Zero, 25.f, 100.f);
 		mpPlayers[i]->SetGravity(Vector3(0, 0, -980.f));
 		mpPlayers[i]->SetFallSpeed(10000.f);
+		mpPlayers[i]->SetForwardSpeed(200.f);
+		mpPlayers[i]->SetAngularSpeed(45.f);
+
 
 		//プレイヤーコントローラーを持たせる
 		if (i == 0)

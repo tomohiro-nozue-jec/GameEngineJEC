@@ -99,12 +99,16 @@ void PlayerActor::OnTriggerExit2D(const Collision2D &other)
 
 void PlayerActor::MoveForward(float forwad)
 {
-
+	float forwardSpeed = mForwardSpeed * forwad;
+	auto dir = GetForward() * forwardSpeed * GetGame()->GetDeltaTime();
+	SetWalkDirection(dir);
 }
 
 void PlayerActor::MoveRight(float right)
 {
-
+	float angle = mAngularSpeed * GetGame()->GetDeltaTime() * Math::Pi * right;
+	if (!(OnGround())) { angle *= 0.25f; }
+	SetAngularVelocity(Vector3(0, 0, angle));
 }
 
 void PlayerActor::Attack()
@@ -122,5 +126,13 @@ void PlayerActor::Attack()
 		auto rb = a->CreateComponent<RigidBodyComponent>();
 		rb->SetLinearVelocity(vec * 1000.f);
 		rb->SetGravity(Vector3::Zero);
+	}
+}
+
+void PlayerActor::Jump()
+{
+	if (OnGround())
+	{
+		ApplyImpulse(Vector3(0.f, 0.f, 600.f));
 	}
 }
