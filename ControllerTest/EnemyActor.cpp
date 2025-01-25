@@ -9,6 +9,14 @@ EnemyActor::EnemyActor(Game* game, Actor* parent)
 	, mForwardSpeed(0.f)
 	, mAngularSpeed(0.f)
 {
+	SetName("Enemy");
+	InitCollisionObject(Vector3::Zero, 25.f, 100.f);
+	SetGravity(Vector3(0, 0, -980.f));
+	SetFallSpeed(10000.f);
+	SetRestitution(0.f);
+	SetForwardSpeed(100.f);
+	SetAngularSpeed(90.f);
+
 	auto mc = CreateComponent<MeshComponent>();
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
 	mc->SetScale(Vector3(50.f, 50.f, 150.f));
@@ -138,13 +146,13 @@ void EnemyActor::Attack()
 		auto a = GetGame()->SpawnActor<SphereActor>();
 		a->SetName("EnemyFireBall");
 		auto stk = a->CreateComponent<SelfKillTimerComponent>();
-		a->SetPosition(pos + vec * 80.f);
+		a->SetPosition(pos + vec * 40.f);
 		a->InitObject(10.f);
 		auto scm = a->CreateComponent<SphereColliderComponent>();
 		scm->InitCollisionObject(Vector3::Zero, 10.f);
 		scm->SetFriction(0.9f);
 		auto rb = a->CreateComponent<RigidBodyComponent>();
-		rb->SetLinearVelocity(vec * 100.f);
+		rb->SetLinearVelocity(vec * 200.f);
 		rb->SetGravity(Vector3::Zero);
 	}
 }

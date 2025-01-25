@@ -15,6 +15,7 @@
 
 GameScene::GameScene(Game* game) : Scene(game)
 , mpScoreString(nullptr)
+, mpPlayerCtrlActor(nullptr)
 {
 }
 
@@ -85,18 +86,13 @@ void GameScene::LoadData()
 		// カプセルプリミティブ(敵)
 		{
 			auto e = mGame->SpawnActor<EnemyActor>();
+
 			e->SetPosition(Vector3(rand() % 201 + 100.f, rand() % 601 - 300.f, 25.0f));
 			e->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(180.f)));
-
-			//InitCollisionObjectの中で物理の計算結果を
-			//再度ルートコンポーネントにもどしてるので、EnemyActorのコンストラクターで書かないこと！
-			//つまり事前に位置を決めてからInitCollisionObject()を呼ぶこと！
-			e->InitCollisionObject(Vector3::Zero, 25.f, 100.f);
-			e->SetGravity(Vector3(0, 0, -980.f));
-			e->SetFallSpeed(10000.f);
-			e->SetRestitution(0.f);
-			e->SetForwardSpeed(100.f);
-			e->SetAngularSpeed(90.f);
+			//CharacterMoveComponent::InitCollisionObjectの中で物理の計算結果を
+			//再度ルートコンポーネントにもどしてるので、EnemyActorのコンストラクターで処理する場合は
+			//再度、ReloadTranslateでルートコンポーネントから値そ取り直す
+			e->GetComponent<CharacterMoveComponent>()->ReloadTranslate();
 
 			//AIコントローラーを持たせる
 			mpAICtrlActors[i]->Possess(e);

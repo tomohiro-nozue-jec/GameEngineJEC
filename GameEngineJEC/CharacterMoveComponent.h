@@ -26,6 +26,7 @@ public:
 	void SetFallSpeed(float fallSpeed);
 	void SetRestitution(float rest);
 	void SetGravity(const Vector3& gravity);
+	void ReloadTranslate();
 	bool OnGround() const;
 	void ApplyImpulse(const Vector3& v);
 	const Vector3 GetLinearVelocity() const;
