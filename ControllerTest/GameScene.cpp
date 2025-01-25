@@ -12,9 +12,6 @@
 #include "MyPlayerControllerActor.h"
 #include "PlayerActor.h"
 
-//↓↓↓　ライブラリ化したら、GameEngineJEC.hに記述するので削除予定
-#include "PawnActor.h"
-//↑↑↑　ライブラリ化したら、GameEngineJEC.hに記述するので削除予定
 
 GameScene::GameScene(Game* game) : Scene(game)
 , mpScoreString(nullptr)
