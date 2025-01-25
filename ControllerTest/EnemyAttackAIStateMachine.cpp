@@ -1,5 +1,7 @@
 ﻿#include "GameEngineJec.h"
 #include "EnemyAttackAIStateMachine.h"
+#include "EnemyActor.h"
+
 
 void EnemyAttackAIStateMachine::Update(float deltaTime)
 {
@@ -18,6 +20,7 @@ void EnemyAttackAIStateMachine::Update(float deltaTime)
 	//弾発射
 	if(mTimer <= 0.f)
 	{
+#if 0
 		auto vec = mpPawn->GetForward();
 		auto pos = mpPawn->GetPosition();
 
@@ -33,6 +36,10 @@ void EnemyAttackAIStateMachine::Update(float deltaTime)
 		auto rb = a->CreateComponent<RigidBodyComponent>();
 		rb->ApplyForce(vec * 300.f * 10 * 60.f); // 方向　ｘ　加速度　ｘ　重さ　ｘ　60フレーム（60:１フレームだけしか力を加えないから）
 		rb->SetGravity(Vector3::Zero);
+
+#else
+		mpPawn->Attack();
+#endif
 	}
 
 	mTimer += deltaTime;
@@ -41,14 +48,14 @@ void EnemyAttackAIStateMachine::Update(float deltaTime)
 void EnemyAttackAIStateMachine::OnEnter()
 {
 	//キャラクターコントローラーコンポーネントを取得
-	mpPawn = (static_cast<AIControllerActor*>(mOwner->GetOwner()))->GetPawn();
+	mpPawn = static_cast<EnemyActor*>((static_cast<AIControllerActor*>(mOwner->GetOwner()))->GetPawn());
 	if (!mpPawn) return;
 
 	if (mpPawn) {
 		//移動速度を0にする
-		mpPawn->SetWalkDirection(Vector3::Zero);
+		mpPawn->MoveForward(0);
 		//回転速度を0にする
-		mpPawn->SetAngularVelocity(Vector3::Zero);
+		mpPawn->MoveRight(0);
 	}
 
 	//タイマーを進める

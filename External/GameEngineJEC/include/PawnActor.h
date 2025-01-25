@@ -38,6 +38,8 @@ public:
 	void ApplyImpulse(const Vector3& v) { mpCharMoveCom->ApplyImpulse(v); }
 	const Vector3 GetLinearVelocity() const { return mpCharMoveCom->GetLinearVelocity(); }
 
+	class ControllerActor* GetController() { return mpControllerActor; }
+
 private:
 	class CharacterMoveComponent* mpCharMoveCom;
 	class ControllerActor* mpControllerActor;

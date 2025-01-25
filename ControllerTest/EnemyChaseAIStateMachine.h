@@ -22,7 +22,7 @@ public:
 
 private:
 	//PawnActorのポインタ
-	class PawnActor* mpPawn;
+	class EnemyActor* mpPawn;
 
 	//ターゲットアクターの名前
 	std::string mTargetActorName;

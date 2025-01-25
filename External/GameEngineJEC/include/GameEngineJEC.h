@@ -57,6 +57,7 @@
 #include "AIControllerComponent.h"
 #include "ArrowComponent.h"
 #include "CharacterMoveComponent.h"
+#include "InputComponent.h"
 
 
 #include "Renderer.h"

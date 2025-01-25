@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "PawnActor.h"
+#include "GameEngineJEC.h"
 
 class PlayerActor : public PawnActor
 {
@@ -102,9 +102,16 @@ public:
 	*/
 	void OnTriggerExit2D(const class Collision2D &other) override;
 
+	void SetForwardSpeed(const float forwardSpeed) { mForwardSpeed = forwardSpeed; }
+	const float GetForwardSpeed() const { return mForwardSpeed; }
+	void SetAngularSpeed(const float angularSpeed) { mAngularSpeed = angularSpeed; }
+
 	void Jump();
 	void MoveForward(float forwad);
 	void MoveRight(float right);
 	void Attack();
 private:
+	float	mForwardSpeed;
+	float	mAngularSpeed;
+
 };

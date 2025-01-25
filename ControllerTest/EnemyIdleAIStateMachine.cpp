@@ -1,6 +1,8 @@
 ﻿#include "GameEngineJec.h"
 #include "EnemyIdleAIStateMachine.h"
 #include "EnemyComponent.h"
+#include "EnemyActor.h"
+
 
 void EnemyIdleAIStateMachine::Update(float deltaTime)
 {
@@ -48,13 +50,13 @@ void EnemyIdleAIStateMachine::Update(float deltaTime)
 void EnemyIdleAIStateMachine::OnEnter()
 {
 	//キャラクターコントローラーコンポーネントを取得
-	mpPawn = (static_cast<AIControllerActor*>(mOwner->GetOwner()))->GetPawn();
+	mpPawn = static_cast<EnemyActor*>((static_cast<AIControllerActor*>(mOwner->GetOwner()))->GetPawn());
 
 	if (mpPawn) {
 		//移動速度を0にする
-		mpPawn->SetWalkDirection(Vector3::Zero);
+		mpPawn->MoveForward(0);
 		//回転速度を0にする
-		mpPawn->SetAngularVelocity(Vector3::Zero);
+		mpPawn->MoveRight(0);
 	}
 
 	//ターゲットアクター名を取得

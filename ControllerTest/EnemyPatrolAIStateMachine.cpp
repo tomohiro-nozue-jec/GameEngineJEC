@@ -1,5 +1,7 @@
 ﻿#include "GameEngineJec.h"
 #include "EnemyPatrolAIStateMachine.h"
+#include "EnemyActor.h"
+
 
 void EnemyPatrolAIStateMachine::Update(float deltaTime)
 {
@@ -51,8 +53,7 @@ void EnemyPatrolAIStateMachine::Update(float deltaTime)
 
 	// 前進
 	{
-		auto dir = mpPawn->GetForward() * 100.f * deltaTime;
-		mpPawn->SetWalkDirection(dir);
+		mpPawn->MoveForward(1.f);
 	}
 
 	//方向の計算
@@ -61,26 +62,26 @@ void EnemyPatrolAIStateMachine::Update(float deltaTime)
 		auto targetDir = (mTargetPos - mpPawn->GetPosition());
 
 		//現在のベクトルからターゲット方向へのベクトルの角度を算出
-		auto angle = Vector3::CalcAngle(mpPawn->GetForward(), targetDir, mpPawn->GetUp());
-
+		auto angle = Math::ToDegrees(Vector3::CalcAngle(mpPawn->GetForward(), targetDir, mpPawn->GetUp()));
+		
 		//毎秒最大90度回転できるように制限
-		float speed = Math::Clamp(angle / deltaTime, -90.f, 90.f);
+		float right = Math::Clamp(angle / 180.f*2.f, -1.f, 1.f);
 
 		//回転スピード設定
-		mpPawn->SetAngularVelocity(Vector3(0, 0, speed * deltaTime));
+		mpPawn->MoveRight(right);
 	}
 }
 
 void EnemyPatrolAIStateMachine::OnEnter()
 {
 	//キャラクターコントローラーコンポーネントを取得
-	mpPawn = (static_cast<AIControllerActor*>(mOwner->GetOwner()))->GetPawn();
+	mpPawn = static_cast<EnemyActor*>((static_cast<AIControllerActor*>(mOwner->GetOwner()))->GetPawn());
 
 	if (mpPawn) {
 		//移動速度を0にする
-		mpPawn->SetWalkDirection(Vector3::Zero);
+		mpPawn->MoveForward(0);
 		//回転速度を0にする
-		mpPawn->SetAngularVelocity(Vector3::Zero);
+		mpPawn->MoveRight(0);
 	}
 
 	//巡回の目標位置を設定

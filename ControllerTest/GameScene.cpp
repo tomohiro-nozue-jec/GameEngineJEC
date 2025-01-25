@@ -1,6 +1,5 @@
 ﻿#include "GameEngineJEC.h"
 #include "GameScene.h"
-#include "PlayerComponent.h"
 #include "EnemyComponent.h"
 #include "EnemyPatrolAIStateMachine.h"
 #include "EnemyAttackAIStateMachine.h"
@@ -9,13 +8,14 @@
 #include "PlayerControllerActor.h"
 #include "AIControllerActor.h"
 #include "InputComponent.h"
+#include "MyPlayerControllerActor.h"
+#include "PlayerActor.h"
+#include "EnemyActor.h"
 
-//↓↓↓　ライブラリ化したら、GameEngineJEC.hに記述するので削除予定
-#include "PawnActor.h"
-//↑↑↑　ライブラリ化したら、GameEngineJEC.hに記述するので削除予定
 
 GameScene::GameScene(Game* game) : Scene(game)
 , mpScoreString(nullptr)
+, mpPlayerCtrlActor(nullptr)
 {
 }
 
@@ -62,9 +62,7 @@ void GameScene::LoadData()
 
 	//プレイヤーコントローラーアクターの生成
 	{
-		mpPlayerCtrlActor = mGame->SpawnActor<PlayerControllerActor>();
-		mpPlayerCtrlActor->SetForwardSpeed(200.f);
-		mpPlayerCtrlActor->SetAngularSpeed(45.f);
+		mpPlayerCtrlActor = mGame->SpawnActor<MyPlayerControllerActor>();
 	}
 
 	for (int i = 0; i < 3; i++) {
@@ -87,68 +85,37 @@ void GameScene::LoadData()
 
 		// カプセルプリミティブ(敵)
 		{
-			mpEnemies[i] = mGame->SpawnActor<PawnActor>();
-			mpEnemies[i]->SetName("Enemy");
-			mpEnemies[i]->SetPosition(Vector3(rand() % 201 + 100.f, rand() % 601 - 300.f, 25.0f));
-			mpEnemies[i]->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(180.f)));
-			mpEnemies[i]->InitCollisionObject(Vector3::Zero, 25.f, 100.f);
-			mpEnemies[i]->SetGravity(Vector3(0, 0, -980.f));
-			mpEnemies[i]->SetFallSpeed(10000.f);
-			mpEnemies[i]->SetRestitution(0.f);
+			auto e = mGame->SpawnActor<EnemyActor>();
+
+			e->SetPosition(Vector3(rand() % 201 + 100.f, rand() % 601 - 300.f, 25.0f));
+			e->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(180.f)));
+			//CharacterMoveComponent::InitCollisionObjectの中で物理の計算結果を
+			//再度ルートコンポーネントにもどしてるので、EnemyActorのコンストラクターで処理する場合は
+			//再度、ReloadTranslateでルートコンポーネントから値そ取り直す
+			e->GetComponent<CharacterMoveComponent>()->ReloadTranslate();
 
 			//AIコントローラーを持たせる
-			mpAICtrlActors[i]->Possess(mpEnemies[i]);
-
-			//エネミーコンポーネントの生成
-			auto ec = mpEnemies[i]->CreateComponent<EnemyComponent>();
-
-			//エネミーが死んだ時にスコア加算を登録
-			ec->mRxObservableDead.subscribe(
-				[this,i](int score) {
-					((GameMain*)mGame)->AddScore(score);
-					mpAICtrlActors[i]->SetState(Actor::EDead);
-				}
-			);
-
-			//矢印コンポーネントの生成
-			auto ac = mpEnemies[i]->CreateComponent<ArrowComponent>();
-
-			auto a = mGame->SpawnActor<CapsuleActor>(mpEnemies[i]);
-			a->InitObject(25.f, 100.f);
+			mpAICtrlActors[i]->Possess(e);
 		}
 	}
 
 	// カプセルプリミティブ(プレイヤー)
 	for (int i = 0; i < 2; i++) {
-		mpPlayers[i] = mGame->SpawnActor<PawnActor>();
+		auto a = mGame->SpawnActor<PlayerActor>();
 		if( i == 0)
-			mpPlayers[i]->SetName("Player1");
+			a->SetName("Player1");
 		else
-			mpPlayers[i]->SetName("Player2");
-		mpPlayers[i]->SetPosition(Vector3(-400.0f, i * 200 - 100.f, 50.0f));
-		mpPlayers[i]->InitCollisionObject(Vector3::Zero, 25.f, 100.f);
-		mpPlayers[i]->SetGravity(Vector3(0, 0, -980.f));
-		mpPlayers[i]->SetFallSpeed(10000.f);
+			a->SetName("Player2");
+		a->SetPosition(Vector3(-400.0f, i * 200 - 100.f, 50.0f));
+		a->InitCollisionObject(Vector3::Zero, 25.f, 100.f);
+		a->SetGravity(Vector3(0, 0, -980.f));
+		a->SetFallSpeed(10000.f);
+		a->SetForwardSpeed(200.f);
+		a->SetAngularSpeed(90.f);
 
 		//プレイヤーコントローラーを持たせる
 		if (i == 0)
-			mpPlayerCtrlActor->Possess(mpPlayers[i]);
-
-		auto pc = mpPlayers[i]->CreateComponent<PlayerComponent>();
-
-		auto ac = mpPlayers[i]->CreateComponent<ArrowComponent>();
-
-		auto a = mGame->SpawnActor<CapsuleActor>(mpPlayers[i]);
-		a->SetName("DebugCollision");
-		a->InitObject(25.f, 100.f);
-
-		//プレイヤーが死んだ時
-		pc->mRxObservableDead.subscribe(
-			[this, i](int score) {
-				mpPlayerCtrlActor->UnPossess();
-				mpPlayers[i] = nullptr;
-			}
-		);
+			mpPlayerCtrlActor->Possess(a);
 	}
 
 	//Score
@@ -180,14 +147,16 @@ void GameScene::UpdateGame()
 	if (mGame->GetInputSystem()->GetState().Keyboard.GetKeyState(SDL_SCANCODE_1) == EPressed) {
 		//プレイヤーコントローラーを持たせる
 		mpPlayerCtrlActor->UnPossess();
-		if(mpPlayers[0])
-			mpPlayerCtrlActor->Possess(mpPlayers[0]);
+		auto a= mGame->FindActor("Player1");
+		if(a)
+			mpPlayerCtrlActor->Possess(static_cast<PawnActor*>(a));
 	}
 	if (mGame->GetInputSystem()->GetState().Keyboard.GetKeyState(SDL_SCANCODE_2) == EPressed) {
 		//プレイヤーコントローラーを持たせる
 		mpPlayerCtrlActor->UnPossess();
-		if(mpPlayers[1])
-			mpPlayerCtrlActor->Possess(mpPlayers[1]);
+		auto a = mGame->FindActor("Player2");
+		if (a)
+			mpPlayerCtrlActor->Possess(static_cast<PawnActor*>(a));
 	}
 
 	//得点表示

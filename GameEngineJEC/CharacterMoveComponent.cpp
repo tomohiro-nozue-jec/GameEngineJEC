@@ -132,6 +132,15 @@ void CharacterMoveComponent::SetGravity(const Vector3& gravity)
 	mpCharacterController->setGravity(btVector3(gravity.x, gravity.y, gravity.z));
 }
 
+void CharacterMoveComponent::ReloadTranslate()
+{
+	btTransform startTransform;
+	startTransform.setIdentity();
+	auto pos = mOwner->GetPosition() + mCenter;
+	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
+	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
+	mpGhostObject->setWorldTransform(startTransform);
+}
 
 bool CharacterMoveComponent::OnGround() const
 {

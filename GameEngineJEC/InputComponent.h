@@ -71,7 +71,7 @@ public:
 	std::map<std::string, Rx::observable<bool>> mRxObservableActionHeld;
 
 	void BindAxis(std::string name, std::function<void(float)> func);
-	void BindAction(std::string name, std::function<void(bool)> func);
+	void BindAction(std::string name, enum ButtonState state, std::function<void(bool)> func);
 
 protected:
 	std::map<std::string, Rx::subjects::subject<float>*> mRxAxisValues;
