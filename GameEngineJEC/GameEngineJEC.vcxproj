@@ -216,6 +216,7 @@
     <ClCompile Include="CapsuleActor.cpp" />
     <ClCompile Include="CapsuleColliderComponent.cpp" />
     <ClCompile Include="CharacterMoveComponent.cpp" />
+    <ClCompile Include="CharacterMoveComponentEx.cpp" />
     <ClCompile Include="Collider2DComponent.cpp" />
     <ClCompile Include="ColliderComponent.cpp" />
     <ClCompile Include="Component.cpp" />
@@ -285,6 +286,7 @@
       </SubType>
     </ClInclude>
     <ClInclude Include="ArrowComponent.h" />
+    <ClInclude Include="CharacterMoveComponentEx.h" />
     <ClInclude Include="Collider2DComponent.h" />
     <ClInclude Include="ControllerActor.h" />
     <ClInclude Include="InputComponent.h">

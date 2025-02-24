@@ -91,7 +91,7 @@ void GameScene::LoadData()
 			e->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(180.f)));
 			//CharacterMoveComponent::InitCollisionObjectの中で物理の計算結果を
 			//再度ルートコンポーネントにもどしてるので、EnemyActorのコンストラクターで処理する場合は
-			//再度、ReloadTranslateでルートコンポーネントから値そ取り直す
+			//再度、ReloadTranslateでルートコンポーネントから値を取り直す
 			e->GetComponent<CharacterMoveComponent>()->ReloadTranslate();
 
 			//AIコントローラーを持たせる
