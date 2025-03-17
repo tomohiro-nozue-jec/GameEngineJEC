@@ -35,7 +35,6 @@
 #include "BoxColliderComponent.h"
 #include "CameraComponent.h"
 #include "CapsuleColliderComponent.h"
-#include "CharacterControllerComponent.h"
 #include "ColliderComponent.h"
 #include "Collider2DComponent.h"
 #include "CylinderColliderComponent.h"

@@ -23,5 +23,5 @@ private:
 protected:
 	class FollowCamera* mCameraComp;
 	class SkeletalMeshComponent* mMeshComp;
-	class CharacterControllerComponent* mCharaCntrlComp;
+	class CharacterMoveComponent* mCharaCntrlComp;
 };

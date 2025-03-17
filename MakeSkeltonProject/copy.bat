@@ -9,7 +9,7 @@ xcopy ..\External                ..\GameEngineJEC-Skelton\External /Y /I /E
 xcopy ..\x64\Debug\*.dll         ..\GameEngineJEC-Skelton\x64\Debug\ /Y /I /E
 
 xcopy .\Chapter01.vcxproj*       ..\GameEngineJEC-Skelton\ /Y
-xcopy .\GameEngineJEC.sln        ..\GameEngineJEC-Skelton\ /Y
+xcopy .\GameEngineJEC.sln.temp        ..\GameEngineJEC-Skelton\ /Y
 xcopy .\copy2submission.bat.temp ..\GameEngineJEC-Skelton\ /Y
 xcopy .\setup.bat.temp           ..\GameEngineJEC-Skelton\ /Y
 xcopy .\update.bat.temp          ..\GameEngineJEC-Skelton\ /Y
