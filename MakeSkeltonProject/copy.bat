@@ -18,6 +18,8 @@ xcopy .\update.bat.temp          ..\GameEngineJEC-Skelton\ /Y
 rem çÌèú
 del ..\GameEngineJEC-Skelton\External\*.pdb /F /S
 
+del ..\GameEngineJEC-Skelton\GameEngineJEC.sln /F /S
+ren ..\GameEngineJEC-Skelton\GameEngineJEC.sln.temp GameEngineJEC.sln
 del ..\GameEngineJEC-Skelton\setup.bat /F /S
 ren ..\GameEngineJEC-Skelton\setup.bat.temp setup.bat
 del ..\GameEngineJEC-Skelton\update.bat /F /S
