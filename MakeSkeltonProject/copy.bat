@@ -7,6 +7,7 @@ xcopy ..\Chapter01\*.h           ..\GameEngineJEC-Skelton\ /Y
 xcopy ..\Chapter01\*.cpp         ..\GameEngineJEC-Skelton\ /Y
 xcopy ..\External                ..\GameEngineJEC-Skelton\External /Y /I /E
 xcopy ..\x64\Debug\*.dll         ..\GameEngineJEC-Skelton\x64\Debug\ /Y /I /E
+xcopy ..\x64\Relase\*.dll         ..\GameEngineJEC-Skelton\x64\Debug\ /Y /I /E
 
 xcopy .\Chapter01.vcxproj*       ..\GameEngineJEC-Skelton\ /Y
 xcopy .\GameEngineJEC.sln        ..\GameEngineJEC-Skelton\ /Y
