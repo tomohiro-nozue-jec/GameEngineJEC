@@ -25,6 +25,9 @@ for /f "delims=" %%a in (%input_proj%) do (
 )
 endlocal
 
+del ..\%input%\GameEngineJEC.sln /F /Q
+ren ..\%input%\GameEngineJEC.sln.temp GameEngineJEC.sln
+
 del ..\%input%\copy2submission.bat /F /Q
 ren ..\%input%\copy2submission.bat.temp copy2submission.bat
 
