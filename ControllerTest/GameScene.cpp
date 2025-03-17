@@ -89,9 +89,12 @@ void GameScene::LoadData()
 
 			e->SetPosition(Vector3(rand() % 201 + 100.f, rand() % 601 - 300.f, 25.0f));
 			e->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(180.f)));
+
 			//CharacterMoveComponent::InitCollisionObjectの中で物理の計算結果を
-			//再度ルートコンポーネントにもどしてるので、EnemyActorのコンストラクターで処理する場合は
+			//再度ルートコンポーネントにもどしてるので
+			//EnemyActorのコンストラクターでInitCollisionObject()(※)をする場合は
 			//再度、ReloadTranslateでルートコンポーネントから値を取り直す
+			//(※)内部ではCharacterMoveComponentのInitCollisionObject()を呼んでいる
 			e->GetComponent<CharacterMoveComponent>()->ReloadTranslate();
 
 			//AIコントローラーを持たせる

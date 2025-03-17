@@ -20,6 +20,7 @@ CharacterMoveComponentEx::CharacterMoveComponentEx(Actor* owner, int updateOrder
 	, mpCharacterController(nullptr)
 	, mStepHeight(0.5)
 	, mSlopeRadians(Math::ToRadians(45.0))
+	, mpColliderComponent(nullptr)						
 {
 }
 
@@ -28,50 +29,30 @@ CharacterMoveComponentEx::~CharacterMoveComponentEx()
 	if (mpCharacterController) {
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(mpCharacterController);
 		delete mpCharacterController;
+		mpCharacterController = nullptr;
 	}
-
 }
 
 void CharacterMoveComponentEx::InitCollisionObject(float stepHeight, float slopeRadians)
 {
+	if (mpCharacterController)
+	{
+		SDL_Log("CharacterMoveComponent::InitCollisionObject: Already Initialized");
+		exit(1);
+	}
+
 	mpColliderComponent = this->GetOwner()->GetComponent<ColliderComponent>();
 	if (mpColliderComponent) {
 		auto pGhostObject = mpColliderComponent->GetGhostObject();
 		auto pColShape = mpColliderComponent->GetCollisionShape();
 
-		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(mpColliderComponent);
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(pGhostObject);
+		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(mpColliderComponent);
 		mpColliderComponent->SetIsRigidBody(true);
 
 		pGhostObject->setCollisionFlags(pGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT);
 		mpCharacterController = new btKinematicCharacterController(pGhostObject, (btConvexShape*)pColShape, stepHeight, btVector3(0, 0, 1.0));
 		mpCharacterController->setMaxSlope(slopeRadians);
-
-		mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(pGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::CharacterFilter | btBroadphaseProxy::DefaultFilter);
-		mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
-	}
-	else
-	{
-		SDL_Log("CharacterMoveComponentEx requires ColliderComponent.");
-		exit(1);
-	}
-}
-
-
-void CharacterMoveComponentEx::Start()
-{
-	mpColliderComponent = this->GetOwner()->GetComponent<ColliderComponent>();
-	if (mpColliderComponent) {
-		auto pGhostObject = mpColliderComponent->GetGhostObject();
-		auto pColShape = mpColliderComponent->GetCollisionShape();
-
-		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(mpColliderComponent);
-		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(pGhostObject);
-		mpColliderComponent->SetIsRigidBody(true);
-
-		pGhostObject->setCollisionFlags(pGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT);
-		mpCharacterController = new btKinematicCharacterController(pGhostObject, (btConvexShape*)pColShape, mStepHeight, btVector3(0, 0, 1.0));
-		mpCharacterController->setMaxSlope(mSlopeRadians);
 
 		mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(pGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::CharacterFilter | btBroadphaseProxy::DefaultFilter);
 		mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);

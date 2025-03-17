@@ -69,6 +69,7 @@ public:
 	virtual void UpdateAfterActor(float deltaTime) {};
 
 	SceneComponent* GetRootComponent() { return mRootComponent; }
+	void SetRootComponent(SceneComponent* component) { mRootComponent = component; }
 
 	const std::vector<class Component*>& GetComponents() const { return mComponents; }
 

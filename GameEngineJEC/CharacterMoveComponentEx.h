@@ -16,7 +16,6 @@ public:
 	CharacterMoveComponentEx(class Actor* owner, int updateOrder = 100);
 	~CharacterMoveComponentEx();
 
-	void Start() override;
 	void Update(float deltaTime) override;
 
 	void SetWalkDirection(const Vector3& walkDirection);
