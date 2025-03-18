@@ -10,14 +10,11 @@
 #include "ColliderComponent.h"
 #include "JecMath.h"
 
-class CharacterControllerComponent : public ColliderComponent
+class CharacterMoveComponentEx : public Component
 {
 public:
-	CharacterControllerComponent(class Actor* owner, int updateOrder = 100);
-	~CharacterControllerComponent();
-
-	void InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0));
-	void InitCollisionObject(const Vector3& center, const Vector3& size, float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0));
+	CharacterMoveComponentEx(class Actor* owner, int updateOrder = 100);
+	~CharacterMoveComponentEx();
 
 	void Update(float deltaTime) override;
 
@@ -26,10 +23,17 @@ public:
 	void SetFallSpeed(float fallSpeed);
 	void SetRestitution(float rest);
 	void SetGravity(const Vector3& gravity);
+	void ReloadTranslate();
 	bool OnGround() const;
 	void ApplyImpulse(const Vector3& v);
 	const Vector3 GetLinearVelocity() const;
 
+	void InitCollisionObject(float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0));
+
 protected:
 	class btKinematicCharacterController* mpCharacterController;
+	class ColliderComponent* mpColliderComponent;
+
+	float mStepHeight;
+	float mSlopeRadians;
 };

@@ -26,12 +26,17 @@ CharacterMoveComponent::~CharacterMoveComponent()
 	if (mpCharacterController) {
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(mpCharacterController);
 		delete mpCharacterController;
+		mpCharacterController = nullptr;
 	}
-
 }
 
 void CharacterMoveComponent::InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight, float slopeRadians)
 {
+	if (mpCharacterController)
+	{
+		SDL_Log("CharacterMoveComponent::InitCollisionObject: Already Initialized");
+		exit(1);
+	}
 	mCenter = center;
 
 	mpColShape = new btCapsuleShapeZ(radius, height);
@@ -62,6 +67,11 @@ void CharacterMoveComponent::InitCollisionObject(const Vector3& center, float ra
 
 void CharacterMoveComponent::InitCollisionObject(const Vector3& center, const Vector3& size, float stepHeight, float slopeRadians)
 {
+	if (mpCharacterController)
+	{
+		SDL_Log("CharacterMoveComponent::InitCollisionObject: Already Initialized");
+		exit(1);
+	}
 	mCenter = center;
 
 	mpColShape = new btBoxShape(btVector3(btScalar(size.x * 0.5f), btScalar(size.y * 0.5f), btScalar(size.z * 0.5f)));

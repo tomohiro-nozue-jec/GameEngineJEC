@@ -54,6 +54,7 @@ void GameScene::LoadData()
 		pcc->SetRestitution(0.75f);
 	}
 
+#if 0
 	//Move Floor
 	{
 		auto a = mGame->SpawnActor<CubeActor>();
@@ -79,18 +80,6 @@ void GameScene::LoadData()
 	//Goal
 	{
 		auto a = mGame->SpawnActor<GoalActor>();
-	}
-
-	{
-		auto a = mGame->SpawnActor<CapsuleActor>();
-		a->SetName("FugaFuga");
-		a->SetPosition(Vector3(0.f, -300.f, 100.f));
-		a->InitObject(50.f, 100.f);
-
-		auto ccc = a->CreateComponent<CharacterMoveComponent>();
-		ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
-		ccc->SetGravity(Vector3(0, 0, -980.f));
-		ccc->SetFallSpeed(10000.f);
 	}
 
 	//Rotation Wall
@@ -122,6 +111,34 @@ void GameScene::LoadData()
 			}
 		}
 	}
+#endif
+	{
+		auto a = mGame->SpawnActor<CapsuleActor>();
+		a->SetName("Hoge:CapsuleActor");
+		a->SetPosition(Vector3(0.f, -300.f, 100.f));
+		a->InitObject(50.f, 100.f);
+
+#if 1
+		auto cc = a->CreateComponent<CapsuleColliderComponent>();
+		cc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
+		cc->SetName("Hoge:CapsuleColliderComponent");
+
+		auto ccc = a->CreateComponent<CharacterMoveComponentEx>();
+		ccc->InitCollisionObject();
+		ccc->SetGravity(Vector3(0, 0, -980.f));
+		ccc->SetFallSpeed(100.f);
+		ccc->SetWalkDirection(Vector3(01.f, 0, 0));
+		ccc->SetName("Hoge:CharacterMoveComponentEx");
+#else
+		auto ccc = a->CreateComponent<CharacterMoveComponent>();
+		ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
+		ccc->SetGravity(Vector3(0, 0, -980.f));
+		ccc->SetFallSpeed(10000.f);
+		ccc->SetWalkDirection(Vector3(01.f, 0, 0));
+		ccc->SetName("Hoge:CharacterMoveComponent");
+#endif
+	}
+
 }
 
 void GameScene::UnloadData()

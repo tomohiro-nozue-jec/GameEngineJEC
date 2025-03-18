@@ -202,6 +202,9 @@
     <ClCompile Include="InputComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
+    <ClCompile Include="CharacterMoveComponentEx.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EffectSystem.h">
@@ -409,6 +412,9 @@
       <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
     <ClInclude Include="InputComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterMoveComponentEx.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>

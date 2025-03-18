@@ -32,9 +32,13 @@ ColliderComponent::~ColliderComponent()
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(this);
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(mpGhostObject);
 		delete mpGhostObject;
+		mpGhostObject = nullptr;
 	}
 
-	if (mpColShape) delete mpColShape;
+	if (mpColShape) {
+		delete mpColShape;
+		mpColShape = nullptr;
+	}
 
 	mOwner->GetGame()->GetPhysWorldEx()->RemoveColliderComponent(this);
 	mCount.clear();
