@@ -48,5 +48,4 @@ void CapsuleColliderComponent::InitCollisionObject(const Vector3& center, float 
 	mpGhostObject->setWorldTransform(startTransform);
 
 	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject);
-
 }

@@ -121,7 +121,12 @@ void Actor::SetRootComponent(SceneComponent* component)
 	{
 		component->SetParentNull();
 	}
+
+	component->SetPosition(mRootComponent->GetPosition());
+	component->SetRotation(mRootComponent->GetRotation());
+	component->SetScale(mRootComponent->GetScale());	
 	RemoveComponent(mRootComponent);
+
 	mRootComponent = component;
 }
 

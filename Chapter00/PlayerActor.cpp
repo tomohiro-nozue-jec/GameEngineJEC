@@ -5,6 +5,8 @@
 PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:FollowActor(game, parent)
 {
+	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
+
 	//スケルトンメッシュコンポーネント生成
 	mMeshComp = CreateComponent<SkeletalMeshComponent>();
 
@@ -25,9 +27,6 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mCharMoveComp->SetGravity(Vector3(0, 0, -980.f));
 	mCharMoveComp->SetFallSpeed(100000.f);
 	mCharMoveComp->SetRestitution(0.f);
-
-	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
-	GetComponent<CharacterMoveComponentEx>()->ReloadTranslate();
 
 	//アニメーションコントローラーコンポーネントの生成＆設定
 	mAnimCtrlComp = CreateComponent<AnimationControllerComponent>();

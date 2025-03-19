@@ -64,6 +64,17 @@ void CharacterMoveComponentEx::InitCollisionObject(float stepHeight, float slope
 	}
 }
 
+void CharacterMoveComponentEx::Start()
+{
+	//CharacterMoveComponentEx::InitCollisionObjectの中で物理の計算結果を
+	//再度ルートコンポーネントにもどしてるので
+	//ActorのコンストラクターでCharacterMoveComponentEx::InitCollisionObject()をする場合は
+	//再度、ReloadTranslateでルートコンポーネント(移動、回転、拡縮）を更新するほうがよい
+	//なぜなら、アクター生成後にすぐに移動、回転、拡縮を修正しても、前述のとおり
+	//物理の計算で上書きされる無効になるから
+	ReloadTranslate();
+}
+
 void CharacterMoveComponentEx::Update(float deltaTime)
 {
 	btTransform trans = mpColliderComponent->GetGhostObject()->getWorldTransform();
