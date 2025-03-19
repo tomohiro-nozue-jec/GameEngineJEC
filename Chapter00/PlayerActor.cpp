@@ -27,6 +27,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mCharMoveComp->SetRestitution(0.f);
 
 	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
+	GetComponent<CharacterMoveComponentEx>()->ReloadTranslate();
 
 	//アニメーションコントローラーコンポーネントの生成＆設定
 	mAnimCtrlComp = CreateComponent<AnimationControllerComponent>();
