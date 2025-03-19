@@ -7,12 +7,12 @@ BarActor::BarActor(Game* game, Actor* parent)
 {
 	auto mc = CreateComponent<MeshComponent>();
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
+	mc->SetScale(Vector3(20.f, 100.f, 20.f));
 
-	SetPosition(Vector3(0.f, 0.f, 50.f));
-	SetScale(Vector3(20.f, 100.f, 20.f));
+	SetPosition(Vector3(0.f, 0.f, 20.f));
 
 	auto bcc = CreateRootComponent<BoxColliderComponent>();
-	bcc->InitCollisionObject(Vector3::Zero, GetScale().x, GetScale().y, GetScale().z);
+	bcc->InitCollisionObject(Vector3::Zero, 20.f, 100.f, 20.f);
 
 	//キャラクターコントローラーコンポーネントの生成＆設定
 	mCharMoveComp = CreateComponent<CharacterMoveComponentEx>();
@@ -21,5 +21,5 @@ BarActor::BarActor(Game* game, Actor* parent)
 	mCharMoveComp->SetFallSpeed(0.f);
 	mCharMoveComp->SetRestitution(1.f);
 
-	/*auto bc = CreateComponent<BarComponent>();*/
+	auto bc = CreateComponent<BarComponent>();
 }
