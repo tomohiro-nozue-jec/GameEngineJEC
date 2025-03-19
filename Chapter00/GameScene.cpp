@@ -62,7 +62,7 @@ void GameScene::LoadData()
 		{
 			auto a = mGame->SpawnActor<SphereActor>();
 			a->InitObject(50.f);
-			auto scm = a->CreateRootComponent<SphereColliderComponent>();
+			auto scm = a->CreateComponent<SphereColliderComponent>();
 			scm->InitCollisionObject(Vector3::Zero, 50.f);
 			scm->SetFriction(0.9f);
 			a->SetPosition(Vector3(0.0f, 10.0f, 550.0f));
@@ -73,7 +73,7 @@ void GameScene::LoadData()
 			{
 				auto a = mGame->SpawnActor<CylinderActor>();
 				a->InitObject(100.f, 300.f);
-				auto ccm = a->CreateRootComponent<CylinderColliderComponent>();
+				auto ccm = a->CreateComponent<CylinderColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 100.f, 300.f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
@@ -83,7 +83,7 @@ void GameScene::LoadData()
 			{
 				auto a = mGame->SpawnActor<CylinderActor>();
 				a->InitObject(20.0f,100.0f);
-				auto ccm = a->CreateRootComponent<CylinderColliderComponent>();
+				auto ccm = a->CreateComponent<CylinderColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 20.0f,100.0f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
@@ -94,7 +94,7 @@ void GameScene::LoadData()
 			{
 				auto a = mGame->SpawnActor<SphereActor>();
 				a->InitObject(50.f);
-				auto ccm = a->CreateRootComponent<SphereColliderComponent>();
+				auto ccm = a->CreateComponent<SphereColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 50.f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
@@ -106,7 +106,7 @@ void GameScene::LoadData()
 			{
 				auto a = mGame->SpawnActor<CapsuleActor>();
 				a->InitObject(100.0f, 300.0f);
-				auto ccm = a->CreateRootComponent<CapsuleColliderComponent>();
+				auto ccm = a->CreateComponent<CapsuleColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 100.0f, 300.0f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
@@ -116,7 +116,7 @@ void GameScene::LoadData()
 			{
 				auto a = mGame->SpawnActor<SphereActor>();
 				a->InitObject(50.f);
-				auto ccm = a->CreateRootComponent<SphereColliderComponent>();
+				auto ccm = a->CreateComponent<SphereColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 50.f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
@@ -128,7 +128,7 @@ void GameScene::LoadData()
 		{
 			auto a = mGame->SpawnActor<PlaneActor>();
 			a->InitObject(100000.f, 100000.f);
-			auto ccm = a->CreateRootComponent<StaticPlaneColliderComponent>();
+			auto ccm = a->CreateComponent<StaticPlaneColliderComponent>();
 			ccm->InitCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 			ccm->SetRestitution(0.75f);
 			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));

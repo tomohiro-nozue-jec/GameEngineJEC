@@ -100,7 +100,7 @@ void GameScene::LoadData()
 		auto a = mGame->SpawnActor<PlayerActor>();
 		a->SetPosition(Vector3(-400.0f, i * 200 - 100.f, 50.0f));
 
-		auto ccc = a->CreateRootComponent<CapsuleColliderComponent>();
+		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, 25.f, 100.f);
 
 		a->InitCollisionObject();

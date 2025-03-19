@@ -51,7 +51,7 @@ void GameScene::LoadData()
 		a->InitObject(1000.f, 1000.f);
 		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 
-		auto pcc = a->CreateRootComponent<PlaneColliderComponent>();
+		auto pcc = a->CreateComponent<PlaneColliderComponent>();
 		pcc->InitCollisionObject(Vector3::Zero, 1000.f, 1000.f);
 		pcc->SetRestitution(0.75f);
 	}
@@ -62,7 +62,7 @@ void GameScene::LoadData()
 		a->InitObject(300.f, 300.f, 40.f);
 		a->SetPosition(Vector3(500.f, 0.f, 100.f));
 
-		auto bcc = a->CreateRootComponent<BoxColliderComponent>();
+		auto bcc = a->CreateComponent<BoxColliderComponent>();
 		bcc->InitCollisionObject(Vector3::Zero, 300.f, 300.f, 40.f);
 
 		auto acc = a->CreateComponent<AmplitudeComponent>();
@@ -75,7 +75,7 @@ void GameScene::LoadData()
 		a->InitObject(100.f, 300.f, 40.f);
 		a->SetPosition(Vector3(900.f, 0.f, 200.f));
 
-		auto bcc = a->CreateRootComponent<BoxColliderComponent>();
+		auto bcc = a->CreateComponent<BoxColliderComponent>();
 		bcc->InitCollisionObject(Vector3::Zero, 100.f, 300.f, 40.f);
 
 		auto acc = a->CreateComponent<AmplitudeComponent>();
@@ -95,7 +95,7 @@ void GameScene::LoadData()
 		a->InitObject(50.f, 100.f);
 		a->SetPosition(Vector3(0.f, 0.f, 100.f));
 
-		auto ccc = a->CreateRootComponent<CapsuleColliderComponent>();
+		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
 
 		auto mc= a->CreateComponent<MoveComponent>();
@@ -107,7 +107,7 @@ void GameScene::LoadData()
 			aa->InitObject(100.f, 100.f, 200.f);
 			aa->SetPosition(Vector3(0.f, 200.f, 100.f));
 
-			auto bcc = aa->CreateRootComponent<BoxColliderComponent>();
+			auto bcc = aa->CreateComponent<BoxColliderComponent>();
 			bcc->InitCollisionObject(Vector3::Zero, 100.f, 100.f, 200.f);
 			{
 				auto aaa = mGame->SpawnActor<CapsuleActor>(aa);
@@ -115,7 +115,7 @@ void GameScene::LoadData()
 				aaa->InitObject(50.f, 100.f);
 				aaa->SetPosition(Vector3(0.f, 200.f, 100.f));
 
-				auto ccc = aaa->CreateRootComponent<CapsuleColliderComponent>();
+				auto ccc = aaa->CreateComponent<CapsuleColliderComponent>();
 				ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
 			}
 		}
@@ -127,7 +127,7 @@ void GameScene::LoadData()
 		a->InitObject(50.f, 100.f);
 		a->SetPosition(Vector3(0.f, -300.f, 100.f));
 
-		auto cc = a->CreateRootComponent<CapsuleColliderComponent>();
+		auto cc = a->CreateComponent<CapsuleColliderComponent>();
 		cc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
 		cc->SetName("Hoge:CapsuleColliderComponent");
 

@@ -18,7 +18,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mMeshComp->SetPosition(Vector3(0.f, 0.f, -80.f));
 
 	//コリジョン
-	auto ccc = CreateRootComponent<CapsuleColliderComponent>();
+	auto ccc = CreateComponent<CapsuleColliderComponent>();
 	ccc->InitCollisionObject(Vector3::Zero, 30.f, 100.f);
 
 	//キャラクターコントローラーコンポーネントの生成＆設定

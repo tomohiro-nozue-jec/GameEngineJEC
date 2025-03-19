@@ -55,7 +55,7 @@ void SampleGame00Scene::LoadData()
 		auto a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(0.f, -180.f, 200.f));
 		a->InitObject(20.f, 20.f, 400.f);
-		auto bcm = a->CreateRootComponent<BoxColliderComponent>();
+		auto bcm = a->CreateComponent<BoxColliderComponent>();
 		bcm->InitCollisionObject(Vector3::Zero, 20.f, 20.f, 400.f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
@@ -64,7 +64,7 @@ void SampleGame00Scene::LoadData()
 		a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(0.f, 180.f, 200.f));
 		a->InitObject(20.f, 20.f, 400.f);
-		bcm = a->CreateRootComponent<BoxColliderComponent>();
+		bcm = a->CreateComponent<BoxColliderComponent>();
 		bcm->InitCollisionObject(Vector3::Zero, 20.f, 20.f, 400.f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
@@ -73,7 +73,7 @@ void SampleGame00Scene::LoadData()
 		a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(0.f, 0.f, 400.f));
 		a->InitObject(20.f, 380.f, 20.f);;
-		bcm = a->CreateRootComponent<BoxColliderComponent>();
+		bcm = a->CreateComponent<BoxColliderComponent>();
 		bcm->InitCollisionObject(Vector3::Zero, 20.f, 380.f, 20.f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
@@ -82,7 +82,7 @@ void SampleGame00Scene::LoadData()
 		a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(0.f, 0.f, -0.f));
 		a->InitObject(1000.f, 1000.f, 20.f);
-		bcm = a->CreateRootComponent<BoxColliderComponent>();
+		bcm = a->CreateComponent<BoxColliderComponent>();
 		bcm->SetIsTrigger(true);
 		bcm->InitCollisionObject(Vector3::Zero,1000.f, 1000.f, 20.f);
 		bcm->SetFriction(0.f);
@@ -103,7 +103,7 @@ void SampleGame00Scene::LoadData()
 				auto a = mGame->SpawnActor<CubeActor>();
 				a->SetPosition(Vector3(0.f, 40.f * (y - numY / 2), z * 20.f + 220.f));
 				a->InitObject(15.f, 35.f, 15.f);
-				auto bcm = a->CreateRootComponent<BoxColliderComponent>();
+				auto bcm = a->CreateComponent<BoxColliderComponent>();
 				bcm->InitCollisionObject(Vector3::Zero,15.f, 35.f, 15.f);
 				bcm->SetFriction(0.f);
 				bcm->SetRestitution(1.0f);

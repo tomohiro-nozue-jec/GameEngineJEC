@@ -11,7 +11,7 @@ BarActor::BarActor(Game* game, Actor* parent)
 
 	SetPosition(Vector3(0.f, 0.f, 20.f));
 
-	auto bcc = CreateRootComponent<BoxColliderComponent>();
+	auto bcc = CreateComponent<BoxColliderComponent>();
 	bcc->InitCollisionObject(Vector3::Zero, 20.f, 100.f, 20.f);
 
 	//キャラクターコントローラーコンポーネントの生成＆設定

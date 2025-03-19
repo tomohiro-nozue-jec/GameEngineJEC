@@ -15,7 +15,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mMeshComp->SetPosition(Vector3(0.0f, 0.0f, -80.0f));
 	mMeshComp->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 
-	auto cc = CreateRootComponent<CapsuleColliderComponent>();
+	auto cc = CreateComponent<CapsuleColliderComponent>();
 	cc->InitCollisionObject(Vector3(0, 0, 0), 30, 100);
 
 	mCharMoveComp = CreateComponent<CharacterMoveComponentEx>();

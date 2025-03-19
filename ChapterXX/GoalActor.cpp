@@ -11,7 +11,7 @@ GoalActor::GoalActor(Game* game, Actor* parent)
 	mMeshComp = CreateComponent<MeshComponent>();
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
 
-	mBoxCollComp = CreateRootComponent<BoxColliderComponent>();
+	mBoxCollComp = CreateComponent<BoxColliderComponent>();
 	mBoxCollComp->SetIsTrigger(false);
 	mBoxCollComp->InitCollisionObject(Vector3::Zero, 300.f, 300.f, 40.f);
 

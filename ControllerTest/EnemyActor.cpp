@@ -11,7 +11,7 @@ EnemyActor::EnemyActor(Game* game, Actor* parent)
 {
 	SetName("Enemy");
 
-	auto ccc = CreateRootComponent<CapsuleColliderComponent>();
+	auto ccc = CreateComponent<CapsuleColliderComponent>();
 	ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
 
 	InitCollisionObject();
