@@ -69,7 +69,7 @@ public:
 	virtual void UpdateAfterActor(float deltaTime) {};
 
 	SceneComponent* GetRootComponent() { return mRootComponent; }
-	void SetRootComponent(SceneComponent* component) { mRootComponent = component; }
+	void SetRootComponent(SceneComponent* component);
 
 	const std::vector<class Component*>& GetComponents() const { return mComponents; }
 
@@ -197,6 +197,15 @@ public:
 	TComponent* CreateComponent(int updateOrder, class SceneComponent* parent = nullptr)
 	{
 		return new TComponent(this, updateOrder, parent);
+	}
+
+	template<class TComponent>
+	TComponent* CreateRootComponent(int updateOrder = 100)
+	{
+		TComponent* component = new TComponent(this, updateOrder);
+		SetRootComponent(component);
+
+		return component;
 	}
 
 	// Add/remove components

@@ -15,7 +15,7 @@
 
 
 ColliderComponent::ColliderComponent(Actor* owner, int updateOrder)
-	:Component(owner, updateOrder)
+	:SceneComponent(owner, updateOrder)
 	, mpGhostObject(nullptr)
 	, mIsTrigger(false)
 	, mIsRigidBody(false)
@@ -52,14 +52,15 @@ void ColliderComponent::Update(float deltaTime)
 {
 	// Base class update moves based on forward speed
 	if (!mIsRigidBody) {
+#if 0
 		btTransform startTransform;
 		startTransform.setIdentity();
-		auto pos = mOwner->GetPosition() + mCenter;
+		auto pos = GetPosition() + mCenter;
 		startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
-		startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
+		startTransform.setRotation(btQuaternion(GetRotation().x, GetRotation().y, GetRotation().z, GetRotation().w));
 
 		auto parent= mOwner->GetRootComponent()->GetParent();
-		if(parent)
+		if(parent && parent != this)
 		{
 			auto parentWorldTransform = parent->GetWorldTransform();
 			auto parentPos = parentWorldTransform.GetTranslation();
@@ -79,6 +80,29 @@ void ColliderComponent::Update(float deltaTime)
 
 			startTransform = startParentTransform * startTransform;
 		}
+#else
+		btTransform startTransform;
+		startTransform.setIdentity();
+		auto pos = GetPosition() + mCenter;
+		startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
+		startTransform.setRotation(btQuaternion(GetRotation().x, GetRotation().y, GetRotation().z, GetRotation().w));
+
+		auto parent = mOwner->GetRootComponent()->GetParent();
+		if (parent && parent != this)
+		{
+
+			auto parentPos = parent->GetPosition();
+			auto parentRot = parent->GetRotation();
+
+			btTransform startParentTransform;
+			startParentTransform.setIdentity();
+			startParentTransform.setOrigin(btVector3(parentPos.x, parentPos.y, parentPos.z));
+			startParentTransform.setRotation(btQuaternion(parentRot.x, parentRot.y, parentRot.z, parentRot.w));
+
+			startTransform = startParentTransform * startTransform;
+		}
+
+#endif
 		mpGhostObject->setWorldTransform(startTransform);
 	}
 

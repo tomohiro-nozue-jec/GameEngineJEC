@@ -88,6 +88,11 @@ void SceneComponent::SetParent(SceneComponent* parent)
 	}
 }
 
+void SceneComponent::SetParentNull()
+{
+	mParent = nullptr;
+}
+
 SceneComponent* SceneComponent::GetParent()
 {
 	return mParent;

@@ -11,12 +11,12 @@ GoalActor::GoalActor(Game* game, Actor* parent)
 	mMeshComp = CreateComponent<MeshComponent>();
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
 
-	SetPosition(Vector3(1400.f, 0.f, 300.f));
-	SetScale(Vector3(300.0f, 300.0f, 40.0f));
-
-	mBoxCollComp = CreateComponent<BoxColliderComponent>();
+	mBoxCollComp = CreateRootComponent<BoxColliderComponent>();
 	mBoxCollComp->SetIsTrigger(false);
 	mBoxCollComp->InitCollisionObject(Vector3::Zero, 300.f, 300.f, 40.f);
+
+	SetPosition(Vector3(1400.f, 0.f, 300.f));
+	SetScale(Vector3(300.0f, 300.0f, 40.0f));
 }
 
 void GoalActor::UpdateActor(float deltaTime)

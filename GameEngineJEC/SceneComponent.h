@@ -31,12 +31,14 @@ public:
 	const Quaternion& GetRotation() const { return mRotation; }
 
 	void SetParent(class SceneComponent* parent = nullptr);
+	void SetParentNull();
 	class SceneComponent* GetParent();
 	void ClearParent();
 
 	void AddChild(SceneComponent* child);
 	void DeleteChild(SceneComponent* child);
 	void ClearChilds();
+	std::vector<SceneComponent*> GetChilds() { return mChilds; }
 
 protected:
 	SceneComponent* mParent;

@@ -17,7 +17,7 @@ PlayerComponent::~PlayerComponent()
 //初回処理
 void PlayerComponent::Start()
 {
-	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponent>();
+	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponentEx>();
 	mpAnimCtrComp = GetOwner()->GetComponent<AnimationControllerComponent>();
 }
 
@@ -54,14 +54,13 @@ void PlayerComponent::Update(float deltaTime)
 		{
 			auto vec = GetOwner()->GetForward();
 			auto pos = GetOwner()->GetPosition();
-			pos.z += 100.f;
 			{
 				auto a = GetOwner()->GetGame()->SpawnActor<SphereActor>();
 				auto stk = a->CreateComponent<SelfKillTimerComponent>();
+				auto scm = a->CreateRootComponent<SphereColliderComponent>();
+				scm->InitCollisionObject(Vector3::Zero, 25.f);
 				a->SetPosition(pos + vec * 100.f);
 				a->SetScale(50.f);
-				auto scm = a->CreateComponent<SphereColliderComponent>();
-				scm->InitCollisionObject(Vector3::Zero, 25.f);
 				scm->SetFriction(0.9f);
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 

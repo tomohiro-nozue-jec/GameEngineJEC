@@ -47,30 +47,30 @@ void GameScene::LoadData()
 	//床
 	{
 		auto a = mGame->SpawnActor <PlaneActor>();
-		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		a->InitObject(1000.f, 1000.f);
-		auto pcc = a->CreateComponent<PlaneColliderComponent>();
+		auto pcc = a->CreateRootComponent<PlaneColliderComponent>();
+		a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		pcc->InitCollisionObject(Vector3::Zero, 1000.f, 1000.f);
 		pcc->SetRestitution(0.75f);
 	}
 
-#if 0
 	//Move Floor
 	{
 		auto a = mGame->SpawnActor<CubeActor>();
-		a->SetPosition(Vector3(500.f, 0.f, 100.f));
 		a->InitObject(300.f, 300.f, 40.f);
-		auto bcc = a->CreateComponent<BoxColliderComponent>();
+		auto bcc = a->CreateRootComponent<BoxColliderComponent>();
+		a->SetPosition(Vector3(500.f, 0.f, 100.f));
 		bcc->InitCollisionObject(Vector3::Zero, 300.f, 300.f, 40.f);
 		auto acc = a->CreateComponent<AmplitudeComponent>();
-		acc->SetAmpitude( Vector3::UnitZ * 100.f);
+		acc->SetAmpitude(Vector3::UnitZ * 100.f);
 		acc->SetFrequency(0.1f);
 	}
+
 	{
 		auto a = mGame->SpawnActor<CubeActor>();
-		a->SetPosition(Vector3(900.f, 0.f, 200.f));
 		a->InitObject(100.f, 300.f, 40.f);
-		auto bcc = a->CreateComponent<BoxColliderComponent>();
+		auto bcc = a->CreateRootComponent<BoxColliderComponent>();
+		a->SetPosition(Vector3(900.f, 0.f, 200.f));
 		bcc->InitCollisionObject(Vector3::Zero, 100.f, 300.f, 40.f);
 		auto acc = a->CreateComponent<AmplitudeComponent>();
 		acc->SetAmpitude(Vector3::UnitZ * 100.f);
@@ -85,40 +85,38 @@ void GameScene::LoadData()
 	//Rotation Wall
 	{
 		auto a = mGame->SpawnActor<CapsuleActor>();
-		a->SetName("FugaFuga");
+		auto ccc = a->CreateRootComponent<CapsuleColliderComponent>();
 		a->SetPosition(Vector3(0.f, 0.f, 100.f));
-		a->InitObject(50.f, 100.f);
-		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
+		a->SetName("FugaFuga");
+		a->InitObject(50.f, 100.f);
 		auto mc= a->CreateComponent<MoveComponent>();
 		mc->SetAngularSpeed(Math::Pi*0.2);	
 
 		{
 			auto aa = mGame->SpawnActor<CubeActor>(a);
 			aa->SetName("HogeHoge");
-			aa->SetPosition(Vector3(0.f, 200.f, 100.f));
 			aa->InitObject(100.f, 100.f, 200.f);
-			auto bcc = aa->CreateComponent<BoxColliderComponent>();
-			bcc->InitCollisionObject(Vector3::Zero , 100.f, 100.f, 200.f);
-
+			auto bcc = aa->CreateRootComponent<BoxColliderComponent>();
+			bcc->InitCollisionObject(Vector3::Zero, 100.f, 100.f, 200.f);
+			aa->SetPosition(Vector3(0.f, 200.f, 100.f));
 			{
 				auto aaa = mGame->SpawnActor<CapsuleActor>(aa);
 				aaa->SetName("HogeHoge");
-				aaa->SetPosition(Vector3(0.f, 200.f, 100.f));
 				aaa->InitObject(50.f, 100.f);
-				auto ccc = aaa->CreateComponent<CapsuleColliderComponent>();
+				auto ccc = aaa->CreateRootComponent<CapsuleColliderComponent>();
+				aaa->SetPosition(Vector3(0.f, 200.f, 100.f));
 				ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
 			}
 		}
 	}
-#endif
+
 	{
 		auto a = mGame->SpawnActor<CapsuleActor>();
 		a->SetName("Hoge:CapsuleActor");
 		a->SetPosition(Vector3(0.f, -300.f, 100.f));
 		a->InitObject(50.f, 100.f);
 
-#if 1
 		auto cc = a->CreateComponent<CapsuleColliderComponent>();
 		cc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
 		cc->SetName("Hoge:CapsuleColliderComponent");
@@ -129,14 +127,6 @@ void GameScene::LoadData()
 		ccc->SetFallSpeed(100.f);
 		ccc->SetWalkDirection(Vector3(01.f, 0, 0));
 		ccc->SetName("Hoge:CharacterMoveComponentEx");
-#else
-		auto ccc = a->CreateComponent<CharacterMoveComponent>();
-		ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
-		ccc->SetGravity(Vector3(0, 0, -980.f));
-		ccc->SetFallSpeed(10000.f);
-		ccc->SetWalkDirection(Vector3(01.f, 0, 0));
-		ccc->SetName("Hoge:CharacterMoveComponent");
-#endif
 	}
 
 }

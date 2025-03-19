@@ -7,12 +7,12 @@
 // ----------------------------------------------------------------
 
 #pragma once
-#include "Component.h"
+#include "SceneComponent.h"
 #include "JecMath.h"
 #include "BulletDynamics\Dynamics\btActionInterface.h"
 #include <map>
 
-class ColliderComponent : public Component, public btActionInterface
+class ColliderComponent : public SceneComponent, public btActionInterface
 {
 public:
 	ColliderComponent(class Actor* owner, int updateOrder = 100);

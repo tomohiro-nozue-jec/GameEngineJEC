@@ -10,7 +10,7 @@
 #include "FollowCamera.h"
 #include "MeshComponent.h"
 #include "SkeletalMeshComponent.h"
-#include "CharacterMoveComponent.h"
+#include "CharacterMoveComponentEx.h"
 #include "FollowActor.h"
 
 FollowActor::FollowActor(Game* game, Actor* parent)
