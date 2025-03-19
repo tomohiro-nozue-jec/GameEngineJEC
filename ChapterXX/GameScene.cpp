@@ -120,7 +120,7 @@ void GameScene::LoadData()
 		auto cc = a->CreateComponent<CapsuleColliderComponent>();
 		cc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
 		cc->SetName("Hoge:CapsuleColliderComponent");
-
+	
 		auto ccc = a->CreateComponent<CharacterMoveComponentEx>();
 		ccc->InitCollisionObject();
 		ccc->SetGravity(Vector3(0, 0, -980.f));

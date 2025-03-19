@@ -7,7 +7,7 @@ PawnActor::PawnActor(Game* game, Actor* parent)
 	:Actor(game, parent)
 	, mpControllerActor(nullptr)
 {
-	mpCharMoveCom = CreateComponent<CharacterMoveComponent>();
+	mpCharMoveCom = CreateComponent<CharacterMoveComponentEx>();
 }
 
 //デストラクタ

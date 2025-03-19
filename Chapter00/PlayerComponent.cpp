@@ -17,7 +17,7 @@ PlayerComponent::~PlayerComponent()
 //初回処理
 void PlayerComponent::Start()
 {
-	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponent>();
+	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponentEx>();
 	mpAnimCtrComp = GetOwner()->GetComponent<AnimationControllerComponent>();
 }
 
@@ -61,27 +61,6 @@ void PlayerComponent::Update(float deltaTime)
 			mpAnimCtrComp->SetParam("Speed", forwardSpeed);
 			mpAnimCtrComp->SetParam("IsGround", mpCharaCtrlComp->OnGround());
 		}
-
-		//if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EHeld)
-		//{
-		//	auto vec = GetOwner()->GetForward();
-		//	auto pos = GetOwner()->GetPosition();
-		//	pos.z += 100.f;
-		//	{
-		//		auto a = GetOwner()->GetGame()->SpawnActor<SphereActor>();
-		//		auto stk = a->CreateComponent<SelfKillTimerComponent>();
-		//		a->SetPosition(pos + vec * 100.f);
-		//		a->SetScale(50.f);
-		//		auto scm = a->CreateComponent<SphereColliderComponent>();
-		//		scm->InitCollisionObject(Vector3::Zero, 25.f);
-		//		scm->SetFriction(0.9f);
-		//		auto rb = a->CreateComponent<RigidBodyComponent>();
-
-		//		auto vel = mpCharaCtrlComp->GetLinearVelocity();
-		//		rb->SetLinearVelocity(vel);
-		//		rb->ApplyForce(vec * 1000000.f);
-		//	}
-		//}
 	}
 }
 

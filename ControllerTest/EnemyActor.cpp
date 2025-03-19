@@ -10,7 +10,11 @@ EnemyActor::EnemyActor(Game* game, Actor* parent)
 	, mAngularSpeed(0.f)
 {
 	SetName("Enemy");
-	InitCollisionObject(Vector3::Zero, 25.f, 100.f);
+
+	auto ccc = CreateRootComponent<CapsuleColliderComponent>();
+	ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
+
+	InitCollisionObject();
 	SetGravity(Vector3(0, 0, -980.f));
 	SetFallSpeed(10000.f);
 	SetRestitution(0.f);
