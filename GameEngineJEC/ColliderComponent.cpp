@@ -88,7 +88,7 @@ void ColliderComponent::Update(float deltaTime)
 		startTransform.setRotation(btQuaternion(GetRotation().x, GetRotation().y, GetRotation().z, GetRotation().w));
 
 		auto parent = mOwner->GetRootComponent()->GetParent();
-		if (parent && parent != this)
+		if (parent)
 		{
 
 			auto parentPos = parent->GetPosition();
