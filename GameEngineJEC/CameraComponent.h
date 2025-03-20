@@ -7,13 +7,23 @@
 // ----------------------------------------------------------------
 
 #pragma once
-#include "Component.h"
+#include "SceneComponent.h"
 #include "JecMath.h"
 
-class CameraComponent : public Component
+class CameraComponent : public SceneComponent
 {
+private:
+	const Actor* mpTargetLookActor;
+
+	//旧仕様のためのフラグ（まだカメラがシーンコンポーネントの派生でなかったとき、直接pos, target, upを設定していた）
+	bool mIsLookAt;
 public:
 	CameraComponent(class Actor* owner, int updateOrder = 100);
+
+	void SetTargetLookActor(const Actor* target, const Vector3& up = Vector3::UnitZ);
 	void SetLookAt(const Vector3& pos, const Vector3& target, const Vector3& up=Vector3::UnitZ);
 	void SetViewMatrix(const Matrix4& view);
+
+	void Update(float deltaTime) override;
+	void UpdateAfter(float deltaTime) override;
 };

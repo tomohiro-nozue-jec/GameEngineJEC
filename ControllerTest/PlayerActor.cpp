@@ -16,6 +16,10 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	auto pc = CreateComponent<PlayerComponent>();
 	auto ac = CreateComponent<ArrowComponent>();
 
+	auto cm = CreateComponent<CameraComponent>();
+	cm->SetPosition(Vector3(-150.0f, 0.0f, 150.0f));
+	cm->SetRotation(Quaternion(Vector3::UnitY, Math::ToRadians(30.f)));
+
 	//プレイヤーが死んだ時
 	pc->mRxObservableDead.subscribe(
 		[this](int score) {
@@ -45,7 +49,7 @@ void PlayerActor::UpdateAfterActor(float deltaTime)
 }
 
 //他のコライダと接触したときに呼び出される
-void PlayerActor::OnCollisionEnter(const Collision &other)
+void PlayerActor::OnCollisionEnter(const Collision& other)
 {
 	Actor::OnCollisionEnter(other);
 }
@@ -57,13 +61,13 @@ void PlayerActor::OnCollisionStay()
 }
 
 //他のコライダと離れたときに呼び出される
-void PlayerActor::OnCollisionExit(const Collision &other)
+void PlayerActor::OnCollisionExit(const Collision& other)
 {
 	Actor::OnCollisionExit(other);
 }
 
 //他のトリガーコリジョンと接触したときに呼び出される
-void PlayerActor::OnTriggerEnter(const Collision &other)
+void PlayerActor::OnTriggerEnter(const Collision& other)
 {
 	Actor::OnTriggerEnter(other);
 }
@@ -75,13 +79,13 @@ void PlayerActor::OnTriggerStay()
 }
 
 //他のトリガーコリジョンと離れたときに呼び出される
-void PlayerActor::OnTriggerExit(const Collision &other)
+void PlayerActor::OnTriggerExit(const Collision& other)
 {
 	Actor::OnTriggerExit(other);
 }
 
 //他のコライダと接触したときに呼び出される
-void PlayerActor::OnCollisionEnter2D(const Collision2D &other)
+void PlayerActor::OnCollisionEnter2D(const Collision2D& other)
 {
 	Actor::OnCollisionEnter2D(other);
 }
@@ -93,13 +97,13 @@ void PlayerActor::OnCollisionStay2D()
 }
 
 //他のコライダと離れたときに呼び出される
-void PlayerActor::OnCollisionExit2D(const Collision2D &other)
+void PlayerActor::OnCollisionExit2D(const Collision2D& other)
 {
 	Actor::OnCollisionExit2D(other);
 }
 
 //他のトリガーコリジョンと接触したときに呼び出される
-void PlayerActor::OnTriggerEnter2D(const Collision2D &other)
+void PlayerActor::OnTriggerEnter2D(const Collision2D& other)
 {
 	Actor::OnTriggerEnter2D(other);
 }
@@ -111,7 +115,7 @@ void PlayerActor::OnTriggerStay2D()
 }
 
 //他のトリガーコリジョンと離れたときに呼び出される
-void PlayerActor::OnTriggerExit2D(const Collision2D &other)
+void PlayerActor::OnTriggerExit2D(const Collision2D& other)
 {
 	Actor::OnTriggerExit2D(other);
 }
