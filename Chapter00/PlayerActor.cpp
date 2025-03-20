@@ -5,6 +5,8 @@
 PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:FollowActor(game, parent)
 {
+	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
+
 	//スケルトンメッシュコンポーネント生成
 	mMeshComp = CreateComponent<SkeletalMeshComponent>();
 
@@ -13,11 +15,15 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mMeshComp->SetSkeleton(game->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
 	mMeshComp->SetScale(Vector3(100.f, 100.f, 100.f));
 	mMeshComp->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
-	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
+	mMeshComp->SetPosition(Vector3(0.f, 0.f, -80.f));
+
+	//コリジョン
+	auto ccc = CreateComponent<CapsuleColliderComponent>();
+	ccc->InitCollisionObject(Vector3::Zero, 30.f, 100.f);
 
 	//キャラクターコントローラーコンポーネントの生成＆設定
-	mCharMoveComp = CreateComponent<CharacterMoveComponent>();
-	mCharMoveComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
+	mCharMoveComp = CreateComponent<CharacterMoveComponentEx>();
+	mCharMoveComp->InitCollisionObject();
 	mCharMoveComp->SetGravity(Vector3(0, 0, -980.f));
 	mCharMoveComp->SetFallSpeed(100000.f);
 	mCharMoveComp->SetRestitution(0.f);

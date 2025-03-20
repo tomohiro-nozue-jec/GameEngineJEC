@@ -104,6 +104,32 @@ void Actor::UpdateAfterComponents(float deltaTime)
 	}
 }
 
+void Actor::SetRootComponent(SceneComponent* component)
+{
+	auto childs=mRootComponent->GetChilds();
+	for (auto child : childs)
+	{
+		if( child != component)
+			child->SetParent(component);
+	}
+	if (mRootComponent->GetParent())
+	{
+		component->SetParent(mRootComponent->GetParent());
+		mRootComponent->GetParent()->DeleteChild(mRootComponent);
+	}
+	else
+	{
+		component->SetParentNull();
+	}
+
+	component->SetPosition(mRootComponent->GetPosition());
+	component->SetRotation(mRootComponent->GetRotation());
+	component->SetScale(mRootComponent->GetScale());	
+	RemoveComponent(mRootComponent);
+
+	mRootComponent = component;
+}
+
 void Actor::RotateToNewForward(const Vector3& forward)
 {
 	// Figure out difference between original (unit x) and new

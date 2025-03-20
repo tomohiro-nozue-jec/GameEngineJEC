@@ -16,7 +16,7 @@ BarComponent::~BarComponent()
 //初回処理
 void BarComponent::Start()
 {
-	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponent>();
+	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponentEx>();
 }
 
 //更新処理
@@ -33,7 +33,7 @@ void BarComponent::Update(float deltaTime)
 		{
 			//ボール
 			auto a = GetOwner()->GetGame()->SpawnActor<SphereActor>();
-			a->SetPosition(GetOwner()->GetPosition() + Vector3(0, 0, 20.f));
+			a->SetPosition(GetOwner()->GetPosition() + Vector3(0, 0, 40.f));
 			a->SetScale(Vector3(10.f, 10.f, 10.f));
 			a->SetName("ball");
 			auto bcm = a->CreateComponent<SphereColliderComponent>();

@@ -61,77 +61,77 @@ void GameScene::LoadData()
 		// Physics Test
 		{
 			auto a = mGame->SpawnActor<SphereActor>();
-			a->SetPosition(Vector3(0.0f, 10.0f, 550.0f));
 			a->InitObject(50.f);
 			auto scm = a->CreateComponent<SphereColliderComponent>();
 			scm->InitCollisionObject(Vector3::Zero, 50.f);
 			scm->SetFriction(0.9f);
+			a->SetPosition(Vector3(0.0f, 10.0f, 550.0f));
 			auto rb = a->CreateComponent<RigidBodyComponent>();
 		}
 
 		{
 			{
 				auto a = mGame->SpawnActor<CylinderActor>();
-				a->SetPosition(Vector3(0.0f, -400.0f, 700.0f));
 				a->InitObject(100.f, 300.f);
 				auto ccm = a->CreateComponent<CylinderColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 100.f, 300.f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
+				a->SetPosition(Vector3(0.0f, -400.0f, 700.0f));
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 			}
 			{
 				auto a = mGame->SpawnActor<CylinderActor>();
-				a->SetPosition(Vector3(0.0f, -400.0f, 500.0f));
 				a->InitObject(20.0f,100.0f);
 				auto ccm = a->CreateComponent<CylinderColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 20.0f,100.0f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
+				a->SetPosition(Vector3(0.0f, -400.0f, 500.0f));
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 			}
 
 			{
 				auto a = mGame->SpawnActor<SphereActor>();
-				a->SetPosition(Vector3(0.0f, -400.0f, 200.0f));
 				a->InitObject(50.f);
 				auto ccm = a->CreateComponent<SphereColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 50.f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
+				a->SetPosition(Vector3(0.0f, -400.0f, 200.0f));
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 			}
 		}
 		{
 			{
 				auto a = mGame->SpawnActor<CapsuleActor>();
-				a->SetPosition(Vector3(0.0f, 400.0f, 600.0f));
 				a->InitObject(100.0f, 300.0f);
 				auto ccm = a->CreateComponent<CapsuleColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 100.0f, 300.0f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
+				a->SetPosition(Vector3(0.0f, 400.0f, 600.0f));
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 			}
 			{
 				auto a = mGame->SpawnActor<SphereActor>();
-				a->SetPosition(Vector3(0.0f, 410.0f, 200.0f));
 				a->InitObject(50.f);
 				auto ccm = a->CreateComponent<SphereColliderComponent>();
 				ccm->InitCollisionObject(Vector3::Zero, 50.f);
 				ccm->SetFriction(1.f);
 				ccm->SetRestitution(0.9f);
+				a->SetPosition(Vector3(0.0f, 410.0f, 200.0f));
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 			}
 		}
 
 		{
 			auto a = mGame->SpawnActor<PlaneActor>();
-			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 			a->InitObject(100000.f, 100000.f);
 			auto ccm = a->CreateComponent<StaticPlaneColliderComponent>();
 			ccm->InitCollisionObject(Vector3::Zero, Vector3::UnitZ, 1);
 			ccm->SetRestitution(0.75f);
+			a->SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 		}
 
 		//アニメーションの検証用
@@ -234,11 +234,6 @@ void GameScene::LoadData()
 			smc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/jec_cube_test_003.gpmesh"));
 			smc->SetSkeleton(mGame->GetSkeleton("Assets/jec_cube_test_003.gpskel"));
 			smc->PlayAnimation(mGame->GetAnimation("Assets/jec_cube_test_003CubeRootAction.gpanim"));
-			//auto bcm = a->CreateComponent<BoxColliderComponent>();
-			//bcm->SetCollisionObject(Vector3::Zero, Vector3(50, 50, 50));
-			//bcm->SetFriction(1.f);
-			//auto rb = a->CreateComponent<RigidBodyComponent>();
-			//rb->SetRigitBody();
 		}
 	}
 

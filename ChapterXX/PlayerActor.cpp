@@ -12,12 +12,14 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/MobManSkin001.gpmesh"));
 	mMeshComp->SetSkeleton(game->GetSkeleton("Assets/MobManSkin001.gpskel"));
 	mMeshComp->SetScale(Vector3(100.f, 100.f, 100.f));
+	mMeshComp->SetPosition(Vector3(0.0f, 0.0f, -80.0f));
 	mMeshComp->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
-	SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 
-	//キャラクターコントローラーコンポーネントの生成＆設定
-	mCharMoveComp = CreateComponent<CharacterMoveComponent>();
-	mCharMoveComp->InitCollisionObject(Vector3(0, 0, 80), 30, 100);
+	auto cc = CreateComponent<CapsuleColliderComponent>();
+	cc->InitCollisionObject(Vector3(0, 0, 0), 30, 100);
+
+	mCharMoveComp = CreateComponent<CharacterMoveComponentEx>();
+	mCharMoveComp->InitCollisionObject();
 	mCharMoveComp->SetGravity(Vector3(0, 0, -980.f));
 	mCharMoveComp->SetFallSpeed(100000.f);
 	mCharMoveComp->SetRestitution(0.f);

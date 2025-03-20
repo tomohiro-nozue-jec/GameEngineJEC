@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include "Actor.h"
-#include "CharacterMoveComponent.h"
+#include "CharacterMoveComponentEx.h"
 
 
 class PawnActor : public Actor
@@ -22,12 +22,9 @@ public:
 
 	void SetController(class ControllerActor * pController) { mpControllerActor = pController; }
 
-	void InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0)) {
-		mpCharMoveCom->InitCollisionObject(center, radius, height, stepHeight, slopeRadians);
-	}
-	void InitCollisionObject(const Vector3& center, const Vector3& size, float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0))
+	void InitCollisionObject(float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0))
 	{
-		mpCharMoveCom->InitCollisionObject(center, size, stepHeight, slopeRadians);
+		mpCharMoveCom->InitCollisionObject(stepHeight, slopeRadians);
 	}
 	void SetWalkDirection(const Vector3& walkDirection) { mpCharMoveCom->SetWalkDirection(walkDirection);}
 	void SetAngularVelocity(const Vector3& velocity) { mpCharMoveCom->SetAngularVelocity(velocity); }
@@ -41,7 +38,7 @@ public:
 	class ControllerActor* GetController() { return mpControllerActor; }
 
 private:
-	class CharacterMoveComponent* mpCharMoveCom;
+	class CharacterMoveComponentEx* mpCharMoveCom;
 	class ControllerActor* mpControllerActor;
 
 protected:

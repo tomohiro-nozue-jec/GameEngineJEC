@@ -90,13 +90,6 @@ void GameScene::LoadData()
 			e->SetPosition(Vector3(rand() % 201 + 100.f, rand() % 601 - 300.f, 25.0f));
 			e->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(180.f)));
 
-			//CharacterMoveComponent::InitCollisionObjectの中で物理の計算結果を
-			//再度ルートコンポーネントにもどしてるので
-			//EnemyActorのコンストラクターでInitCollisionObject()(※)をする場合は
-			//再度、ReloadTranslateでルートコンポーネントから値を取り直す
-			//(※)内部ではCharacterMoveComponentのInitCollisionObject()を呼んでいる
-			e->GetComponent<CharacterMoveComponent>()->ReloadTranslate();
-
 			//AIコントローラーを持たせる
 			mpAICtrlActors[i]->Possess(e);
 		}
@@ -105,16 +98,21 @@ void GameScene::LoadData()
 	// カプセルプリミティブ(プレイヤー)
 	for (int i = 0; i < 2; i++) {
 		auto a = mGame->SpawnActor<PlayerActor>();
-		if( i == 0)
-			a->SetName("Player1");
-		else
-			a->SetName("Player2");
 		a->SetPosition(Vector3(-400.0f, i * 200 - 100.f, 50.0f));
-		a->InitCollisionObject(Vector3::Zero, 25.f, 100.f);
+
+		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
+		ccc->InitCollisionObject(Vector3::Zero, 25.f, 100.f);
+
+		a->InitCollisionObject();
 		a->SetGravity(Vector3(0, 0, -980.f));
 		a->SetFallSpeed(10000.f);
 		a->SetForwardSpeed(200.f);
 		a->SetAngularSpeed(90.f);
+
+		if (i == 0)
+			a->SetName("Player1");
+		else
+			a->SetName("Player2");
 
 		//プレイヤーコントローラーを持たせる
 		if (i == 0)

@@ -7,6 +7,6 @@ public:
 	BarActor(class Game* game, Actor* parent = nullptr);
 
 private:
-	class CharacterMoveComponent* mCharMoveComp;
+	class CharacterMoveComponentEx* mCharMoveComp;
 
 };
