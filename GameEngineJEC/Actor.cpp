@@ -13,7 +13,6 @@
 #include "Game.h"
 #include "Component.h"
 #include "InputSystem.h"
-#include "CharacterMoveComponent.h"
 #include <algorithm>
 
 Actor::Actor(Game* game, Actor *parent)

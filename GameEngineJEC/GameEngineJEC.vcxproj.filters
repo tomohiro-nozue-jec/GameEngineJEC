@@ -106,9 +106,6 @@
     <ClCompile Include="RigidBodyComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
-    <ClCompile Include="CharacterMoveComponent.cpp">
-      <Filter>ソースファイル\Component</Filter>
-    </ClCompile>
     <ClCompile Include="StaticPlaneColliderComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
@@ -316,9 +313,6 @@
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
     <ClInclude Include="BoxColliderComponent.h">
-      <Filter>ヘッダーファイル\Component</Filter>
-    </ClInclude>
-    <ClInclude Include="CharacterMoveComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
     <ClInclude Include="StaticPlaneColliderComponent.h">

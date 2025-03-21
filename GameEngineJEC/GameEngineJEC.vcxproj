@@ -215,7 +215,6 @@
     <ClCompile Include="CameraComponent.cpp" />
     <ClCompile Include="CapsuleActor.cpp" />
     <ClCompile Include="CapsuleColliderComponent.cpp" />
-    <ClCompile Include="CharacterMoveComponent.cpp" />
     <ClCompile Include="CharacterMoveComponentEx.cpp" />
     <ClCompile Include="Collider2DComponent.cpp" />
     <ClCompile Include="ColliderComponent.cpp" />
@@ -306,7 +305,6 @@
     <ClInclude Include="CameraComponent.h" />
     <ClInclude Include="CapsuleActor.h" />
     <ClInclude Include="CapsuleColliderComponent.h" />
-    <ClInclude Include="CharacterMoveComponent.h" />
     <ClInclude Include="ColliderComponent.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="CubeActor.h" />
