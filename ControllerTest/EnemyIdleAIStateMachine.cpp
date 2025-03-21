@@ -54,9 +54,7 @@ void EnemyIdleAIStateMachine::OnEnter()
 
 	if (mpPawn) {
 		//移動速度を0にする
-		mpPawn->MoveForward(0);
-		//回転速度を0にする
-		mpPawn->MoveRight(0);
+		mpPawn->AddMovementInput(Vector3::Zero);
 	}
 
 	//ターゲットアクター名を取得

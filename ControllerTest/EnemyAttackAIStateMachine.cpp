@@ -20,26 +20,7 @@ void EnemyAttackAIStateMachine::Update(float deltaTime)
 	//弾発射
 	if(mTimer <= 0.f)
 	{
-#if 0
-		auto vec = mpPawn->GetForward();
-		auto pos = mpPawn->GetPosition();
-
-		auto a = mOwner->GetOwner()->GetGame()->SpawnActor<SphereActor>();
-		a->SetName("EnemyFireBall");
-		auto stk = a->CreateComponent<SelfKillTimerComponent>();
-		a->SetPosition(pos + vec * 40.f);
-		a->InitObject(10.f);
-		auto scm = a->CreateComponent<SphereColliderComponent>();
-		scm->SetIsTrigger(false);
-		scm->InitCollisionObject(Vector3::Zero, 10.f);
-		scm->SetFriction(0.9f);
-		auto rb = a->CreateComponent<RigidBodyComponent>();
-		rb->ApplyForce(vec * 300.f * 10 * 60.f); // 方向　ｘ　加速度　ｘ　重さ　ｘ　60フレーム（60:１フレームだけしか力を加えないから）
-		rb->SetGravity(Vector3::Zero);
-
-#else
 		mpPawn->Attack();
-#endif
 	}
 
 	mTimer += deltaTime;
@@ -52,10 +33,8 @@ void EnemyAttackAIStateMachine::OnEnter()
 	if (!mpPawn) return;
 
 	if (mpPawn) {
-		//移動速度を0にする
-		mpPawn->MoveForward(0);
-		//回転速度を0にする
-		mpPawn->MoveRight(0);
+		//移動速度、回転速度を0にする
+		mpPawn->AddMovementInput(Vector3::Zero);
 	}
 
 	//タイマーを進める

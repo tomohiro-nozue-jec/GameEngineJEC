@@ -23,7 +23,7 @@ public:
 	* @param[out] owner アクターインスタンスのポインタ
 	* @param[in] updateOrder 更新処理の優先順位
 	*/
-	InputComponent(class Actor* owner, int updateOrder = 100);
+	InputComponent(class Actor* owner, int updateOrder = 0);
 
 	/**
 	* デストラクタ

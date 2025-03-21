@@ -6,11 +6,19 @@
 PawnActor::PawnActor(Game* game, Actor* parent)
 	:Actor(game, parent)
 	, mpControllerActor(nullptr)
+	, mpCharMoveComp(nullptr)
 {
-	mpCharMoveCom = CreateComponent<CharacterMoveComponentEx>();
 }
 
 //デストラクタ
 PawnActor::~PawnActor()
 {
+}
+
+void PawnActor::AddMovementInput(const Vector3& moveInput)
+{
+	if (mpCharMoveComp)
+	{
+		mpCharMoveComp->AddInputVector(moveInput);
+	}
 }

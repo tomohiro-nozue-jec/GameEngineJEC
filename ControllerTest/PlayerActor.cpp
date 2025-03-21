@@ -1,13 +1,12 @@
 ﻿#include "GameEngineJEC.h"
 #include "PlayerActor.h"
 #include "PlayerComponent.h"
+#include "MyCharacterMoveComponent.h"
 
 
 //コンストラクタ
 PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:PawnActor(game, parent)
-	, mForwardSpeed(0.f)
-	, mAngularSpeed(0.f)
 {
 	auto mc = CreateComponent<MeshComponent>();
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
@@ -16,9 +15,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	auto pc = CreateComponent<PlayerComponent>();
 	auto ac = CreateComponent<ArrowComponent>();
 
-	auto cm = CreateComponent<CameraComponent>();
-	cm->SetPosition(Vector3(-150.0f, 0.0f, 150.0f));
-	cm->SetRotation(Quaternion(Vector3::UnitY, Math::ToRadians(30.f)));
+	mpCharMoveComp = CreateComponent<MyCharacterMoveComponent>();
 
 	//プレイヤーが死んだ時
 	pc->mRxObservableDead.subscribe(
@@ -28,7 +25,6 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 			printf("Player is Dead\n");
 		}
 	);
-
 }
 
 //デストラクタ
@@ -120,18 +116,14 @@ void PlayerActor::OnTriggerExit2D(const Collision2D& other)
 	Actor::OnTriggerExit2D(other);
 }
 
-void PlayerActor::MoveForward(float forwad)
+void PlayerActor::SetForwardSpeed(const float forwardSpeed)
 {
-	float forwardSpeed = mForwardSpeed * forwad;
-	auto dir = GetForward() * forwardSpeed * GetGame()->GetDeltaTime();
-	SetWalkDirection(dir);
+	static_cast<MyCharacterMoveComponent*>(mpCharMoveComp)->SetForwardSpeed(forwardSpeed);
 }
 
-void PlayerActor::MoveRight(float right)
+void PlayerActor::SetAngularSpeed(const float angularSpeed)
 {
-	float angle = mAngularSpeed * GetGame()->GetDeltaTime() * right;
-	if (!(OnGround())) { angle *= 0.25f; }
-	SetAngularVelocity(Vector3(0, 0, angle));
+	static_cast<MyCharacterMoveComponent*>(mpCharMoveComp)->SetAngularSpeed(angularSpeed);
 }
 
 void PlayerActor::Attack()

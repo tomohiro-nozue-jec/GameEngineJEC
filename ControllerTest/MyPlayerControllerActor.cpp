@@ -18,15 +18,15 @@ void MyPlayerControllerActor::SetUpInputComponent()
 {
 	mpInputCom->BindAxis(
 		"MoveForward", [this](float value) {
-			if (!mpControlledPawn) return;
-			static_cast<PlayerActor*>(mpControlledPawn)->MoveForward(value);
+			if (GetPawn())
+				GetPawn()->AddMovementInput(Vector3::Forward * value);
 		}
 	);
 
 	mpInputCom->BindAxis(
 		"MoveRight", [this](float value) {
-			if (!mpControlledPawn) return;
-			static_cast<PlayerActor*>(mpControlledPawn)->MoveRight(value);
+			if (GetPawn())
+				GetPawn()->AddMovementInput(Vector3::Right * value);
 		}
 	);
 

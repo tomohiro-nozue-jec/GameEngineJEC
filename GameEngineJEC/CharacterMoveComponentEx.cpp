@@ -71,7 +71,7 @@ void CharacterMoveComponentEx::Start()
 	//ActorのコンストラクターでCharacterMoveComponentEx::InitCollisionObject()をする場合は
 	//再度、ReloadTranslateでルートコンポーネント(移動、回転、拡縮）を更新するほうがよい
 	//なぜなら、アクター生成後にすぐに移動、回転、拡縮を修正しても、前述のとおり
-	//物理の計算で上書きされる無効になるから
+	//物理の計算で上書きされて無効になるから
 	ReloadTranslate();
 }
 
@@ -89,6 +89,12 @@ void CharacterMoveComponentEx::Update(float deltaTime)
 	Quaternion qt;
 	qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
 	mOwner->SetRotation(qt);
+}
+
+void CharacterMoveComponentEx::UpdateAfter(float deltaTime)
+{
+	//入力ベクトルをクリア
+	inputVector = Vector3::Zero;
 }
 
 void CharacterMoveComponentEx::SetWalkDirection(const Vector3& walkDirection)
@@ -141,4 +147,9 @@ const Vector3 CharacterMoveComponentEx::GetLinearVelocity() const
 {
 	btVector3 vec= mpCharacterController->getLinearVelocity();
 	return Vector3((float)vec.getX(), (float)vec.getY(), (float)vec.getZ());
+}
+
+void CharacterMoveComponentEx::AddInputVector(const Vector3& inputVector)
+{
+	this->inputVector += inputVector;
 }
