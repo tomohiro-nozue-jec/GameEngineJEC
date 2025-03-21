@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include "Actor.h"
-#include "CharacterMoveComponentEx.h"
+#include "CharacterMoveComponent.h"
 
 
 class PawnActor : public Actor
@@ -42,5 +42,5 @@ public:
 private:
 	class ControllerActor* mpControllerActor;
 protected:
-	class CharacterMoveComponentEx* mpCharMoveComp;
+	class CharacterMoveComponent* mpCharMoveComp;
 };

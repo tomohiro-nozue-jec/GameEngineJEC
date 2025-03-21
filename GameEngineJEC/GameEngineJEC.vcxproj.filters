@@ -199,7 +199,7 @@
     <ClCompile Include="InputComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
-    <ClCompile Include="CharacterMoveComponentEx.cpp">
+    <ClCompile Include="CharacterMoveComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
   </ItemGroup>
@@ -408,7 +408,7 @@
     <ClInclude Include="InputComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
-    <ClInclude Include="CharacterMoveComponentEx.h">
+    <ClInclude Include="CharacterMoveComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>

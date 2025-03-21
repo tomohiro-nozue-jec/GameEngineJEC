@@ -10,11 +10,11 @@
 #include "ColliderComponent.h"
 #include "JecMath.h"
 
-class CharacterMoveComponentEx : public Component
+class CharacterMoveComponent : public Component
 {
 public:
-	CharacterMoveComponentEx(class Actor* owner, int updateOrder = 100);
-	~CharacterMoveComponentEx();
+	CharacterMoveComponent(class Actor* owner, int updateOrder = 100);
+	~CharacterMoveComponent();
 
 	void Start() override;
 	void Update(float deltaTime) override;

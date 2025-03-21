@@ -5,7 +5,7 @@
 
 //コンストラクタ
 MyCharacterMoveComponent::MyCharacterMoveComponent(Actor* owner, int updateOrder)
-	:CharacterMoveComponentEx(owner, updateOrder)
+	:CharacterMoveComponent(owner, updateOrder)
 	, mForwardSpeed(0.f)
 	, mAngularSpeed(0.f)
 {
@@ -18,7 +18,7 @@ MyCharacterMoveComponent::~MyCharacterMoveComponent()
 
 void MyCharacterMoveComponent::Update(float deltaTime)
 {
-	CharacterMoveComponentEx::Update(deltaTime);
+	CharacterMoveComponent::Update(deltaTime);
 	
 	//前進
 	MoveForward(GetInputVector().x, deltaTime);

@@ -7,7 +7,7 @@
 // ----------------------------------------------------------------
 
 #include "ColliderComponent.h"
-#include "CharacterMoveComponentEx.h"
+#include "CharacterMoveComponent.h"
 #include "Actor.h"
 #include "Game.h"
 #include "PhysWorldEx.h"
@@ -15,7 +15,7 @@
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 
-CharacterMoveComponentEx::CharacterMoveComponentEx(Actor* owner, int updateOrder)
+CharacterMoveComponent::CharacterMoveComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
 	, mpCharacterController(nullptr)
 	, mStepHeight(0.5)
@@ -24,7 +24,7 @@ CharacterMoveComponentEx::CharacterMoveComponentEx(Actor* owner, int updateOrder
 {
 }
 
-CharacterMoveComponentEx::~CharacterMoveComponentEx()
+CharacterMoveComponent::~CharacterMoveComponent()
 {
 	if (mpCharacterController) {
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(mpCharacterController);
@@ -33,7 +33,7 @@ CharacterMoveComponentEx::~CharacterMoveComponentEx()
 	}
 }
 
-void CharacterMoveComponentEx::InitCollisionObject(float stepHeight, float slopeRadians)
+void CharacterMoveComponent::InitCollisionObject(float stepHeight, float slopeRadians)
 {
 	if (mpCharacterController)
 	{
@@ -59,12 +59,12 @@ void CharacterMoveComponentEx::InitCollisionObject(float stepHeight, float slope
 	}
 	else
 	{
-		SDL_Log("CharacterMoveComponentEx requires ColliderComponent.");
+		SDL_Log("CharacterMoveComponent requires ColliderComponent.");
 		exit(1);
 	}
 }
 
-void CharacterMoveComponentEx::Start()
+void CharacterMoveComponent::Start()
 {
 	//CharacterMoveComponentEx::InitCollisionObjectの中で物理の計算結果を
 	//再度ルートコンポーネントにもどしてるので
@@ -75,7 +75,7 @@ void CharacterMoveComponentEx::Start()
 	ReloadTranslate();
 }
 
-void CharacterMoveComponentEx::Update(float deltaTime)
+void CharacterMoveComponent::Update(float deltaTime)
 {
 	btTransform trans = mpColliderComponent->GetGhostObject()->getWorldTransform();
 
@@ -91,39 +91,39 @@ void CharacterMoveComponentEx::Update(float deltaTime)
 	mOwner->SetRotation(qt);
 }
 
-void CharacterMoveComponentEx::UpdateAfter(float deltaTime)
+void CharacterMoveComponent::UpdateAfter(float deltaTime)
 {
 	//入力ベクトルをクリア
 	inputVector = Vector3::Zero;
 }
 
-void CharacterMoveComponentEx::SetWalkDirection(const Vector3& walkDirection)
+void CharacterMoveComponent::SetWalkDirection(const Vector3& walkDirection)
 {
 	//計算は1/120秒ので、バイアス0.5をかける
 	//Bullet側でどうにかする予定。CharacterControllerのバグ？
 	mpCharacterController->setWalkDirection(btVector3(walkDirection.x * 0.5f, walkDirection.y * 0.5f, walkDirection.z*0.5f));
 }
 
-void CharacterMoveComponentEx::SetAngularVelocity(const Vector3& velocity)
+void CharacterMoveComponent::SetAngularVelocity(const Vector3& velocity)
 {
 	//SetWalkDirectionとちなって、こっちは大丈夫みたい。。。
 	mpCharacterController->setAngularVelocity(btVector3(velocity.x, velocity.y, velocity.z));
 }
 
-void CharacterMoveComponentEx::SetFallSpeed(float fallSpeed)
+void CharacterMoveComponent::SetFallSpeed(float fallSpeed)
 {
 	mpCharacterController->setFallSpeed(fallSpeed);
 }
-void CharacterMoveComponentEx::SetRestitution(float rest)
+void CharacterMoveComponent::SetRestitution(float rest)
 {
 	mpCharacterController->getGhostObject()->setRestitution(rest);
 }
-void CharacterMoveComponentEx::SetGravity(const Vector3& gravity)
+void CharacterMoveComponent::SetGravity(const Vector3& gravity)
 {
 	mpCharacterController->setGravity(btVector3(gravity.x, gravity.y, gravity.z));
 }
 
-void CharacterMoveComponentEx::ReloadTranslate()
+void CharacterMoveComponent::ReloadTranslate()
 {
 	btTransform startTransform;
 	startTransform.setIdentity();
@@ -133,23 +133,23 @@ void CharacterMoveComponentEx::ReloadTranslate()
 	mpColliderComponent->GetGhostObject()->setWorldTransform(startTransform);
 }
 
-bool CharacterMoveComponentEx::OnGround() const
+bool CharacterMoveComponent::OnGround() const
 {
 	return mpCharacterController->onGround();
 }
 
-void CharacterMoveComponentEx::ApplyImpulse(const Vector3& v)
+void CharacterMoveComponent::ApplyImpulse(const Vector3& v)
 {
 	mpCharacterController->applyImpulse(btVector3(v.x, v.y, v.z));
 }
 
-const Vector3 CharacterMoveComponentEx::GetLinearVelocity() const
+const Vector3 CharacterMoveComponent::GetLinearVelocity() const
 {
 	btVector3 vec= mpCharacterController->getLinearVelocity();
 	return Vector3((float)vec.getX(), (float)vec.getY(), (float)vec.getZ());
 }
 
-void CharacterMoveComponentEx::AddInputVector(const Vector3& inputVector)
+void CharacterMoveComponent::AddInputVector(const Vector3& inputVector)
 {
 	this->inputVector += inputVector;
 }

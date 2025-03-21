@@ -55,7 +55,7 @@
 #include "AnimationControllerComponent.h"
 #include "AIControllerComponent.h"
 #include "ArrowComponent.h"
-#include "CharacterMoveComponentEx.h"
+#include "CharacterMoveComponent.h"
 #include "InputComponent.h"
 
 

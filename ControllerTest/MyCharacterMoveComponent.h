@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "GameEngineJEC.h"
 
-class MyCharacterMoveComponent : public CharacterMoveComponentEx
+class MyCharacterMoveComponent : public CharacterMoveComponent
 {
 public:
 	/**
