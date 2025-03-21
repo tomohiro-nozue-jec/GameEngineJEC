@@ -18,7 +18,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	auto cc = CreateComponent<CapsuleColliderComponent>();
 	cc->InitCollisionObject(Vector3(0, 0, 0), 30, 100);
 
-	mCharMoveComp = CreateComponent<CharacterMoveComponentEx>();
+	mCharMoveComp = CreateComponent<CharacterMoveComponent>();
 	mCharMoveComp->InitCollisionObject();
 	mCharMoveComp->SetGravity(Vector3(0, 0, -980.f));
 	mCharMoveComp->SetFallSpeed(100000.f);

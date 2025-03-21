@@ -1,25 +1,19 @@
 ﻿#include "GameEngineJEC.h"
 #include "EnemyActor.h"
 #include "EnemyComponent.h"
+#include "MyCharacterMoveComponent.h"
 
 
 //コンストラクタ
 EnemyActor::EnemyActor(Game* game, Actor* parent)
 	:PawnActor(game, parent)
-	, mForwardSpeed(0.f)
-	, mAngularSpeed(0.f)
 {
 	SetName("Enemy");
 
+	mpCharMoveComp = CreateComponent<MyCharacterMoveComponent>();
+
 	auto ccc = CreateComponent<CapsuleColliderComponent>();
 	ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
-
-	InitCollisionObject();
-	SetGravity(Vector3(0, 0, -980.f));
-	SetFallSpeed(10000.f);
-	SetRestitution(0.f);
-	SetForwardSpeed(100.f);
-	SetAngularSpeed(90.f);
 
 	auto mc = CreateComponent<MeshComponent>();
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
@@ -128,18 +122,14 @@ void EnemyActor::OnTriggerExit2D(const Collision2D &other)
 	Actor::OnTriggerExit2D(other);
 }
 
-void EnemyActor::MoveForward(float forwad)
+void EnemyActor::SetForwardSpeed(const float forwardSpeed)
 {
-	float forwardSpeed = mForwardSpeed * forwad;
-	auto dir = GetForward() * forwardSpeed * GetGame()->GetDeltaTime();
-	SetWalkDirection(dir);
+	static_cast<MyCharacterMoveComponent*>(mpCharMoveComp)->SetForwardSpeed(forwardSpeed);
 }
 
-void EnemyActor::MoveRight(float right)
+void EnemyActor::SetAngularSpeed(const float angularSpeed)
 {
-	float angle = mAngularSpeed * GetGame()->GetDeltaTime() * right;
-	if (!(OnGround())) { angle *= 0.25f; }
-	SetAngularVelocity(Vector3(0, 0, angle));
+	static_cast<MyCharacterMoveComponent*>(mpCharMoveComp)->SetAngularSpeed(angularSpeed);
 }
 
 void EnemyActor::Attack()

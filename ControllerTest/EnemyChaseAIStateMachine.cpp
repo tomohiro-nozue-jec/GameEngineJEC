@@ -44,7 +44,7 @@ void EnemyChaseAIStateMachine::Update(float deltaTime)
 
 	// 前進
 	{
-		mpPawn->MoveForward(1.f);
+		mpPawn->AddMovementInput(Vector3::Forward);
 	}
 
 	//方向の計算
@@ -60,7 +60,7 @@ void EnemyChaseAIStateMachine::Update(float deltaTime)
 		float right = Math::Clamp(angle / 180.f * 2.f, -1.f, 1.f);
 
 		//回転スピード設定
-		mpPawn->MoveRight(right);
+		mpPawn->AddMovementInput(Vector3::Right * right);
 	}
 }
 
@@ -70,10 +70,8 @@ void EnemyChaseAIStateMachine::OnEnter()
 	mpPawn = static_cast<EnemyActor*>((static_cast<AIControllerActor*>(mOwner->GetOwner()))->GetPawn());
 
 	if (mpPawn) {
-		//移動速度を0にする
-		mpPawn->MoveForward(0);
-		//回転速度を0にする
-		mpPawn->MoveRight(0);
+		//移動速度、回転速度を0にする
+		mpPawn->AddMovementInput(Vector3::Zero);
 	}
 
 	//ターゲットアクター名を取得

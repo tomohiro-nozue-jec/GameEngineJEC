@@ -6,6 +6,7 @@
 #include "EnemyIdleAIStateMachine.h"
 #include "EnemyChaseAIStateMachine.h"
 #include "PlayerControllerActor.h"
+#include "MyCharacterMoveComponent.h"
 #include "AIControllerActor.h"
 #include "InputComponent.h"
 #include "MyPlayerControllerActor.h"
@@ -16,6 +17,7 @@
 GameScene::GameScene(Game* game) : Scene(game)
 , mpScoreString(nullptr)
 , mpPlayerCtrlActor(nullptr)
+, mpAICtrlActors( nullptr)
 {
 }
 
@@ -27,9 +29,8 @@ void GameScene::LoadData()
 	{
 		auto a = mGame->SpawnActor<Actor>();
 		auto cm = a->CreateComponent<CameraComponent>();
-		auto camPos = Vector3(-800.0f, 0.0f, 800.0f);
-		auto camTarget = Vector3(0, 0, 100.f);
-		cm->SetLookAt(camPos, camTarget);
+		cm->SetPosition(Vector3(-800.0f, 0.0f, 800.0f));
+		cm->SetRotation(Quaternion(Vector3::UnitY, Math::ToRadians(45.f)));
 	}
 
 	//ライトの設定1
@@ -87,6 +88,13 @@ void GameScene::LoadData()
 		{
 			auto e = mGame->SpawnActor<EnemyActor>();
 
+			e->InitCollisionObject();
+			e->SetGravity(Vector3(0, 0, -980.f));
+			e->SetFallSpeed(10000.f);
+			e->SetRestitution(0.f);
+			e->SetForwardSpeed(100.f);
+			e->SetAngularSpeed(90.f);
+
 			e->SetPosition(Vector3(rand() % 201 + 100.f, rand() % 601 - 300.f, 25.0f));
 			e->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(180.f)));
 
@@ -106,6 +114,7 @@ void GameScene::LoadData()
 		a->InitCollisionObject();
 		a->SetGravity(Vector3(0, 0, -980.f));
 		a->SetFallSpeed(10000.f);
+		a->SetRestitution(0.f);
 		a->SetForwardSpeed(200.f);
 		a->SetAngularSpeed(90.f);
 

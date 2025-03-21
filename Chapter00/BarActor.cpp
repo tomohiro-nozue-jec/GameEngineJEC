@@ -15,7 +15,7 @@ BarActor::BarActor(Game* game, Actor* parent)
 	bcc->InitCollisionObject(Vector3::Zero, 20.f, 100.f, 20.f);
 
 	//キャラクターコントローラーコンポーネントの生成＆設定
-	mCharMoveComp = CreateComponent<CharacterMoveComponentEx>();
+	mCharMoveComp = CreateComponent<CharacterMoveComponent>();
 	mCharMoveComp->InitCollisionObject();
 	mCharMoveComp->SetGravity(Vector3(0, 0, 0.f));
 	mCharMoveComp->SetFallSpeed(0.f);

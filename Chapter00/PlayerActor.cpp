@@ -22,7 +22,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	ccc->InitCollisionObject(Vector3::Zero, 30.f, 100.f);
 
 	//キャラクターコントローラーコンポーネントの生成＆設定
-	mCharMoveComp = CreateComponent<CharacterMoveComponentEx>();
+	mCharMoveComp = CreateComponent<CharacterMoveComponent>();
 	mCharMoveComp->InitCollisionObject();
 	mCharMoveComp->SetGravity(Vector3(0, 0, -980.f));
 	mCharMoveComp->SetFallSpeed(100000.f);

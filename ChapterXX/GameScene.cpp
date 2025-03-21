@@ -131,12 +131,12 @@ void GameScene::LoadData()
 		cc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
 		cc->SetName("Hoge:CapsuleColliderComponent");
 
-		auto ccc = a->CreateComponent<CharacterMoveComponentEx>();
+		auto ccc = a->CreateComponent<CharacterMoveComponent>();
 		ccc->InitCollisionObject();
 		ccc->SetGravity(Vector3(0, 0, -980.f));
 		ccc->SetFallSpeed(100.f);
 		ccc->SetWalkDirection(Vector3(01.f, 0, 0));
-		ccc->SetName("Hoge:CharacterMoveComponentEx");
+		ccc->SetName("Hoge:CharacterMoveComponent");
 	}
 
 }

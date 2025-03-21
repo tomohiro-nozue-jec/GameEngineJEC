@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include "Actor.h"
-#include "CharacterMoveComponentEx.h"
+#include "CharacterMoveComponent.h"
 
 
 class PawnActor : public Actor
@@ -24,22 +24,23 @@ public:
 
 	void InitCollisionObject(float stepHeight = 0.5, float slopeRadians = Math::ToRadians(45.0))
 	{
-		mpCharMoveCom->InitCollisionObject(stepHeight, slopeRadians);
+		mpCharMoveComp->InitCollisionObject(stepHeight, slopeRadians);
 	}
-	void SetWalkDirection(const Vector3& walkDirection) { mpCharMoveCom->SetWalkDirection(walkDirection);}
-	void SetAngularVelocity(const Vector3& velocity) { mpCharMoveCom->SetAngularVelocity(velocity); }
-	void SetFallSpeed(float fallSpeed) { mpCharMoveCom->SetFallSpeed(fallSpeed); }
-	void SetRestitution(float rest) { mpCharMoveCom->SetRestitution(rest); }
-	void SetGravity(const Vector3& gravity) { mpCharMoveCom->SetGravity(gravity); }
-	bool OnGround() const { return mpCharMoveCom->OnGround(); }
-	void ApplyImpulse(const Vector3& v) { mpCharMoveCom->ApplyImpulse(v); }
-	const Vector3 GetLinearVelocity() const { return mpCharMoveCom->GetLinearVelocity(); }
+	void SetWalkDirection(const Vector3& walkDirection) { mpCharMoveComp->SetWalkDirection(walkDirection);}
+	void SetAngularVelocity(const Vector3& velocity) { mpCharMoveComp->SetAngularVelocity(velocity); }
+	void SetFallSpeed(float fallSpeed) { mpCharMoveComp->SetFallSpeed(fallSpeed); }
+	void SetRestitution(float rest) { mpCharMoveComp->SetRestitution(rest); }
+	void SetGravity(const Vector3& gravity) { mpCharMoveComp->SetGravity(gravity); }
+	bool OnGround() const { return mpCharMoveComp->OnGround(); }
+	void ApplyImpulse(const Vector3& v) { mpCharMoveComp->ApplyImpulse(v); }
+	const Vector3 GetLinearVelocity() const { return mpCharMoveComp->GetLinearVelocity(); }
 
 	class ControllerActor* GetController() { return mpControllerActor; }
 
-private:
-	class CharacterMoveComponentEx* mpCharMoveCom;
-	class ControllerActor* mpControllerActor;
+	void AddMovementInput(const Vector3 &moveInput);
 
+private:
+	class ControllerActor* mpControllerActor;
 protected:
+	class CharacterMoveComponent* mpCharMoveComp;
 };

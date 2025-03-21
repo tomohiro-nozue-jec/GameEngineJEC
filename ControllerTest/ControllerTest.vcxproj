@@ -189,6 +189,7 @@
     <ClCompile Include="Main.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_DEBUG;_CONSOLE;BT_THREADSAFE=1;BT_USE_DOUBLE_PRECISION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="MyCharacterMoveComponent.cpp" />
     <ClCompile Include="MyPlayerControllerActor.cpp" />
     <ClCompile Include="PlayerActor.cpp">
       <SubType>
@@ -226,6 +227,7 @@
     </ClInclude>
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameScene.h" />
+    <ClInclude Include="MyCharacterMoveComponent.h" />
     <ClInclude Include="MyPlayerControllerActor.h" />
     <ClInclude Include="PlayerActor.h">
       <SubType>

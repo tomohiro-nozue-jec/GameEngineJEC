@@ -16,8 +16,11 @@
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 
 CharacterMoveComponent::CharacterMoveComponent(Actor* owner, int updateOrder)
-	:ColliderComponent(owner, updateOrder)
+	:Component(owner, updateOrder)
 	, mpCharacterController(nullptr)
+	, mStepHeight(0.5)
+	, mSlopeRadians(Math::ToRadians(45.0))
+	, mpColliderComponent(nullptr)						
 {
 }
 
@@ -30,90 +33,68 @@ CharacterMoveComponent::~CharacterMoveComponent()
 	}
 }
 
-void CharacterMoveComponent::InitCollisionObject(const Vector3& center, float radius, float height, float stepHeight, float slopeRadians)
+void CharacterMoveComponent::InitCollisionObject(float stepHeight, float slopeRadians)
 {
 	if (mpCharacterController)
 	{
 		SDL_Log("CharacterMoveComponent::InitCollisionObject: Already Initialized");
 		exit(1);
 	}
-	mCenter = center;
 
-	mpColShape = new btCapsuleShapeZ(radius, height);
+	mpColliderComponent = this->GetOwner()->GetComponent<ColliderComponent>();
+	if (mpColliderComponent) {
+		auto pGhostObject = mpColliderComponent->GetGhostObject();
+		auto pColShape = mpColliderComponent->GetCollisionShape();
 
-	btTransform startTransform;
-	startTransform.setIdentity();
-	auto pos = mOwner->GetPosition() + mCenter;
-	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
-	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
+		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(pGhostObject);
+		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(mpColliderComponent);
+		mpColliderComponent->SetIsRigidBody(true);
 
-	mpGhostObject = new btPairCachingGhostObject;
-	mpGhostObject->setUserPointer((void*)this);
-	mpGhostObject->setCollisionShape(mpColShape);
+		pGhostObject->setCollisionFlags(pGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT);
+		mpCharacterController = new btKinematicCharacterController(pGhostObject, (btConvexShape*)pColShape, stepHeight, btVector3(0, 0, 1.0));
+		mpCharacterController->setMaxSlope(slopeRadians);
 
-	if (mIsTrigger)
-		mpGhostObject->setCollisionFlags(mpGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT | btCollisionObject::CF_NO_CONTACT_RESPONSE);
+		mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(pGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::CharacterFilter | btBroadphaseProxy::DefaultFilter);
+		mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
+	}
 	else
-		mpGhostObject->setCollisionFlags(mpGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT);
-
-	mpGhostObject->setWorldTransform(startTransform);
-
-	mpCharacterController = new btKinematicCharacterController(mpGhostObject, (btConvexShape*)mpColShape, stepHeight, btVector3(0, 0, 1.0));
-	mpCharacterController->setMaxSlope(slopeRadians);
-
-	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::CharacterFilter | btBroadphaseProxy::DefaultFilter);
-	mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
+	{
+		SDL_Log("CharacterMoveComponent requires ColliderComponent.");
+		exit(1);
+	}
 }
 
-void CharacterMoveComponent::InitCollisionObject(const Vector3& center, const Vector3& size, float stepHeight, float slopeRadians)
+void CharacterMoveComponent::Start()
 {
-	if (mpCharacterController)
-	{
-		SDL_Log("CharacterMoveComponent::InitCollisionObject: Already Initialized");
-		exit(1);
-	}
-	mCenter = center;
-
-	mpColShape = new btBoxShape(btVector3(btScalar(size.x * 0.5f), btScalar(size.y * 0.5f), btScalar(size.z * 0.5f)));
-
-	btTransform startTransform;
-	startTransform.setIdentity();
-	auto pos = mOwner->GetPosition() + mCenter;
-	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
-	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
-
-	mpGhostObject = new btPairCachingGhostObject;
-	mpGhostObject->setUserPointer((void*)this);
-	mpGhostObject->setCollisionShape(mpColShape);
-
-	if (mIsTrigger)
-		mpGhostObject->setCollisionFlags(mpGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT | btCollisionObject::CF_NO_CONTACT_RESPONSE);
-	else
-		mpGhostObject->setCollisionFlags(mpGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT);
-
-	mpGhostObject->setWorldTransform(startTransform);
-
-	mpCharacterController = new btKinematicCharacterController(mpGhostObject, (btConvexShape*)mpColShape, stepHeight, btVector3(0, 0, 1.0));
-	mpCharacterController->setMaxSlope(slopeRadians);
-
-	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::CharacterFilter | btBroadphaseProxy::DefaultFilter);
-	mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
+	//CharacterMoveComponentEx::InitCollisionObjectの中で物理の計算結果を
+	//再度ルートコンポーネントにもどしてるので
+	//ActorのコンストラクターでCharacterMoveComponentEx::InitCollisionObject()をする場合は
+	//再度、ReloadTranslateでルートコンポーネント(移動、回転、拡縮）を更新するほうがよい
+	//なぜなら、アクター生成後にすぐに移動、回転、拡縮を修正しても、前述のとおり
+	//物理の計算で上書きされて無効になるから
+	ReloadTranslate();
 }
 
 void CharacterMoveComponent::Update(float deltaTime)
 {
-	btTransform trans = mpGhostObject->getWorldTransform();
+	btTransform trans = mpColliderComponent->GetGhostObject()->getWorldTransform();
 
 	Vector3 pos;
 	pos.x = float(trans.getOrigin().getX());
 	pos.y = float(trans.getOrigin().getY());
 	pos.z = float(trans.getOrigin().getZ());
-	mOwner->SetPosition(pos - mCenter);
+	mOwner->SetPosition(pos - mpColliderComponent->GetCenter());
 
 	auto _qt = trans.getRotation();
 	Quaternion qt;
 	qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
 	mOwner->SetRotation(qt);
+}
+
+void CharacterMoveComponent::UpdateAfter(float deltaTime)
+{
+	//入力ベクトルをクリア
+	inputVector = Vector3::Zero;
 }
 
 void CharacterMoveComponent::SetWalkDirection(const Vector3& walkDirection)
@@ -146,10 +127,10 @@ void CharacterMoveComponent::ReloadTranslate()
 {
 	btTransform startTransform;
 	startTransform.setIdentity();
-	auto pos = mOwner->GetPosition() + mCenter;
+	auto pos = mOwner->GetPosition() + mpColliderComponent->GetCenter();
 	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
 	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
-	mpGhostObject->setWorldTransform(startTransform);
+	mpColliderComponent->GetGhostObject()->setWorldTransform(startTransform);
 }
 
 bool CharacterMoveComponent::OnGround() const
@@ -166,4 +147,9 @@ const Vector3 CharacterMoveComponent::GetLinearVelocity() const
 {
 	btVector3 vec= mpCharacterController->getLinearVelocity();
 	return Vector3((float)vec.getX(), (float)vec.getY(), (float)vec.getZ());
+}
+
+void CharacterMoveComponent::AddInputVector(const Vector3& inputVector)
+{
+	this->inputVector += inputVector;
 }

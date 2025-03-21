@@ -52,35 +52,6 @@ void ColliderComponent::Update(float deltaTime)
 {
 	// Base class update moves based on forward speed
 	if (!mIsRigidBody) {
-#if 0
-		btTransform startTransform;
-		startTransform.setIdentity();
-		auto pos = GetPosition() + mCenter;
-		startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
-		startTransform.setRotation(btQuaternion(GetRotation().x, GetRotation().y, GetRotation().z, GetRotation().w));
-
-		auto parent= mOwner->GetRootComponent()->GetParent();
-		if(parent && parent != this)
-		{
-			auto parentWorldTransform = parent->GetWorldTransform();
-			auto parentPos = parentWorldTransform.GetTranslation();
-
-			btTransform startParentTransform;
-			startParentTransform.setIdentity();
-
-			btMatrix3x3 btMat33;
-			btMat33.setIdentity();
-			for (int i = 0; i < 3; i++) {
-				for (int j = 0; j < 3; j++) {
-					btMat33[i][j] = parentWorldTransform.mat[j][i];
-				}
-			}
-			startParentTransform.setBasis(btMat33);
-			startParentTransform.setOrigin(btVector3(parentPos.x, parentPos.y, parentPos.z));
-
-			startTransform = startParentTransform * startTransform;
-		}
-#else
 		btTransform startTransform;
 		startTransform.setIdentity();
 		auto pos = GetPosition() + mCenter;
@@ -102,7 +73,6 @@ void ColliderComponent::Update(float deltaTime)
 			startTransform = startParentTransform * startTransform;
 		}
 
-#endif
 		mpGhostObject->setWorldTransform(startTransform);
 	}
 

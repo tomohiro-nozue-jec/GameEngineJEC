@@ -1,13 +1,12 @@
 ﻿#include "GameEngineJEC.h"
 #include "PlayerActor.h"
 #include "PlayerComponent.h"
+#include "MyCharacterMoveComponent.h"
 
 
 //コンストラクタ
 PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:PawnActor(game, parent)
-	, mForwardSpeed(0.f)
-	, mAngularSpeed(0.f)
 {
 	auto mc = CreateComponent<MeshComponent>();
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
@@ -15,6 +14,8 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 
 	auto pc = CreateComponent<PlayerComponent>();
 	auto ac = CreateComponent<ArrowComponent>();
+
+	mpCharMoveComp = CreateComponent<MyCharacterMoveComponent>();
 
 	//プレイヤーが死んだ時
 	pc->mRxObservableDead.subscribe(
@@ -24,7 +25,6 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 			printf("Player is Dead\n");
 		}
 	);
-
 }
 
 //デストラクタ
@@ -45,7 +45,7 @@ void PlayerActor::UpdateAfterActor(float deltaTime)
 }
 
 //他のコライダと接触したときに呼び出される
-void PlayerActor::OnCollisionEnter(const Collision &other)
+void PlayerActor::OnCollisionEnter(const Collision& other)
 {
 	Actor::OnCollisionEnter(other);
 }
@@ -57,13 +57,13 @@ void PlayerActor::OnCollisionStay()
 }
 
 //他のコライダと離れたときに呼び出される
-void PlayerActor::OnCollisionExit(const Collision &other)
+void PlayerActor::OnCollisionExit(const Collision& other)
 {
 	Actor::OnCollisionExit(other);
 }
 
 //他のトリガーコリジョンと接触したときに呼び出される
-void PlayerActor::OnTriggerEnter(const Collision &other)
+void PlayerActor::OnTriggerEnter(const Collision& other)
 {
 	Actor::OnTriggerEnter(other);
 }
@@ -75,13 +75,13 @@ void PlayerActor::OnTriggerStay()
 }
 
 //他のトリガーコリジョンと離れたときに呼び出される
-void PlayerActor::OnTriggerExit(const Collision &other)
+void PlayerActor::OnTriggerExit(const Collision& other)
 {
 	Actor::OnTriggerExit(other);
 }
 
 //他のコライダと接触したときに呼び出される
-void PlayerActor::OnCollisionEnter2D(const Collision2D &other)
+void PlayerActor::OnCollisionEnter2D(const Collision2D& other)
 {
 	Actor::OnCollisionEnter2D(other);
 }
@@ -93,13 +93,13 @@ void PlayerActor::OnCollisionStay2D()
 }
 
 //他のコライダと離れたときに呼び出される
-void PlayerActor::OnCollisionExit2D(const Collision2D &other)
+void PlayerActor::OnCollisionExit2D(const Collision2D& other)
 {
 	Actor::OnCollisionExit2D(other);
 }
 
 //他のトリガーコリジョンと接触したときに呼び出される
-void PlayerActor::OnTriggerEnter2D(const Collision2D &other)
+void PlayerActor::OnTriggerEnter2D(const Collision2D& other)
 {
 	Actor::OnTriggerEnter2D(other);
 }
@@ -111,23 +111,19 @@ void PlayerActor::OnTriggerStay2D()
 }
 
 //他のトリガーコリジョンと離れたときに呼び出される
-void PlayerActor::OnTriggerExit2D(const Collision2D &other)
+void PlayerActor::OnTriggerExit2D(const Collision2D& other)
 {
 	Actor::OnTriggerExit2D(other);
 }
 
-void PlayerActor::MoveForward(float forwad)
+void PlayerActor::SetForwardSpeed(const float forwardSpeed)
 {
-	float forwardSpeed = mForwardSpeed * forwad;
-	auto dir = GetForward() * forwardSpeed * GetGame()->GetDeltaTime();
-	SetWalkDirection(dir);
+	static_cast<MyCharacterMoveComponent*>(mpCharMoveComp)->SetForwardSpeed(forwardSpeed);
 }
 
-void PlayerActor::MoveRight(float right)
+void PlayerActor::SetAngularSpeed(const float angularSpeed)
 {
-	float angle = mAngularSpeed * GetGame()->GetDeltaTime() * right;
-	if (!(OnGround())) { angle *= 0.25f; }
-	SetAngularVelocity(Vector3(0, 0, angle));
+	static_cast<MyCharacterMoveComponent*>(mpCharMoveComp)->SetAngularSpeed(angularSpeed);
 }
 
 void PlayerActor::Attack()

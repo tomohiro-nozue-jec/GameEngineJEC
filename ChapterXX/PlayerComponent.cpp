@@ -17,7 +17,7 @@ PlayerComponent::~PlayerComponent()
 //初回処理
 void PlayerComponent::Start()
 {
-	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponentEx>();
+	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponent>();
 	mpAnimCtrComp = GetOwner()->GetComponent<AnimationControllerComponent>();
 }
 

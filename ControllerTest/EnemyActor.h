@@ -102,15 +102,9 @@ public:
 	*/
 	void OnTriggerExit2D(const class Collision2D &other) override;
 
-	void SetForwardSpeed(const float forwardSpeed) { mForwardSpeed = forwardSpeed; }
-	const float GetForwardSpeed() const { return mForwardSpeed; }
-	void SetAngularSpeed(const float angularSpeed) { mAngularSpeed = angularSpeed; }
+	void SetForwardSpeed(const float forwardSpeed);
+	void SetAngularSpeed(const float angularSpeed);
 
-	void MoveForward(float forwad);
-	void MoveRight(float right);
 	void Attack();
 private:
-	float	mForwardSpeed;
-	float	mAngularSpeed;
-
 };
