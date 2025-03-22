@@ -25,7 +25,7 @@ bool GameMain::Initialize()
 {
 	Game::Initialize();
 
-	SetScene(std::make_unique<GameScene>(this));
+	SetScene(std::make_unique<SpriteTestScene>(this));
 
 	return true;
 }

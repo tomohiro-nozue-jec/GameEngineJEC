@@ -1,4 +1,12 @@
-﻿#include "PlayerControllerActor.h"
+﻿// ----------------------------------------------------------------
+// From Game Programming in C++ by Tomohiro Nozue
+// Copyright (C) 2025 Tomohiro Nozue. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// -------------------------------------------------------
+
+#include "PlayerControllerActor.h"
 #include "Game.h"
 #include "InputSystem.h"
 #include "PawnActor.h"

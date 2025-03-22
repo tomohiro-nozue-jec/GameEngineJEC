@@ -183,6 +183,8 @@
       <SubType>
       </SubType>
     </ClCompile>
+    <ClCompile Include="TestComponent.cpp" />
+    <ClCompile Include="TestMouseComponent.cpp" />
     <ClCompile Include="TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -207,6 +209,8 @@
       <SubType>
       </SubType>
     </ClInclude>
+    <ClInclude Include="TestComponent.h" />
+    <ClInclude Include="TestMouseComponent.h" />
     <ClInclude Include="TitleScene.h" />
   </ItemGroup>
   <ItemGroup>
