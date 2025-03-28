@@ -28,6 +28,16 @@ void InputComponent::Start()
 //更新処理
 void InputComponent::Update(float deltaTime)
 {
+}
+
+//更新後処理
+void InputComponent::UpdateAfter(float deltaTime)
+{
+}
+
+//インプット情報
+void InputComponent::ProcessInput()
+{
 	for (auto it = mRxAxisValues.begin(); it != mRxAxisValues.end(); ++it) {
 		std::string name = it->first;
 		mRxAxisValues[name]->get_subscriber().on_next(mOwner->GetGame()->GetInputSystem()->GetAxisMapingValue(name));
@@ -50,16 +60,6 @@ void InputComponent::Update(float deltaTime)
 		if (mOwner->GetGame()->GetInputSystem()->GetActionMapingState(name) == EHeld)
 			mRxActionHelds[name]->get_subscriber().on_next(true);
 	}
-}
-
-//更新後処理
-void InputComponent::UpdateAfter(float deltaTime)
-{
-}
-
-//インプット情報
-void InputComponent::ProcessInput(const InputState& state)
-{
 }
 
 //ワールド行列更新時に呼ばれる
@@ -87,38 +87,38 @@ void InputComponent::BindAction(std::string name, ButtonState state, std::functi
 {
 	// すでに登録されているか確認
 	switch (state) {
-		case EPressed:
-		{
-			auto it = mRxActionPresseds.find(name);
-			if (it == mRxActionPresseds.end()) {
-				std::cout << name << " は登録されていません。新規で登録します。" << std::endl;
-				mRxActionPresseds[name] = new Rx::subjects::subject<bool>;
-				mRxObservableActionPresseds[name] = mRxActionPresseds[name]->get_observable();
-				mRxObservableActionPresseds[name].subscribe(func);
-			}
+	case EPressed:
+	{
+		auto it = mRxActionPresseds.find(name);
+		if (it == mRxActionPresseds.end()) {
+			std::cout << name << " は登録されていません。新規で登録します。" << std::endl;
+			mRxActionPresseds[name] = new Rx::subjects::subject<bool>;
+			mRxObservableActionPresseds[name] = mRxActionPresseds[name]->get_observable();
+			mRxObservableActionPresseds[name].subscribe(func);
 		}
-		break;
-		case EReleased:
-		{
-			auto it = mRxActionRelaseds.find(name);
-			if (it == mRxActionRelaseds.end()) {
-				std::cout << name << " は登録されていません。新規で登録します。" << std::endl;
-				mRxActionRelaseds[name] = new Rx::subjects::subject<bool>;
-				mRxObservableActionRelased[name] = mRxActionRelaseds[name]->get_observable();
-				mRxObservableActionRelased[name].subscribe(func);
-			}
+	}
+	break;
+	case EReleased:
+	{
+		auto it = mRxActionRelaseds.find(name);
+		if (it == mRxActionRelaseds.end()) {
+			std::cout << name << " は登録されていません。新規で登録します。" << std::endl;
+			mRxActionRelaseds[name] = new Rx::subjects::subject<bool>;
+			mRxObservableActionRelased[name] = mRxActionRelaseds[name]->get_observable();
+			mRxObservableActionRelased[name].subscribe(func);
 		}
-		break;
-		case EHeld:
-		{
-			auto it = mRxActionHelds.find(name);
-			if (it == mRxActionHelds.end()) {
-				std::cout << name << " は登録されていません。新規で登録します。" << std::endl;
-				mRxActionHelds[name] = new Rx::subjects::subject<bool>;
-				mRxObservableActionHeld[name] = mRxActionHelds[name]->get_observable();
-				mRxObservableActionHeld[name].subscribe(func);
-			}
+	}
+	break;
+	case EHeld:
+	{
+		auto it = mRxActionHelds.find(name);
+		if (it == mRxActionHelds.end()) {
+			std::cout << name << " は登録されていません。新規で登録します。" << std::endl;
+			mRxActionHelds[name] = new Rx::subjects::subject<bool>;
+			mRxObservableActionHeld[name] = mRxActionHelds[name]->get_observable();
+			mRxObservableActionHeld[name].subscribe(func);
 		}
-		break;
+	}
+	break;
 	}
 }

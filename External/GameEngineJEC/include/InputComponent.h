@@ -56,7 +56,7 @@ public:
 	*
 	* @param[in] state インプット情報
 	*/
-	void ProcessInput(const struct InputState& state) override;
+	void ProcessInput() override;
 
 	/**
 	* ワールド行列更新時に呼ばれる

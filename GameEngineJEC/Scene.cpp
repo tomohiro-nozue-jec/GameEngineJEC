@@ -77,6 +77,13 @@ void Scene::UpdateGame()
 		mGame->ClearStartActors();
 		mGame->SetUpdatingActors(false);
 
+		mGame->SetUpdatingActors(true);
+		for (auto actor : mGame->GetActors())
+		{
+			actor->ProcessInput();
+		}
+		mGame->SetUpdatingActors(false);
+
 		// Update all actors
 		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetActors())

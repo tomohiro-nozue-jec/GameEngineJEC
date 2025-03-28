@@ -36,11 +36,6 @@ void SampleComponent::UpdateAfter(float deltaTime)
 {
 }
 
-//インプット情報
-void SampleComponent::ProcessInput(const InputState& state)
-{
-}
-
 //ワールド行列更新時に呼ばれる
 void SampleComponent::OnUpdateWorldTransform()
 {

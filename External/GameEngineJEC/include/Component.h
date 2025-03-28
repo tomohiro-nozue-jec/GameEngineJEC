@@ -59,12 +59,7 @@ public:
 	*/
 	virtual void UpdateAfter(float deltaTime) {};
 
-	/**
-	* インプット情報
-	*
-	* @param[in] state インプット情報
-	*/
-	virtual void ProcessInput(const struct InputState& state) {};
+	virtual void ProcessInput() {};
 
 	// Called when world transform changes
 	/**
@@ -173,8 +168,12 @@ public:
 	*/
 	std::string GetName() { return mName; }
 
+	void SetActive(bool active) { mIsActive = active; }
+	bool GetActive() { return mIsActive; }
+
 private:
 	std::string mName;
+	bool mIsActive;
 
 protected:
 	// Owning actor
