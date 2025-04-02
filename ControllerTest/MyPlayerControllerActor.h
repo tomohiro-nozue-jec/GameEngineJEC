@@ -18,6 +18,7 @@ public:
 	~MyPlayerControllerActor();
 
 	virtual void SetUpInputComponent() override;
+	virtual void ClearInputComponent() override;
 
 private:
 };

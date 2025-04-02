@@ -34,3 +34,17 @@ void PlayerControllerActor::UpdateActor(float deltaTime)
 {
 	ControllerActor::UpdateActor(deltaTime);
 }
+
+void PlayerControllerActor::Possess(PawnActor* pPawn)
+{
+	if(pPawn->GetInputComponent() && GetPawn())
+		GetPawn()->ClearPlayerInputComponent(pPawn->GetInputComponent());
+
+	ControllerActor::Possess(pPawn);
+
+	pPawn->SetUpPlayerInputComponent(pPawn->GetInputComponent());
+}
+
+void PlayerControllerActor::UnPossess()
+{
+}

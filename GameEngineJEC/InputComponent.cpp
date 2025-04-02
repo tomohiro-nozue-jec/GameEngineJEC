@@ -18,6 +18,24 @@ InputComponent::~InputComponent()
 		if (mRxAxisValues[name])
 			delete mRxAxisValues[name];
 	}
+
+	for (auto it = mRxActionPresseds.begin(); it != mRxActionPresseds.end(); ++it) {
+		std::string name = it->first;
+		if (mRxActionPresseds[name])
+			delete mRxActionPresseds[name];
+	}
+
+	for (auto it = mRxActionRelaseds.begin(); it != mRxActionRelaseds.end(); ++it) {
+		std::string name = it->first;
+		if (mRxActionRelaseds[name])
+			delete mRxActionRelaseds[name];
+	}
+
+	for (auto it = mRxActionHelds.begin(); it != mRxActionHelds.end(); ++it) {
+		std::string name = it->first;
+		if (mRxActionHelds[name])
+			delete mRxActionHelds[name];
+	}
 }
 
 //初回処理
@@ -82,6 +100,15 @@ void InputComponent::BindAxis(std::string name, std::function<void(float)> func)
 	mRxObservableAxisValues[name].subscribe(func);
 }
 
+void InputComponent::RemoveBindAxis(std::string name)
+{
+	auto it = mRxAxisValues.find(name);
+	if (it != mRxAxisValues.end()) {
+		//mRxAxisValues[name]->get_subscriber().on_completed();
+		//mRxAxisValues[name]->get_subscriber().unsubscribe();
+		mRxAxisValues.erase(it);
+	}
+}
 
 void InputComponent::BindAction(std::string name, ButtonState state, std::function<void(bool)> func)
 {
@@ -120,5 +147,29 @@ void InputComponent::BindAction(std::string name, ButtonState state, std::functi
 		}
 	}
 	break;
+	}
+}
+
+void InputComponent::RemoveBindAction(std::string name)
+{
+	auto it = mRxActionPresseds.find(name);
+	if (it != mRxActionPresseds.end()) {
+		//mRxAxisValues[name]->get_subscriber().on_completed();
+		//mRxAxisValues[name]->get_subscriber().unsubscribe();
+		mRxActionPresseds.erase(it);
+	}
+
+	auto it2 = mRxActionRelaseds.find(name);
+	if (it2 != mRxActionRelaseds.end()) {
+		//mRxActionRelaseds[name]->get_subscriber().on_completed();
+		//mRxActionRelaseds[name]->get_subscriber().unsubscribe();
+		mRxActionRelaseds.erase(it2);
+	}
+
+	auto it3 = mRxActionHelds.find(name);
+	if (it3 != mRxActionHelds.end()) {
+		//mRxActionHelds[name]->get_subscriber().on_completed();
+		//mRxActionHelds[name]->get_subscriber().unsubscribe();
+		mRxActionHelds.erase(it3);
 	}
 }

@@ -8,6 +8,7 @@ PawnActor::PawnActor(Game* game, Actor* parent)
 	, mpControllerActor(nullptr)
 	, mpCharMoveComp(nullptr)
 {
+	mpInputComponent = new InputComponent(this);
 }
 
 //デストラクタ

@@ -73,6 +73,10 @@ public:
 	void BindAxis(std::string name, std::function<void(float)> func);
 	void BindAction(std::string name, enum ButtonState state, std::function<void(bool)> func);
 
+	void RemoveBindAxis(std::string name);
+	void RemoveBindAction(std::string name);
+
+
 protected:
 	std::map<std::string, Rx::subjects::subject<float>*> mRxAxisValues;
 	std::map<std::string, Rx::subjects::subject<bool>*> mRxActionPresseds;

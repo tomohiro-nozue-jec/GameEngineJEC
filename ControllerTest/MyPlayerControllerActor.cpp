@@ -44,3 +44,11 @@ void MyPlayerControllerActor::SetUpInputComponent()
 		}
 	);
 }
+
+void MyPlayerControllerActor::ClearInputComponent()
+{
+	mpInputCom->RemoveBindAxis("MoveForward");
+	mpInputCom->RemoveBindAxis("MoveRight");
+	mpInputCom->RemoveBindAction("Fire");
+	mpInputCom->RemoveBindAction("Jump");
+}
