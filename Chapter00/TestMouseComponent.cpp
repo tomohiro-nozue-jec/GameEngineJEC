@@ -24,22 +24,6 @@ void TestMouseComponent::Start()
 //更新処理
 void TestMouseComponent::Update(float deltaTime)
 {
-#if 0
-	//mOwner->GetOwner()->GetGame()->GetInputSystem()->GetState().Mouse.GetButtonState(1)
-	Vector2 pos = mOwner->GetGame()->GetInputSystem()->GetState().Mouse.GetPosition();
-	mOwner->SetPosition(Vector3(pos.x - mOwner->GetGame()->GetRenderer()->GetScreenWidth() / 2.f,
-		-pos.y + mOwner->GetGame()->GetRenderer()->GetScreenHeight() / 2.f, 0.f));
-
-	//pos.x pos.y の値を表示
-	static int count = 0;
-	if (count % 300) {
-		printf(" pos.x= %f, pos.y= %f ", pos.x, pos.y);
-		printf(" pos.x= %f, pos.y= %f\n", pos.x - mOwner->GetGame()->GetRenderer()->GetScreenWidth() / 2.f,
-			-pos.y + mOwner->GetGame()->GetRenderer()->GetScreenHeight() / 2.f);
-	}
-
-	count++;
-#else
 	Vector2 mousePos = mOwner->GetGame()->GetInputSystem()->GetState().Mouse.GetPosition();
 	Vector2 localMousePos = Vector2(mousePos.x - mOwner->GetGame()->GetRenderer()->GetScreenWidth() / 2.f,
 		-mousePos.y + mOwner->GetGame()->GetRenderer()->GetScreenHeight() / 2.f);
@@ -54,7 +38,6 @@ void TestMouseComponent::Update(float deltaTime)
 	//	printf("      vel.x= %f,      vel.y= %f\n", vel.x, vel.y);
 	//}
 	//count++;
-#endif
 }
 
 //更新後処理

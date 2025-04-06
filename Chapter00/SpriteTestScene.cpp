@@ -102,34 +102,13 @@ void SpriteTestScene::LoadData()
 
 		auto tc = a->CreateComponent<TestComponent>();
 	}
-	//Rigid
-#if 0
-	{
-		auto a = mGame->SpawnActor<Actor>();
-		a->SetName("Mouse");
-		a->SetPosition(Vector3(0.f, 300.f, 0.f));
-		auto sc = a->CreateComponent<SpriteComponent>();
-		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
-		sc->SetTexture(img);
-		//sc->SetRect(img->GetWidth() * 0.1f, img->GetHeight() * 0.1f);
-		sc->SetRect(1, 1);
-		auto c2dc = a->CreateComponent<Collider2DComponent>();
-		c2dc->SetIsTrigger(true);
-		//c2dc->InitCollisionObject(Vector3::Zero, img->GetWidth() * 0.1f, img->GetHeight() * 0.1f);
-		c2dc->InitCollisionObject(Vector3::Zero, 1, 1);
 
-		auto rb2dc = a->CreateComponent<RigidBody2DComponent>();
-		//rb2dc->SetGravity(Vector2::Zero);
-
-		auto tc = a->CreateComponent<TestComponent>();
-	}
-#else
+	//MouseCursor
 	{
 		auto a = mGame->SpawnActor<MouseCursorActor>();
 		auto tmc = a->CreateComponent<TestMouseComponent>();
 		auto tc = a->CreateComponent<TestComponent>();
 	}
-#endif
 }
 
 //データのアンロード（シーン切り替え時の終わりに実行）
