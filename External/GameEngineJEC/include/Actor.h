@@ -50,6 +50,9 @@ public:
 	virtual ~Actor();
 
 	void Start();
+
+	void ProcessInput();
+
 	// Starts all the components attached to the actor (not overridable)
 	void StartComponents();
 	// Any actor-specific start code (overridable)

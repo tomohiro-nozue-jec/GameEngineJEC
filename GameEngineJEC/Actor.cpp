@@ -53,6 +53,15 @@ void Actor::Start()
 	StartComponents();
 }
 
+void Actor::ProcessInput()
+{
+	for (auto comp : mComponents)
+	{
+		if (comp->GetActive())
+			comp->ProcessInput();
+	}
+}
+
 void Actor::Update(float deltaTime)
 {
 	if (mState == EActive)
@@ -91,7 +100,8 @@ void Actor::UpdateComponents(float deltaTime)
 {
 	for (auto comp : mComponents)
 	{
-		comp->Update(deltaTime);
+		if (comp->GetActive())
+			comp->Update(deltaTime);
 	}
 }
 
@@ -99,7 +109,8 @@ void Actor::UpdateAfterComponents(float deltaTime)
 {
 	for (auto comp : mComponents)
 	{
-		comp->UpdateAfter(deltaTime);
+		if (comp->GetActive())
+			comp->UpdateAfter(deltaTime);
 	}
 }
 
@@ -163,7 +174,8 @@ void Actor::ComputeWorldTransform()
 		// Inform components world transform updated
 		for (auto comp : mComponents)
 		{
-			comp->OnUpdateWorldTransform();
+			if (comp->GetActive())
+				comp->OnUpdateWorldTransform();
 		}
 	}
 }
@@ -202,7 +214,8 @@ void Actor::OnCollisionEnter( const Collision& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnCollisionEnter( other);
+		if (comp->GetActive())
+			comp->OnCollisionEnter( other);
 	}
 }
 
@@ -210,7 +223,8 @@ void Actor::OnCollisionStay()
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnCollisionStay();
+		if (comp->GetActive())
+			comp->OnCollisionStay();
 	}
 }
 
@@ -218,7 +232,8 @@ void Actor::OnCollisionExit(const Collision& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnCollisionExit( other);
+		if (comp->GetActive())
+			comp->OnCollisionExit( other);
 	}
 
 }
@@ -227,7 +242,8 @@ void Actor::OnTriggerEnter(const Collision& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnTriggerEnter(other);
+		if (comp->GetActive())
+			comp->OnTriggerEnter(other);
 	}
 }
 
@@ -235,7 +251,8 @@ void Actor::OnTriggerStay()
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnTriggerStay();
+		if (comp->GetActive())
+			comp->OnTriggerStay();
 	}
 }
 
@@ -243,7 +260,8 @@ void Actor::OnTriggerExit(const Collision& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnTriggerExit( other);
+		if (comp->GetActive())
+			comp->OnTriggerExit( other);
 	}
 }
 
@@ -251,7 +269,8 @@ void Actor::OnCollisionEnter2D(const Collision2D& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnCollisionEnter2D(other);
+		if (comp->GetActive())
+			comp->OnCollisionEnter2D(other);
 	}
 }
 
@@ -259,7 +278,8 @@ void Actor::OnCollisionStay2D()
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnCollisionStay2D();
+		if (comp->GetActive())
+			comp->OnCollisionStay2D();
 	}
 }
 
@@ -267,7 +287,8 @@ void Actor::OnCollisionExit2D(const Collision2D& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnCollisionExit2D(other);
+		if (comp->GetActive())
+			comp->OnCollisionExit2D(other);
 	}
 
 }
@@ -276,7 +297,8 @@ void Actor::OnTriggerEnter2D(const Collision2D& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnTriggerEnter2D(other);
+		if (comp->GetActive())
+			comp->OnTriggerEnter2D(other);
 	}
 }
 
@@ -284,7 +306,8 @@ void Actor::OnTriggerStay2D()
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnTriggerStay2D();
+		if (comp->GetActive())
+			comp->OnTriggerStay2D();
 	}
 }
 
@@ -292,7 +315,8 @@ void Actor::OnTriggerExit2D(const Collision2D& other)
 {
 	for (auto comp : mComponents)
 	{
-		comp->OnTriggerExit2D(other);
+		if (comp->GetActive())
+			comp->OnTriggerExit2D(other);
 	}
 }
 

@@ -53,11 +53,6 @@ void BarComponent::UpdateAfter(float deltaTime)
 {
 }
 
-//インプット情報
-void BarComponent::ProcessInput(const InputState& state)
-{
-}
-
 //ワールド行列更新時に呼ばれる
 void BarComponent::OnUpdateWorldTransform()
 {

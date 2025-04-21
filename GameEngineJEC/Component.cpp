@@ -16,6 +16,7 @@ Component::Component(Actor* owner, int updateOrder)
 	:mOwner(owner)
 	,mUpdateOrder(updateOrder)
 	,mName("")
+	,mIsActive(true)
 {
 	// Add to actor's vector of components
 	mOwner->AddComponent(this);

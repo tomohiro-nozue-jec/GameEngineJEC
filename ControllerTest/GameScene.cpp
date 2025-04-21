@@ -17,7 +17,6 @@
 GameScene::GameScene(Game* game) : Scene(game)
 , mpScoreString(nullptr)
 , mpPlayerCtrlActor(nullptr)
-, mpAICtrlActors( nullptr)
 {
 }
 

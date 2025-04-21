@@ -7,7 +7,9 @@ PawnActor::PawnActor(Game* game, Actor* parent)
 	:Actor(game, parent)
 	, mpControllerActor(nullptr)
 	, mpCharMoveComp(nullptr)
+	, mbInputComponentCreated(false)
 {
+	mpInputComponent = new InputComponent(this);
 }
 
 //デストラクタ
@@ -20,5 +22,13 @@ void PawnActor::AddMovementInput(const Vector3& moveInput)
 	if (mpCharMoveComp)
 	{
 		mpCharMoveComp->AddInputVector(moveInput);
+	}
+}
+
+void PawnActor::Possess()
+{
+	if (!mbInputComponentCreated) {
+		SetUpPlayerInputComponent(mpControllerActor->GetPawn()->GetInputComponent());
+		mbInputComponentCreated = true;
 	}
 }
