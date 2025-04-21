@@ -31,12 +31,18 @@ void PlayerControllerActor::StartActor()
 void PlayerControllerActor::UpdateActor(float deltaTime)
 {
 	ControllerActor::UpdateActor(deltaTime);
+}
+
+void PlayerControllerActor::ProcessInput()
+{
+	ControllerActor::ProcessInput();
 
 	if (mpControlledPawn)
 	{
 		mpControlledPawn->GetInputComponent()->CallAxisBinding();
 		mpControlledPawn->GetInputComponent()->CallActionBinding();
 	}
+
 }
 
 void PlayerControllerActor::Possess(PawnActor* pPawn)

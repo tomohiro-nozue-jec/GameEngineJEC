@@ -19,7 +19,7 @@ Actor::Actor(Game* game, Actor *parent)
 	:mState(EActive)
 	, mGame(game)
 	, mRecomputeWorldTransform(true)
-	, mLayer("Defult")
+	, mLayer("Default")
 	, mName("")
 {
 	mGame->AddActor(this);

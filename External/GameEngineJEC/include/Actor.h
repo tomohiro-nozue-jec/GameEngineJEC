@@ -51,7 +51,7 @@ public:
 
 	void Start();
 
-	void ProcessInput();
+	virtual void ProcessInput();
 
 	// Starts all the components attached to the actor (not overridable)
 	void StartComponents();
