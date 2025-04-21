@@ -116,6 +116,34 @@ void PlayerActor::OnTriggerExit2D(const Collision2D& other)
 	Actor::OnTriggerExit2D(other);
 }
 
+void PlayerActor::SetUpPlayerInputComponent(InputComponent* inputComponent)
+{
+	inputComponent->BindAxis(
+		"MoveForward", [this](float value) {
+			AddMovementInput(Vector3::Forward * value);
+		}
+	);
+
+	inputComponent->BindAxis(
+		"MoveRight", [this](float value) {
+			AddMovementInput(Vector3::Right * value);
+		}
+	);
+
+	inputComponent->BindAction(
+		"Fire", EPressed, [this](bool state) {
+			Attack();
+		}
+	);
+
+	inputComponent->BindAction(
+		"Jump", EPressed, [this](bool state) {
+			Jump();
+		}
+	);
+
+}
+
 void PlayerActor::SetForwardSpeed(const float forwardSpeed)
 {
 	static_cast<MyCharacterMoveComponent*>(mpCharMoveComp)->SetForwardSpeed(forwardSpeed);

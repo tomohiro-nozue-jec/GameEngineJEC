@@ -56,28 +56,6 @@ void InputComponent::UpdateAfter(float deltaTime)
 //インプット情報
 void InputComponent::ProcessInput()
 {
-	for (auto it = mRxAxisValues.begin(); it != mRxAxisValues.end(); ++it) {
-		std::string name = it->first;
-		mRxAxisValues[name]->get_subscriber().on_next(mOwner->GetGame()->GetInputSystem()->GetAxisMapingValue(name));
-	}
-
-	for (auto it = mRxActionPresseds.begin(); it != mRxActionPresseds.end(); ++it) {
-		std::string name = it->first;
-		if (mOwner->GetGame()->GetInputSystem()->GetActionMapingState(name) == EPressed)
-			mRxActionPresseds[name]->get_subscriber().on_next(true);
-	}
-
-	for (auto it = mRxActionRelaseds.begin(); it != mRxActionRelaseds.end(); ++it) {
-		std::string name = it->first;
-		if (mOwner->GetGame()->GetInputSystem()->GetActionMapingState(name) == EReleased)
-			mRxActionRelaseds[name]->get_subscriber().on_next(true);
-	}
-
-	for (auto it = mRxActionHelds.begin(); it != mRxActionHelds.end(); ++it) {
-		std::string name = it->first;
-		if (mOwner->GetGame()->GetInputSystem()->GetActionMapingState(name) == EHeld)
-			mRxActionHelds[name]->get_subscriber().on_next(true);
-	}
 }
 
 //ワールド行列更新時に呼ばれる
@@ -98,16 +76,6 @@ void InputComponent::BindAxis(std::string name, std::function<void(float)> func)
 		}
 	}
 	mRxObservableAxisValues[name].subscribe(func);
-}
-
-void InputComponent::RemoveBindAxis(std::string name)
-{
-	auto it = mRxAxisValues.find(name);
-	if (it != mRxAxisValues.end()) {
-		//mRxAxisValues[name]->get_subscriber().on_completed();
-		//mRxAxisValues[name]->get_subscriber().unsubscribe();
-		mRxAxisValues.erase(it);
-	}
 }
 
 void InputComponent::BindAction(std::string name, ButtonState state, std::function<void(bool)> func)
@@ -150,6 +118,16 @@ void InputComponent::BindAction(std::string name, ButtonState state, std::functi
 	}
 }
 
+void InputComponent::RemoveBindAxis(std::string name)
+{
+	auto it = mRxAxisValues.find(name);
+	if (it != mRxAxisValues.end()) {
+		//mRxAxisValues[name]->get_subscriber().on_completed();
+		//mRxAxisValues[name]->get_subscriber().unsubscribe();
+		mRxAxisValues.erase(it);
+	}
+}
+
 void InputComponent::RemoveBindAction(std::string name)
 {
 	auto it = mRxActionPresseds.find(name);
@@ -173,3 +151,33 @@ void InputComponent::RemoveBindAction(std::string name)
 		mRxActionHelds.erase(it3);
 	}
 }
+
+void InputComponent::CallAxisBinding()
+{
+	for (auto it = mRxAxisValues.begin(); it != mRxAxisValues.end(); ++it) {
+		std::string name = it->first;
+		mRxAxisValues[name]->get_subscriber().on_next(mOwner->GetGame()->GetInputSystem()->GetAxisMapingValue(name));
+	}
+}
+
+void InputComponent::CallActionBinding()
+{
+	for (auto it = mRxActionPresseds.begin(); it != mRxActionPresseds.end(); ++it) {
+		std::string name = it->first;
+		if (mOwner->GetGame()->GetInputSystem()->GetActionMapingState(name) == EPressed)
+			mRxActionPresseds[name]->get_subscriber().on_next(true);
+	}
+
+	for (auto it = mRxActionRelaseds.begin(); it != mRxActionRelaseds.end(); ++it) {
+		std::string name = it->first;
+		if (mOwner->GetGame()->GetInputSystem()->GetActionMapingState(name) == EReleased)
+			mRxActionRelaseds[name]->get_subscriber().on_next(true);
+	}
+
+	for (auto it = mRxActionHelds.begin(); it != mRxActionHelds.end(); ++it) {
+		std::string name = it->first;
+		if (mOwner->GetGame()->GetInputSystem()->GetActionMapingState(name) == EHeld)
+			mRxActionHelds[name]->get_subscriber().on_next(true);
+	}
+}
+

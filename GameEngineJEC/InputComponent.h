@@ -76,6 +76,9 @@ public:
 	void RemoveBindAxis(std::string name);
 	void RemoveBindAction(std::string name);
 
+	void CallAxisBinding();
+	void CallActionBinding();
+
 
 protected:
 	std::map<std::string, Rx::subjects::subject<float>*> mRxAxisValues;

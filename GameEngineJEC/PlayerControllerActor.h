@@ -34,5 +34,4 @@ public:
 	virtual void UnPossess() override;
 
 protected:
-	class InputComponent* mpInputCom;
 };

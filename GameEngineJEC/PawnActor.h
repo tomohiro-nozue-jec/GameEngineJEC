@@ -41,10 +41,15 @@ public:
 	void AddMovementInput(const Vector3 &moveInput);
 
 	virtual void SetUpPlayerInputComponent(class InputComponent* inputComponent) {};
-	virtual void ClearPlayerInputComponent(class InputComponent* inputComponent) {};
+
+	virtual void Possess();
+	virtual void UnPossess() {};
+
 
 private:
 	class ControllerActor* mpControllerActor;
+	bool mbInputComponentCreated;
+
 protected:
 	class CharacterMoveComponent* mpCharMoveComp;
 

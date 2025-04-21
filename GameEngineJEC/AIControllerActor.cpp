@@ -11,11 +11,4 @@ AIControllerActor::AIControllerActor(Game* game, Actor* parent)
 //デストラクタ
 AIControllerActor::~AIControllerActor()
 {
-	UnPossess();
-}
-
-
-void AIControllerActor::UnPossess()
-{
-	ControllerActor::UnPossess();
 }

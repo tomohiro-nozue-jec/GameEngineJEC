@@ -16,6 +16,7 @@ MyPlayerControllerActor::~MyPlayerControllerActor()
 
 void MyPlayerControllerActor::SetUpInputComponent()
 {
+#if 0
 	mpInputCom->BindAxis(
 		"MoveForward", [this](float value) {
 			if (GetPawn())
@@ -43,12 +44,5 @@ void MyPlayerControllerActor::SetUpInputComponent()
 			static_cast<PlayerActor*>(mpControlledPawn)->Jump();
 		}
 	);
-}
-
-void MyPlayerControllerActor::ClearInputComponent()
-{
-	mpInputCom->RemoveBindAxis("MoveForward");
-	mpInputCom->RemoveBindAxis("MoveRight");
-	mpInputCom->RemoveBindAction("Fire");
-	mpInputCom->RemoveBindAction("Jump");
+#endif
 }

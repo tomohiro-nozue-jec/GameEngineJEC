@@ -59,7 +59,12 @@ public:
 	*/
 	virtual void UpdateAfter(float deltaTime) {};
 
-	virtual void ProcessInput() {};
+	/**
+	* インプット情報
+	*
+	* @param[in] state インプット情報
+	*/
+	virtual void ProcessInput(){};
 
 	// Called when world transform changes
 	/**
