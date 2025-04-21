@@ -27,8 +27,9 @@ public:
 	*/
 	void UpdateActor(float deltaTime) override;
 
+	virtual void ProcessInput() override;
+
 	virtual void SetUpInputComponent() {}
-	virtual void ClearInputComponent() {}
 
 	virtual void Possess(class PawnActor* pPawn) override;
 	virtual void UnPossess() override;

@@ -11,6 +11,7 @@
 #include "SkeletalMeshComponent.h"
 #include "StateMachine.h"
 #include "StateMachineControllerComponent.h"
+#include "AIControllerActor.h"
 #include <SDL/SDL_log.h>
 
 //コンストラクタ
@@ -31,6 +32,8 @@ void StateMachineControllerComponent::Start()
 //更新処理
 void StateMachineControllerComponent::Update(float deltaTime)
 {
+	if (!(static_cast<AIControllerActor*>(mOwner))->GetPawn()) return;
+
 	if (mCurrentState)
 	{
 		mCurrentState->Update(deltaTime);

@@ -37,6 +37,9 @@ public:
 	{
 		mpAICtrlComp->CreateStateMachine<TStateMachine>();
 	}
+	
+	void Possess(PawnActor* pPawn) override;
+	void UnPossess() override;
 
 private:
 	AIControllerComponent* mpAICtrlComp;
