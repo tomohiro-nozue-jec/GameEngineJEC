@@ -15,6 +15,8 @@ PawnActor::PawnActor(Game* game, Actor* parent)
 //デストラクタ
 PawnActor::~PawnActor()
 {
+	if (GetController())
+		GetController()->UnPossess();
 }
 
 void PawnActor::AddMovementInput(const Vector3& moveInput)

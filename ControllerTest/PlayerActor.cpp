@@ -20,8 +20,6 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	//プレイヤーが死んだ時
 	pc->mRxObservableDead.subscribe(
 		[this](int score) {
-			if (GetController())
-				GetController()->UnPossess();
 			printf("Player is Dead\n");
 		}
 	);

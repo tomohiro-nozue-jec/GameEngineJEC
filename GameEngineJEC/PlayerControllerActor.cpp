@@ -54,4 +54,5 @@ void PlayerControllerActor::Possess(PawnActor* pPawn)
 
 void PlayerControllerActor::UnPossess()
 {
+	ControllerActor::UnPossess(); 
 }
