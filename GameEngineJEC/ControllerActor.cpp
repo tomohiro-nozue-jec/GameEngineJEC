@@ -13,6 +13,8 @@ ControllerActor::ControllerActor(Game* game, Actor* parent)
 //デストラクタ
 ControllerActor::~ControllerActor()
 {
+	if(mpControlledPawn)
+		mpControlledPawn->SetController(nullptr);
 }
 
 void ControllerActor::Possess(PawnActor* pPawn)
