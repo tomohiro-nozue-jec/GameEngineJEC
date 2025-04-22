@@ -1,11 +1,6 @@
 ﻿#pragma once
 #include "GameEngineJEC.h"
 
-//↓↓↓　ライブラリ化したら、GameEngineJEC.hに記述するので削除予定
-#include "PawnActor.h"
-#include "AIControllerActor.h"
-//↑↑↑　ライブラリ化したら、GameEngineJEC.hに記述するので削除予定
-
 class EnemyPatrolAIStateMachine : public AIStateMachine
 {
 public:
