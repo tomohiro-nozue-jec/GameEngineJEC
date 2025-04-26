@@ -55,6 +55,7 @@ void GameScene::LoadData()
 		// Different camera actors
 		{
 			auto a= mGame->SpawnActor<PlayerActor>();
+			a->SetName("Player");
 			a->CreateComponent<PlayerComponent>();
 		}
 
