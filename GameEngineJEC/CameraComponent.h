@@ -15,8 +15,6 @@ class CameraComponent : public SceneComponent
 private:
 	const Actor* mpTargetLookActor;
 
-	//旧仕様のためのフラグ（まだカメラがシーンコンポーネントの派生でなかったとき、直接pos, target, upを設定していた）
-	bool mIsLookAt;
 public:
 	CameraComponent(class Actor* owner, int updateOrder = 100);
 

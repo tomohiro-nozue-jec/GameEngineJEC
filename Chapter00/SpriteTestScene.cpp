@@ -72,6 +72,6 @@ void SpriteTestScene::GenerateOutput()
 	Scene::GenerateOutput();
 
 	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
-		mGame->SetScene(std::make_unique<GameScene>(mGame));
+		mGame->SetScene(std::make_unique<SpriteTestScene>(mGame));
 	}
 }

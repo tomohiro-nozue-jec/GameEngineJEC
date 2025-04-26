@@ -14,7 +14,7 @@ class FollowCamera : public CameraComponent
 public:
 	FollowCamera(class Actor* owner, int updateOrder = 100);
 
-	void Update(float deltaTime) override;
+	void UpdateAfter(float deltaTime) override;
 	
 	void SnapToIdeal();
 

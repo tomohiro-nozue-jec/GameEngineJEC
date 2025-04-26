@@ -14,8 +14,8 @@ class MirrorCamera : public CameraComponent
 public:
 	MirrorCamera(class Actor* owner, int updateOrder = 100);
 
-	void Update(float deltaTime) override;
-	
+	void UpdateAfter(float deltaTime) override;
+
 	void SnapToIdeal();
 
 	void SetHorzDist(float dist) { mHorzDist = dist; }

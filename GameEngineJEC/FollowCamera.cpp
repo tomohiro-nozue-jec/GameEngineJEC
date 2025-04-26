@@ -18,7 +18,7 @@ FollowCamera::FollowCamera(Actor* owner, int updateOrder)
 {
 }
 
-void FollowCamera::Update(float deltaTime)
+void FollowCamera::UpdateAfter(float deltaTime)
 {
 	// Compute dampening from spring constant
 	float dampening = 2.0f * Math::Sqrt(mSpringConstant);
