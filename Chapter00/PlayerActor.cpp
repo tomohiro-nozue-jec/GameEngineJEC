@@ -40,10 +40,6 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mAnimCtrlComp->SetParam("Speed", 0.f);
 	mAnimCtrlComp->SetParam("IsGround", false);
 	mAnimCtrlComp->ChangeState("Idle");
-
-	// Add a component for the mirror camera
-	MirrorCamera* mirror = CreateComponent<MirrorCamera>();
-	mirror->SnapToIdeal();
 }
 
 void PlayerActor::SetVisible(bool visible)

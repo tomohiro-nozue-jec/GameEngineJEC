@@ -30,14 +30,14 @@ void TestMouseComponent::Update(float deltaTime)
 	Vector2 vel= localMousePos - mPrePos;
 	pmRigidBody2D->SetLinearVelocity(vel*deltaTime*20);
 
-	////pos.x pos.y の値を表示
-	//static int count = 0;
-	//if (count % 180 == 0) {
-	//	printf("  mPrePos.x= %f,  mPrePos.y= %f ", mPrePos.x, mPrePos.y);
-	//	printf(" localMousePos.x= %f, localMousePos.y= %f ", localMousePos.x, localMousePos.y);
-	//	printf("      vel.x= %f,      vel.y= %f\n", vel.x, vel.y);
-	//}
-	//count++;
+	//pos.x pos.y の値を表示
+	static int count = 0;
+	if (count % 180 == 0) {
+		printf("  mPrePos.x= %f,  mPrePos.y= %f ", mPrePos.x, mPrePos.y);
+		printf(" localMousePos.x= %f, localMousePos.y= %f ", localMousePos.x, localMousePos.y);
+		printf("      vel.x= %f,      vel.y= %f\n", vel.x, vel.y);
+	}
+	count++;
 }
 
 //更新後処理
@@ -47,7 +47,7 @@ void TestMouseComponent::UpdateAfter(float deltaTime)
 }
 
 //インプット情報
-void TestMouseComponent::ProcessInput(const InputState& state)
+void TestMouseComponent::ProcessInput()
 {
 }
 

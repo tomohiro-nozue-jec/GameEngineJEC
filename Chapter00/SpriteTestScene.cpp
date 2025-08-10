@@ -26,56 +26,69 @@ void SpriteTestScene::LoadData()
 
 	mGame->GetRenderer()->SetIsDepthShadow(false);
 
-#if 0
+#if 1
 	//TestSprite
 	{
 		auto a = mGame->SpawnActor<Actor>();
 		a->SetName("Title");
 		auto sc = a->CreateComponent<SpriteComponent>();
 		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
+		Vector2 drawRect(img->GetWidth()/4.f, img->GetHeight() / 4.f);
 		sc->SetTexture(img);
-		//sc->SetRect(64.f, 64.f);
-		sc->SetRect(64.f, 64.f, Vector2(1024 / 2.f, 768 / 2.f), Vector2(1024 / 2.f, 768 / 2.f));
+		sc->SetRect(drawRect.x, drawRect.y);
+		//sc->SetRect(64.f, 64.f, Vector2(1024 / 2.f, 768 / 2.f), Vector2(1024 / 2.f, 768 / 2.f));
 
-		float witdh = mGame->GetRenderer()->GetScreenWidth();
+		float width = mGame->GetRenderer()->GetScreenWidth();
 		float height = mGame->GetRenderer()->GetScreenHeight();
 
 		//CenterTop
-		//a->SetPosition(Vector3(0.f, 0.f + height / 2.f, 0.f));
+		//Vector2 offset(0.f, (height / 2.f - drawRect.y / 2.f));
 		//Center
-		a->SetPosition(Vector3(0.f, 0.f, 0.f));
+		//Vector2 offset(0.f, 0.f);
 		//CenterBottom
-		//a->SetPosition(Vector3(0.f, 0.f - height / 2.f, 0.f));
+		//Vector2 offset(0.f, -(height / 2.f - drawRect.y / 2.f));
 
 		//LeftTop
-		//a->SetPosition(Vector3(0.f - witdh/2.f, 0.f + height/2.f, 0.f));
+		//Vector2 offset(-(width / 2.f - drawRect.x / 2.f), (height / 2.f - drawRect.y / 2.f));
 		//Left
-		//a->SetPosition(Vector3(0.f - witdh/2.f, 0.f, 0.f));
+		//Vector2 offset(-(width / 2.f - drawRect.x / 2.f), 0.f);
 		//LeftBottom
-		//a->SetPosition(Vector3(0.f - witdh/2.f, 0.f - height/2.f, 0.f));
+		//Vector2 offset(-(width / 2.f - drawRect.x / 2.f), -(height / 2.f - drawRect.y / 2.f));
 
 		//RightTop
-		//a->SetPosition(Vector3(0.f + witdh/2.f, 0.f + height/2.f, 0.f));
+		//Vector2 offset( (width / 2.f - drawRect.x / 2.f), height / 2.f - drawRect.y / 2.f);
 		//Right
-		//a->SetPosition(Vector3(0.f + witdh/2.f, 0.f, 0.f));
+		//Vector2 offset( (width / 2.f - drawRect.x / 2.f), 0.f);
 		//RightBottom
-		//a->SetPosition(Vector3(0.f + witdh/2.f, 0.f - height/2.f, 0.f));
+		Vector2 offset( (width / 2.f - drawRect.x / 2.f), -(height / 2.f - drawRect.y / 2.f));
 
 		//a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(15.f)));
+
+		a->SetPosition(Vector3(0.f + offset.x, 0.f + offset.y, 0.f));
+
 	}
 
 	//TestSprite
+	//{
+	//	auto a = mGame->SpawnActor<Actor>();
+	//	a->SetName("Title");
+	//	auto sc = a->CreateComponent<SpriteComponent>();
+	//	auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
+	//	sc->SetTexture(img);
+	//	sc->SetRect(256, 256, Vector2(0, 0), Vector2(1024 / 2, 768));
+	//	a->SetPosition(Vector3(100.f, 100.f, 0.f));
+	//}
+#else
+	//Static block
 	{
 		auto a = mGame->SpawnActor<Actor>();
-		a->SetName("Title");
+		a->SetName("Block00");
+		a->SetPosition(Vector3(-512.f,384.f,0));
 		auto sc = a->CreateComponent<SpriteComponent>();
 		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
 		sc->SetTexture(img);
-		sc->SetRect(256, 256, Vector2(0, 0), Vector2(1024 / 2, 768));
-		a->SetPosition(Vector3(100.f, 100.f, 0.f));
+		sc->SetRect(128, 128);
 	}
-#endif
-	//Static block
 	{
 		auto a = mGame->SpawnActor<Actor>();
 		a->SetName("Block00");
@@ -109,6 +122,7 @@ void SpriteTestScene::LoadData()
 		auto tmc = a->CreateComponent<TestMouseComponent>();
 		auto tc = a->CreateComponent<TestComponent>();
 	}
+#endif
 }
 
 //データのアンロード（シーン切り替え時の終わりに実行）
@@ -135,6 +149,6 @@ void SpriteTestScene::GenerateOutput()
 	Scene::GenerateOutput();
 
 	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
-		mGame->SetScene(std::make_unique<Box2DTestScene>(mGame));
+		mGame->SetScene(std::make_unique<GameScene>(mGame));
 	}
 }

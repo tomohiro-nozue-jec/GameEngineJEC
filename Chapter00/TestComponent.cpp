@@ -28,7 +28,7 @@ void TestComponent::UpdateAfter(float deltaTime)
 }
 
 //インプット情報
-void TestComponent::ProcessInput(const InputState& state)
+void TestComponent::ProcessInput()
 {
 }
 

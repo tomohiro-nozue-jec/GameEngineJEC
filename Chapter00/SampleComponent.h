@@ -39,13 +39,6 @@ public:
 	void UpdateAfter(float deltaTime) override;
 
 	/**
-	* インプット情報
-	*
-	* @param[in] state インプット情報
-	*/
-	void ProcessInput(const struct InputState& state) override;
-
-	/**
 	* ワールド行列更新時に呼ばれる
 	*
 	*/
