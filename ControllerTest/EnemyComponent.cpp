@@ -28,11 +28,6 @@ void EnemyComponent::UpdateAfter(float deltaTime)
 {
 }
 
-//インプット情報
-void EnemyComponent::ProcessInput(const InputState& state)
-{
-}
-
 //ワールド行列更新時に呼ばれる
 void EnemyComponent::OnUpdateWorldTransform()
 {

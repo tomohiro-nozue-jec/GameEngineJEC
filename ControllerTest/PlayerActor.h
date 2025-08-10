@@ -102,6 +102,9 @@ public:
 	*/
 	void OnTriggerExit2D(const class Collision2D &other) override;
 
+
+	void SetUpPlayerInputComponent(class InputComponent* inputComponent) override;
+
 	void SetForwardSpeed(const float forwardSpeed);
 	void SetAngularSpeed(const float angularSpeed);
 

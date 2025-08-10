@@ -20,8 +20,6 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	//プレイヤーが死んだ時
 	pc->mRxObservableDead.subscribe(
 		[this](int score) {
-			if (GetController())
-				GetController()->UnPossess();
 			printf("Player is Dead\n");
 		}
 	);
@@ -114,6 +112,34 @@ void PlayerActor::OnTriggerStay2D()
 void PlayerActor::OnTriggerExit2D(const Collision2D& other)
 {
 	Actor::OnTriggerExit2D(other);
+}
+
+void PlayerActor::SetUpPlayerInputComponent(InputComponent* inputComponent)
+{
+	inputComponent->BindAxis(
+		"MoveForward", [this](float value) {
+			AddMovementInput(Vector3::Forward * value);
+		}
+	);
+
+	inputComponent->BindAxis(
+		"MoveRight", [this](float value) {
+			AddMovementInput(Vector3::Right * value);
+		}
+	);
+
+	inputComponent->BindAction(
+		"Fire", EPressed, [this](bool state) {
+			Attack();
+		}
+	);
+
+	inputComponent->BindAction(
+		"Jump", EPressed, [this](bool state) {
+			Jump();
+		}
+	);
+
 }
 
 void PlayerActor::SetForwardSpeed(const float forwardSpeed)

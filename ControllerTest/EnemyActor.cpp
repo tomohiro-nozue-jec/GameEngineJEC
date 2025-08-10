@@ -26,7 +26,6 @@ EnemyActor::EnemyActor(Game* game, Actor* parent)
 	ec->mRxObservableDead.subscribe(
 		[this](int score) {
 			static_cast<GameMain *>(GetGame())->AddScore(score);
-
 			if (GetController())
 				GetController()->SetState(Actor::EDead);
 		}

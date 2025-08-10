@@ -28,11 +28,6 @@ void PlayerComponent::UpdateAfter(float deltaTime)
 {
 }
 
-//インプット情報
-void PlayerComponent::ProcessInput(const InputState& state)
-{
-}
-
 //ワールド行列更新時に呼ばれる
 void PlayerComponent::OnUpdateWorldTransform()
 {
