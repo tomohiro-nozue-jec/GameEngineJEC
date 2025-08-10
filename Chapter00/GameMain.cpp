@@ -26,7 +26,7 @@ bool GameMain::Initialize()
 {
 	Game::Initialize();
 
-	SetScene(std::make_unique<TimeLineTestScene>(this));
+	SetScene(std::make_unique<TitleScene>(this));
 
 	return true;
 }

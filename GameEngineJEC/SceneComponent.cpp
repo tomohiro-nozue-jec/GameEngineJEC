@@ -10,112 +10,220 @@
 #include "Actor.h"
 #include "Game.h"
 
-
-SceneComponent::SceneComponent(Actor* owner, int updateOrder,class SceneComponent* parent)
-	:Component(owner, updateOrder)
-	,mRecomputeWorldTransform(true)
-	,mPosition(Vector3::Zero)
-	,mRotation(Quaternion::Identity)
-	,mScale(Vector3(1, 1, 1))
-	,mParent(parent)
+/**
+ * @brief コンストラクタ
+ * @param owner 所有するアクター
+ * @param updateOrder 更新順序
+ * @param parent 親コンポーネント
+ */
+SceneComponent::SceneComponent(Actor* owner, int updateOrder, SceneComponent* parent)
+    : Component(owner, updateOrder)
+    , mParent(nullptr)
+    , mChilds()
+    , mRecomputeWorldTransform(true)
+    , mWorldTransform()
+    , mPosition(Vector3::Zero)
+    , mRotation(Quaternion::Identity)
+    , mScale(Vector3(1.0f, 1.0f, 1.0f))
 {
-	if (parent) {
-		mParent = parent;
-		mParent->AddChild(this);
-	}
-	else if ( mOwner->GetRootComponent())
-	{
-		mParent = mOwner->GetRootComponent();
-		mParent->AddChild(this);
-	}
+    if (parent) {
+        mParent = parent;
+        mParent->AddChild(this);
+    }
+    else if (mOwner->GetRootComponent()) {
+        mParent = mOwner->GetRootComponent();
+        mParent->AddChild(this);
+    }
 }
 
-SceneComponent::~SceneComponent()
+/**
+ * @brief デストラクタ
+ */
+SceneComponent::~SceneComponent() = default;
+
+/**
+ * @brief ワールド変換行列を計算する
+ * @param force 強制的に再計算するか
+ */
+void SceneComponent::ComputeWorldTransform(bool force)
 {
+    if (mRecomputeWorldTransform || force)
+    {
+        mRecomputeWorldTransform = false;
+
+        // スケール→回転→平行移動の順でローカル変換行列を作成
+        Matrix4 localTransform = Matrix4::CreateScale(mScale);
+        localTransform *= Matrix4::CreateFromQuaternion(mRotation);
+        localTransform *= Matrix4::CreateTranslation(mPosition);
+
+        if (mParent != nullptr)
+            mWorldTransform = localTransform * mParent->GetWorldTransform();
+        else
+            mWorldTransform = localTransform;
+
+        // 親が変更されたら、子のマトリックスも強制的に再計算
+        for (auto* child : mChilds)
+        {
+            child->ComputeWorldTransform(true);
+        }
+    }
 }
 
-void SceneComponent::ComputeWorldTransform( bool force)
+/**
+ * @brief スケールを設定
+ * @param scale スケール値
+ */
+void SceneComponent::SetScale(Vector3 scale)
 {
-	if (mRecomputeWorldTransform || force)
-	{
-		mRecomputeWorldTransform = false;
-		
-		// Scale, then rotate, then translate
-		auto localTransform = Matrix4::CreateScale(mScale);
-		localTransform *= Matrix4::CreateFromQuaternion(mRotation);
-		localTransform *= Matrix4::CreateTranslation(mPosition);
-
-		if (mParent != nullptr) 
-			mWorldTransform = localTransform * mParent->GetWorldTransform();
-		else
-			mWorldTransform = localTransform;
-
-		//親が変更されたら、子のマトリックスも強制的に再計算
-		for (auto child : mChilds)
-		{
-			child->ComputeWorldTransform(true);
-		}
-	}
+    mScale = scale;
+    mRecomputeWorldTransform = true;
 }
 
-void SceneComponent::AddChild(SceneComponent* child)
+/**
+ * @brief 位置を設定
+ * @param pos 位置ベクトル
+ */
+void SceneComponent::SetPosition(Vector3 pos)
 {
-	mChilds.emplace_back(child);
+    mPosition = pos;
+    mRecomputeWorldTransform = true;
 }
 
-void SceneComponent::DeleteChild(SceneComponent*  child)
+/**
+ * @brief 回転を設定
+ * @param qt クォータニオン
+ */
+void SceneComponent::SetRotation(Quaternion qt)
 {
-	// Is it in actors?
-	auto iter = std::find(mChilds.begin(), mChilds.end(), child);
-	if (iter != mChilds.end())
-	{
-		// Swap to end of vector and pop off (avoid erase copies)
-		std::iter_swap(iter, mChilds.end() - 1);
-		mChilds.pop_back();
-	}
+    mRotation = qt;
+    mRecomputeWorldTransform = true;
 }
 
+/**
+ * @brief ワールド変換行列を取得
+ * @return ワールド変換行列
+ */
+const Matrix4& SceneComponent::GetWorldTransform() const
+{
+    return mWorldTransform;
+}
+
+/**
+ * @brief スケールを取得
+ * @return スケール値
+ */
+const Vector3& SceneComponent::GetScale() const
+{
+    return mScale;
+}
+
+/**
+ * @brief 位置を取得
+ * @return 位置ベクトル
+ */
+const Vector3& SceneComponent::GetPosition() const
+{
+    return mPosition;
+}
+
+/**
+ * @brief 回転を取得
+ * @return クォータニオン
+ */
+const Quaternion& SceneComponent::GetRotation() const
+{
+    return mRotation;
+}
+
+/**
+ * @brief 親コンポーネントを設定
+ * @param parent 親コンポーネント
+ */
 void SceneComponent::SetParent(SceneComponent* parent)
 {
-	if (parent) {
-		mParent = parent;
-		mParent->AddChild(this);
-	}
-	else if (mOwner->GetRootComponent())
-	{
-		mParent = mOwner->GetRootComponent();
-		mParent->AddChild(this);
-	}
+    if (parent) {
+        mParent = parent;
+        mParent->AddChild(this);
+    }
+    else if (mOwner->GetRootComponent()) {
+        mParent = mOwner->GetRootComponent();
+        mParent->AddChild(this);
+    }
 }
 
+/**
+ * @brief 親コンポーネントをnullptrに設定
+ */
 void SceneComponent::SetParentNull()
 {
-	mParent = nullptr;
+    mParent = nullptr;
 }
 
+/**
+ * @brief 親コンポーネントを取得
+ * @return 親コンポーネント
+ */
 SceneComponent* SceneComponent::GetParent()
 {
-	return mParent;
+    return mParent;
 }
 
+/**
+ * @brief 親コンポーネントをクリア
+ */
 void SceneComponent::ClearParent()
 {
-	if( mParent) 
-	{
-		mParent->DeleteChild(this);
-		mParent = nullptr;
-	}
+    if (mParent)
+    {
+        mParent->DeleteChild(this);
+        mParent = nullptr;
+    }
 }
 
+/**
+ * @brief 子コンポーネントを追加
+ * @param child 追加する子
+ */
+void SceneComponent::AddChild(SceneComponent* child)
+{
+    mChilds.emplace_back(child);
+}
+
+/**
+ * @brief 子コンポーネントを削除
+ * @param child 削除する子
+ */
+void SceneComponent::DeleteChild(SceneComponent* child)
+{
+    auto iter = std::find(mChilds.begin(), mChilds.end(), child);
+    if (iter != mChilds.end())
+    {
+        std::iter_swap(iter, mChilds.end() - 1);
+        mChilds.pop_back();
+    }
+}
+
+/**
+ * @brief 全ての子コンポーネントをクリア
+ */
 void SceneComponent::ClearChilds()
 {
-	for (auto child : mChilds)
-	{
-		//Actorの親子関係だけ切り離す。
-		//※自身にぶら下がっている（つまり同じActorを親とする）Sceneコンポーネントは
-		//　そのままにしておく。Deleteでよばれるので
-		if (child->GetOwner()->GetRootComponent() != this)
-			child->SetParent(nullptr);
-	}
-	mChilds.clear();
+    for (auto* child : mChilds)
+    {
+        // Actorの親子関係だけ切り離す
+        // ※自身にぶら下がっている（つまり同じActorを親とする）Sceneコンポーネントは
+        // そのままにしておく。Deleteでよばれるので
+        if (child->GetOwner()->GetRootComponent() != this)
+            child->SetParent(nullptr);
+    }
+    mChilds.clear();
+}
+
+/**
+ * @brief 子コンポーネント一覧を取得
+ * @return 子コンポーネントの配列
+ */
+std::vector<SceneComponent*> SceneComponent::GetChilds() const
+{
+    return mChilds;
 }
