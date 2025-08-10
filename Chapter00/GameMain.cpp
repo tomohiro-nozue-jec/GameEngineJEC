@@ -14,6 +14,7 @@
 #include "TitleScene.h"
 #include "Box2DTestScene.h"
 #include "SpriteTestScene.h"
+#include "TimeLineTestScene.h"
 
 GameMain::GameMain():Game()
 	, mScore(0)
@@ -25,7 +26,7 @@ bool GameMain::Initialize()
 {
 	Game::Initialize();
 
-	SetScene(std::make_unique<SpriteTestScene>(this));
+	SetScene(std::make_unique<TimeLineTestScene>(this));
 
 	return true;
 }

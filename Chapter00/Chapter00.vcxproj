@@ -185,6 +185,10 @@
     </ClCompile>
     <ClCompile Include="TestComponent.cpp" />
     <ClCompile Include="TestMouseComponent.cpp" />
+    <ClCompile Include="TimeLineTestScene.cpp">
+      <SubType>
+      </SubType>
+    </ClCompile>
     <ClCompile Include="TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -211,6 +215,10 @@
     </ClInclude>
     <ClInclude Include="TestComponent.h" />
     <ClInclude Include="TestMouseComponent.h" />
+    <ClInclude Include="TimeLineTestScene.h">
+      <SubType>
+      </SubType>
+    </ClInclude>
     <ClInclude Include="TitleScene.h" />
   </ItemGroup>
   <ItemGroup>
