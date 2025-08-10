@@ -12,17 +12,26 @@
 #include "Component.h"
 #include "Actor.h"
 
+/**
+ * @brief Componentのコンストラクタ
+ * @param owner 保持者であるアクター
+ * @param updateOrder 更新処理の優先順位
+ */
 Component::Component(Actor* owner, int updateOrder)
-	:mOwner(owner)
-	,mUpdateOrder(updateOrder)
-	,mName("")
-	,mIsActive(true)
+    : mOwner(owner)
+    , mUpdateOrder(updateOrder)
+    , mName("")
+    , mIsActive(true)
 {
-	// Add to actor's vector of components
-	mOwner->AddComponent(this);
+    // アクターのコンポーネントリストに追加
+    mOwner->AddComponent(this);
 }
 
+/**
+ * @brief Componentのデストラクタ
+ */
 Component::~Component()
 {
-	mOwner->RemoveComponent(this);
+    // アクターのコンポーネントリストから削除
+    mOwner->RemoveComponent(this);
 }
