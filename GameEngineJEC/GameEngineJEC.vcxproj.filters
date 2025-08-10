@@ -205,6 +205,9 @@
     <ClCompile Include="MouseCursorActor.cpp">
       <Filter>ソースファイル\Actor</Filter>
     </ClCompile>
+    <ClCompile Include="TimeLineComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EffectSystem.h">
@@ -417,20 +420,9 @@
     <ClInclude Include="MouseCursorActor.h">
       <Filter>ヘッダーファイル\Actor</Filter>
     </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <Image Include="Assets\Asteroid.png">
-      <Filter>リソースファイル</Filter>
-    </Image>
-    <Image Include="Assets\Laser.png">
-      <Filter>リソースファイル</Filter>
-    </Image>
-    <Image Include="Assets\Ship.png">
-      <Filter>リソースファイル</Filter>
-    </Image>
-    <Image Include="Assets\ShipWithThrust.png">
-      <Filter>リソースファイル</Filter>
-    </Image>
+    <ClInclude Include="TimeLineComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\BasicMesh.frag">
