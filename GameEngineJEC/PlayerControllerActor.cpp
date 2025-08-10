@@ -20,9 +20,7 @@
 //コンストラクタ
 PlayerControllerActor::PlayerControllerActor(Game* game, Actor* parent)
 	:ControllerActor(game, parent)
-	, mpInputCom(nullptr)
 {
-	mpInputCom = CreateComponent<InputComponent>();
 }
 
 //デストラクタ
@@ -41,4 +39,28 @@ void PlayerControllerActor::StartActor()
 void PlayerControllerActor::UpdateActor(float deltaTime)
 {
 	ControllerActor::UpdateActor(deltaTime);
+}
+
+void PlayerControllerActor::ProcessInput()
+{
+	ControllerActor::ProcessInput();
+
+	if (mpControlledPawn)
+	{
+		mpControlledPawn->GetInputComponent()->CallAxisBinding();
+		mpControlledPawn->GetInputComponent()->CallActionBinding();
+	}
+
+}
+
+void PlayerControllerActor::Possess(PawnActor* pPawn)
+{
+	ControllerActor::Possess(pPawn);	
+	pPawn->Possess();
+}
+
+
+void PlayerControllerActor::UnPossess()
+{
+	ControllerActor::UnPossess(); 
 }

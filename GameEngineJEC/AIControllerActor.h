@@ -20,8 +20,6 @@ public:
 	*/
 	~AIControllerActor();
 
-	virtual void UnPossess() override;
-
 	//ステートマシンのステート変更
 	int ChangeState(const std::string& name) {
 		return mpAICtrlComp->ChangeState(name);
@@ -39,6 +37,9 @@ public:
 	{
 		mpAICtrlComp->CreateStateMachine<TStateMachine>();
 	}
+	
+	void Possess(PawnActor* pPawn) override;
+	void UnPossess() override;
 
 private:
 	AIControllerComponent* mpAICtrlComp;

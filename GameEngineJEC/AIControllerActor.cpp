@@ -1,5 +1,5 @@
 ﻿#include "AIControllerActor.h"
-
+#include "PawnActor.h"
 
 //コンストラクタ
 AIControllerActor::AIControllerActor(Game* game, Actor* parent)
@@ -11,7 +11,12 @@ AIControllerActor::AIControllerActor(Game* game, Actor* parent)
 //デストラクタ
 AIControllerActor::~AIControllerActor()
 {
-	UnPossess();
+}
+
+void AIControllerActor::Possess(PawnActor* pPawn)
+{
+	ControllerActor::Possess(pPawn);
+	pPawn->Possess();
 }
 
 

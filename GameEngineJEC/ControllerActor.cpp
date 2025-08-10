@@ -13,18 +13,22 @@ ControllerActor::ControllerActor(Game* game, Actor* parent)
 //デストラクタ
 ControllerActor::~ControllerActor()
 {
-	UnPossess();
+	if(mpControlledPawn)
+		mpControlledPawn->SetController(nullptr);
 }
 
-void ControllerActor::Possess(PawnActor* pPawn) {
+void ControllerActor::Possess(PawnActor* pPawn)
+{
 	mpControlledPawn = pPawn;
 	pPawn->SetController(this);
 }
 
-
-void ControllerActor::UnPossess() {
+void ControllerActor::UnPossess()
+{
 	if (mpControlledPawn) {
+		mpControlledPawn->UnPossess();
 		mpControlledPawn = nullptr;
 	}
 }
+
 
