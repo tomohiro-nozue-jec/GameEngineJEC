@@ -35,10 +35,6 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mAnimCtrlComp->SetParam("IsGround", false);
 	mAnimCtrlComp->ChangeState("Idle");
 
-	// Add a component for the mirror camera
-	MirrorCamera* mirror = CreateComponent<MirrorCamera>();
-	mirror->SnapToIdeal();
-
 	SetName("Player");
 }
 
