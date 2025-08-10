@@ -17,9 +17,10 @@ public:
 	*/
 	~ControllerActor();
 
-	void Possess(class PawnActor* pPawn);
-	virtual void UnPossess();
 	class PawnActor* GetPawn() { return mpControlledPawn; }
+
+	virtual void Possess(class PawnActor* pPawn);
+	virtual void UnPossess();
 
 private:
 

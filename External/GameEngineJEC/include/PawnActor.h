@@ -50,11 +50,22 @@ public:
 	const Vector3 GetLinearVelocity() const { return mpCharMoveComp->GetLinearVelocity(); }
 
 	class ControllerActor* GetController() { return mpControllerActor; }
+	class InputComponent* GetInputComponent() { return mpInputComponent; }
 
 	void AddMovementInput(const Vector3 &moveInput);
 
+	virtual void SetUpPlayerInputComponent(class InputComponent* inputComponent) {};
+
+	virtual void Possess();
+	virtual void UnPossess() {};
+
+
 private:
 	class ControllerActor* mpControllerActor;
+	bool mbInputComponentCreated;
+
 protected:
 	class CharacterMoveComponent* mpCharMoveComp;
+
+	class InputComponent* mpInputComponent;
 };
