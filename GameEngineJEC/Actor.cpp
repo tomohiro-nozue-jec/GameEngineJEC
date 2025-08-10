@@ -15,308 +15,389 @@
 #include "InputSystem.h"
 #include <algorithm>
 
-Actor::Actor(Game* game, Actor *parent)
-	:mState(EActive)
-	, mGame(game)
-	, mRecomputeWorldTransform(true)
-	, mLayer("Default")
-	, mName("")
+/**
+ * @brief Actorのコンストラクタ
+ * @param game Gameインスタンス
+ * @param parent 親アクター
+ */
+Actor::Actor(Game* game, Actor* parent)
+    : mState(EActive)
+    , mLayer("Default")
+    , mComponents{}
+    , mGame(game)
+    , mRootComponent(nullptr)
+    , mName("")
+    , mRecomputeWorldTransform(true)
 {
-	mGame->AddActor(this);
-	mRootComponent = CreateComponent<SceneComponent>();
-	if (parent)
-	{
-		mRootComponent->SetParent(parent->GetRootComponent());
-	}
+    mGame->AddActor(this);
+    mRootComponent = CreateComponent<SceneComponent>();
+    if (parent)
+    {
+        mRootComponent->SetParent(parent->GetRootComponent());
+    }
 }
 
+/**
+ * @brief Actorのデストラクタ
+ */
 Actor::~Actor()
 {
-	//親がいたら自分（子）を親から分離
-	mRootComponent->ClearParent();
-	//子のアクターがいたら、子のアクターは切り離す
-	mRootComponent->ClearChilds();
+    // 親がいたら自分（子）を親から分離
+    mRootComponent->ClearParent();
+    // 子のアクターがいたら、子のアクターは切り離す
+    mRootComponent->ClearChilds();
 
-	mGame->RemoveActor(this);
+    mGame->RemoveActor(this);
 
-	// Need to delete components
-	// Because ~Component calls RemoveComponent, need a different style loop
-	while (!mComponents.empty())
-	{
-		delete mComponents.back();
-	}
+    // コンポーネントの削除
+    while (!mComponents.empty())
+    {
+        delete mComponents.back();
+    }
 }
 
+/**
+ * @brief アクターの初期化処理
+ */
 void Actor::Start()
 {
-	StartActor();
-	StartComponents();
+    StartActor();
+    StartComponents();
 }
 
+/**
+ * @brief 入力処理
+ */
 void Actor::ProcessInput()
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->ProcessInput();
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->ProcessInput();
+    }
 }
 
+/**
+ * @brief アクターの更新処理
+ * @param deltaTime 経過時間
+ */
 void Actor::Update(float deltaTime)
 {
-	if (mState == EActive)
-	{
-		ComputeWorldTransform();
+    if (mState == EActive)
+    {
+        ComputeWorldTransform();
 
-		UpdateComponents(deltaTime);
-		UpdateActor(deltaTime);
+        UpdateComponents(deltaTime);
+        UpdateActor(deltaTime);
 
-		ComputeWorldTransform();
-	}
+        ComputeWorldTransform();
+    }
 }
 
+/**
+ * @brief アクターの後処理更新
+ * @param deltaTime 経過時間
+ */
 void Actor::UpdateAfter(float deltaTime)
 {
-	if (mState == EActive)
-	{
-		ComputeWorldTransform();
+    if (mState == EActive)
+    {
+        ComputeWorldTransform();
 
-		UpdateAfterComponents(deltaTime);
-		UpdateAfterActor(deltaTime);
+        UpdateAfterComponents(deltaTime);
+        UpdateAfterActor(deltaTime);
 
-		ComputeWorldTransform();
-	}
+        ComputeWorldTransform();
+    }
 }
 
+/**
+ * @brief 全コンポーネントのStartを呼ぶ
+ */
 void Actor::StartComponents()
 {
-	for (auto comp : mComponents)
-	{
-		comp->Start();
-	}
+    for (auto* comp : mComponents)
+    {
+        comp->Start();
+    }
 }
 
+/**
+ * @brief 全コンポーネントのUpdateを呼ぶ
+ * @param deltaTime 経過時間
+ */
 void Actor::UpdateComponents(float deltaTime)
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->Update(deltaTime);
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->Update(deltaTime);
+    }
 }
 
+/**
+ * @brief 全コンポーネントのUpdateAfterを呼ぶ
+ * @param deltaTime 経過時間
+ */
 void Actor::UpdateAfterComponents(float deltaTime)
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->UpdateAfter(deltaTime);
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->UpdateAfter(deltaTime);
+    }
 }
 
+/**
+ * @brief ルートコンポーネントを設定
+ * @param component 新しいルート
+ */
 void Actor::SetRootComponent(SceneComponent* component)
 {
-	auto childs=mRootComponent->GetChilds();
-	for (auto child : childs)
-	{
-		if( child != component)
-			child->SetParent(component);
-	}
-	if (mRootComponent->GetParent())
-	{
-		component->SetParent(mRootComponent->GetParent());
-		mRootComponent->GetParent()->DeleteChild(mRootComponent);
-	}
-	else
-	{
-		component->SetParentNull();
-	}
+    auto childs = mRootComponent->GetChilds();
+    for (auto* child : childs)
+    {
+        if (child != component)
+            child->SetParent(component);
+    }
+    if (mRootComponent->GetParent())
+    {
+        component->SetParent(mRootComponent->GetParent());
+        mRootComponent->GetParent()->DeleteChild(mRootComponent);
+    }
+    else
+    {
+        component->SetParentNull();
+    }
 
-	component->SetPosition(mRootComponent->GetPosition());
-	component->SetRotation(mRootComponent->GetRotation());
-	component->SetScale(mRootComponent->GetScale());	
-	RemoveComponent(mRootComponent);
+    component->SetPosition(mRootComponent->GetPosition());
+    component->SetRotation(mRootComponent->GetRotation());
+    component->SetScale(mRootComponent->GetScale());
+    RemoveComponent(mRootComponent);
 
-	mRootComponent = component;
+    mRootComponent = component;
 }
 
+/**
+ * @brief 指定方向に回転
+ * @param forward 向きたい方向
+ */
 void Actor::RotateToNewForward(const Vector3& forward)
 {
-	// Figure out difference between original (unit x) and new
-	float dot = Vector3::Dot(Vector3::UnitX, forward);
-	float angle = Math::Acos(dot);
-	// Facing down X
-	if (dot > 0.9999f)
-	{
-		SetRotation(Quaternion::Identity);
-	}
-	// Facing down -X
-	else if (dot < -0.9999f)
-	{
-		SetRotation(Quaternion(Vector3::UnitZ, Math::Pi));
-	}
-	else
-	{
-		// Rotate about axis from cross product
-		Vector3 axis = Vector3::Cross(Vector3::UnitX, forward);
-		axis.Normalize();
-		SetRotation(Quaternion(axis, angle));
-	}
+    float dot = Vector3::Dot(Vector3::UnitX, forward);
+    float angle = Math::Acos(dot);
+    if (dot > 0.9999f)
+    {
+        SetRotation(Quaternion::Identity);
+    }
+    else if (dot < -0.9999f)
+    {
+        SetRotation(Quaternion(Vector3::UnitZ, Math::Pi));
+    }
+    else
+    {
+        Vector3 axis = Vector3::Cross(Vector3::UnitX, forward);
+        axis.Normalize();
+        SetRotation(Quaternion(axis, angle));
+    }
 }
 
+/**
+ * @brief ワールド行列を計算
+ */
 void Actor::ComputeWorldTransform()
 {
-	if (mRecomputeWorldTransform)
-	{
-		mRecomputeWorldTransform = false;
-		mRootComponent->ComputeWorldTransform();
+    if (mRecomputeWorldTransform)
+    {
+        mRecomputeWorldTransform = false;
+        mRootComponent->ComputeWorldTransform();
 
-		// Inform components world transform updated
-		for (auto comp : mComponents)
-		{
-			if (comp->GetActive())
-				comp->OnUpdateWorldTransform();
-		}
-	}
+        // コンポーネントにワールド行列更新を通知
+        for (auto* comp : mComponents)
+        {
+            if (comp->GetActive())
+                comp->OnUpdateWorldTransform();
+        }
+    }
 }
 
+/**
+ * @brief コンポーネントを追加
+ * @param component 追加するコンポーネント
+ */
 void Actor::AddComponent(Component* component)
 {
-	// Find the insertion point in the sorted vector
-	// (The first element with a order higher than me)
-	int myOrder = component->GetUpdateOrder();
-	auto iter = mComponents.begin();
-	for (;
-		iter != mComponents.end();
-		++iter)
-	{
-		if (myOrder < (*iter)->GetUpdateOrder())
-		{
-			break;
-		}
-	}
-
-	// Inserts element before position of iterator
-	mComponents.insert(iter, component);
+    int myOrder = component->GetUpdateOrder();
+    auto iter = std::ranges::find_if(mComponents, [myOrder](const auto* c) {
+        return myOrder < c->GetUpdateOrder();
+    });
+    mComponents.insert(iter, component);
 }
 
+/**
+ * @brief コンポーネントを削除
+ * @param component 削除するコンポーネント
+ */
 void Actor::RemoveComponent(Component* component)
 {
-	auto iter = std::find(mComponents.begin(), mComponents.end(), component);
-	if (iter != mComponents.end())
-	{
-		mComponents.erase(iter);
-	}
+    auto iter = std::ranges::find(mComponents, component);
+    if (iter != mComponents.end())
+    {
+        mComponents.erase(iter);
+    }
 }
 
+// --- 衝突・トリガーイベント ---
 
-void Actor::OnCollisionEnter( const Collision& other)
+/**
+ * @brief 他のコライダと接触したとき
+ * @param other 衝突イベントデータ
+ */
+void Actor::OnCollisionEnter(const Collision& other)
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnCollisionEnter( other);
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnCollisionEnter(other);
+    }
 }
 
+/**
+ * @brief 他のコライダと接触中のとき
+ */
 void Actor::OnCollisionStay()
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnCollisionStay();
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnCollisionStay();
+    }
 }
 
+/**
+ * @brief 他のコライダと離れたとき
+ * @param other 衝突イベントデータ
+ */
 void Actor::OnCollisionExit(const Collision& other)
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnCollisionExit( other);
-	}
-
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnCollisionExit(other);
+    }
 }
 
+/**
+ * @brief 他のトリガーコリジョンと接触したとき
+ * @param other 衝突イベントデータ
+ */
 void Actor::OnTriggerEnter(const Collision& other)
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnTriggerEnter(other);
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnTriggerEnter(other);
+    }
 }
 
+/**
+ * @brief 他のトリガーコリジョンと接触中のとき
+ */
 void Actor::OnTriggerStay()
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnTriggerStay();
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnTriggerStay();
+    }
 }
 
+/**
+ * @brief 他のトリガーコリジョンと離れたとき
+ * @param other 衝突イベントデータ
+ */
 void Actor::OnTriggerExit(const Collision& other)
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnTriggerExit( other);
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnTriggerExit(other);
+    }
 }
 
+/**
+ * @brief 他のコライダと接触したとき（2D）
+ * @param other 衝突イベントデータ
+ */
 void Actor::OnCollisionEnter2D(const Collision2D& other)
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnCollisionEnter2D(other);
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnCollisionEnter2D(other);
+    }
 }
 
+/**
+ * @brief 他のコライダと接触中のとき（2D）
+ */
 void Actor::OnCollisionStay2D()
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnCollisionStay2D();
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnCollisionStay2D();
+    }
 }
 
+/**
+ * @brief 他のコライダと離れたとき（2D）
+ * @param other 衝突イベントデータ
+ */
 void Actor::OnCollisionExit2D(const Collision2D& other)
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnCollisionExit2D(other);
-	}
-
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnCollisionExit2D(other);
+    }
 }
 
+/**
+ * @brief 他のトリガーコリジョンと接触したとき（2D）
+ * @param other 衝突イベントデータ
+ */
 void Actor::OnTriggerEnter2D(const Collision2D& other)
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnTriggerEnter2D(other);
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnTriggerEnter2D(other);
+    }
 }
 
+/**
+ * @brief 他のトリガーコリジョンと接触中のとき（2D）
+ */
 void Actor::OnTriggerStay2D()
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnTriggerStay2D();
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnTriggerStay2D();
+    }
 }
 
+/**
+ * @brief 他のトリガーコリジョンと離れたとき（2D）
+ * @param other 衝突イベントデータ
+ */
 void Actor::OnTriggerExit2D(const Collision2D& other)
 {
-	for (auto comp : mComponents)
-	{
-		if (comp->GetActive())
-			comp->OnTriggerExit2D(other);
-	}
+    for (auto* comp : mComponents)
+    {
+        if (comp->GetActive())
+            comp->OnTriggerExit2D(other);
+    }
 }
 

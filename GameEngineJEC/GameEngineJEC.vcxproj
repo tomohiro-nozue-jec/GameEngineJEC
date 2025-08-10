@@ -174,12 +174,6 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <Image Include="Assets\Asteroid.png" />
-    <Image Include="Assets\Laser.png" />
-    <Image Include="Assets\Ship.png" />
-    <Image Include="Assets\ShipWithThrust.png" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Shaders\BasicMesh.frag" />
     <None Include="Shaders\BasicMesh.vert" />
     <None Include="Shaders\DepthShadow.frag" />
@@ -269,6 +263,7 @@
     <ClCompile Include="StaticPlaneColliderComponent.cpp" />
     <ClCompile Include="TargetComponent.cpp" />
     <ClCompile Include="Texture.cpp" />
+    <ClCompile Include="TimeLineComponent.cpp" />
     <ClCompile Include="UIScreen.cpp" />
     <ClCompile Include="VertexArray.cpp" />
   </ItemGroup>
@@ -350,6 +345,7 @@
     <ClInclude Include="StaticPlaneColliderComponent.h" />
     <ClInclude Include="TargetComponent.h" />
     <ClInclude Include="Texture.h" />
+    <ClInclude Include="TimeLineComponent.h" />
     <ClInclude Include="UIScreen.h" />
     <ClInclude Include="VertexArray.h" />
   </ItemGroup>

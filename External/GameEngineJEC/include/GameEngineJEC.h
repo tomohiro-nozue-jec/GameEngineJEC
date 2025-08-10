@@ -58,6 +58,7 @@
 #include "ArrowComponent.h"
 #include "CharacterMoveComponent.h"
 #include "InputComponent.h"
+#include "TimeLineComponent.h"
 
 
 #include "Renderer.h"

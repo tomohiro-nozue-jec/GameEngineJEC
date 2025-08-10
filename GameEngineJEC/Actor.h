@@ -1,7 +1,7 @@
 ﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
-// 
+//
 // Released under the BSD License
 // See LICENSE in root directory for full details.
 //
@@ -10,10 +10,10 @@
 // ----------------------------------------------------------------
 
 /**
-* @file Actor.h
-* @brief アクター
-* @author  Sanjay Madhav
-*/
+ * @file Actor.h
+ * @brief アクターの基底クラス
+ * @author Sanjay Madhav
+ */
 
 #pragma once
 #include <unordered_map>
@@ -24,363 +24,423 @@
 #include "SceneComponent.h"
 #include "ColliderComponent.h"
 
+ /**
+  * @brief ゲーム内のアクターを表すクラス
+  */
 class Actor
 {
 public:
+    /** @brief アクターの状態 */
+    enum State
+    {
+        EActive,    /**< 動作中 */
+        EPaused,    /**< 一時停止 */
+        EDead       /**< 消滅 */
+    };
 
-	/** アクターの状態 */
-	enum State
-	{
-		EActive,	/**< 動作中 */
-		EPaused,	/**< 一時停止 */
-		EDead		/**< 消滅 */
-	};
+    /**
+     * @brief コンストラクタ
+     * @param game Gameインスタンスのポインタ
+     * @param parent 親アクター（nullptr可）
+     */
+    Actor(class Game* game, class Actor* parent = nullptr);
 
-	/**
-	* コンストラクタ
-	*
-	* @param[out] game Gameインスタンスのポインタ
-	*/
-	Actor(class Game* game, class Actor *parent= nullptr);
+    /**
+     * @brief デストラクタ
+     */
+    virtual ~Actor();
 
-	/**
-	* デストラクタ
-	*
-	*/
-	virtual ~Actor();
+    /**
+     * @brief アクターの初期化処理
+     */
+    void Start();
 
-	void Start();
+    /**
+     * @brief 入力処理
+     */
+    virtual void ProcessInput();
 
-	virtual void ProcessInput();
+    /**
+     * @brief 全コンポーネントのStartを呼ぶ
+     */
+    void StartComponents();
 
-	// Starts all the components attached to the actor (not overridable)
-	void StartComponents();
-	// Any actor-specific start code (overridable)
-	virtual void StartActor() {};
+    /**
+     * @brief アクター固有のStart処理（オーバーライド可）
+     */
+    virtual void StartActor() {}
 
-	// Update function called from Game (not overridable)
-	void Update(float deltaTime);
-	// Updates all the components attached to the actor (not overridable)
-	void UpdateComponents(float deltaTime);
-	// Any actor-specific update code (overridable)
-	virtual void UpdateActor(float deltaTime) {};
+    /**
+     * @brief アクターの更新処理
+     * @param deltaTime 経過時間
+     */
+    void Update(float deltaTime);
 
-	// Update function called from Game (not overridable)
-	void UpdateAfter(float deltaTime);
-	// Updates all the components attached to the actor (not overridable)
-	void UpdateAfterComponents(float deltaTime);
-	// Any actor-specific update code (overridable)
-	virtual void UpdateAfterActor(float deltaTime) {};
+    /**
+     * @brief 全コンポーネントのUpdateを呼ぶ
+     * @param deltaTime 経過時間
+     */
+    void UpdateComponents(float deltaTime);
 
-	SceneComponent* GetRootComponent() { return mRootComponent; }
-	void SetRootComponent(SceneComponent* component);
+    /**
+     * @brief アクター固有のUpdate処理（オーバーライド可）
+     * @param deltaTime 経過時間
+     */
+    virtual void UpdateActor(float deltaTime) {}
 
-	const std::vector<class Component*>& GetComponents() const { return mComponents; }
+    /**
+     * @brief アクターの後処理更新
+     * @param deltaTime 経過時間
+     */
+    void UpdateAfter(float deltaTime);
 
-	// Getters/setters
-	/**
-	* 位置情報を取得
-	*
-	* @return Vector3 アクターの位置情報
-	*/
-	const Vector3& GetPosition() const { return mRootComponent->GetPosition(); }
-	/**
-	* 位置情報を設定
-	* @param[in] pos 位置情報
-	* @return
-	*/
-	void SetPosition(const Vector3& pos) { mRootComponent->SetPosition(pos); mRecomputeWorldTransform = true; }
+    /**
+     * @brief 全コンポーネントのUpdateAfterを呼ぶ
+     * @param deltaTime 経過時間
+     */
+    void UpdateAfterComponents(float deltaTime);
 
-	/**
-	* スケールの長さを取得
-	* 
-	* @return float スケールの長さ
-	*/
-	float GetScaleLength() const { return mRootComponent->GetScale().Length(); }
-	/**
-	* スケールを取得
-	*
-	* @return Vector3 スケール
-	*/
-	const Vector3& GetScale() const { return mRootComponent->GetScale(); }
+    /**
+     * @brief アクター固有のUpdateAfter処理（オーバーライド可）
+     * @param deltaTime 経過時間
+     */
+    virtual void UpdateAfterActor(float deltaTime) {}
 
-	/**
-	* スケールを設定
-	* 
-	* @param[in] スケール
-	* @return
-	*/
-	virtual void SetScale(Vector3 scale) { mRootComponent->SetScale(scale); mRecomputeWorldTransform = true; }
-	/**
-	* スケールを設定
-	*
-	* @param[in] scale スケール
-	* @return
-	*/
-	void SetScale(float scale) { mRootComponent->SetScale( Vector3(scale, scale, scale)); mRecomputeWorldTransform = true; }
-	
-	/**
-	* 回転（クォータニオン）を取得
-	*
-	* @return Quaternion クォータニオン
-	*/
-	const Quaternion& GetRotation() const { return mRootComponent->GetRotation(); }
-	/**
-	* 回転（クォータニオン）を設定
-	*
-	* @param rotation クォータニオン
-	*/
-	void SetRotation(const Quaternion& rotation) { mRootComponent->SetRotation(rotation); mRecomputeWorldTransform = true; }
-	
-	/**
-	* ワールド行列を計算
-	*
-	* @return
-	*/
-	void ComputeWorldTransform();
-	/**
-	* ワールド行列を取得
-	*
-	* @return Matrix4 ワールド行列
-	*/
-	const Matrix4& GetWorldTransform() const { return mRootComponent->GetWorldTransform(); }
+    /**
+     * @brief ルートコンポーネント取得
+     * @return ルートSceneComponent
+     */
+    [[nodiscard]] SceneComponent* GetRootComponent() { return mRootComponent; }
 
-	/**
-	* 前方向のベクトルを取得
-	*
-	* @return Vector3 前方向のベクトル
-	*/
-	Vector3 GetForward() const { return Vector3::Transform(Vector3::Forward, mRootComponent->GetRotation()); }
-	/**
-	* 右方向のベクトルを取得
-	*
-	* @return Vector 右方向のベクトル
-	*/
-	Vector3 GetRight() const { return Vector3::Transform(Vector3::Right, mRootComponent->GetRotation()); }
-	/**
-	* 上方向のベクトルを取得
-	*
-	* @return Vector3 前方向のベクトル
-	*/
-	Vector3 GetUp() const { return Vector3::Transform(Vector3::Up, mRootComponent->GetRotation()); }
+    /**
+     * @brief ルートコンポーネント設定
+     * @param component 新しいルート
+     */
+    void SetRootComponent(SceneComponent* component);
 
-	/**
-	* 指定方向に回転
-	*
-	* @param[in] forwad 向きたい方向
-	*/
-	void RotateToNewForward(const Vector3& forward);
+    /**
+     * @brief 全コンポーネント取得
+     * @return コンポーネント配列
+     */
+    [[nodiscard]] const std::vector<class Component*>& GetComponents() const { return mComponents; }
 
-	/**
-	* 状態を取得
-	*
-	* @return State 状態
-	*/
-	State GetState() const { return mState; }
-	/**
-	* 状態を設定
-	*
-	* @param[in] state 状態
-	*/
-	void SetState(State state) { mState = state; }
+    // --- Getter/Setter ---
 
-	/**
-	* Gameのインスタンスを取得
-	*
-	* @return Game Gameインスタンスのポインタ
-	*/
-	class Game* GetGame() { return mGame; }
+    /**
+     * @brief 位置情報を取得
+     * @return アクターの位置
+     */
+    [[nodiscard]] const Vector3& GetPosition() const { return mRootComponent->GetPosition(); }
 
-	template<class TComponent>
-	TComponent* CreateComponent(int updateOrder = 100)
-	{
-		TComponent* component = new TComponent(this, updateOrder);
-		if (dynamic_cast<ColliderComponent*>(component) && !(dynamic_cast<ColliderComponent*>(mRootComponent)))
-		{
-			SetRootComponent(dynamic_cast<SceneComponent*>(component));
-		}
-		return component;
-	}
+    /**
+     * @brief 位置情報を設定
+     * @param pos 位置
+     */
+    void SetPosition(const Vector3& pos) { mRootComponent->SetPosition(pos); mRecomputeWorldTransform = true; }
 
-	template<class TComponent>
-	TComponent* CreateComponent(int updateOrder, class SceneComponent* parent = nullptr)
-	{
-		TComponent* component = new TComponent(this, updateOrder, parent);
-		if (dynamic_cast<ColliderComponent*>(component) && !(dynamic_cast<ColliderComponent*>(mRootComponent)))
-		{
-			SetRootComponent(dynamic_cast<SceneComponent*>(component));
-		}
-		return component;
-	}
+    /**
+     * @brief スケールの長さを取得
+     * @return スケール長
+     */
+    [[nodiscard]] float GetScaleLength() const { return mRootComponent->GetScale().Length(); }
 
-	template<class TComponent>
-	TComponent* CreateRootComponent(int updateOrder = 100)
-	{
-		TComponent* component = new TComponent(this, updateOrder);
-		SetRootComponent(component);
+    /**
+     * @brief スケールを取得
+     * @return スケール
+     */
+    [[nodiscard]] const Vector3& GetScale() const { return mRootComponent->GetScale(); }
 
-		return component;
-	}
+    /**
+     * @brief スケールを設定
+     * @param scale スケール
+     */
+    virtual void SetScale(Vector3 scale) { mRootComponent->SetScale(scale); mRecomputeWorldTransform = true; }
 
+    /**
+     * @brief スケールを一括設定
+     * @param scale スケール値
+     */
+    void SetScale(float scale) { mRootComponent->SetScale(Vector3(scale, scale, scale)); mRecomputeWorldTransform = true; }
 
-	// Add/remove components
-	/**
-	* コンポーネントを追加
-	*
-	* @param[out] component 追加するコンポーネントのポインタ
-	*/
-	void AddComponent(class Component* component);
-	/**
-	* コンポーネントを削除
-	*
-	* @param[out] component 削除するするコンポーネントのポインタ
-	*/
-	void RemoveComponent(class Component* component);
+    /**
+     * @brief 回転（クォータニオン）を取得
+     * @return クォータニオン
+     */
+    [[nodiscard]] const Quaternion& GetRotation() const { return mRootComponent->GetRotation(); }
 
-	/**
-	* 指定のコンポーネントを取得
-	*
-	* @return T* 指定のコンポーネントのポインタ 
-	*/
-	template <class T> T* GetComponent(void) const
-	{
-		T* component;
+    /**
+     * @brief 回転（クォータニオン）を設定
+     * @param rotation クォータニオン
+     */
+    void SetRotation(const Quaternion& rotation) { mRootComponent->SetRotation(rotation); mRecomputeWorldTransform = true; }
 
-		for (auto comp : mComponents)
-		{
-			component = dynamic_cast<T*>(comp);
-			if (component != nullptr)
-				return component;
-		}
-		return nullptr;
-	}
+    /**
+     * @brief ワールド行列を計算
+     */
+    void ComputeWorldTransform();
 
-	/**
-	* 指定のコンポーネントを複数取得
-	*
-	* @return T* 指定のコンポーネントのポインタが入ったVector
-	*/
-	template <class T> std::vector<T*>& GetComponents() const
-	{
-		T* component;
-		std::vector<class T*> components;
+    /**
+     * @brief ワールド行列を取得
+     * @return ワールド行列
+     */
+    [[nodiscard]] const Matrix4& GetWorldTransform() const { return mRootComponent->GetWorldTransform(); }
 
-		for (auto comp : mComponents)
-		{
-			component = dynamic_cast<T*>(comp);
-			if (component != nullptr)
-				components.push_back(dynamic_cast<T*>(comp));
-		}
-		return components;
-	}
+    /**
+     * @brief 前方向ベクトル取得
+     * @return 前方向ベクトル
+     */
+    [[nodiscard]] Vector3 GetForward() const { return Vector3::Transform(Vector3::Forward, mRootComponent->GetRotation()); }
 
-	/**
-	* レイヤーを取得
-	*
-	* @return std::string レイヤーを取得
-	*/
-	std::string GetLayer() { return mLayer; }
+    /**
+     * @brief 右方向ベクトル取得
+     * @return 右方向ベクトル
+     */
+    [[nodiscard]] Vector3 GetRight() const { return Vector3::Transform(Vector3::Right, mRootComponent->GetRotation()); }
 
-	/**
-	* 他の コライダ と接触したときに呼び出される
-	* 
-	* @param[out] other 衝突イベントと関連する Collision データ
-	*/
-	virtual void OnCollisionEnter(const class Collision &other);
-	/**
-	* 他の コライダ と接触中のときに呼び出される
-	*
-	*/
-	virtual void OnCollisionStay();
-	/**
-	* 他の コライダ と離れたときに呼び出される
-	*
-	* @param[out] other 衝突イベントと関連する Collision データ
-	*/
-	virtual void OnCollisionExit(const class Collision &other);
+    /**
+     * @brief 上方向ベクトル取得
+     * @return 上方向ベクトル
+     */
+    [[nodiscard]] Vector3 GetUp() const { return Vector3::Transform(Vector3::Up, mRootComponent->GetRotation()); }
 
-	/**
-	* 他の トリガーコリジョン と接触したときに呼び出される
-	*
-	* @param[out] other 衝突イベントと関連する Collision データ
-	*/
-	virtual void OnTriggerEnter(const class Collision& other);
-	/**
-	* 他の トリガーコリジョン と接触中のときに呼び出される
-	*
-	*/
-	virtual void OnTriggerStay();
-	/**
-	* 他の トリガーコリジョン と離れたときに呼び出される
-	*
-	* @param[out] other 衝突イベントと関連する Collision データ
-	*/
-	virtual void OnTriggerExit(const class Collision& other);
+    /**
+     * @brief 指定方向に回転
+     * @param forward 向きたい方向
+     */
+    void RotateToNewForward(const Vector3& forward);
 
+    /**
+     * @brief 状態取得
+     * @return 状態
+     */
+    [[nodiscard]] State GetState() const { return mState; }
 
-	/**
-	* 他の コライダ と接触したときに呼び出される
-	*
-	* @param[out] other 衝突イベントと関連する Collision データ
-	*/
-	virtual void OnCollisionEnter2D(const class Collision2D& other);
-	/**
-	* 他の コライダ と接触中のときに呼び出される
-	*
-	*/
-	virtual void OnCollisionStay2D();
-	/**
-	* 他の コライダ と離れたときに呼び出される
-	*
-	* @param[out] other 衝突イベントと関連する Collision データ
-	*/
-	virtual void OnCollisionExit2D(const class Collision2D& other);
+    /**
+     * @brief 状態設定
+     * @param state 状態
+     */
+    void SetState(State state) { mState = state; }
 
-	/**
-	* 他の トリガーコリジョン と接触したときに呼び出される
-	*
-	* @param[out] other 衝突イベントと関連する Collision データ
-	*/
-	virtual void OnTriggerEnter2D(const class Collision2D& other);
-	/**
-	* 他の トリガーコリジョン と接触中のときに呼び出される
-	*
-	*/
-	virtual void OnTriggerStay2D();
-	/**
-	* 他の トリガーコリジョン と離れたときに呼び出される
-	*
-	* @param[out] other 衝突イベントと関連する Collision データ
-	*/
-	virtual void OnTriggerExit2D(const class Collision2D& other);
+    /**
+     * @brief Gameインスタンス取得
+     * @return Gameポインタ
+     */
+    [[nodiscard]] class Game* GetGame() { return mGame; }
 
+    /**
+     * @brief 指定型のコンポーネント生成
+     * @tparam TComponent コンポーネント型
+     * @param updateOrder 更新順序
+     * @return 生成したコンポーネント
+     */
+    template<class TComponent>
+    TComponent* CreateComponent(int updateOrder = 100)
+    {
+        TComponent* component = new TComponent(this, updateOrder);
+        if (dynamic_cast<ColliderComponent*>(component) && !(dynamic_cast<ColliderComponent*>(mRootComponent)))
+        {
+            SetRootComponent(dynamic_cast<SceneComponent*>(component));
+        }
+        return component;
+    }
 
-	/**
-	* 名前を設定
-	*
-	* @param[in] name 名前を設定
-	*/
-	void SetName(const std::string name) { mName = name; }
-	/**
-	* 名前を取得
-	*
-	* @return std::string 名前を取得
-	*/
-	std::string GetName() { return mName; }
+    /**
+     * @brief 指定型のコンポーネント生成（親指定）
+     * @tparam TComponent コンポーネント型
+     * @param updateOrder 更新順序
+     * @param parent 親コンポーネント
+     * @return 生成したコンポーネント
+     */
+    template<class TComponent>
+    TComponent* CreateComponent(int updateOrder, class SceneComponent* parent = nullptr)
+    {
+        TComponent* component = new TComponent(this, updateOrder, parent);
+        if (dynamic_cast<ColliderComponent*>(component) && !(dynamic_cast<ColliderComponent*>(mRootComponent)))
+        {
+            SetRootComponent(dynamic_cast<SceneComponent*>(component));
+        }
+        return component;
+    }
+
+    /**
+     * @brief ルートコンポーネント生成
+     * @tparam TComponent コンポーネント型
+     * @param updateOrder 更新順序
+     * @return 生成したコンポーネント
+     */
+    template<class TComponent>
+    TComponent* CreateRootComponent(int updateOrder = 100)
+    {
+        TComponent* component = new TComponent(this, updateOrder);
+        SetRootComponent(component);
+        return component;
+    }
+
+    /**
+     * @brief コンポーネント追加
+     * @param component 追加するコンポーネント
+     */
+    void AddComponent(class Component* component);
+
+    /**
+     * @brief コンポーネント削除
+     * @param component 削除するコンポーネント
+     */
+    void RemoveComponent(class Component* component);
+
+    /**
+     * @brief 指定型のコンポーネント取得
+     * @tparam T 取得したい型
+     * @return 指定型のコンポーネント
+     */
+    template <class T> T* GetComponent(void) const
+    {
+        for (auto comp : mComponents)
+        {
+            if (auto component = dynamic_cast<T*>(comp); component != nullptr)
+                return component;
+        }
+        return nullptr;
+    }
+
+    /**
+     * @brief 指定型のコンポーネントを複数取得
+     * @tparam T 取得したい型
+     * @return 指定型のコンポーネント配列
+     */
+    template <class T> std::vector<T*> GetComponents() const
+    {
+        std::vector<T*> components;
+        for (auto comp : mComponents)
+        {
+            if (auto component = dynamic_cast<T*>(comp); component != nullptr)
+                components.push_back(component);
+        }
+        return components;
+    }
+
+    /**
+     * @brief レイヤー取得
+     * @return レイヤー名
+     */
+    [[nodiscard]] std::string GetLayer() const { return mLayer; }
+
+    // --- 衝突・トリガーイベント ---
+
+    /**
+     * @brief 他のコライダと接触したとき
+     * @param other 衝突イベントデータ
+     */
+    virtual void OnCollisionEnter(const class Collision& other);
+
+    /**
+     * @brief 他のコライダと接触中のとき
+     */
+    virtual void OnCollisionStay();
+
+    /**
+     * @brief 他のコライダと離れたとき
+     * @param other 衝突イベントデータ
+     */
+    virtual void OnCollisionExit(const class Collision& other);
+
+    /**
+     * @brief 他のトリガーコリジョンと接触したとき
+     * @param other 衝突イベントデータ
+     */
+    virtual void OnTriggerEnter(const class Collision& other);
+
+    /**
+     * @brief 他のトリガーコリジョンと接触中のとき
+     */
+    virtual void OnTriggerStay();
+
+    /**
+     * @brief 他のトリガーコリジョンと離れたとき
+     * @param other 衝突イベントデータ
+     */
+    virtual void OnTriggerExit(const class Collision& other);
+
+    /**
+     * @brief 他のコライダと接触したとき（2D）
+     * @param other 衝突イベントデータ
+     */
+    virtual void OnCollisionEnter2D(const class Collision2D& other);
+
+    /**
+     * @brief 他のコライダと接触中のとき（2D）
+     */
+    virtual void OnCollisionStay2D();
+
+    /**
+     * @brief 他のコライダと離れたとき（2D）
+     * @param other 衝突イベントデータ
+     */
+    virtual void OnCollisionExit2D(const class Collision2D& other);
+
+    /**
+     * @brief 他のトリガーコリジョンと接触したとき（2D）
+     * @param other 衝突イベントデータ
+     */
+    virtual void OnTriggerEnter2D(const class Collision2D& other);
+
+    /**
+     * @brief 他のトリガーコリジョンと接触中のとき（2D）
+     */
+    virtual void OnTriggerStay2D();
+
+    /**
+     * @brief 他のトリガーコリジョンと離れたとき（2D）
+     * @param other 衝突イベントデータ
+     */
+    virtual void OnTriggerExit2D(const class Collision2D& other);
+
+    /**
+     * @brief 名前を設定
+     * @param name 名前
+     */
+    void SetName(const std::string& name) { mName = name; }
+
+    /**
+     * @brief 名前を取得
+     * @return 名前
+     */
+    [[nodiscard]] std::string GetName() const { return mName; }
+
+protected:
+    /**
+     * @brief ワールド行列再計算フラグ
+     */
+    bool mRecomputeWorldTransform{ true };
 
 private:
-	// Actor's state
-	State mState;
+    /**
+     * @brief アクターの状態
+     */
+    State mState{ EActive };
 
-	std::string mLayer;
+    /**
+     * @brief レイヤー名
+     */
+    std::string mLayer{ "Default" };
 
-	std::vector<class Component*> mComponents;
-	class Game* mGame;
+    /**
+     * @brief アタッチされているコンポーネント
+     */
+    std::vector<class Component*> mComponents{};
 
-	SceneComponent* mRootComponent;
+    /**
+     * @brief Gameインスタンス
+     */
+    class Game* mGame{ nullptr };
 
-	std::string mName;
-protected:
-	bool mRecomputeWorldTransform;
+    /**
+     * @brief ルートコンポーネント
+     */
+    SceneComponent* mRootComponent{ nullptr };
 
+    /**
+     * @brief アクター名
+     */
+    std::string mName{ "" };
 };

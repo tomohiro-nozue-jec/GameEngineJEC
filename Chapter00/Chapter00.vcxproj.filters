@@ -49,6 +49,9 @@
     <ClCompile Include="TestComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
+    <ClCompile Include="TimeLineTestScene.cpp">
+      <Filter>ソースファイル\Scene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ヘッダーファイル">
@@ -124,6 +127,9 @@
     </ClInclude>
     <ClInclude Include="TestComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="TimeLineTestScene.h">
+      <Filter>ヘッダーファイル\Scene</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
