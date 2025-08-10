@@ -19,9 +19,10 @@ MirrorCamera::MirrorCamera(Actor* owner, int updateOrder)
 {
 }
 
-void MirrorCamera::Update(float deltaTime)
+void MirrorCamera::UpdateAfter(float deltaTime)
 {
-	CameraComponent::Update(deltaTime);
+	//CameraComponent::Update(deltaTime);
+
 	// Compute ideal position
 	Vector3 idealPos = ComputeCameraPos();
 	// Target is target dist in front of owning actor
