@@ -1,4 +1,18 @@
-﻿#pragma once
+﻿// ----------------------------------------------------------------
+// From Game Programming in C++ by Tomohiro Nozue
+// Copyright (C) 2025 Tomohiro Nozue. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// ----------------------------------------------------------------
+
+/**
+* @file PlayerControllerActor.h
+* @brief プレイヤーコントローラーアクター
+* @author Tomohiro Nozue
+*/
+
+#pragma once
 
 #include "ControllerActor.h"
 

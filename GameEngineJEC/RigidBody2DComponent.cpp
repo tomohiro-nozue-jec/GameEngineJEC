@@ -17,13 +17,14 @@
 RigidBody2DComponent::RigidBody2DComponent(Actor* owner, int updateOrder)
 	:Component(owner)
 	, mCenter(Vector3::Zero)
-	, mLinearFactor(Vector3(1.f, 1.f, 1.f))
-	, mAngularFactor(Vector3(1.f, 1.f, 1.f))
-	, mGravity(Vector3(0, 0, -9.8f * 100.f))
-	, mForce(Vector3::Zero)
-	, mForcePos(Vector3::Zero)
+	, mLinearFactor(Vector2(1.f, 1.f))
+	, mAngularFactor(Vector2(1.f, 1.f))
+	, mGravity(Vector2(0, -9.8f))
+	, mForce(Vector2::Zero)
+	, mForcePos(Vector2::Zero)
 	, mMass(10.f)
-	, mLinearVelocity(Vector3::Zero)
+	, mLinearVelocity(Vector2::Zero)
+	, mpC2dc(nullptr) 
 {
 	mOwner->GetGame()->GetPhysBox2D()->AddRigidBody2DComponent(this);
 }
@@ -35,24 +36,37 @@ RigidBody2DComponent::~RigidBody2DComponent()
 
 void RigidBody2DComponent::Start()
 {
-	auto c2dc = this->GetOwner()->GetComponent<Collider2DComponent>();
-	if (c2dc) {
-		mCenter = c2dc->GetCenter();
-		c2dc->GetBody()->SetType(b2_dynamicBody);
-		c2dc->SetIsRigidBody(true);
+	mpC2dc = this->GetOwner()->GetComponent<Collider2DComponent>();
+	if (mpC2dc) {
+		mCenter = mpC2dc->GetCenter();
+		mpC2dc->GetBody()->SetType(b2_dynamicBody);
+		mpC2dc->SetIsRigidBody(true);
 	}
 }
 
 void RigidBody2DComponent::Update(float deltaTime)
 {
-	auto c2dc = this->GetOwner()->GetComponent<Collider2DComponent>();
-	if (c2dc) {
-		c2dc->GetBody()->GetPosition();
+	if (mpC2dc) {
+		auto body = mpC2dc->GetBody();
+		auto gravity = b2Vec2(mGravity.x, mGravity.y) - body->GetWorld()->GetGravity();
+		body->ApplyForce(body->GetMass() * gravity, mpC2dc->GetBody()->GetWorldCenter(), true);
+
+		mpC2dc->GetBody()->GetPosition();
 		Vector3 pos;
-		pos.x= float(c2dc->GetBody()->GetPosition().x)*100.f;
-		pos.y= float(c2dc->GetBody()->GetPosition().y)*100.f;
+		pos.x = float(mpC2dc->GetBody()->GetPosition().x) * 100.f;
+		pos.y = float(mpC2dc->GetBody()->GetPosition().y) * 100.f;
 		mOwner->SetPosition(pos - mCenter);
 
-		mOwner->SetRotation(Quaternion(Vector3::UnitZ, c2dc->GetBody()->GetAngle()));
+		mOwner->SetRotation(Quaternion(Vector3::UnitZ, mpC2dc->GetBody()->GetAngle()));
 	}
+}
+
+void RigidBody2DComponent::SetGravity(const Vector2 & vec)
+{
+	mGravity = vec;
+}
+
+void RigidBody2DComponent::SetLinearVelocity(const Vector2 & vec)
+{
+	mpC2dc->GetBody()->SetLinearVelocity(b2Vec2(vec.x, vec.y));
 }

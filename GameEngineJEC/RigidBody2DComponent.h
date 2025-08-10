@@ -20,23 +20,25 @@ public:
 	void Start()override;
 	void Update(float deltaTime)override;
 
-	void SetLinearFactor(const Vector3 &vec);
-	void SetAngularFactor(const Vector3 &vec);
-	void SetGravity(const Vector3& vec);
+	void SetLinearFactor(const Vector2 &vec);
+	void SetAngularFactor(const Vector2 &vec);
+	void SetGravity(const Vector2& vec);
 	void SetMass(float mass) { mMass = mass; }
 
-	void ApplyForce(const Vector3& force, const Vector3& pos=Vector3::Zero);
-	void ApplyCentralImpulse(const Vector3& force);
-	void SetLinearVelocity(const Vector3& vec);
+	void ApplyForce(const Vector2& force, const Vector2& pos=Vector2::Zero);
+	void ApplyCentralImpulse(const Vector2& force);
+	void SetLinearVelocity(const Vector2& vec);
 
 private:
+	class Collider2DComponent* mpC2dc;
+
 	Vector3 mCenter;
 	float mMass;
 
-	Vector3 mLinearFactor;
-	Vector3 mAngularFactor;
-	Vector3 mGravity;
-	Vector3 mForce;
-	Vector3 mForcePos;
-	Vector3 mLinearVelocity;
+	Vector2 mLinearFactor;
+	Vector2 mAngularFactor;
+	Vector2 mGravity;
+	Vector2 mForce;
+	Vector2 mForcePos;
+	Vector2 mLinearVelocity;
 };

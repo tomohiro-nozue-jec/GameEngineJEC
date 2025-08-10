@@ -16,33 +16,4 @@ MyPlayerControllerActor::~MyPlayerControllerActor()
 
 void MyPlayerControllerActor::SetUpInputComponent()
 {
-#if 0
-	mpInputCom->BindAxis(
-		"MoveForward", [this](float value) {
-			if (GetPawn())
-				GetPawn()->AddMovementInput(Vector3::Forward * value);
-		}
-	);
-
-	mpInputCom->BindAxis(
-		"MoveRight", [this](float value) {
-			if (GetPawn())
-				GetPawn()->AddMovementInput(Vector3::Right * value);
-		}
-	);
-
-	mpInputCom->BindAction(
-		"Fire", EPressed, [this](bool state) {
-			if (!mpControlledPawn) return;
-			static_cast<PlayerActor*>(mpControlledPawn)->Attack();
-		}
-	);
-
-	mpInputCom->BindAction(
-		"Jump", EPressed, [this](bool state) {
-			if (!mpControlledPawn) return;
-			static_cast<PlayerActor*>(mpControlledPawn)->Jump();
-		}
-	);
-#endif
 }

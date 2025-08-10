@@ -19,7 +19,6 @@
 #include <cstdint>
 #include <string>
 
-
 class Component
 {
 public:
@@ -43,115 +42,114 @@ public:
 	* 初期化処理
 	*
 	*/
-	virtual void Start() {};
+	virtual void Start() {}
 
 	/**
 	* 更新処理
 	*
 	* @param[out] deltaTime 1フレームあたりの時間経過（秒）
 	*/
-	virtual void Update(float deltaTime) {};
+	virtual void Update(float deltaTime) {}
 
 	/**
 	* 更新処理（後）
 	*
 	* @param[out] deltaTime 1フレームあたりの時間経過（秒）
 	*/
-	virtual void UpdateAfter(float deltaTime) {};
+	virtual void UpdateAfter(float deltaTime) {}
 
 	/**
 	* インプット情報
 	*
 	* @param[in] state インプット情報
 	*/
-	virtual void ProcessInput(){};
+	virtual void ProcessInput() {}
 
 	// Called when world transform changes
 	/**
 	* ワールド行列更新時に呼ばれる
 	*
 	*/
-	virtual void OnUpdateWorldTransform() {};
+	virtual void OnUpdateWorldTransform() {}
 
 	/**
 	* 他の コライダ と接触したときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnCollisionEnter(const class Collision& other) {};
+	virtual void OnCollisionEnter(const class Collision& other) {}
 	/**
 	* 他の コライダ と接触中のときに呼び出される
 	*
 	*/
-	virtual void OnCollisionStay() {};
+	virtual void OnCollisionStay() {}
 	/**
 	* 他の コライダ と離れたときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnCollisionExit(const class Collision& other) {};
+	virtual void OnCollisionExit(const class Collision& other) {}
 
 	/**
 	* 他の トリガーコリジョン と接触したときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnTriggerEnter(const class Collision& other) {};
+	virtual void OnTriggerEnter(const class Collision& other) {}
 	/**
 	* 他の トリガーコリジョン と接触中のときに呼び出される
 	*
 	*/
-	virtual void OnTriggerStay() {};
+	virtual void OnTriggerStay() {}
 	/**
 	* 他の トリガーコリジョン と離れたときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnTriggerExit(const class Collision& other) {};
+	virtual void OnTriggerExit(const class Collision& other) {}
 
 	/**
 	* 他の コライダ と接触したときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnCollisionEnter2D(const class Collision2D& other) {};
+	virtual void OnCollisionEnter2D(const class Collision2D& other) {}
 	/**
 	* 他の コライダ と接触中のときに呼び出される
 	*
 	*/
-	virtual void OnCollisionStay2D() {};
+	virtual void OnCollisionStay2D() {}
 	/**
 	* 他の コライダ と離れたときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnCollisionExit2D(const class Collision2D& other) {};
+	virtual void OnCollisionExit2D(const class Collision2D& other) {}
 
 	/**
 	* 他の トリガーコリジョン と接触したときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnTriggerEnter2D(const class Collision2D& other) {};
+	virtual void OnTriggerEnter2D(const class Collision2D& other) {}
 	/**
 	* 他の トリガーコリジョン と接触中のときに呼び出される
 	*
 	*/
-	virtual void OnTriggerStay2D() {};
+	virtual void OnTriggerStay2D() {}
 	/**
 	* 他の トリガーコリジョン と離れたときに呼び出される
 	*
 	* @param[out] other 衝突イベントと関連する Collision データ
 	*/
-	virtual void OnTriggerExit2D(const class Collision2D& other) {};
-
+	virtual void OnTriggerExit2D(const class Collision2D& other) {}
 
 	/**
 	* 保持者であるアクターのポインターを取得
 	*
 	* @return Actor* 保持者であるアクターのポインター
 	*/
-	class Actor* GetOwner() { return mOwner; }
+	class Actor* GetOwner() const { return mOwner; }
 
 	/**
 	* 保持者であるアクターのポインターを取得
@@ -165,24 +163,47 @@ public:
 	*
 	* @param[in] name 名前を設定
 	*/
-	void SetName(const std::string name) { mName = name; }
+	void SetName(const std::string& name) { mName = name; }
 	/**
 	* 名前を取得
 	*
 	* @return std::string 名前を取得
 	*/
-	std::string GetName() { return mName; }
+	const std::string& GetName() const { return mName; }
 
+	/**
+	* アクティブ状態を設定
+	*
+	* @param[in] active trueでアクティブ、falseで非アクティブ
+	*/
 	void SetActive(bool active) { mIsActive = active; }
-	bool GetActive() { return mIsActive; }
 
-private:
-	std::string mName;
-	bool mIsActive;
+	/**
+	* アクティブ状態を取得
+	*
+	* @return bool アクティブならtrue、非アクティブならfalse
+	*/
+	bool GetActive() const { return mIsActive; }
 
 protected:
-	// Owning actor
+	/**
+	* 保持者であるアクターのポインタ
+	*/
 	class Actor* mOwner;
-	// Update order of component
+
+	/**
+	* 更新処理の優先順位
+	*/
 	int mUpdateOrder;
+
+private:
+	/**
+	* コンポーネント名
+	*/
+	std::string mName;
+
+	/**
+	* アクティブ状態
+	*/
+	bool mIsActive;
 };

@@ -1,5 +1,6 @@
 ﻿#include "GameEngineJEC.h"
 #include "Box2DTestScene.h"
+#include "SpriteTestScene.h"
 
 
 //コンストラクター
@@ -84,6 +85,6 @@ void Box2DTestScene::GenerateOutput()
 	Scene::GenerateOutput();
 
 	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
-		mGame->SetScene(std::make_unique<Box2DTestScene>(mGame));
+		mGame->SetScene(std::make_unique<SpriteTestScene>(mGame));
 	}
 }

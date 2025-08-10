@@ -26,6 +26,7 @@
 #include "AIControllerActor.h"
 #include "PlayerControllerActor.h"
 #include "PawnActor.h"
+#include "MouseCursorActor.h"
 
 //Component
 #include "Component.h"
