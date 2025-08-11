@@ -81,10 +81,10 @@ void SampleGame00Scene::LoadData()
 		//プッシャー
 		a = mGame->SpawnActor<CubeActor>();
 		a->SetPosition(Vector3(0.f, 0.f, -0.f));
-		a->InitObject(1000.f, 1000.f, 20.f);
+		a->InitObject(1000.f, 1000.f, 0.1f);
 		bcm = a->CreateComponent<BoxColliderComponent>();
 		bcm->SetIsTrigger(true);
-		bcm->InitCollisionObject(Vector3::Zero,1000.f, 1000.f, 20.f);
+		bcm->InitCollisionObject(Vector3::Zero,1000.f, 1000.f, 0.1f);
 		bcm->SetFriction(0.f);
 		bcm->SetRestitution(1.f);
 	}

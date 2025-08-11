@@ -9,7 +9,7 @@ BarActor::BarActor(Game* game, Actor* parent)
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));
 	mc->SetScale(Vector3(20.f, 100.f, 20.f));
 
-	SetPosition(Vector3(0.f, 0.f, 20.f));
+	SetPosition(Vector3(0.f, 0.f, 10.f));
 
 	auto bcc = CreateComponent<BoxColliderComponent>();
 	bcc->InitCollisionObject(Vector3::Zero, 20.f, 100.f, 20.f);
