@@ -8,23 +8,62 @@
 
 #pragma once
 #include "Component.h"
+#include "JecMath.h"
 
+/**
+ * @brief 振幅コンポーネント
+ */
 class AmplitudeComponent : public Component
 {
 public:
-	// Lower update order to update first
-	AmplitudeComponent(class Actor* owner, int updateOrder = 100);
+    /**
+     * @brief コンストラクタ
+     * @param owner アクターインスタンスのポインタ
+     * @param updateOrder 更新処理の優先順位
+     */
+    AmplitudeComponent(class Actor* owner, int updateOrder = 100);
 
-	void Update(float deltaTime) override;
+    /**
+     * @brief 更新処理
+     * @param deltaTime 経過時間
+     */
+    void Update(float deltaTime) override;
 
-	void SetFrequency(float frequency) { mFrequency = frequency; }
-	void SetAmpitude(const Vector3 &ampitude) { mAmpitude = ampitude; }
+    /**
+     * @brief 振動数を設定
+     * @param frequency 振動数
+     */
+    void SetFrequency(float frequency) { mFrequency = frequency; }
+
+    /**
+     * @brief 振幅を設定
+     * @param amplitude 振幅ベクトル
+     */
+    void SetAmplitude(const Vector3& amplitude) { mAmplitude = amplitude; }
 
 protected:
-	Quaternion	mRot;
-	Vector3		mPos;
-	float		mTimer;
+    /**
+     * @brief 現在の回転
+     */
+    Quaternion mRot;
 
-	float		mFrequency;	//振動数（１秒間に往復する回数）
-	Vector3		mAmpitude;	//振幅
+    /**
+     * @brief 現在の位置
+     */
+    Vector3 mPos;
+
+    /**
+     * @brief タイマー
+     */
+    float mTimer;
+
+    /**
+     * @brief 振動数（1秒間に往復する回数）
+     */
+    float mFrequency;
+
+    /**
+     * @brief 振幅
+     */
+    Vector3 mAmplitude;
 };

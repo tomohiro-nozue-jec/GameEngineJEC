@@ -12,8 +12,11 @@
 #include "Renderer.h"
 #include "Mesh.h"
 
+/**
+ * @brief 矢印アクターのコンストラクタ
+ */
 ArrowActor::ArrowActor(Game* game, Actor* parent)
-	:Actor(game, parent)
+    : Actor(game, parent)
 {
-	mArrowComp = CreateComponent<ArrowComponent>();
+    mArrowComp = CreateComponent<ArrowComponent>();
 }
