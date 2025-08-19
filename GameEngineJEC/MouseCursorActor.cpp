@@ -15,10 +15,11 @@
 #include "Collider2DComponent.h"
 #include "RigidBody2DComponent.h"
 
-
-//コンストラクタ
+/**
+ * @brief マウスカーソルアクターのコンストラクタ
+ */
 MouseCursorActor::MouseCursorActor(Game* game, Actor* parent)
-    :Actor(game, parent)
+    : Actor(game, parent)
 {
     SetName("MouseCursor");
 

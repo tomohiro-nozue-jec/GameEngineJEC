@@ -12,15 +12,21 @@
 #include "Renderer.h"
 #include "Mesh.h"
 
+/**
+ * @brief 平面アクターのコンストラクタ
+ */
 PlaneActor::PlaneActor(Game* game, Actor* parent)
-	:Actor(game, parent)
+    : Actor(game, parent)
 {
-	mMeshComp = CreateComponent<MeshComponent>();
-	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_plane.gpmesh"));
+    mMeshComp = CreateComponent<MeshComponent>();
+    mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_plane.gpmesh"));
 }
 
+/**
+ * @brief 平面初期化
+ */
 void PlaneActor::InitObject(float x, float y)
 {
-	mMeshComp->SetScale(Vector3(x, y, 1.f));
-	mRecomputeWorldTransform = true;
+    mMeshComp->SetScale(Vector3(x, y, 1.f));
+    mRecomputeWorldTransform = true;
 }

@@ -9,32 +9,88 @@
 #pragma once
 #include "CameraComponent.h"
 
+/**
+ * @brief 追従カメラコンポーネント
+ */
 class FollowCamera : public CameraComponent
 {
 public:
-	FollowCamera(class Actor* owner, int updateOrder = 100);
+    /**
+     * @brief コンストラクタ
+     * @param owner 所有アクター
+     * @param updateOrder 更新順序
+     */
+    FollowCamera(class Actor* owner, int updateOrder = 100);
 
-	void UpdateAfter(float deltaTime) override;
-	
-	void SnapToIdeal();
+    /**
+     * @brief 更新後処理
+     * @param deltaTime 経過時間
+     */
+    void UpdateAfter(float deltaTime) override;
 
-	void SetHorzDist(float dist) { mHorzDist = dist; }
-	void SetVertDist(float dist) { mVertDist = dist; }
-	void SetTargetDist(float dist) { mTargetDist = dist; }
-	void SetSpringConstant(float spring) { mSpringConstant = spring; }
+    /**
+     * @brief 理想位置へスナップ
+     */
+    void SnapToIdeal();
+
+    /**
+     * @brief 水平距離設定
+     * @param dist 距離
+     */
+    void SetHorzDist(float dist) { mHorzDist = dist; }
+
+    /**
+     * @brief 垂直距離設定
+     * @param dist 距離
+     */
+    void SetVertDist(float dist) { mVertDist = dist; }
+
+    /**
+     * @brief ターゲット距離設定
+     * @param dist 距離
+     */
+    void SetTargetDist(float dist) { mTargetDist = dist; }
+
+    /**
+     * @brief スプリング定数設定
+     * @param spring スプリング定数
+     */
+    void SetSpringConstant(float spring) { mSpringConstant = spring; }
+
 private:
-	Vector3 ComputeCameraPos() const;
+    /**
+     * @brief カメラ位置計算
+     * @return カメラ位置
+     */
+    Vector3 ComputeCameraPos() const;
 
-	// Actual position of camera
-	Vector3 mActualPos;
-	// Velocity of actual camera
-	Vector3 mVelocity;
-	// Horizontal follow distance
-	float mHorzDist;
-	// Vertical follow distance
-	float mVertDist;
-	// Target distance
-	float mTargetDist;
-	// Spring constant (higher is more stiff)
-	float mSpringConstant;
+    /**
+     * @brief 実際のカメラ位置
+     */
+    Vector3 mActualPos;
+
+    /**
+     * @brief カメラ速度
+     */
+    Vector3 mVelocity;
+
+    /**
+     * @brief 水平追従距離
+     */
+    float mHorzDist;
+
+    /**
+     * @brief 垂直追従距離
+     */
+    float mVertDist;
+
+    /**
+     * @brief ターゲット距離
+     */
+    float mTargetDist;
+
+    /**
+     * @brief スプリング定数
+     */
+    float mSpringConstant;
 };
