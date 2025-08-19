@@ -9,9 +9,21 @@
 #pragma once
 #include "Component.h"
 
+/**
+ * @brief ターゲット用コンポーネント
+ */
 class TargetComponent : public Component
 {
 public:
-	TargetComponent(class Actor* owner, int updateOrder = 100);
-	~TargetComponent();
+    /**
+     * @brief コンストラクタ
+     * @param owner 所有アクター
+     * @param updateOrder 更新順序
+     */
+    TargetComponent(class Actor* owner, int updateOrder = 100);
+
+    /**
+     * @brief デストラクタ
+     */
+    ~TargetComponent();
 };

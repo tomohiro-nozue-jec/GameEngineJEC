@@ -8,19 +8,45 @@
 
 #pragma once
 
+/**
+ * @brief 追従アクター
+ * カメラ・メッシュ・移動コンポーネントを持ち、他アクターや視点に追従する機能を提供する
+ */
 class FollowActor : public Actor
 {
 public:
-	FollowActor(class Game* game, Actor* parent = nullptr);
+    /**
+     * @brief コンストラクタ
+     * @param game Gameインスタンス
+     * @param parent 親アクター（nullptr可）
+     */
+    FollowActor(class Game* game, Actor* parent = nullptr);
 
-	virtual void ActorInput(const struct InputState& state);
+    /**
+     * @brief 入力処理
+     * @param state 入力状態
+     */
+    virtual void ActorInput(const struct InputState& state);
 
-	void SetVisible(bool visible);
-
-private:
+    /**
+     * @brief 可視設定
+     * @param visible 可視かどうか
+     */
+    void SetVisible(bool visible);
 
 protected:
-	class FollowCamera* mCameraComp;
-	class SkeletalMeshComponent* mMeshComp;
-	class CharacterMoveComponent* mCharMoveComp;
+    /**
+     * @brief 追従カメラコンポーネント
+     */
+    class FollowCamera* mCameraComp;
+
+    /**
+     * @brief スケルタルメッシュコンポーネント
+     */
+    class SkeletalMeshComponent* mMeshComp;
+
+    /**
+     * @brief キャラクター移動コンポーネント
+     */
+    class CharacterMoveComponent* mCharMoveComp;
 };

@@ -9,9 +9,18 @@
 #pragma once
 #include "JecMath.h"
 
-const size_t MAX_SKELETON_BONES = 128;
+/**
+ * @brief スケルトンアニメーション用の最大ボーン数
+ */
+constexpr size_t MAX_SKELETON_BONES = 128;
 
+/**
+ * @brief ボーン行列パレット
+ */
 struct MatrixPalette
 {
-	Matrix4 mEntry[MAX_SKELETON_BONES];
+    /**
+     * @brief ボーンごとの変換行列
+     */
+    Matrix4 mEntry[MAX_SKELETON_BONES]{};
 };

@@ -4,43 +4,54 @@
 #include <string>
 #include <any>
 
+/**
+ * @brief AIコントローラーアクター
+ */
 class AIControllerActor : public ControllerActor
 {
 public:
-	/**
-	* コンストラクタ
-	*
-	* @param[out] game Gameインスタンスのポインタ
-	*/
-	AIControllerActor(class Game* game, Actor* parent = nullptr);
+    /**
+     * @brief コンストラクタ
+     * @param game Gameインスタンス
+     * @param parent 親アクター
+     */
+    AIControllerActor(class Game* game, Actor* parent = nullptr);
 
-	/**
-	* デストラクタ
-	*
-	*/
-	~AIControllerActor();
+    /**
+     * @brief デストラクタ
+     */
+    ~AIControllerActor();
 
-	//ステートマシンのステート変更
-	int ChangeState(const std::string& name) {
-		return mpAICtrlComp->ChangeState(name);
-	}
+    /**
+     * @brief ステートマシンのステート変更
+     * @param name ステート名
+     */
+    int ChangeState(const std::string& name) {
+        return mpAICtrlComp->ChangeState(name);
+    }
 
-	//AI用パラメータ設定
-	template<class InBB>
-	void SetParam(const std::string& name, InBB param) {
-		mpAICtrlComp->SetParam(name, param);
-	}
+    /**
+     * @brief AI用パラメータ設定
+     * @param name パラメータ名
+     * @param param 値
+     */
+    template<class InBB>
+    void SetParam(const std::string& name, InBB param) {
+        mpAICtrlComp->SetParam(name, param);
+    }
 
-	//AI用ステートマシンの生成&登録
-	template<class TStateMachine>
-	void CreateStateMachine()
-	{
-		mpAICtrlComp->CreateStateMachine<TStateMachine>();
-	}
-	
-	void Possess(PawnActor* pPawn) override;
-	void UnPossess() override;
+    /**
+     * @brief AI用ステートマシンの生成&登録
+     */
+    template<class TStateMachine>
+    void CreateStateMachine()
+    {
+        mpAICtrlComp->CreateStateMachine<TStateMachine>();
+    }
+
+    void Possess(PawnActor* pPawn) override;
+    void UnPossess() override;
 
 private:
-	AIControllerComponent* mpAICtrlComp;
+    AIControllerComponent* mpAICtrlComp;
 };

@@ -11,34 +11,108 @@
 #include "SDL/SDL.h"
 #include "JecMath.h"
 
+/**
+ * @brief スプライト描画コンポーネント
+ */
 class SpriteComponent : public Component
 {
 public:
-	// (Lower draw order corresponds with further back)
-	SpriteComponent(class Actor* owner, int drawOrder = 100);
-	~SpriteComponent();
+    /**
+     * @brief コンストラクタ
+     * @param owner 所有アクター
+     * @param drawOrder 描画順
+     */
+    SpriteComponent(class Actor* owner, int drawOrder = 100);
 
-	virtual void Draw(class Shader* shader);
-	virtual void SetTexture(class Texture* texture);
+    /**
+     * @brief デストラクタ
+     */
+    ~SpriteComponent();
 
-	int GetDrawOrder() const { return mDrawOrder; }
+    /**
+     * @brief スプライト描画
+     * @param shader シェーダ
+     */
+    virtual void Draw(class Shader* shader);
 
-	void SetVisible(bool visible) { mVisible = visible; }
-	bool GetVisible() const { return mVisible; }
+    /**
+     * @brief テクスチャ設定
+     * @param texture テクスチャ
+     */
+    virtual void SetTexture(class Texture* texture);
 
-	void SetRect(float width, float height) { mWidth = width; mHeight = height; }
-	void SetRect(float width, float height, const Vector2 &textTopLeft, const Vector2 &TexWidth);
+    /**
+     * @brief 描画順取得
+     * @return 描画順
+     */
+    int GetDrawOrder() const { return mDrawOrder; }
 
+    /**
+     * @brief 可視設定
+     * @param visible 可視かどうか
+     */
+    void SetVisible(bool visible) { mVisible = visible; }
+
+    /**
+     * @brief 可視判定
+     * @return 可視ならtrue
+     */
+    bool GetVisible() const { return mVisible; }
+
+    /**
+     * @brief スプライト矩形設定
+     * @param width 幅
+     * @param height 高さ
+     */
+    void SetRect(float width, float height) { mWidth = width; mHeight = height; }
+
+    /**
+     * @brief スプライト矩形・テクスチャ範囲設定
+     * @param width 幅
+     * @param height 高さ
+     * @param textTopLeft テクスチャ左上
+     * @param TexWidth テクスチャ幅
+     */
+    void SetRect(float width, float height, const Vector2& textTopLeft, const Vector2& TexWidth);
 
 protected:
-	class Texture* mTexture;
-	int mDrawOrder;
-	float mWidth;
-	float mHeight;
-	bool mVisible;
+    /**
+     * @brief テクスチャ
+     */
+    class Texture* mTexture;
 
-	float mTexWidth;
-	float mTexHeight;
+    /**
+     * @brief 描画順
+     */
+    int mDrawOrder;
 
-	class VertexArray* mSpriteVerts;
+    /**
+     * @brief 幅
+     */
+    float mWidth;
+
+    /**
+     * @brief 高さ
+     */
+    float mHeight;
+
+    /**
+     * @brief 可視フラグ
+     */
+    bool mVisible;
+
+    /**
+     * @brief テクスチャ幅
+     */
+    float mTexWidth;
+
+    /**
+     * @brief テクスチャ高さ
+     */
+    float mTexHeight;
+
+    /**
+     * @brief 頂点配列
+     */
+    class VertexArray* mSpriteVerts;
 };

@@ -11,31 +11,55 @@
 #include <vector>
 #include <string>
 
+/**
+ * @brief アニメーションデータを管理するクラス
+ */
 class Animation
 {
 public:
-	bool Load(const std::string& fileName);
+    /**
+     * @brief アニメーションデータをファイルから読み込む
+     * @param fileName ファイル名
+     * @return 成功時true
+     */
+    bool Load(const std::string& fileName);
 
-	size_t GetNumBones() const { return mNumBones; }
-	size_t GetNumFrames() const { return mNumFrames; }
-	float GetDuration() const { return mDuration; }
-	float GetFrameDuration() const { return mFrameDuration; }
+    /**
+     * @brief ボーン数を取得
+     */
+    size_t GetNumBones() const { return mNumBones; }
+    /**
+     * @brief フレーム数を取得
+     */
+    size_t GetNumFrames() const { return mNumFrames; }
+    /**
+     * @brief アニメーション全体の長さ（秒）を取得
+     */
+    float GetDuration() const { return mDuration; }
+    /**
+     * @brief 1フレームあたりの長さ（秒）を取得
+     */
+    float GetFrameDuration() const { return mFrameDuration; }
 
-	// Fills the provided vector with the global (current) pose matrices for each
-	// bone at the specified time in the animation. It is expected that the time
-	// is >= 0.0f and <= mDuration
-	void GetGlobalPoseAtTime(std::vector<Matrix4>& outPoses, const class Skeleton* inSkeleton, float inTime) const;
+    /**
+     * @brief 指定時刻のグローバルポーズ行列を取得
+     * @param[out] outPoses 各ボーンの行列
+     * @param[in] inSkeleton 対象スケルトン
+     * @param[in] inTime 時刻（0.0f～mDuration）
+     */
+    void GetGlobalPoseAtTime(std::vector<Matrix4>& outPoses, const class Skeleton* inSkeleton, float inTime) const;
 private:
-	// Number of bones for the animation
-	size_t mNumBones;
-	// Number of frames in the animation
-	size_t mNumFrames;
-	// Duration of the animation in seconds
-	float mDuration;
-	// Duration of each frame in the animation
-	float mFrameDuration;
-	// Transform information for each frame on the track
-	// Each index in the outer vector is a bone, inner vector
-	// is a frame
-	std::vector<std::vector<BoneTransform>> mTracks;
+    /** @brief ボーン数 */
+    size_t mNumBones;
+    /** @brief フレーム数 */
+    size_t mNumFrames;
+    /** @brief アニメーション全体の長さ（秒） */
+    float mDuration;
+    /** @brief 1フレームあたりの長さ（秒） */
+    float mFrameDuration;
+    /**
+     * @brief 各ボーン・各フレームの変換情報
+     * 外側vector: ボーン、内側vector: フレーム
+     */
+    std::vector<std::vector<BoneTransform>> mTracks;
 };

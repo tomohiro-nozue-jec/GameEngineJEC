@@ -13,40 +13,97 @@
 #include <Effekseer.h>
 #include <EffekseerRendererGL.h>
 
+/**
+ * @brief Effekseerベースのエフェクト管理システム
+ */
 class EffectSystem
 {
 public:
-	EffectSystem(class Game* game);
-	~EffectSystem();
+    /**
+     * @brief コンストラクタ
+     * @param game 親Gameインスタンス
+     */
+    EffectSystem(class Game* game);
+    /**
+     * @brief デストラクタ
+     */
+    ~EffectSystem();
 
-	bool Initialize();
-	void Shutdown();
-	void UnloadData();
-	void UnloadData(const std::string& fileName);
+    /**
+     * @brief 初期化
+     */
+    bool Initialize();
+    /**
+     * @brief 終了処理
+     */
+    void Shutdown();
+    /**
+     * @brief 全エフェクトデータのアンロード
+     */
+    void UnloadData();
+    /**
+     * @brief 指定ファイルのエフェクトデータをアンロード
+     * @param fileName ファイル名
+     */
+    void UnloadData(const std::string& fileName);
 
-	Effekseer::ManagerRef GetManager() { return(mManager); }
-	EffekseerRendererGL::RendererRef GetRenderer() { return(mRenderer); }
-	Effekseer::Handle GetEffect(const std::string& fileName);
+    /**
+     * @brief Effekseerマネージャ取得
+     */
+    Effekseer::ManagerRef GetManager() { return mManager; }
+    /**
+     * @brief Effekseerレンダラ取得
+     */
+    EffekseerRendererGL::RendererRef GetRenderer() { return mRenderer; }
+    /**
+     * @brief エフェクトハンドル取得
+     * @param fileName ファイル名
+     */
+    Effekseer::Handle GetEffect(const std::string& fileName);
 
-	void AddEffectComp(class EffectComponent* effect);
-	void RemoveEffectComp(class EffectComponent* effect);
+    /**
+     * @brief エフェクトコンポーネント追加
+     * @param effect 追加するコンポーネント
+     */
+    void AddEffectComp(class EffectComponent* effect);
+    /**
+     * @brief エフェクトコンポーネント削除
+     * @param effect 削除するコンポーネント
+     */
+    void RemoveEffectComp(class EffectComponent* effect);
 
-	void Draw();
+    /**
+     * @brief 全エフェクト描画
+     */
+    void Draw();
 
-	void SetProjectionMatrix(const class Matrix4& matrix);
-	void SetCameraMatrix(const class Matrix4& matrix);
+    /**
+     * @brief 射影行列の設定
+     * @param matrix 射影行列
+     */
+    void SetProjectionMatrix(const class Matrix4& matrix);
+    /**
+     * @brief カメラ行列の設定
+     * @param matrix カメラ行列
+     */
+    void SetCameraMatrix(const class Matrix4& matrix);
 
-	void SetEffectMatrix(Effekseer::Handle handler, const Effekseer::Matrix43& mat);
+    /**
+     * @brief エフェクトのワールド行列設定
+     * @param handler ハンドル
+     * @param mat 行列
+     */
+    void SetEffectMatrix(Effekseer::Handle handler, const Effekseer::Matrix43& mat);
 
 private:
-	class Game* mGame;
-	Effekseer::ManagerRef mManager;
-	EffekseerRendererGL::RendererRef mRenderer;
-
-	// Map of effects loaded
-	std::unordered_map<std::string, Effekseer::EffectRef> mEffects;
-
-	// All effect components
-	std::vector<class EffectComponent*> mEffectComps;
-
+    /** @brief 親Gameインスタンス */
+    class Game* mGame;
+    /** @brief Effekseerマネージャ */
+    Effekseer::ManagerRef mManager;
+    /** @brief Effekseerレンダラ */
+    EffekseerRendererGL::RendererRef mRenderer;
+    /** @brief ロード済みエフェクト */
+    std::unordered_map<std::string, Effekseer::EffectRef> mEffects;
+    /** @brief 全エフェクトコンポーネント */
+    std::vector<class EffectComponent*> mEffectComps;
 };

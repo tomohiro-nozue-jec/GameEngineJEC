@@ -8,39 +8,73 @@
 
 #pragma once
 
+/**
+ * @brief ステートマシン基底クラス
+ */
 class StateMachine
 {
 public:
-	StateMachine()
-	{
-	}
+    /**
+     * @brief コンストラクタ
+     */
+    StateMachine() = default;
 
-	virtual ~StateMachine() {};
+    /**
+     * @brief デストラクタ
+     */
+    virtual ~StateMachine() = default;
 
-	// State-specific behavior
-	virtual void Update(float deltaTime) = 0;
-	virtual void OnEnter() = 0;
-	virtual void OnExit() = 0;
-	// Getter for string name of state
-	virtual const char* GetName() const = 0;
+    /**
+     * @brief ステート固有の更新処理
+     * @param deltaTime 経過時間
+     */
+    virtual void Update(float deltaTime) = 0;
 
-public:
+    /**
+     * @brief ステート遷移時の初期化
+     */
+    virtual void OnEnter() = 0;
+
+    /**
+     * @brief ステート終了時の処理
+     */
+    virtual void OnExit() = 0;
+
+    /**
+     * @brief ステート名取得
+     * @return ステート名
+     */
+    virtual const char* GetName() const = 0;
 };
 
+/**
+ * @brief アニメーション用ステートマシン
+ */
 class AnimationStateMachine : public StateMachine
 {
 public:
-	AnimationStateMachine(class AnimationControllerComponent* owner, class Animation const* anim)
-		: mOwner(owner)
-		,mAnim(anim)
-	{
-	}
+    /**
+     * @brief コンストラクタ
+     * @param owner オーナー
+     * @param anim アニメーション
+     */
+    AnimationStateMachine(class AnimationControllerComponent* owner, class Animation const* anim)
+        : mOwner(owner), mAnim(anim) {}
+
 protected:
-	class AnimationControllerComponent* mOwner;
-	class Animation const* mAnim;
+    /**
+     * @brief オーナー
+     */
+    class AnimationControllerComponent* mOwner{nullptr};
+    /**
+     * @brief アニメーション
+     */
+    class Animation const* mAnim{nullptr};
 };
 
-
+/**
+ * @brief AI用ステートマシン
+ */
 class AIStateMachine : public StateMachine
 {
 public:

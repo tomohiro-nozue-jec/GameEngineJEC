@@ -9,43 +9,68 @@
 #pragma once
 #include "StateMachineControllerComponent.h"
 
+/**
+ * @brief アニメーション制御用コンポーネント
+ */
 class AnimationControllerComponent : public StateMachineControllerComponent
 {
 public:
-	/**
-	* コンストラクタ
-	*
-	* @param[out] owner アクターインスタンスのポインタ
-	* @param[in] updateOrder 更新処理の優先順位
-	*/
-	// (the lower the update order, the earlier the component updates)
-	AnimationControllerComponent(Actor* owner, int updateOrder = 100);
+    /**
+     * @brief コンストラクタ
+     * @param owner アクターインスタンスのポインタ
+     * @param updateOrder 更新処理の優先順位
+     */
+    AnimationControllerComponent(class Actor* owner, int updateOrder = 100);
 
-	/**
-	* デストラクタ
-	*
-	* @param[out] game Gameインスタンスのポインタ
-	*/
-	virtual ~AnimationControllerComponent();
+    /**
+     * @brief デストラクタ
+     */
+    virtual ~AnimationControllerComponent();
 
-	void InitAnimationController(const class Skeleton* skeleton = nullptr, class SkeletalMeshComponent* skeleMechSomp = nullptr);
+    /**
+     * @brief アニメーションコントローラ初期化
+     * @param skeleton スケルトン
+     * @param skeleMechComp スケルタルメッシュコンポーネント
+     */
+    void InitAnimationController(const class Skeleton* skeleton = nullptr, class SkeletalMeshComponent* skeleMechComp = nullptr);
 
+    /**
+     * @brief スケルトンを設定
+     * @param sk スケルトン
+     */
+    void SetSkeleton(const class Skeleton* sk) { mSkeleton = sk; }
 
-	// Setters
-	void SetSkeleton(const class Skeleton* sk) { mSkeleton = sk; }
+    /**
+     * @brief スケルトンを取得
+     * @return スケルトン
+     */
+    const class Skeleton* GetSkeleton() const { return mSkeleton; }
 
-	// Getters
-	const class Skeleton* GetSkeleton() { return mSkeleton; }
-	class SkeletalMeshComponent* GetSkeletalMeshComponent() { return mSkeleMechComp; }
+    /**
+     * @brief スケルタルメッシュコンポーネントを取得
+     * @return スケルタルメッシュコンポーネント
+     */
+    class SkeletalMeshComponent* GetSkeletalMeshComponent() const { return mSkeleMechComp; }
 
-	template<class TStateMachine>
-	void CreateStateMachine(class Animation const* anim)
-	{
-		this->RegisterState(new TStateMachine(this, anim));
-
-	}
+    /**
+     * @brief 状態マシンを生成
+     * @tparam TStateMachine 状態マシンクラス
+     * @param anim アニメーション
+     */
+    template<class TStateMachine>
+    void CreateStateMachine(const class Animation* anim)
+    {
+        this->RegisterState(new TStateMachine(this, anim));
+    }
 
 protected:
-	const class Skeleton* mSkeleton;	//アニメーションブレンド機能追加時に必要のため、現状はまだ未使用。
-	class SkeletalMeshComponent* mSkeleMechComp;
+    /**
+     * @brief スケルトン
+     */
+    const class Skeleton* mSkeleton;
+
+    /**
+     * @brief スケルタルメッシュコンポーネント
+     */
+    class SkeletalMeshComponent* mSkeleMechComp;
 };
