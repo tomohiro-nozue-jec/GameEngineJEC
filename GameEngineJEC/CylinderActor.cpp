@@ -12,16 +12,21 @@
 #include "Renderer.h"
 #include "Mesh.h"
 
+/**
+ * @brief 円柱アクターのコンストラクタ
+ */
 CylinderActor::CylinderActor(Game* game, Actor* parent)
-	:Actor(game, parent)
+    : Actor(game, parent)
 {
-	mMeshComp = CreateComponent<MeshComponent>();
-	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cylinder.gpmesh"));
+    mMeshComp = CreateComponent<MeshComponent>();
+    mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cylinder.gpmesh"));
 }
 
-
+/**
+ * @brief 円柱初期化
+ */
 void CylinderActor::InitObject(float radius, float height)
 {
-	mMeshComp->SetScale(Vector3(radius*2.f, radius*2.f, height));
-	mRecomputeWorldTransform = true;
+    mMeshComp->SetScale(Vector3(radius * 2.f, radius * 2.f, height));
+    mRecomputeWorldTransform = true;
 }

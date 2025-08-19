@@ -9,12 +9,26 @@
 #pragma once
 #include "Actor.h"
 
+/**
+ * @brief 円柱アクター
+ */
 class CylinderActor : public Actor
 {
 public:
-	CylinderActor(class Game* game, Actor* parent = nullptr);
-	void InitObject(float radius, float height);
+    /**
+     * @brief コンストラクタ
+     * @param game Gameインスタンス
+     * @param parent 親アクター
+     */
+    CylinderActor(class Game* game, Actor* parent = nullptr);
+
+    /**
+     * @brief 円柱初期化
+     * @param radius 半径
+     * @param height 高さ
+     */
+    void InitObject(float radius, float height);
 
 private:
-	class MeshComponent* mMeshComp;
+    class MeshComponent* mMeshComp;
 };
