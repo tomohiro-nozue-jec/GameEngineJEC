@@ -9,13 +9,27 @@
 #pragma once
 #include "Component.h"
 
+/**
+ * @brief 一定時間後に自身を破棄するタイマーコンポーネント
+ */
 class SelfKillTimerComponent : public Component
 {
 public:
-	// Lower update order to update first
-	SelfKillTimerComponent(class Actor* owner, int updateOrder = 100);
-	void Update(float deltaTime) override;
+    /**
+     * @brief コンストラクタ
+     * @param owner 所有アクター
+     * @param updateOrder 更新順序
+     */
+    SelfKillTimerComponent(class Actor* owner, int updateOrder = 100);
 
-	float mLifeTimer;
+    /**
+     * @brief 更新処理
+     * @param deltaTime 経過時間
+     */
+    void Update(float deltaTime) override;
 
+    /**
+     * @brief 残り寿命タイマー
+     */
+    float mLifeTimer;
 };

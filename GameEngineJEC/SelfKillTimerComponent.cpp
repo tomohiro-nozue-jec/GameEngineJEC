@@ -11,9 +11,12 @@
 #include "Game.h"
 #include "MeshComponent.h"
 
+/**
+ * @brief 一定時間後に自身を破棄するタイマーコンポーネントのコンストラクタ
+ */
 SelfKillTimerComponent::SelfKillTimerComponent(Actor* owner, int updateOrder)
-:Component(owner, updateOrder)
-,mLifeTimer(5.f)
+    : Component(owner, updateOrder)
+    , mLifeTimer(5.f)
 {
 }
 

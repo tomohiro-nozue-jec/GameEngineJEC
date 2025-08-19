@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------
+﻿    // ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -10,16 +10,21 @@
 #include "Game.h"
 #include "TargetComponent.h"
 #include "JecMath.h"
-#include "Game.h"
 #include "HUD.h"
 
-TargetComponent::TargetComponent(Actor * owner, int updateOrder)
-	:Component(owner)
+/**
+ * @brief ターゲット用コンポーネントのコンストラクタ
+ */
+TargetComponent::TargetComponent(Actor* owner, int updateOrder)
+    : Component(owner)
 {
-	mOwner->GetGame()->GetHUD()->AddTargetComponent(this);
+    mOwner->GetGame()->GetHUD()->AddTargetComponent(this);
 }
 
+/**
+ * @brief デストラクタ
+ */
 TargetComponent::~TargetComponent()
 {
-	mOwner->GetGame()->GetHUD()->RemoveTargetComponent(this);
+    mOwner->GetGame()->GetHUD()->RemoveTargetComponent(this);
 }
