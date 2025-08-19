@@ -14,8 +14,11 @@
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
+/**
+ * @brief 球型コライダーコンポーネントのコンストラクタ
+ */
 SphereColliderComponent::SphereColliderComponent(Actor* owner, int updateOrder)
-	:ColliderComponent(owner, updateOrder)
+    : ColliderComponent(owner, updateOrder)
 {
 }
 
