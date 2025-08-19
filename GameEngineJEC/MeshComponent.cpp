@@ -15,48 +15,58 @@
 #include "Texture.h"
 #include "VertexArray.h"
 
+/**
+ * @brief メッシュコンポーネントのコンストラクタ
+ */
 MeshComponent::MeshComponent(Actor* owner, int updateOrder, SceneComponent* parent)
-	:SceneComponent(owner, updateOrder, parent)
-	,mMesh(nullptr)
-	,mTextureIndex(0)
-	,mVisible(true)
-	,mIsSkeletal(false)
+    : SceneComponent(owner, updateOrder, parent)
+    , mMesh(nullptr)
+    , mTextureIndex(0)
+    , mVisible(true)
+    , mIsSkeletal(false)
 {
 }
 
+/**
+ * @brief デストラクタ
+ */
 MeshComponent::~MeshComponent()
 {
-	mOwner->GetGame()->GetRenderer()->RemoveMeshComp(this);
+    mOwner->GetGame()->GetRenderer()->RemoveMeshComp(this);
 }
 
+/**
+ * @brief 初期化処理
+ */
 void MeshComponent::Start()
 {
-	mOwner->GetGame()->GetRenderer()->AddMeshComp(this);
+    mOwner->GetGame()->GetRenderer()->AddMeshComp(this);
 }
 
+/**
+ * @brief メッシュ設定
+ */
 void MeshComponent::SetMesh(class Mesh* mesh)
 {
-	mMesh = mesh;
+    mMesh = mesh;
 }
 
-
+/**
+ * @brief メッシュ描画
+ */
 void MeshComponent::Draw(Shader* shader)
 {
-	if (mMesh)
-	{
-		shader->SetMatrixUniform("uWorldTransform", mWorldTransform);
-		shader->SetFloatUniform("uSpecPower", mMesh->GetSpecPower());
-		// Set the active texture
-		Texture* t = mMesh->GetTexture(mTextureIndex);
-		if (t)
-		{
-			t->SetActive();
-		}
-
-		// Set the mesh's vertex array as active
-		VertexArray* va = mMesh->GetVertexArray();
-		va->SetActive();
-		// Draw
-		glDrawElements(GL_TRIANGLES, va->GetNumIndices(), GL_UNSIGNED_INT, nullptr);
-	}
+    if (mMesh)
+    {
+        shader->SetMatrixUniform("uWorldTransform", mWorldTransform);
+        shader->SetFloatUniform("uSpecPower", mMesh->GetSpecPower());
+        Texture* t = mMesh->GetTexture(mTextureIndex);
+        if (t)
+        {
+            t->SetActive();
+        }
+        VertexArray* va = mMesh->GetVertexArray();
+        va->SetActive();
+        glDrawElements(GL_TRIANGLES, va->GetNumIndices(), GL_UNSIGNED_INT, nullptr);
+    }
 }

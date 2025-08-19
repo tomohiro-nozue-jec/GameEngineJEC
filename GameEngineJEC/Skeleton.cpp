@@ -13,6 +13,16 @@
 #include <SDL/SDL_log.h>
 #include "MatrixPalette.h"
 
+/**
+ * @file Skeleton.cpp
+ * @brief スケルトン（ボーン階層）データの実装
+ */
+
+/**
+ * @brief スケルトンデータのロード
+ * @param fileName ファイル名
+ * @return 成功時true
+ */
 bool Skeleton::Load(const std::string& fileName)
 {
 	std::ifstream file(fileName);
@@ -37,7 +47,6 @@ bool Skeleton::Load(const std::string& fileName)
 
 	int ver = doc["version"].GetInt();
 
-	// Check the metadata
 	if (ver != 1)
 	{
 		SDL_Log("Skeleton %s unknown format", fileName.c_str());
@@ -106,43 +115,38 @@ bool Skeleton::Load(const std::string& fileName)
 			return false;
 		}
 
-		temp.mLocalBindPose.mRotation.x = (float)rot[0].GetDouble();
-		temp.mLocalBindPose.mRotation.y = (float)rot[1].GetDouble();
-		temp.mLocalBindPose.mRotation.z = (float)rot[2].GetDouble();
-		temp.mLocalBindPose.mRotation.w = (float)rot[3].GetDouble();
+		temp.mLocalBindPose.mRotation.x = static_cast<float>(rot[0].GetDouble());
+		temp.mLocalBindPose.mRotation.y = static_cast<float>(rot[1].GetDouble());
+		temp.mLocalBindPose.mRotation.z = static_cast<float>(rot[2].GetDouble());
+		temp.mLocalBindPose.mRotation.w = static_cast<float>(rot[3].GetDouble());
 
-		temp.mLocalBindPose.mTranslation.x = (float)trans[0].GetDouble();
-		temp.mLocalBindPose.mTranslation.y = (float)trans[1].GetDouble();
-		temp.mLocalBindPose.mTranslation.z = (float)trans[2].GetDouble();
+		temp.mLocalBindPose.mTranslation.x = static_cast<float>(trans[0].GetDouble());
+		temp.mLocalBindPose.mTranslation.y = static_cast<float>(trans[1].GetDouble());
+		temp.mLocalBindPose.mTranslation.z = static_cast<float>(trans[2].GetDouble());
 
 		mBones.emplace_back(temp);
 	}
 
-	// Now that we have the bones
 	ComputeGlobalInvBindPose();
 
 	return true;
 }
 
+/**
+ * @brief グローバル逆バインドポーズ行列の計算
+ */
 void Skeleton::ComputeGlobalInvBindPose()
 {
-	// Resize to number of bones, which automatically fills identity
 	mGlobalInvBindPoses.resize(GetNumBones());
-	
-	// Step 1: Compute global bind pose for each bone
-	
-	// The global bind pose for root is just the local bind pose
+
 	mGlobalInvBindPoses[0] = mBones[0].mLocalBindPose.ToMatrix();
 
-	// Each remaining bone's global bind pose is its local pose
-	// multiplied by the parent's global bind pose
 	for (size_t i = 1; i < mGlobalInvBindPoses.size(); i++)
 	{
 		Matrix4 localMat = mBones[i].mLocalBindPose.ToMatrix();
 		mGlobalInvBindPoses[i] = localMat * mGlobalInvBindPoses[mBones[i].mParent];
 	}
 
-	// Step 2: Invert
 	for (size_t i = 0; i < mGlobalInvBindPoses.size(); i++)
 	{
 		mGlobalInvBindPoses[i].Invert();

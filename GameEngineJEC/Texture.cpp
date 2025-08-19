@@ -11,112 +11,135 @@
 #include <GL/glew.h>
 #include <SDL/SDL.h>
 
+/**
+ * @file Texture.cpp
+ * @brief テクスチャ管理クラスの実装
+ */
+
+/**
+ * @brief Textureのコンストラクタ
+ */
 Texture::Texture()
-:mTextureID(0)
-,mWidth(0)
-,mHeight(0)
+	: mTextureID(0)
+	, mWidth(0)
+	, mHeight(0)
 {
-	
 }
 
+/**
+ * @brief Textureのデストラクタ
+ */
 Texture::~Texture()
 {
-	
 }
 
+/**
+ * @brief テクスチャのロード
+ * @param fileName ファイル名
+ * @return 成功時true
+ */
 bool Texture::Load(const std::string& fileName)
 {
 	int channels = 0;
-	
+
 	unsigned char* image = SOIL_load_image(fileName.c_str(),
-										   &mWidth, &mHeight, &channels, SOIL_LOAD_AUTO);
-	
+		&mWidth, &mHeight, &channels, SOIL_LOAD_AUTO);
+
 	if (image == nullptr)
 	{
 		SDL_Log("SOIL failed to load image %s: %s", fileName.c_str(), SOIL_last_result());
 		return false;
 	}
-	
+
 	int format = GL_RGB;
 	if (channels == 4)
 	{
 		format = GL_RGBA;
 	}
-	
+
 	glGenTextures(1, &mTextureID);
 	glBindTexture(GL_TEXTURE_2D, mTextureID);
-	
+
 	glTexImage2D(GL_TEXTURE_2D, 0, format, mWidth, mHeight, 0, format,
-				 GL_UNSIGNED_BYTE, image);
-	
+		GL_UNSIGNED_BYTE, image);
+
 	SOIL_free_image_data(image);
-	
+
 	// Generate mipmaps for texture
 	glGenerateMipmap(GL_TEXTURE_2D);
 	// Enable linear filtering
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
-	// Enable aniostropic filtering, if supported
+	// Enable anisotropic filtering, if supported
 	if (GLEW_EXT_texture_filter_anisotropic)
 	{
-		// Get the maximum anisotropy value
 		GLfloat largest;
 		glGetFloatv(GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &largest);
-		// Enable it
 		glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, largest);
 	}
-	
+
 	return true;
 }
 
+/**
+ * @brief テクスチャのアンロード
+ */
 void Texture::Unload()
 {
 	glDeleteTextures(1, &mTextureID);
 }
 
+/**
+ * @brief SDL_Surfaceからテクスチャ生成
+ * @param surface SDL_Surfaceポインタ
+ */
 void Texture::CreateFromSurface(SDL_Surface* surface)
 {
 	mWidth = surface->w;
 	mHeight = surface->h;
-	
-	// Generate a GL texture
+
 	glGenTextures(1, &mTextureID);
 	glBindTexture(GL_TEXTURE_2D, mTextureID);
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, mWidth, mHeight, 0, GL_BGRA,
-				 GL_UNSIGNED_BYTE, surface->pixels);
-	
-	// Use linear filtering
+		GL_UNSIGNED_BYTE, surface->pixels);
+
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 }
 
+/**
+ * @brief レンダリング用テクスチャ生成
+ * @param width 幅
+ * @param height 高さ
+ * @param format フォーマット
+ */
 void Texture::CreateForRendering(int width, int height, unsigned int format)
 {
 	mWidth = width;
 	mHeight = height;
-	// Create the texture id
 	glGenTextures(1, &mTextureID);
 	glBindTexture(GL_TEXTURE_2D, mTextureID);
-	// Set the image width/height with null initial data
 	glTexImage2D(GL_TEXTURE_2D, 0, format, mWidth, mHeight, 0, GL_RGB, GL_FLOAT, nullptr);
 
-	// For a texture we'll render to, just use nearest neighbor
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 }
 
+/**
+ * @brief シャドウマップ用デプステクスチャ生成
+ * @param width 幅
+ * @param height 高さ
+ * @param format フォーマット
+ */
 void Texture::CreateForDepthShadowRendering(int width, int height, unsigned int format)
 {
 	mWidth = width;
 	mHeight = height;
-	// Create the texture id
 	glGenTextures(1, &mTextureID);
 	glBindTexture(GL_TEXTURE_2D, mTextureID);
-	// Set the image width/height with null initial data
 	glTexImage2D(GL_TEXTURE_2D, 0, format, mWidth, mHeight, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
 
-	// For a texture we'll render to, just use nearest neighbor
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
@@ -126,6 +149,10 @@ void Texture::CreateForDepthShadowRendering(int width, int height, unsigned int 
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_BORDER);
 }
 
+/**
+ * @brief テクスチャをアクティブにする
+ * @param index テクスチャユニット番号
+ */
 void Texture::SetActive(int index)
 {
 	glActiveTexture(GL_TEXTURE0 + index);
