@@ -13,18 +13,25 @@
 
 #pragma warning(disable : 4099)
 #include "btBulletDynamicsCommon.h"
-#include "BulletCollision\CollisionDispatch\btGhostObject.h"
-#include "BulletDynamics\Character\btKinematicCharacterController.h"
-#include "BulletCollision\NarrowPhaseCollision\btRaycastCallback.h"
+#include "BulletCollision/CollisionDispatch/btGhostObject.h"
+#include "BulletDynamics/Character/btKinematicCharacterController.h"
+#include "BulletCollision/NarrowPhaseCollision/btRaycastCallback.h"
 #pragma warning(default : 4099)
 
+/// @file PhysWorldEx.cpp
+/// @brief 3D物理ワールド拡張クラスの実装
+
+/**
+ * @brief Bullet物理ワールド拡張クラスのコンストラクタ
+ * @param game ゲームインスタンス
+ */
 PhysWorldEx::PhysWorldEx(Game* game)
-	:mGame(game)
-	, mpCollisionConfiguration(nullptr)
-	, mpDispatcher(nullptr)
-	, mpBroadphase(nullptr)
-	, mpSolver(nullptr)
-	, mpWorld(nullptr)
+    : mGame(game)
+    , mpCollisionConfiguration(nullptr)
+    , mpDispatcher(nullptr)
+    , mpBroadphase(nullptr)
+    , mpSolver(nullptr)
+    , mpWorld(nullptr)
 {
 }
 

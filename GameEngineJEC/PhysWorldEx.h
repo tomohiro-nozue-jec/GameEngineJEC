@@ -12,63 +12,199 @@
 #include <functional>
 #include "JecMath.h"
 
+/**
+ * @brief 3D物理ワールドを管理するクラス
+ */
 class PhysWorldEx
 {
 public:
-	PhysWorldEx(class Game* game);
+    /**
+     * @brief PhysWorldExのコンストラクタ
+     * @param game ゲームインスタンス
+     */
+    explicit PhysWorldEx(class Game* game);
 
-	// Used to give helpful information about collision results
-	struct CollisionInfo
-	{
-		// Point of collision
-		Vector3 mPoint;
-		// Normal at collision
-		Vector3 mNormal;
-		// Component collided with
-		class RigidBodyComponent* mRigitBody;
-		// Owning actor of componnet
-		class Actor* mActor;
-	};
+    /**
+     * @brief 衝突情報を格納する構造体
+     */
+    struct CollisionInfo
+    {
+        /**
+         * @brief 衝突点
+         */
+        Vector3 mPoint{};
+        /**
+         * @brief 衝突法線
+         */
+        Vector3 mNormal{};
+        /**
+         * @brief 衝突した剛体コンポーネント
+         */
+        class RigidBodyComponent* mRigitBody{nullptr};
+        /**
+         * @brief 衝突したアクター
+         */
+        class Actor* mActor{nullptr};
+    };
 
-	bool Initialize();
-	void Shutdown();
-	void Update(float deltaTime);
+    /**
+     * @brief 物理ワールドの初期化
+     * @return 成功時true
+     */
+    bool Initialize();
 
-	// Add/remove box components from world
-	void AddRigitBodyComponent(class RigidBodyComponent* pRigitBodyComponent);
-	void RemoveRigitBodyComponent(class RigidBodyComponent* pRigitBodyComponent);
-	void AddRigitBody(class btRigidBody* pRigitBody);
-	void RemoveRigitBody(class btRigidBody* pRigitBody);
+    /**
+     * @brief 物理ワールドの終了処理
+     */
+    void Shutdown();
 
-	void AddColliderComponent(class ColliderComponent* pColliderComponent);
-	void RemoveColliderComponent(class ColliderComponent* pColliderComponent);
-	void AddCollisionObject(class btCollisionObject* pCollisionObject);
-	void AddCollisionObject(class btCollisionObject* pCollisionObject, int collisionFilterGroup, int collisionFilterMask);
-	void RemoveCollisionObject(class btCollisionObject* pCollisionObject);
-	void AddAction(class btActionInterface* controller);
-	void RemoveAction(class btActionInterface* controller);
-	void RayTest(Vector3& from, Vector3& to);
+    /**
+     * @brief 物理ワールドの更新
+     * @param deltaTime 経過時間
+     */
+    void Update(float deltaTime);
+
+    /**
+     * @brief 剛体コンポーネントを追加
+     * @param pRigitBodyComponent 追加するコンポーネント
+     */
+    void AddRigitBodyComponent(class RigidBodyComponent* pRigitBodyComponent);
+
+    /**
+     * @brief 剛体コンポーネントを削除
+     * @param pRigitBodyComponent 削除するコンポーネント
+     */
+    void RemoveRigitBodyComponent(class RigidBodyComponent* pRigitBodyComponent);
+
+    /**
+     * @brief 剛体を追加
+     * @param pRigitBody 追加する剛体
+     */
+    void AddRigitBody(class btRigidBody* pRigitBody);
+
+    /**
+     * @brief 剛体を削除
+     * @param pRigitBody 削除する剛体
+     */
+    void RemoveRigitBody(class btRigidBody* pRigitBody);
+
+    /**
+     * @brief コライダーコンポーネントを追加
+     * @param pColliderComponent 追加するコンポーネント
+     */
+    void AddColliderComponent(class ColliderComponent* pColliderComponent);
+
+    /**
+     * @brief コライダーコンポーネントを削除
+     * @param pColliderComponent 削除するコンポーネント
+     */
+    void RemoveColliderComponent(class ColliderComponent* pColliderComponent);
+
+    /**
+     * @brief 衝突オブジェクトを追加
+     * @param pCollisionObject 追加するオブジェクト
+     */
+    void AddCollisionObject(class btCollisionObject* pCollisionObject);
+
+    /**
+     * @brief 衝突オブジェクトを追加（フィルタ指定）
+     * @param pCollisionObject 追加するオブジェクト
+     * @param collisionFilterGroup フィルタグループ
+     * @param collisionFilterMask フィルタマスク
+     */
+    void AddCollisionObject(class btCollisionObject* pCollisionObject, int collisionFilterGroup, int collisionFilterMask);
+
+    /**
+     * @brief 衝突オブジェクトを削除
+     * @param pCollisionObject 削除するオブジェクト
+     */
+    void RemoveCollisionObject(class btCollisionObject* pCollisionObject);
+
+    /**
+     * @brief アクションを追加
+     * @param controller 追加するアクション
+     */
+    void AddAction(class btActionInterface* controller);
+
+    /**
+     * @brief アクションを削除
+     * @param controller 削除するアクション
+     */
+    void RemoveAction(class btActionInterface* controller);
+
+    /**
+     * @brief レイキャストテスト
+     * @param from 始点
+     * @param to 終点
+     */
+    void RayTest(Vector3& from, Vector3& to);
 
 private:
-	class Game* mGame;
-	std::vector<class RigidBodyComponent*> mpRigitBodyComponents;
-	std::vector<class ColliderComponent*> mpColliderComponents;
-
-	class btBroadphaseInterface* mpBroadphase;
-	class btDefaultCollisionConfiguration* mpCollisionConfiguration;
-	class btCollisionDispatcher* mpDispatcher;
-	class btSequentialImpulseConstraintSolver* mpSolver;
-	class btDiscreteDynamicsWorld* mpWorld;
-
+    /**
+     * @brief ゲームインスタンス
+     */
+    class Game* mGame{nullptr};
+    /**
+     * @brief 剛体コンポーネント配列
+     */
+    std::vector<class RigidBodyComponent*> mpRigitBodyComponents{};
+    /**
+     * @brief コライダーコンポーネント配列
+     */
+    std::vector<class ColliderComponent*> mpColliderComponents{};
+    /**
+     * @brief ブロードフェーズ
+     */
+    class btBroadphaseInterface* mpBroadphase{nullptr};
+    /**
+     * @brief 衝突設定
+     */
+    class btDefaultCollisionConfiguration* mpCollisionConfiguration{nullptr};
+    /**
+     * @brief 衝突ディスパッチャ
+     */
+    class btCollisionDispatcher* mpDispatcher{nullptr};
+    /**
+     * @brief ソルバー
+     */
+    class btSequentialImpulseConstraintSolver* mpSolver{nullptr};
+    /**
+     * @brief 物理ワールド
+     */
+    class btDiscreteDynamicsWorld* mpWorld{nullptr};
 };
 
+/**
+ * @brief 衝突情報を格納するクラス
+ */
 class Collision {
 public:
-	class btCollisionShape* mCollider;
-	Vector3 mPoint;
-	Vector3 mNormal;
-	float	mImpulse;
-	class Actor* mActor;
-	class RigidBodyComponent* mRBComponet;
-	Matrix4 mTransform;
+    /**
+     * @brief コリジョンシェイプ
+     */
+    class btCollisionShape* mCollider{nullptr};
+    /**
+     * @brief 衝突点
+     */
+    Vector3 mPoint{};
+    /**
+     * @brief 衝突法線
+     */
+    Vector3 mNormal{};
+    /**
+     * @brief 衝突インパルス
+     */
+    float mImpulse{0.0f};
+    /**
+     * @brief 衝突したアクター
+     */
+    class Actor* mActor{nullptr};
+    /**
+     * @brief 剛体コンポーネント
+     */
+    class RigidBodyComponent* mRBComponet{nullptr};
+    /**
+     * @brief 変換行列
+     */
+    Matrix4 mTransform{};
 };
