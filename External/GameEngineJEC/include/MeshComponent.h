@@ -11,27 +11,84 @@
 #include "JecMath.h"
 #include <cstddef>
 
+/**
+ * @brief メッシュコンポーネント
+ */
 class MeshComponent : public SceneComponent
 {
 public:
-	MeshComponent(class Actor* owner, int updateOrder = 100, SceneComponent *parent= nullptr);
-	~MeshComponent();
+    /**
+     * @brief コンストラクタ
+     * @param owner 所有アクター
+     * @param updateOrder 更新順序
+     * @param parent 親コンポーネント
+     */
+    MeshComponent(class Actor* owner, int updateOrder = 100, SceneComponent *parent= nullptr);
 
-	void Start() override;
+    /**
+     * @brief デストラクタ
+     */
+    ~MeshComponent();
 
-	// Draw this mesh component
-	virtual void Draw(class Shader* shader);
-	// Set the mesh/texture index used by mesh component
-	virtual void SetMesh(class Mesh* mesh);
-	void SetTextureIndex(size_t index) { mTextureIndex = index; }
+    /**
+     * @brief 初期化処理
+     */
+    void Start() override;
 
-	void SetVisible(bool visible) { mVisible = visible; }
-	bool GetVisible() const { return mVisible; }
+    /**
+     * @brief メッシュ描画
+     * @param shader シェーダ
+     */
+    virtual void Draw(class Shader* shader);
 
-	bool GetIsSkeletal() const { return mIsSkeletal; }
+    /**
+     * @brief メッシュ設定
+     * @param mesh メッシュ
+     */
+    virtual void SetMesh(class Mesh* mesh);
+
+    /**
+     * @brief テクスチャインデックス設定
+     * @param index インデックス
+     */
+    void SetTextureIndex(size_t index) { mTextureIndex = index; }
+
+    /**
+     * @brief 可視設定
+     * @param visible 可視かどうか
+     */
+    void SetVisible(bool visible) { mVisible = visible; }
+
+    /**
+     * @brief 可視判定
+     * @return 可視ならtrue
+     */
+    bool GetVisible() const { return mVisible; }
+
+    /**
+     * @brief スケルタル判定
+     * @return スケルタルならtrue
+     */
+    bool GetIsSkeletal() const { return mIsSkeletal; }
+
 protected:
-	class Mesh* mMesh;
-	size_t mTextureIndex;
-	bool mVisible;
-	bool mIsSkeletal;
+    /**
+     * @brief メッシュ
+     */
+    class Mesh* mMesh;
+
+    /**
+     * @brief テクスチャインデックス
+     */
+    size_t mTextureIndex;
+
+    /**
+     * @brief 可視フラグ
+     */
+    bool mVisible;
+
+    /**
+     * @brief スケルタルフラグ
+     */
+    bool mIsSkeletal;
 };

@@ -22,8 +22,7 @@ GameScene::GameScene(Game* game) : Scene(game)
 }
 
 void GameScene::LoadData()
-{
-	Scene::LoadData();
+{	Scene::LoadData();
 
 	//カメラの設定
 	{
@@ -31,6 +30,7 @@ void GameScene::LoadData()
 		auto cm = a->CreateComponent<CameraComponent>();
 		cm->SetPosition(Vector3(-800.0f, 0.0f, 800.0f));
 		cm->SetRotation(Quaternion(Vector3::UnitY, Math::ToRadians(45.f)));
+
 	}
 
 	//ライトの設定1
@@ -61,11 +61,12 @@ void GameScene::LoadData()
 		pcc->SetRestitution(0.75f);
 	}
 
-	//プレイヤーコントローラーアクターの生成
+	// プレイヤーコントローラーアクターの生成
 	{
 		mpPlayerCtrlActor = mGame->SpawnActor<MyPlayerControllerActor>();
 	}
 
+	// AIコントローラーアクターの生成
 	for (int i = 0; i < 3; i++) {
 		//AIコントローラーの生成
 		{

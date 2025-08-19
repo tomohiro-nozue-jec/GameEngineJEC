@@ -7,32 +7,74 @@
 // ----------------------------------------------------------------
 
 #pragma once
+
+/**
+ * @brief 頂点配列管理クラス
+ */
 class VertexArray
 {
 public:
-	// Different supported vertex layouts
-	enum Layout
-	{
-		PosNormTex,
-		PosNormSkinTex
-	};
+    /**
+     * @brief 頂点レイアウト種別
+     */
+    enum Layout
+    {
+        PosNormTex,      ///< 位置・法線・テクスチャ
+        PosNormSkinTex   ///< 位置・法線・スキン・テクスチャ
+    };
 
-	VertexArray(const void* verts, unsigned int numVerts, Layout layout,
-		const unsigned int* indices, unsigned int numIndices);
-	~VertexArray();
+    /**
+     * @brief コンストラクタ
+     * @param verts 頂点データ
+     * @param numVerts 頂点数
+     * @param layout レイアウト
+     * @param indices インデックスデータ
+     * @param numIndices インデックス数
+     */
+    VertexArray(const void* verts, unsigned int numVerts, Layout layout,
+        const unsigned int* indices, unsigned int numIndices);
 
-	void SetActive();
-	unsigned int GetNumIndices() const { return mNumIndices; }
-	unsigned int GetNumVerts() const { return mNumVerts; }
+    /**
+     * @brief デストラクタ
+     */
+    ~VertexArray();
+
+    /**
+     * @brief この頂点配列をアクティブにする
+     */
+    void SetActive();
+
+    /**
+     * @brief インデックス数取得
+     * @return インデックス数
+     */
+    unsigned int GetNumIndices() const { return mNumIndices; }
+
+    /**
+     * @brief 頂点数取得
+     * @return 頂点数
+     */
+    unsigned int GetNumVerts() const { return mNumVerts; }
+
 private:
-	// How many vertices in the vertex buffer?
-	unsigned int mNumVerts;
-	// How many indices in the index buffer
-	unsigned int mNumIndices;
-	// OpenGL ID of the vertex buffer
-	unsigned int mVertexBuffer;
-	// OpenGL ID of the index buffer
-	unsigned int mIndexBuffer;
-	// OpenGL ID of the vertex array object
-	unsigned int mVertexArray;
+    /**
+     * @brief 頂点数
+     */
+    unsigned int mNumVerts{0};
+    /**
+     * @brief インデックス数
+     */
+    unsigned int mNumIndices{0};
+    /**
+     * @brief 頂点バッファID
+     */
+    unsigned int mVertexBuffer{0};
+    /**
+     * @brief インデックスバッファID
+     */
+    unsigned int mIndexBuffer{0};
+    /**
+     * @brief VAO ID
+     */
+    unsigned int mVertexArray{0};
 };

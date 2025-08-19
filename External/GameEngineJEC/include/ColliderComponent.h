@@ -12,78 +12,198 @@
 #include "BulletDynamics\Dynamics\btActionInterface.h"
 #include <map>
 
+/**
+ * @brief 3Dコライダーコンポーネント
+ */
 class ColliderComponent : public SceneComponent, public btActionInterface
 {
 public:
-	ColliderComponent(class Actor* owner, int updateOrder = 100);
-	~ColliderComponent();
+    /**
+     * @brief コンストラクタ
+     * @param owner 所有アクター
+     * @param updateOrder 更新順序
+     */
+    ColliderComponent(class Actor* owner, int updateOrder = 100);
 
-	class btPairCachingGhostObject* GetGhostObject() { return mpGhostObject; }
-	class btCollisionShape* GetCollisionShape() { return mpColShape; }
-	void Update(float deltaTime);
+    /**
+     * @brief デストラクタ
+     */
+    ~ColliderComponent();
 
-	void SetIsTrigger(bool isTrigger) { mIsTrigger = isTrigger; }
-	bool IsTrigger() { return mIsTrigger; }
+    /**
+     * @brief ゴーストオブジェクト取得
+     * @return ゴーストオブジェクト
+     */
+    class btPairCachingGhostObject* GetGhostObject() { return mpGhostObject; }
 
-	void SetIsRigidBody(bool isRigidBody) { mIsRigidBody = isRigidBody; }
+    /**
+     * @brief コリジョンシェイプ取得
+     * @return コリジョンシェイプ
+     */
+    class btCollisionShape* GetCollisionShape() { return mpColShape; }
 
-	bool IsStayEx(class btCollisionObject* pco) { return mIsStayEx[pco]; }
-	void SetIsStayEx(class btCollisionObject* pco, bool isStay) { mIsStayEx[pco]= isStay; }
+    /**
+     * @brief 更新処理
+     * @param deltaTime 経過時間
+     */
+    void Update(float deltaTime);
 
-	bool IsEnter(class btCollisionObject* pco) {
-		if (mCount[pco] == 0) {
-			return true;
-		}
-		else {
-			return false;
-		}
-	}
-	bool IsStay(class btCollisionObject* pco) {
-		if (mCount[pco] > 0) {
-			return true;
-		}
-		else {
-			return false;
-		}
-	}
+    /**
+     * @brief トリガー設定
+     * @param isTrigger トリガーかどうか
+     */
+    void SetIsTrigger(bool isTrigger) { mIsTrigger = isTrigger; }
 
-	bool IsExit(class btCollisionObject* pco) {
-		if (mCount[pco] > 0) {
-			return true;
-		}
-		else {
-			return false;
-		}
-	}
-	void IncCount(class btCollisionObject* pco) { mCount[pco]++; }
-	void ClearCount(class btCollisionObject* pco) { mCount[pco]= 0; }
+    /**
+     * @brief トリガー判定
+     * @return トリガーならtrue
+     */
+    bool IsTrigger() { return mIsTrigger; }
 
-	void SetFriction(float f);
-	float GetFriction();
-	void SetRestitution(float f);
-	float GetRestitution();
+    /**
+     * @brief 剛体設定
+     * @param isRigidBody 剛体かどうか
+     */
+    void SetIsRigidBody(bool isRigidBody) { mIsRigidBody = isRigidBody; }
 
-	Vector3 GetCenter() { return mCenter; }
+    /**
+     * @brief 滞在判定
+     * @param pco 対象コリジョンオブジェクト
+     * @return 滞在中ならtrue
+     */
+    bool IsStayEx(class btCollisionObject* pco) { return mIsStayEx[pco]; }
 
-	virtual void InitCollisionObject(const class Vector3& center) {};
-	virtual void InitCollisionObject(const class Vector3& center, const class Vector3& size) {};
-	virtual void InitCollisionObject(const class Vector3& center, const class Vector2& size) {};
-	virtual void InitCollisionObject(const class Vector3& center, float radius) {};
-	virtual void InitCollisionObject(const class Vector3& center, float radius, float height) {};
-	virtual void InitCollisionObject(const class Vector3& center, float height, float width, float depth) {};
-	virtual void InitCollisionObject(const class Vector3& center, const class Vector3& normal, float constant) {};
+    /**
+     * @brief 滞在状態設定
+     * @param pco 対象コリジョンオブジェクト
+     * @param isStay 滞在中か
+     */
+    void SetIsStayEx(class btCollisionObject* pco, bool isStay) { mIsStayEx[pco]= isStay; }
 
-	void updateAction(class btCollisionWorld* collisionWorld, btScalar deltaTimeStep)override;
-	void debugDraw(btIDebugDraw* debugDrawer) override {}
+    /**
+     * @brief 進入判定
+     * @param pco 対象コリジョンオブジェクト
+     * @return 進入時true
+     */
+    bool IsEnter(class btCollisionObject* pco) {
+        return mCount[pco] == 0;
+    }
+
+    /**
+     * @brief 滞在判定
+     * @param pco 対象コリジョンオブジェクト
+     * @return 滞在時true
+     */
+    bool IsStay(class btCollisionObject* pco) {
+        return mCount[pco] > 0;
+    }
+
+    /**
+     * @brief 離脱判定
+     * @param pco 対象コリジョンオブジェクト
+     * @return 離脱時true
+     */
+    bool IsExit(class btCollisionObject* pco) {
+        return mCount[pco] > 0;
+    }
+
+    /**
+     * @brief カウント加算
+     * @param pco 対象コリジョンオブジェクト
+     */
+    void IncCount(class btCollisionObject* pco) { mCount[pco]++; }
+
+    /**
+     * @brief カウントクリア
+     * @param pco 対象コリジョンオブジェクト
+     */
+    void ClearCount(class btCollisionObject* pco) { mCount[pco]= 0; }
+
+    /**
+     * @brief 摩擦係数設定
+     * @param f 摩擦係数
+     */
+    void SetFriction(float f);
+
+    /**
+     * @brief 摩擦係数取得
+     * @return 摩擦係数
+     */
+    float GetFriction();
+
+    /**
+     * @brief 反発係数設定
+     * @param f 反発係数
+     */
+    void SetRestitution(float f);
+
+    /**
+     * @brief 反発係数取得
+     * @return 反発係数
+     */
+    float GetRestitution();
+
+    /**
+     * @brief 中心座標取得
+     * @return 中心座標
+     */
+    Vector3 GetCenter() { return mCenter; }
+
+    // 各種初期化関数
+    virtual void InitCollisionObject(const class Vector3& center) {};
+    virtual void InitCollisionObject(const class Vector3& center, const class Vector3& size) {};
+    virtual void InitCollisionObject(const class Vector3& center, const class Vector2& size) {};
+    virtual void InitCollisionObject(const class Vector3& center, float radius) {};
+    virtual void InitCollisionObject(const class Vector3& center, float radius, float height) {};
+    virtual void InitCollisionObject(const class Vector3& center, float height, float width, float depth) {};
+    virtual void InitCollisionObject(const class Vector3& center, const class Vector3& normal, float constant) {};
+
+    /**
+     * @brief Bullet物理アクション更新
+     * @param collisionWorld コリジョンワールド
+     * @param deltaTimeStep 時間ステップ
+     */
+    void updateAction(class btCollisionWorld* collisionWorld, btScalar deltaTimeStep) override;
+
+    /**
+     * @brief デバッグ描画
+     * @param debugDrawer デバッグ描画インターフェース
+     */
+    void debugDraw(btIDebugDraw* debugDrawer) override {}
 
 protected:
-	//class btGhostObject* mpGhostObject;
-	class btPairCachingGhostObject* mpGhostObject;
-	class btCollisionShape* mpColShape;
-	 Vector3 mCenter;
-	bool mIsTrigger;
-	bool mIsRigidBody;
-	std::map<class btCollisionObject *, bool> mIsStayEx;
-	std::map<class btCollisionObject*, int> mCount;
+    /**
+     * @brief ゴーストオブジェクト
+     */
+    class btPairCachingGhostObject* mpGhostObject;
 
+    /**
+     * @brief コリジョンシェイプ
+     */
+    class btCollisionShape* mpColShape;
+
+    /**
+     * @brief 中心座標
+     */
+    Vector3 mCenter;
+
+    /**
+     * @brief トリガーフラグ
+     */
+    bool mIsTrigger;
+
+    /**
+     * @brief 剛体フラグ
+     */
+    bool mIsRigidBody;
+
+    /**
+     * @brief 滞在状態マップ
+     */
+    std::map<class btCollisionObject *, bool> mIsStayEx;
+
+    /**
+     * @brief カウントマップ
+     */
+    std::map<class btCollisionObject*, int> mCount;
 };

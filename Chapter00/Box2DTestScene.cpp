@@ -32,7 +32,7 @@ void Box2DTestScene::LoadData()
 		auto mc = a->CreateComponent<SpriteComponent>();
 		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
 		mc->SetTexture(img);
-		mc->SetRect(img->GetWidth() * 0.25f, img->GetHeight() * 0.25f, Vector2(-0.5f, 0.f), Vector2(1.f, 1.f));
+		mc->SetRect(img->GetWidth() * 0.25f, img->GetHeight() * 0.25f);
 
 		a->SetPosition(Vector3(0.f, 500.f + img->GetHeight() * i * 0.25f, 0.f));
 

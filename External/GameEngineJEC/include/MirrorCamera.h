@@ -9,25 +9,67 @@
 #pragma once
 #include "CameraComponent.h"
 
+/**
+ * @brief ミラーカメラコンポーネント
+ */
 class MirrorCamera : public CameraComponent
 {
 public:
-	MirrorCamera(class Actor* owner, int updateOrder = 100);
+    /**
+     * @brief コンストラクタ
+     * @param owner 所有アクター
+     * @param updateOrder 更新順序
+     */
+    MirrorCamera(class Actor* owner, int updateOrder = 100);
 
-	void UpdateAfter(float deltaTime) override;
+    /**
+     * @brief 更新後処理
+     * @param deltaTime 経過時間
+     */
+    void UpdateAfter(float deltaTime) override;
 
-	void SnapToIdeal();
+    /**
+     * @brief 理想位置へスナップ
+     */
+    void SnapToIdeal();
 
-	void SetHorzDist(float dist) { mHorzDist = dist; }
-	void SetVertDist(float dist) { mVertDist = dist; }
-	void SetTargetDist(float dist) { mTargetDist = dist; }
+    /**
+     * @brief 水平距離設定
+     * @param dist 距離
+     */
+    void SetHorzDist(float dist) { mHorzDist = dist; }
+
+    /**
+     * @brief 垂直距離設定
+     * @param dist 距離
+     */
+    void SetVertDist(float dist) { mVertDist = dist; }
+
+    /**
+     * @brief ターゲット距離設定
+     * @param dist 距離
+     */
+    void SetTargetDist(float dist) { mTargetDist = dist; }
+
 private:
-	Vector3 ComputeCameraPos() const;
+    /**
+     * @brief カメラ位置計算
+     * @return カメラ位置
+     */
+    Vector3 ComputeCameraPos() const;
 
-	// Horizontal follow distance
-	float mHorzDist;
-	// Vertical follow distance
-	float mVertDist;
-	// Target distance
-	float mTargetDist;
+    /**
+     * @brief 水平追従距離
+     */
+    float mHorzDist;
+
+    /**
+     * @brief 垂直追従距離
+     */
+    float mVertDist;
+
+    /**
+     * @brief ターゲット距離
+     */
+    float mTargetDist;
 };

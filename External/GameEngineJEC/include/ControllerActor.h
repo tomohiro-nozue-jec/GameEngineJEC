@@ -1,29 +1,32 @@
 ﻿#pragma once
 #include "Actor.h"
 
+/**
+ * @brief コントローラーアクター基底
+ */
 class ControllerActor : public Actor
 {
 public:
-	/**
-	* コンストラクタ
-	*
-	* @param[out] game Gameインスタンスのポインタ
-	*/
-	ControllerActor(class Game* game, Actor* parent = nullptr);
+    /**
+     * @brief コンストラクタ
+     * @param game Gameインスタンス
+     * @param parent 親アクター
+     */
+    ControllerActor(class Game* game, Actor* parent = nullptr);
 
-	/**
-	* デストラクタ
-	*
-	*/
-	~ControllerActor();
+    /**
+     * @brief デストラクタ
+     */
+    ~ControllerActor();
 
-	class PawnActor* GetPawn() { return mpControlledPawn; }
+    /**
+     * @brief 操作対象Pawn取得
+     */
+    class PawnActor* GetPawn() { return mpControlledPawn; }
 
-	virtual void Possess(class PawnActor* pPawn);
-	virtual void UnPossess();
-
-private:
+    virtual void Possess(class PawnActor* pPawn);
+    virtual void UnPossess();
 
 protected:
-	class PawnActor * mpControlledPawn;
+    class PawnActor* mpControlledPawn;
 };

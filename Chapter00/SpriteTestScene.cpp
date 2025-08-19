@@ -26,7 +26,7 @@ void SpriteTestScene::LoadData()
 
 	mGame->GetRenderer()->SetIsDepthShadow(false);
 
-#if 1
+#if 0
 	//TestSprite
 	{
 		auto a = mGame->SpawnActor<Actor>();

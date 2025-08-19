@@ -7,19 +7,27 @@
 // ----------------------------------------------------------------
 
 /**
-* @file ArrowActor.h
-* @brief 矢印（XYZ）アクター
-* @author Tomohiro Nozue
-*/
+ * @file ArrowActor.h
+ * @brief 矢印（XYZ）アクター
+ * @author Tomohiro Nozue
+ */
 
 #pragma once
 #include "Actor.h"
 
+/**
+ * @brief XYZ軸矢印アクター
+ */
 class ArrowActor : public Actor
 {
 public:
-	ArrowActor(class Game* game, Actor* parent=nullptr);
+    /**
+     * @brief コンストラクタ
+     * @param game Gameインスタンス
+     * @param parent 親アクター
+     */
+    ArrowActor(class Game* game, Actor* parent = nullptr);
 
 private:
-	class ArrowComponent* mArrowComp;
+    class ArrowComponent* mArrowComp;
 };

@@ -12,59 +12,130 @@
 #include <functional>
 #include "JecMath.h"
 
-
+/**
+ * @brief 2D物理ワールド管理クラス
+ */
 class PhysBox2D
 {
 public:
-	PhysBox2D(class Game* game);
+    /**
+     * @brief コンストラクタ
+     * @param game ゲームインスタンス
+     */
+    explicit PhysBox2D(class Game* game);
 
-	bool Initialize();
-	void Shutdown();
-	void Update(float deltaTime);
+    /**
+     * @brief 初期化
+     * @return 成功時true
+     */
+    bool Initialize();
 
-	// Add/remove box components from world
-	void AddRigidBody2DComponent(class RigidBody2DComponent* pRigidBody2DComponent) {};
-	void RemoveRigidBody2DComponent(class RigidBody2DComponent* pRigidBody2DComponent){};
-	class b2Body * AddRigidBody2D(class b2BodyDef* pRigidBody2DDef);
-	void RemoveRigidBody2D(class b2Body* pRigidBody2D);
+    /**
+     * @brief 終了処理
+     */
+    void Shutdown();
 
-	void AddCollider2DComponent(class Collider2DComponent* pCollider2DComponent);
-	void RemoveCollider2DComponent(class Collider2DComponent* pCollider2DComponent);
-	//void AddCollisionObject2D(class btCollisionObject* pCollisionObject);
+    /**
+     * @brief 更新
+     * @param deltaTime 経過時間
+     */
+    void Update(float deltaTime);
 
-	//void RemoveCollision2DObject(class btCollisionObject* pCollision2DObject);
+    /**
+     * @brief 剛体コンポーネントの追加
+     * @param pRigidBody2DComponent 追加するコンポーネント
+     */
+    void AddRigidBody2DComponent(class RigidBody2DComponent* pRigidBody2DComponent) {};
+
+    /**
+     * @brief 剛体コンポーネントの削除
+     * @param pRigidBody2DComponent 削除するコンポーネント
+     */
+    void RemoveRigidBody2DComponent(class RigidBody2DComponent* pRigidBody2DComponent) {};
+
+    /**
+     * @brief 剛体の追加
+     * @param pRigidBody2DDef 剛体定義
+     * @return 追加されたb2Body
+     */
+    class b2Body* AddRigidBody2D(class b2BodyDef* pRigidBody2DDef);
+
+    /**
+     * @brief 剛体の削除
+     * @param pRigidBody2D 削除するb2Body
+     */
+    void RemoveRigidBody2D(class b2Body* pRigidBody2D);
+
+    /**
+     * @brief コライダーコンポーネントの追加
+     * @param pCollider2DComponent 追加するコンポーネント
+     */
+    void AddCollider2DComponent(class Collider2DComponent* pCollider2DComponent);
+
+    /**
+     * @brief コライダーコンポーネントの削除
+     * @param pCollider2DComponent 削除するコンポーネント
+     */
+    void RemoveCollider2DComponent(class Collider2DComponent* pCollider2DComponent);
 
 private:
-	class Game* mGame;
-	std::vector<class RigidBody2DComponent*> mpRigidBody2DComponents;
-	std::vector<class Collider2DComponent*> mpCollider2DComponents;
-
-	//Box2Dの初期化
-	class b2World *mpWorld;
-
-
-	class MyContactListener *mpContactListener;
+    /// ゲームインスタンス
+    class Game* mGame{nullptr};
+    /// 剛体コンポーネント配列
+    std::vector<class RigidBody2DComponent*> mpRigidBody2DComponents{};
+    /// コライダーコンポーネント配列
+    std::vector<class Collider2DComponent*> mpCollider2DComponents{};
+    /// Box2Dワールド
+    class b2World* mpWorld{nullptr};
+    /// 衝突リスナー
+    class MyContactListener* mpContactListener{nullptr};
 };
 
-
+/**
+ * @brief 2D衝突情報
+ */
 class Collision2D {
 public:
-	class b2Fixture* mFixture;
-	Vector3 mPoint;
-	Vector3 mNormal;
-	class Actor* mActor;
-	class RigidBody2DComponent* mRBComponet;
-	Matrix4 mTransform;
+    /// 衝突フィクスチャ
+    class b2Fixture* mFixture{nullptr};
+    /// 衝突点
+    Vector3 mPoint{};
+    /// 衝突法線
+    Vector3 mNormal{};
+    /// アクター
+    class Actor* mActor{nullptr};
+    /// 剛体コンポーネント
+    class RigidBody2DComponent* mRBComponet{nullptr};
+    /// 変換行列
+    Matrix4 mTransform{};
 };
-
 
 #pragma warning(disable : 4099)
 #include "box2d.h"
 #pragma warning(default : 4099)
+
+/**
+ * @brief Box2Dの接触リスナー
+ */
 class MyContactListener : public b2ContactListener
 {
 public:
-	void BeginContact(b2Contact* contact) override;
-	bool StayContact(b2Contact* contact);
-	void EndContact(b2Contact* contact) override;
+    /**
+     * @brief 衝突開始時
+     * @param contact 衝突情報
+     */
+    void BeginContact(b2Contact* contact) override;
+
+    /**
+     * @brief 衝突継続時
+     * @param contact 衝突情報
+     * @return 継続中ならtrue
+     */
+    bool StayContact(b2Contact* contact);
+
+    /**
+     * @brief 衝突終了時
+     * @param contact 衝突情報
+     */
+    void EndContact(b2Contact* contact) override;
 };

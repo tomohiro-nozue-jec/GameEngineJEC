@@ -10,18 +10,43 @@
 #include "JecMath.h"
 #include "Component.h"
 
+/**
+ * @brief 点光源コンポーネント
+ */
 class PointLightComponent : public Component
 {
 public:
-	PointLightComponent(class Actor* owner, int updateOrder = 100);
-	~PointLightComponent();
+    /**
+     * @brief コンストラクタ
+     * @param owner 所有アクター
+     * @param updateOrder 更新順序
+     */
+    PointLightComponent(class Actor* owner, int updateOrder = 100);
 
-	// Draw this point light as geometry
-	void Draw(class Shader* shader, class Mesh* mesh);
+    /**
+     * @brief デストラクタ
+     */
+    ~PointLightComponent();
 
-	// Diffuse color
-	Vector3 mDiffuseColor;
-	// Radius of light
-	float mInnerRadius;
-	float mOuterRadius;
+    /**
+     * @brief 点光源描画
+     * @param shader シェーダ
+     * @param mesh メッシュ
+     */
+    void Draw(class Shader* shader, class Mesh* mesh);
+
+    /**
+     * @brief 拡散色
+     */
+    Vector3 mDiffuseColor;
+
+    /**
+     * @brief 内半径
+     */
+    float mInnerRadius;
+
+    /**
+     * @brief 外半径
+     */
+    float mOuterRadius;
 };

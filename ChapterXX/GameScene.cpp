@@ -66,7 +66,7 @@ void GameScene::LoadData()
 		bcc->InitCollisionObject(Vector3::Zero, 300.f, 300.f, 40.f);
 
 		auto acc = a->CreateComponent<AmplitudeComponent>();
-		acc->SetAmpitude(Vector3::UnitZ * 100.f);
+		acc->SetAmplitude(Vector3::UnitZ * 100.f);
 		acc->SetFrequency(0.1f);
 	}
 
@@ -79,7 +79,7 @@ void GameScene::LoadData()
 		bcc->InitCollisionObject(Vector3::Zero, 100.f, 300.f, 40.f);
 
 		auto acc = a->CreateComponent<AmplitudeComponent>();
-		acc->SetAmpitude(Vector3::UnitZ * 100.f);
+		acc->SetAmplitude(Vector3::UnitZ * 100.f);
 		acc->SetFrequency(0.2f);
 	}
 
