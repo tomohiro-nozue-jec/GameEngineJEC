@@ -19,31 +19,46 @@
 #include "PhysBox2D.h"
 #include <SDL/SDL.h>
 #include <SDL/SDL_ttf.h>
-#include "PrintString.h"
 
+/**
+ * @file Scene.cpp
+ * @brief シーン基底クラスの実装
+ */
 
+/**
+ * @brief Sceneのコンストラクタ
+ * @param game ゲームインスタンス
+ */
 Scene::Scene(Game* game)
-	:mGame(game)
-	,mDeltaTime(0.05f)
-	,mTimeDilation(1.f)
-	,mDebugPrint(nullptr)
+	: mGame(game)
+	, mDeltaTime(0.05f)
+	, mTimeDilation(1.f)
+	, mDebugPrint(nullptr)
 {
 	mTicksCount = SDL_GetTicks();
 }
 
+/**
+ * @brief Sceneのデストラクタ
+ */
 Scene::~Scene()
 {
 }
 
+/**
+ * @brief シーンデータのロード
+ */
 void Scene::LoadData()
 {
 	mDebugPrint = mGame->CreatePrintString();
 }
 
+/**
+ * @brief ゲームロジックの更新
+ */
 void Scene::UpdateGame()
 {
-	// Compute delta time
-	// Wait until 16ms has elapsed since last frame
+	// 経過時間を計算（16ms経過まで待機）
 	while (!SDL_TICKS_PASSED(SDL_GetTicks(), mTicksCount + 16))
 		;
 
@@ -56,19 +71,21 @@ void Scene::UpdateGame()
 
 	if (mGame->GetState() == Game::EGameplay)
 	{
+		// 物理エンジン2Dの更新
 		mGame->SetUpdatingActors(true);
 		if (mGame->GetPhysBox2D()) {
 			mGame->GetPhysBox2D()->Update(mDeltaTime);
 		}
 		mGame->SetUpdatingActors(false);
 
+		// 物理エンジン3Dの更新
 		mGame->SetUpdatingActors(true);
 		if (mGame->GetPhysWorldEx()) {
 			mGame->GetPhysWorldEx()->Update(mDeltaTime);
 		}
 		mGame->SetUpdatingActors(false);
 
-		// Start all actors
+		// Start待ちアクターのStart実行
 		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetStartActors())
 		{
@@ -77,6 +94,7 @@ void Scene::UpdateGame()
 		mGame->ClearStartActors();
 		mGame->SetUpdatingActors(false);
 
+		// 入力処理
 		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetActors())
 		{
@@ -84,7 +102,7 @@ void Scene::UpdateGame()
 		}
 		mGame->SetUpdatingActors(false);
 
-		// Update all actors
+		// アクター更新
 		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetActors())
 		{
@@ -92,7 +110,7 @@ void Scene::UpdateGame()
 		}
 		mGame->SetUpdatingActors(false);
 
-		// Move any pending actors to mActors
+		// 保留中アクターを追加
 		for (auto pending : mGame->GetPendingActors())
 		{
 			pending->ComputeWorldTransform();
@@ -100,7 +118,7 @@ void Scene::UpdateGame()
 		}
 		mGame->ClearPendingActors();
 
-		// Add any dead actors to a temp vector
+		// 死亡アクターを収集
 		std::vector<Actor*> deadActors;
 		for (auto actor : mGame->GetActors())
 		{
@@ -110,19 +128,19 @@ void Scene::UpdateGame()
 			}
 		}
 
-		// Delete dead actors (which removes them from mActors)
+		// 死亡アクターを削除
 		for (auto actor : deadActors)
 		{
 			delete actor;
 		}
 
-		// Update effect system
+		// エフェクトシステム更新
 		if (mGame->GetEffectSystem()) {
 			mGame->GetEffectSystem()->GetManager()->Update(mDeltaTime * 60.f);
 		}
 	}
 
-	// Update UI screens
+	// UIスクリーン更新
 	for (auto ui : mGame->GetUIStack())
 	{
 		if (ui->GetState() == UIScreen::EActive)
@@ -131,7 +149,7 @@ void Scene::UpdateGame()
 		}
 	}
 
-	// Delete any UIScreens that are closed
+	// 閉じたUIスクリーンを削除
 	auto iter = mGame->GetUIStack().begin();
 	while (iter != mGame->GetUIStack().end())
 	{
@@ -146,29 +164,24 @@ void Scene::UpdateGame()
 		}
 	}
 
-
-	//Debug Print
+	// デバッグ用アクター・コンポーネント数表示
 	{
-		int countActor = 0;
+		int countActor = static_cast<int>(mGame->GetActors().size());
 		int countComponent = 0;
-
-		countActor = (int)(mGame)->GetActors().size();
-
-		countComponent = 0;
+		for (auto actor : mGame->GetActors())
 		{
-			for (auto actor : mGame->GetActors())
-			{
-				countComponent += (int)(actor->GetComponents().size());
-			}
+			countComponent += static_cast<int>(actor->GetComponents().size());
 		}
 
 		char buffer[255];
 		sprintf_s(buffer, 255, "Actor: % 4d Component: % 4d", countActor, countComponent);
 		mDebugPrint->SetString(buffer, Vector2(0.f, 0.f), Color::Red, 32);
 	}
-
 }
 
+/**
+ * @brief ゲームロジック更新後の処理
+ */
 void Scene::UpdateAfterGame()
 {
 	if (mGame->GetState() == Game::EGameplay)
@@ -176,19 +189,22 @@ void Scene::UpdateAfterGame()
 		mGame->SetUpdatingActors(true);
 		for (auto actor : mGame->GetActors())
 		{
-			//まだ未実装、あとで対応。。。
+			// 追加の後処理（未実装部分あり）
 			actor->UpdateAfter(mDeltaTime);
 		}
 		mGame->SetUpdatingActors(false);
 
-		// Update audio system
+		// オーディオシステム更新
 		mGame->GetAudioSystem()->Update(mDeltaTime);
 	}
 }
 
-
+/**
+ * @brief シーンデータのアンロード
+ */
 void Scene::UnloadData()
 {
+	// Start待ちアクターのStart実行（物理エンジン初期化のため）
 	// ここで再度Actor::Start()を実行していないと、
 	// シーン切り替え時に物理エンジンのところでエラーがおきる
 	// ※原因はRigidBodyComponent::Start()で物理関連の初期化をしているから。
@@ -200,28 +216,29 @@ void Scene::UnloadData()
 	mGame->ClearStartActors();
 	mGame->SetUpdatingActors(false);
 
-	// Delete actors
-	// Because ~Actor calls RemoveActor, have to use a different style loop
+	// アクター削除
 	while (!mGame->GetActors().empty())
 	{
 		delete mGame->GetActors().back();
 	}
 
-	// Clear the UI stack
+	// UIスタッククリア
 	while (!mGame->GetUIStack().empty())
 	{
 		delete mGame->GetUIStack().back();
 		mGame->GetUIStack().pop_back();
 	}
 
-	// Clear PrintStrings
+	// PrintStringクリア
 	while (!mGame->GetPrintStrings().empty())
 	{
 		delete mGame->GetPrintStrings().back();
 	}
-
 }
 
+/**
+ * @brief 出力生成
+ */
 void Scene::GenerateOutput()
 {
 	mGame->GetRenderer()->Draw();

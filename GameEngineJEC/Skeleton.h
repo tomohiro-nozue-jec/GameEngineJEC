@@ -11,32 +11,76 @@
 #include <string>
 #include <vector>
 
+/**
+ * @brief スケルトン（ボーン階層）管理クラス
+ */
 class Skeleton
 {
 public:
-	// Definition for each bone in the skeleton
-	struct Bone
-	{
-		BoneTransform mLocalBindPose;
-		std::string mName;
-		int mParent;
-	};
+    /**
+     * @brief ボーン情報構造体
+     */
+    struct Bone
+    {
+        /**
+         * @brief ボーンのローカルバインドポーズ
+         */
+        BoneTransform mLocalBindPose{};
+        /**
+         * @brief ボーン名
+         */
+        std::string mName{};
+        /**
+         * @brief 親ボーンインデックス（-1でルート）
+         */
+        int mParent{-1};
+    };
 
-	// Load from a file
-	bool Load(const std::string& fileName);
+    /**
+     * @brief ファイルからスケルトンをロード
+     * @param fileName ファイル名
+     * @return 成功時true
+     */
+    bool Load(const std::string& fileName);
 
-	// Getter functions
-	size_t GetNumBones() const { return mBones.size(); }
-	const Bone& GetBone(size_t idx) const { return mBones[idx]; }
-	const std::vector<Bone>& GetBones() const { return mBones; }
-	const std::vector<Matrix4>& GetGlobalInvBindPoses() const { return mGlobalInvBindPoses; }
+    /**
+     * @brief ボーン数取得
+     * @return ボーン数
+     */
+    size_t GetNumBones() const { return mBones.size(); }
+
+    /**
+     * @brief 指定インデックスのボーン取得
+     * @param idx インデックス
+     * @return ボーン
+     */
+    const Bone& GetBone(size_t idx) const { return mBones[idx]; }
+
+    /**
+     * @brief 全ボーン配列取得
+     * @return ボーン配列
+     */
+    const std::vector<Bone>& GetBones() const { return mBones; }
+
+    /**
+     * @brief 各ボーンのグローバル逆バインドポーズ取得
+     * @return 行列配列
+     */
+    const std::vector<Matrix4>& GetGlobalInvBindPoses() const { return mGlobalInvBindPoses; }
+
 protected:
-	// Called automatically when the skeleton is loaded
-	// Computes the global inverse bind pose for each bone
-	void ComputeGlobalInvBindPose();
+    /**
+     * @brief グローバル逆バインドポーズ計算
+     */
+    void ComputeGlobalInvBindPose();
+
 private:
-	// The bones in the skeleton
-	std::vector<Bone> mBones;
-	// The global inverse bind poses for each bone
-	std::vector<Matrix4> mGlobalInvBindPoses;
+    /**
+     * @brief ボーン配列
+     */
+    std::vector<Bone> mBones{};
+    /**
+     * @brief グローバル逆バインドポーズ配列
+     */
+    std::vector<Matrix4> mGlobalInvBindPoses{};
 };

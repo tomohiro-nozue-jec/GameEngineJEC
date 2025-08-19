@@ -1,7 +1,7 @@
 ﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
-// 
+//
 // Released under the BSD License
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
@@ -10,23 +10,43 @@
 #include "AudioSystem.h"
 #include <fmod_studio.hpp>
 
+/**
+ * @file SoundEvent.cpp
+ * @brief サウンドイベント制御クラスの実装
+ */
+
+/**
+ * @brief サウンドイベントのコンストラクタ
+ * @param system オーディオシステム
+ * @param id イベントID
+ */
 SoundEvent::SoundEvent(class AudioSystem* system, unsigned int id)
-	:mSystem(system)
-	,mID(id)
+	: mSystem(system)
+	, mID(id)
 {
 }
 
+/**
+ * @brief デフォルトコンストラクタ
+ */
 SoundEvent::SoundEvent()
-	:mSystem(nullptr)
-	,mID(0)
+	: mSystem(nullptr)
+	, mID(0)
 {
 }
 
+/**
+ * @brief イベントが有効か判定
+ * @return 有効ならtrue
+ */
 bool SoundEvent::IsValid()
 {
 	return (mSystem && mSystem->GetEventInstance(mID) != nullptr);
 }
 
+/**
+ * @brief イベントをリスタート
+ */
 void SoundEvent::Restart()
 {
 	auto event = mSystem ? mSystem->GetEventInstance(mID) : nullptr;
@@ -36,6 +56,10 @@ void SoundEvent::Restart()
 	}
 }
 
+/**
+ * @brief イベントを停止
+ * @param allowFadeOut フェードアウトを許可するか
+ */
 void SoundEvent::Stop(bool allowFadeOut /* true */)
 {
 	auto event = mSystem ? mSystem->GetEventInstance(mID) : nullptr;
@@ -48,6 +72,10 @@ void SoundEvent::Stop(bool allowFadeOut /* true */)
 	}
 }
 
+/**
+ * @brief 一時停止/再開
+ * @param pause 一時停止するか
+ */
 void SoundEvent::SetPaused(bool pause)
 {
 	auto event = mSystem ? mSystem->GetEventInstance(mID) : nullptr;
@@ -57,6 +85,10 @@ void SoundEvent::SetPaused(bool pause)
 	}
 }
 
+/**
+ * @brief ボリューム設定
+ * @param value ボリューム値
+ */
 void SoundEvent::SetVolume(float value)
 {
 	auto event = mSystem ? mSystem->GetEventInstance(mID) : nullptr;
@@ -66,6 +98,10 @@ void SoundEvent::SetVolume(float value)
 	}
 }
 
+/**
+ * @brief ピッチ設定
+ * @param value ピッチ値
+ */
 void SoundEvent::SetPitch(float value)
 {
 	auto event = mSystem ? mSystem->GetEventInstance(mID) : nullptr;
@@ -75,6 +111,11 @@ void SoundEvent::SetPitch(float value)
 	}
 }
 
+/**
+ * @brief パラメータ設定
+ * @param name パラメータ名
+ * @param value 値
+ */
 void SoundEvent::SetParameter(const std::string& name, float value)
 {
 	auto event = mSystem ? mSystem->GetEventInstance(mID) : nullptr;
@@ -84,6 +125,10 @@ void SoundEvent::SetParameter(const std::string& name, float value)
 	}
 }
 
+/**
+ * @brief 一時停止状態取得
+ * @return 一時停止中ならtrue
+ */
 bool SoundEvent::GetPaused() const
 {
 	bool retVal = false;
@@ -95,6 +140,10 @@ bool SoundEvent::GetPaused() const
 	return retVal;
 }
 
+/**
+ * @brief ボリューム取得
+ * @return ボリューム値
+ */
 float SoundEvent::GetVolume() const
 {
 	float retVal = 0.0f;
@@ -106,6 +155,10 @@ float SoundEvent::GetVolume() const
 	return retVal;
 }
 
+/**
+ * @brief ピッチ取得
+ * @return ピッチ値
+ */
 float SoundEvent::GetPitch() const
 {
 	float retVal = 0.0f;
@@ -117,6 +170,11 @@ float SoundEvent::GetPitch() const
 	return retVal;
 }
 
+/**
+ * @brief パラメータ取得
+ * @param name パラメータ名
+ * @return パラメータ値
+ */
 float SoundEvent::GetParameter(const std::string& name)
 {
 	float retVal = 0.0f;
@@ -128,13 +186,16 @@ float SoundEvent::GetParameter(const std::string& name)
 	return retVal;
 }
 
+/**
+ * @brief 3Dイベントか判定
+ * @return 3Dイベントならtrue
+ */
 bool SoundEvent::Is3D() const
 {
 	bool retVal = false;
 	auto event = mSystem ? mSystem->GetEventInstance(mID) : nullptr;
 	if (event)
 	{
-		// Get the event description
 		FMOD::Studio::EventDescription* ed = nullptr;
 		event->getDescription(&ed);
 		if (ed)
@@ -147,6 +208,11 @@ bool SoundEvent::Is3D() const
 
 namespace
 {
+	/**
+	 * @brief Vector3をFMOD_VECTORへ変換
+	 * @param in 入力ベクトル
+	 * @return FMOD_VECTOR
+	 */
 	FMOD_VECTOR VecToFMOD(const Vector3& in)
 	{
 		// Convert from our coordinates (+x forward, +y right, +z up)
@@ -159,6 +225,10 @@ namespace
 	}
 }
 
+/**
+ * @brief 3D属性を設定
+ * @param worldTrans ワールド変換行列
+ */
 void SoundEvent::Set3DAttributes(const Matrix4& worldTrans)
 {
 	auto event = mSystem ? mSystem->GetEventInstance(mID) : nullptr;

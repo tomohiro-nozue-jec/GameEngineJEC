@@ -31,533 +31,573 @@
 #include <sstream>
 #include <rapidjson/document.h>
 
+/**
+ * @brief Gameクラスのコンストラクタ
+ */
 Game::Game()
-:mRenderer(nullptr)
-,mAudioSystem(nullptr)
-,mPhysWorldEx(nullptr)
-,mGameState(EGameplay)
-,mUpdatingActors(false)
-,mEffectSystem(nullptr)
-,mHUD(nullptr)
-,mNowScene(nullptr)
+    : mRenderer(nullptr)
+    , mAudioSystem(nullptr)
+    , mPhysWorldEx(nullptr)
+    , mGameState(EGameplay)
+    , mUpdatingActors(false)
+    , mEffectSystem(nullptr)
+    , mHUD(nullptr)
+    , mNowScene(nullptr)
 {
+    // メンバ変数の初期化はここで行う
 }
 
+/**
+ * @brief ゲームの初期化処理
+ * @return 初期化成功時はtrue、失敗時はfalse
+ */
 bool Game::Initialize()
 {
-	//SDLライブラリの初期化
-	if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0)
-	{
-		SDL_Log("Unable to initialize SDL: %s", SDL_GetError());
-		return false;
-	}
+    // SDLライブラリの初期化
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0)
+    {
+        SDL_Log("Unable to initialize SDL: %s", SDL_GetError());
+        return false;
+    }
 
-	// 描画の初期化
-	mRenderer = new Renderer(this);
-	if (!mRenderer->Initialize(1024.0f, 768.0f))
-	{
-		SDL_Log("Failed to initialize renderer");
-		delete mRenderer;
-		mRenderer = nullptr;
-		return false;
-	}
+    // 描画の初期化
+    mRenderer = new Renderer(this);
+    if (!mRenderer->Initialize(1024.0f, 768.0f))
+    {
+        SDL_Log("Failed to initialize renderer");
+        delete mRenderer;
+        mRenderer = nullptr;
+        return false;
+    }
 
-	// オーディオの初期化
-	mAudioSystem = new AudioSystem(this);
-	if (!mAudioSystem->Initialize())
-	{
-		SDL_Log("Failed to initialize audio system");
-		mAudioSystem->Shutdown();
-		delete mAudioSystem;
-		mAudioSystem = nullptr;
-		return false;
-	}
+    // オーディオの初期化
+    mAudioSystem = new AudioSystem(this);
+    if (!mAudioSystem->Initialize())
+    {
+        SDL_Log("Failed to initialize audio system");
+        mAudioSystem->Shutdown();
+        delete mAudioSystem;
+        mAudioSystem = nullptr;
+        return false;
+    }
 
-	// エフェクトシステムの初期化
-	mEffectSystem = new EffectSystem(this);
-	if (!mEffectSystem->Initialize())
-	{
-		SDL_Log("Failed to initialize audio system");
-		mEffectSystem->Shutdown();
-		delete mEffectSystem;
-		mEffectSystem = nullptr;
-		return false;
-	}
+    // エフェクトシステムの初期化
+    mEffectSystem = new EffectSystem(this);
+    if (!mEffectSystem->Initialize())
+    {
+        SDL_Log("Failed to initialize effect system");
+        mEffectSystem->Shutdown();
+        delete mEffectSystem;
+        mEffectSystem = nullptr;
+        return false;
+    }
 
-	// 物理エンジンの初期化
-	mPhysWorldEx = new PhysWorldEx(this);
-	if (!mPhysWorldEx->Initialize())
-	{
-		SDL_Log("Failed to initialize bullet system");
-		mPhysWorldEx->Shutdown();
-		delete mPhysWorldEx;
-		mPhysWorldEx = nullptr;
-		return false;
-	}
+    // 物理エンジンの初期化
+    mPhysWorldEx = new PhysWorldEx(this);
+    if (!mPhysWorldEx->Initialize())
+    {
+        SDL_Log("Failed to initialize bullet system");
+        mPhysWorldEx->Shutdown();
+        delete mPhysWorldEx;
+        mPhysWorldEx = nullptr;
+        return false;
+    }
 
-	// Box2Dエンジンの初期化
-	mPhysBox2D = new PhysBox2D(this);
-	if (!mPhysBox2D->Initialize())
-	{
-		SDL_Log("Failed to initialize bullet system");
-		mPhysBox2D->Shutdown();
-		delete mPhysBox2D;
-		mPhysBox2D = nullptr;
-		return false;
-	}
+    // Box2Dエンジンの初期化
+    mPhysBox2D = new PhysBox2D(this);
+    if (!mPhysBox2D->Initialize())
+    {
+        SDL_Log("Failed to initialize Box2D system");
+        mPhysBox2D->Shutdown();
+        delete mPhysBox2D;
+        mPhysBox2D = nullptr;
+        return false;
+    }
 
-	// インプットシステムの初期化
-	mInputSystem = new InputSystem();
-	if (!mInputSystem->Initialize())
-	{
-		SDL_Log("Failed to initialize input system");
-		return false;
-	}
+    // インプットシステムの初期化
+    mInputSystem = new InputSystem();
+    if (!mInputSystem->Initialize())
+    {
+        SDL_Log("Failed to initialize input system");
+        return false;
+    }
 
-	// TrueTypeフォントAPIの初期化
-	if (TTF_Init() != 0)
-	{
-		SDL_Log("Failed to initialize SDL_ttf");
-		return false;
-	}
-	
-	//デフォルトのMesh読み込み
-	GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh");
-	GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh");
-	GetRenderer()->GetMesh("Assets/3dpg_cylinder.gpmesh");
-	GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh");
-	GetRenderer()->GetMesh("Assets/3dpg_plane.gpmesh");
+    // TrueTypeフォントAPIの初期化
+    if (TTF_Init() != 0)
+    {
+        SDL_Log("Failed to initialize SDL_ttf");
+        return false;
+    }
 
-	// Load English text
-	LoadText("Assets/English.gptext");
+    // デフォルトのMesh読み込み
+    for (const auto& mesh : {
+        "Assets/xyz_arrow_100.gpmesh",
+        "Assets/3dpg_cube.gpmesh",
+        "Assets/3dpg_cylinder.gpmesh",
+        "Assets/3dpg_sphere.gpmesh",
+        "Assets/3dpg_plane.gpmesh"
+    }) {
+        GetRenderer()->GetMesh(mesh);
+    }
 
-	return true;
+    // 英語テキストのロード
+    LoadText("Assets/English.gptext");
+
+    return true;
 }
 
+/**
+ * @brief ゲームのメインループ
+ */
 void Game::RunLoop()
 {
-	while (mGameState != EQuit)
-	{
-		//入力情報更新
-		ProcessInput();
-
-		//現在のシーンを更新
-		mNowScene->UpdateGame();
-
-		//現在のシーンを後更新
-		mNowScene->UpdateAfterGame();
-
-		//現在のシーンを描画
-		mNowScene->GenerateOutput();
-	}
+    while (mGameState != EQuit)
+    {
+        ProcessInput();
+        if (mNowScene)
+        {
+            mNowScene->UpdateGame();
+            mNowScene->UpdateAfterGame();
+            mNowScene->GenerateOutput();
+        }
+    }
 }
 
+/**
+ * @brief 入力処理
+ */
 void Game::ProcessInput()
 {
-	mInputSystem->PrepareForUpdate();
+    mInputSystem->PrepareForUpdate();
 
-	SDL_Event event;
-	while (SDL_PollEvent(&event))
-	{
-		switch (event.type)
-		{
-		//case SDL_QUIT:
-		//	mGameState = EQuit;
-		//	break;
+    SDL_Event event;
+    while (SDL_PollEvent(&event))
+    {
+        switch (event.type)
+        {
+        case SDL_KEYDOWN:
+            if (!event.key.repeat)
+            {
+                if (mGameState == EGameplay)
+                {
+                    HandleKeyPress(event.key.keysym.sym);
+                }
+                else if (!mUIStack.empty())
+                {
+                    mUIStack.back()->HandleKeyPress(event.key.keysym.sym);
+                }
+            }
+            break;
+        case SDL_MOUSEBUTTONDOWN:
+            if (mGameState == EGameplay)
+            {
+                HandleKeyPress(event.button.button);
+            }
+            else if (!mUIStack.empty())
+            {
+                mUIStack.back()->HandleKeyPress(event.button.button);
+            }
+            break;
+        case SDL_MOUSEWHEEL:
+            mInputSystem->ProcessEvent(event);
+            break;
+        default:
+            break;
+        }
+    }
 
-		// This fires when a key's initially pressed
-		case SDL_KEYDOWN:
-			if (!event.key.repeat)
-			{
-				if (mGameState == EGameplay)
-				{
-					HandleKeyPress(event.key.keysym.sym);
-				}
-				else if (!mUIStack.empty())
-				{
-					mUIStack.back()->HandleKeyPress(event.key.keysym.sym);
-				}
-			}
-			break;
-		case SDL_MOUSEBUTTONDOWN:
-			if (mGameState == EGameplay)
-			{
-				HandleKeyPress(event.button.button);
-			}
-			else if (!mUIStack.empty())
-			{
-				mUIStack.back()->
-					HandleKeyPress(event.button.button);
-			}
-			break;
-		case SDL_MOUSEWHEEL:
-			mInputSystem->ProcessEvent(event);
-			break;
-		default:
-			break;
-		}
-	}
+    mInputSystem->Update();
+    const InputState& state = mInputSystem->GetState();
 
-	mInputSystem->Update();
-	const InputState& state = mInputSystem->GetState();
-
-	if (!mUIStack.empty())
-	{
-		mUIStack.back()->ProcessInput(state);
-	}
+    if (!mUIStack.empty())
+    {
+        mUIStack.back()->ProcessInput(state);
+    }
 }
 
+/**
+ * @brief キー入力時の処理
+ * @param key 入力されたキー
+ */
 void Game::HandleKeyPress(int key)
 {
-	switch (key)
-	{
-	case SDLK_ESCAPE:
-		// Create pause menu
-		new PauseMenu(this);
-		break;
-	case '-':
-	{
-		// Reduce master volume
-		float volume = mAudioSystem->GetBusVolume("bus:/");
-		volume = Math::Max(0.0f, volume - 0.1f);
-		mAudioSystem->SetBusVolume("bus:/", volume);
-		break;
-	}
-	case '=':
-	{
-		// Increase master volume
-		float volume = mAudioSystem->GetBusVolume("bus:/");
-		volume = Math::Min(1.0f, volume + 0.1f);
-		mAudioSystem->SetBusVolume("bus:/", volume);
-		break;
-	}
-	case '1':
-	{
-		// Load English text
-		LoadText("Assets/English.gptext");
-		break;
-	}
-	case '2':
-	{
-		// Load Russian text
-		LoadText("Assets/Japanese.gptext");
-		break;
-	}
-	case SDL_BUTTON_LEFT:
-	{
-		break;
-	}
-	default:
-		break;
-	}
+    switch (key)
+    {
+    case SDLK_ESCAPE:
+        new PauseMenu(this);
+        break;
+    case '-':
+    {
+        float volume = mAudioSystem->GetBusVolume("bus:/");
+        volume = Math::Max(0.0f, volume - 0.1f);
+        mAudioSystem->SetBusVolume("bus:/", volume);
+        break;
+    }
+    case '=':
+    {
+        float volume = mAudioSystem->GetBusVolume("bus:/");
+        volume = Math::Min(1.0f, volume + 0.1f);
+        mAudioSystem->SetBusVolume("bus:/", volume);
+        break;
+    }
+    case '1':
+        LoadText("Assets/English.gptext");
+        break;
+    case '2':
+        LoadText("Assets/Japanese.gptext");
+        break;
+    case SDL_BUTTON_LEFT:
+        break;
+    default:
+        break;
+    }
 }
 
+/**
+ * @brief ゲームの終了処理
+ */
 void Game::Shutdown()
 {
-	//デフォルトのMeshデータ削除
-	GetRenderer()->UnloadMeshData("Assets/xyz_arrow_100.gpmesh");
-	GetRenderer()->UnloadMeshData("Assets/3pg_cube.gpmesh");
-	GetRenderer()->UnloadMeshData("Assets/3pg_cylinder.gpmesh");
-	GetRenderer()->UnloadMeshData("Assets/3pg_sphere.gpmesh");
-	GetRenderer()->UnloadMeshData("Assets/3pg_plane.gpmesh");
+    // デフォルトのMeshデータ削除
+    for (const auto& mesh : {
+        "Assets/xyz_arrow_100.gpmesh",
+        "Assets/3pg_cube.gpmesh",
+        "Assets/3pg_cylinder.gpmesh",
+        "Assets/3pg_sphere.gpmesh",
+        "Assets/3pg_plane.gpmesh"
+    }) {
+        GetRenderer()->UnloadMeshData(mesh);
+    }
 
-	//シーンで使用したリソースの解放
-	mNowScene->UnloadData();
+    if (mNowScene)
+    {
+        mNowScene->UnloadData();
+    }
 
-	//TrueTypeフォントAPIの後処理
-	TTF_Quit();
+    TTF_Quit();
 
-	//インプットシステムンの後処理
-	if (mInputSystem) 
-	{
-		mInputSystem->Shutdown();
-		delete mInputSystem;
-	}
+    if (mInputSystem)
+    {
+        mInputSystem->Shutdown();
+        delete mInputSystem;
+        mInputSystem = nullptr;
+    }
 
-	// Box2Dエンジンの後処理
-	if (mPhysBox2D)
-	{
-		mPhysBox2D->Shutdown();
-		delete mPhysBox2D;
-	}
+    if (mPhysBox2D)
+    {
+        mPhysBox2D->Shutdown();
+        delete mPhysBox2D;
+        mPhysBox2D = nullptr;
+    }
 
-	//物理エンジンの後処理
-	if (mPhysWorldEx)
-	{
-		mPhysWorldEx->Shutdown();
-		delete mPhysWorldEx;
-	}
+    if (mPhysWorldEx)
+    {
+        mPhysWorldEx->Shutdown();
+        delete mPhysWorldEx;
+        mPhysWorldEx = nullptr;
+    }
 
-	//エフェクトシステムの後処理
-	if (mEffectSystem)
-	{
-		mEffectSystem->Shutdown();
-		delete mEffectSystem;
-	}
+    if (mEffectSystem)
+    {
+        mEffectSystem->Shutdown();
+        delete mEffectSystem;
+        mEffectSystem = nullptr;
+    }
 
-	//描画の後処理
-	if (mRenderer)
-	{
-		mRenderer->Shutdown();
-		delete mRenderer;
-	}
+    if (mRenderer)
+    {
+        mRenderer->Shutdown();
+        delete mRenderer;
+        mRenderer = nullptr;
+    }
 
-	//オーディオシステムの後処理
-	if (mAudioSystem)
-	{
-		mAudioSystem->Shutdown();
-		delete mAudioSystem;
-	}
+    if (mAudioSystem)
+    {
+        mAudioSystem->Shutdown();
+        delete mAudioSystem;
+        mAudioSystem = nullptr;
+    }
 
-	//SDLライブラリの後処理
-	SDL_Quit();
+    SDL_Quit();
 }
 
+/**
+ * @brief アクターを追加する
+ * @param actor 追加するアクター
+ */
 void Game::AddActor(Actor* actor)
 {
-	mLayer[actor->GetLayer()].emplace_back(actor);
+    mLayer[actor->GetLayer()].emplace_back(actor);
 
-	// If we're updating actors, need to add to pending
-	if (mUpdatingActors)
-	{
-		mPendingActors.emplace_back(actor);
-	}
-	else
-	{
-		mActors.emplace_back(actor);
-		mStartActors.emplace_back(actor);
-	}
+    if (mUpdatingActors)
+    {
+        mPendingActors.emplace_back(actor);
+    }
+    else
+    {
+        mActors.emplace_back(actor);
+        mStartActors.emplace_back(actor);
+    }
 }
 
+/**
+ * @brief アクターを削除する
+ * @param actor 削除するアクター
+ */
 void Game::RemoveActor(Actor* actor)
 {
-	// Is it in actors?
-	auto layer = actor->GetLayer();
-	auto iter = std::find(mLayer[layer].begin(), mLayer[layer].end(), actor);
-	if (iter != mLayer[layer].end())
-	{
-		// Swap to end of vector and pop off (avoid erase copies)
-		std::iter_swap(iter, mLayer[layer].end() - 1);
-		mLayer[layer].pop_back();
-	}
+    auto layer = actor->GetLayer();
+    auto& layerVec = mLayer[layer];
+    auto iter = std::find(layerVec.begin(), layerVec.end(), actor);
+    if (iter != layerVec.end())
+    {
+        std::iter_swap(iter, layerVec.end() - 1);
+        layerVec.pop_back();
+    }
 
-	// Is it in pending actors?
-	iter = std::find(mPendingActors.begin(), mPendingActors.end(), actor);
-	if (iter != mPendingActors.end())
-	{
-		// Swap to end of vector and pop off (avoid erase copies)
-		std::iter_swap(iter, mPendingActors.end() - 1);
-		mPendingActors.pop_back();
-	}
-
-	// Is it in start actors?
-	iter = std::find(mStartActors.begin(), mStartActors.end(), actor);
-	if (iter != mStartActors.end())
-	{
-		// Swap to end of vector and pop off (avoid erase copies)
-		std::iter_swap(iter, mStartActors.end() - 1);
-		mStartActors.pop_back();
-	}
-
-	// Is it in actors?
-	iter = std::find(mActors.begin(), mActors.end(), actor);
-	if (iter != mActors.end())
-	{
-		// Swap to end of vector and pop off (avoid erase copies)
-		std::iter_swap(iter, mActors.end() - 1);
-		mActors.pop_back();
-	}
+    auto removeFromVec = [actor](auto& vec) {
+        auto it = std::find(vec.begin(), vec.end(), actor);
+        if (it != vec.end())
+        {
+            std::iter_swap(it, vec.end() - 1);
+            vec.pop_back();
+        }
+    };
+    removeFromVec(mPendingActors);
+    removeFromVec(mStartActors);
+    removeFromVec(mActors);
 }
 
-Actor* Game::FindActor(std::string name) const 
+/**
+ * @brief 名前でアクターを検索する
+ * @param name アクター名
+ * @return 見つかったアクター、なければnullptr
+ */
+Actor* Game::FindActor(std::string name) const
 {
-	for (auto actor : mActors)
-	{
-		if (actor->GetName() == name)
-		{
-			return actor;
-		}
-	}
-	return nullptr;
+    for (const auto* actor : mActors)
+    {
+        if (actor->GetName() == name)
+        {
+			return const_cast<Actor*>(actor);
+        }
+    }
+    return nullptr;
 }
 
+/**
+ * @brief UI画面をスタックに追加
+ * @param screen 追加するUIScreen
+ */
 void Game::PushUI(UIScreen* screen)
 {
-	mUIStack.emplace_back(screen);
+    mUIStack.emplace_back(screen);
 }
 
-
+/**
+ * @brief PrintStringインスタンスを生成
+ * @return 生成されたPrintString
+ */
 PrintString* Game::CreatePrintString(void)
 {
-	return new PrintString(this);
+    return new PrintString(this);
 }
 
+/**
+ * @brief PrintStringを追加
+ * @param printString 追加するPrintString
+ */
 void Game::AddPrintString(PrintString* printString)
 {
-	mPrintStrings.emplace_back(printString);
+    mPrintStrings.emplace_back(printString);
 }
 
+/**
+ * @brief PrintStringを削除
+ * @param printString 削除するPrintString
+ */
 void Game::RemovePrintString(PrintString* printString)
 {
-	// Is it in actors
-	auto iter = std::find(mPrintStrings.begin(), mPrintStrings.end(), printString);
-	if (iter != mPrintStrings.end())
-	{
-		// Swap to end of vector and pop off (avoid erase copies)
-		std::iter_swap(iter, mPrintStrings.end() - 1);
-		mPrintStrings.pop_back();
-	}
+    auto iter = std::find(mPrintStrings.begin(), mPrintStrings.end(), printString);
+    if (iter != mPrintStrings.end())
+    {
+        std::iter_swap(iter, mPrintStrings.end() - 1);
+        mPrintStrings.pop_back();
+    }
 }
 
+/**
+ * @brief フォントを取得
+ * @param fileName フォントファイル名
+ * @return 取得したFont
+ */
 Font* Game::GetFont(const std::string& fileName)
 {
-	auto iter = mFonts.find(fileName);
-	if (iter != mFonts.end())
-	{
-		return iter->second;
-	}
-	else
-	{
-		Font* font = new Font(this);
-		if (font->Load(fileName))
-		{
-			mFonts.emplace(fileName, font);
-		}
-		else
-		{
-			font->Unload();
-			delete font;
-			font = nullptr;
-		}
-		return font;
-	}
+    auto iter = mFonts.find(fileName);
+    if (iter != mFonts.end())
+    {
+        return iter->second;
+    }
+    else
+    {
+        Font* font = new Font(this);
+        if (font->Load(fileName))
+        {
+            mFonts.emplace(fileName, font);
+        }
+        else
+        {
+            font->Unload();
+            delete font;
+            font = nullptr;
+        }
+        return font;
+    }
 }
 
+/**
+ * @brief テキストデータをロード
+ * @param fileName テキストファイル名
+ */
 void Game::LoadText(const std::string& fileName)
 {
-	// Clear the existing map, if already loaded
-	mText.clear();
-	// Try to open the file
-	std::ifstream file(fileName);
-	if (!file.is_open())
-	{
-		SDL_Log("Text file %s not found", fileName.c_str());
-		return;
-	}
-	// Read the entire file to a string stream
-	std::stringstream fileStream;
-	fileStream << file.rdbuf();
-	std::string contents = fileStream.str();
-	// Open this file in rapidJSON
-	rapidjson::StringStream jsonStr(contents.c_str());
-	rapidjson::Document doc;
-	doc.ParseStream(jsonStr);
-	if (!doc.IsObject())
-	{
-		SDL_Log("Text file %s is not valid JSON", fileName.c_str());
-		return;
-	}
-	// Parse the text map
-	const rapidjson::Value& actions = doc["TextMap"];
-	for (rapidjson::Value::ConstMemberIterator itr = actions.MemberBegin();
-		itr != actions.MemberEnd(); ++itr)
-	{
-		if (itr->name.IsString() && itr->value.IsString())
-		{
-			mText.emplace(itr->name.GetString(), 
-				itr->value.GetString());
-		}
-	}
+    mText.clear();
+    std::ifstream file(fileName);
+    if (!file.is_open())
+    {
+        SDL_Log("Text file %s not found", fileName.c_str());
+        return;
+    }
+    std::stringstream fileStream;
+    fileStream << file.rdbuf();
+    std::string contents = fileStream.str();
+    rapidjson::StringStream jsonStr(contents.c_str());
+    rapidjson::Document doc;
+    doc.ParseStream(jsonStr);
+    if (!doc.IsObject())
+    {
+        SDL_Log("Text file %s is not valid JSON", fileName.c_str());
+        return;
+    }
+    const rapidjson::Value& actions = doc["TextMap"];
+    for (auto itr = actions.MemberBegin(); itr != actions.MemberEnd(); ++itr)
+    {
+        if (itr->name.IsString() && itr->value.IsString())
+        {
+            mText.emplace(itr->name.GetString(), itr->value.GetString());
+        }
+    }
 }
 
+/**
+ * @brief テキストデータを取得
+ * @param key キー
+ * @return 対応するテキスト
+ */
 const std::string& Game::GetText(const std::string& key)
 {
-	static std::string errorMsg("**KEY NOT FOUND**");
-	// Find this text in the map, if it exists
-	auto iter = mText.find(key);
-	if (iter != mText.end())
-	{
-		return iter->second;
-	}
-	else
-	{
-		return errorMsg;
-	}
+    static std::string errorMsg("**KEY NOT FOUND**");
+    auto iter = mText.find(key);
+    if (iter != mText.end())
+    {
+        return iter->second;
+    }
+    else
+    {
+        return errorMsg;
+    }
 }
 
+/**
+ * @brief スケルトンデータを取得
+ * @param fileName ファイル名
+ * @return 取得したSkeleton
+ */
 Skeleton* Game::GetSkeleton(const std::string& fileName)
 {
-	auto iter = mSkeletons.find(fileName);
-	if (iter != mSkeletons.end())
-	{
-		return iter->second;
-	}
-	else
-	{
-		Skeleton* sk = new Skeleton();
-		if (sk->Load(fileName))
-		{
-			mSkeletons.emplace(fileName, sk);
-		}
-		else
-		{
-			delete sk;
-			sk = nullptr;
-		}
-		return sk;
-	}
+    auto iter = mSkeletons.find(fileName);
+    if (iter != mSkeletons.end())
+    {
+        return iter->second;
+    }
+    else
+    {
+        Skeleton* sk = new Skeleton();
+        if (sk->Load(fileName))
+        {
+            mSkeletons.emplace(fileName, sk);
+        }
+        else
+        {
+            delete sk;
+            sk = nullptr;
+        }
+        return sk;
+    }
 }
 
+/**
+ * @brief アニメーションデータを取得
+ * @param fileName ファイル名
+ * @return 取得したAnimation
+ */
 Animation* Game::GetAnimation(const std::string& fileName)
 {
-	auto iter = mAnims.find(fileName);
-	if (iter != mAnims.end())
-	{
-		return iter->second;
-	}
-	else
-	{
-		Animation* anim = new Animation();
-		if (anim->Load(fileName))
-		{
-			mAnims.emplace(fileName, anim);
-		}
-		else
-		{
-			delete anim;
-			anim = nullptr;
-		}
-		return anim;
-	}
+    auto iter = mAnims.find(fileName);
+    if (iter != mAnims.end())
+    {
+        return iter->second;
+    }
+    else
+    {
+        Animation* anim = new Animation();
+        if (anim->Load(fileName))
+        {
+            mAnims.emplace(fileName, anim);
+        }
+        else
+        {
+            delete anim;
+            anim = nullptr;
+        }
+        return anim;
+    }
 }
 
+/**
+ * @brief スケルトンデータをアンロード
+ * @param fileName ファイル名
+ */
 void Game::UnloadSkeletonData(const std::string& fileName)
 {
-	// Destroy textures
-	auto iter = mSkeletons.begin();
-	while (iter != mSkeletons.end()) {
-		if (iter->first == fileName) {
-			delete iter->second;
-			iter = mSkeletons.erase(iter);
-		}
-		else
-		{
-			iter++;
-		}
-	}
+    auto iter = mSkeletons.begin();
+    while (iter != mSkeletons.end()) {
+        if (iter->first == fileName) {
+            delete iter->second;
+            iter = mSkeletons.erase(iter);
+        }
+        else
+        {
+            ++iter;
+        }
+    }
 }
+
+/**
+ * @brief アニメーションデータをアンロード
+ * @param fileName ファイル名
+ */
 void Game::UnloadAnimationData(const std::string& fileName)
 {
-	// Destroy textures
-	auto iter = mAnims.begin();
-	while (iter != mAnims.end()) {
-		if (iter->first == fileName) {
-			delete iter->second;
-			iter = mAnims.erase(iter);
-		}
-		else
-		{
-			iter++;
-		}
-	}
+    auto iter = mAnims.begin();
+    while (iter != mAnims.end()) {
+        if (iter->first == fileName) {
+            delete iter->second;
+            iter = mAnims.erase(iter);
+        }
+        else
+        {
+            ++iter;
+        }
+    }
 }

@@ -2,33 +2,42 @@
 #include "Game.h"
 #include "PawnActor.h"
 
-
-//コンストラクタ
+/**
+ * @brief コントローラーアクターのコンストラクタ
+ */
 ControllerActor::ControllerActor(Game* game, Actor* parent)
-	:Actor(game, parent)
-	, mpControlledPawn(nullptr)
+    : Actor(game, parent)
+    , mpControlledPawn(nullptr)
 {
 }
 
-//デストラクタ
+/**
+ * @brief デストラクタ
+ */
 ControllerActor::~ControllerActor()
 {
-	if(mpControlledPawn)
-		mpControlledPawn->SetController(nullptr);
+    if (mpControlledPawn)
+        mpControlledPawn->SetController(nullptr);
 }
 
+/**
+ * @brief Pawnの所持
+ */
 void ControllerActor::Possess(PawnActor* pPawn)
 {
-	mpControlledPawn = pPawn;
-	pPawn->SetController(this);
+    mpControlledPawn = pPawn;
+    pPawn->SetController(this);
 }
 
+/**
+ * @brief Pawnの所持解除
+ */
 void ControllerActor::UnPossess()
 {
-	if (mpControlledPawn) {
-		mpControlledPawn->UnPossess();
-		mpControlledPawn = nullptr;
-	}
+    if (mpControlledPawn) {
+        mpControlledPawn->UnPossess();
+        mpControlledPawn = nullptr;
+    }
 }
 
 

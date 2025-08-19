@@ -12,25 +12,56 @@
 #include <SDL/SDL_ttf.h>
 #include "JecMath.h"
 
+/**
+ * @brief フォント管理クラス
+ */
 class Font
 {
 public:
-	Font(class Game* game);
-	~Font();
-	
-	// Load/unload from a file
-	bool Load(const std::string& fileName);
-	void Unload();
-	
-	// Given string and this font, draw to a texture
-	class Texture* RenderText(const std::string& textKey,
-							  const Vector3& color = Color::White,
-							  int pointSize = 30);
-	class Texture* RenderTextEx(const std::string& actualText,
-		const Vector3& color = Color::White,
-		int pointSize = 30);
+    /**
+     * @brief コンストラクタ
+     * @param game 親Gameインスタンス
+     */
+    Font(class Game* game);
+    /**
+     * @brief デストラクタ
+     */
+    ~Font();
+    
+    /**
+     * @brief フォントファイルのロード
+     * @param fileName ファイル名
+     * @return 成功時true
+     */
+    bool Load(const std::string& fileName);
+    /**
+     * @brief フォントデータのアンロード
+     */
+    void Unload();
+    
+    /**
+     * @brief テキストをテクスチャとして描画
+     * @param textKey テキストキー
+     * @param color 色
+     * @param pointSize フォントサイズ
+     * @return テクスチャ
+     */
+    class Texture* RenderText(const std::string& textKey,
+                              const Vector3& color = Color::White,
+                              int pointSize = 30);
+    /**
+     * @brief 任意テキストをテクスチャとして描画
+     * @param actualText 実際のテキスト
+     * @param color 色
+     * @param pointSize フォントサイズ
+     * @return テクスチャ
+     */
+    class Texture* RenderTextEx(const std::string& actualText,
+        const Vector3& color = Color::White,
+        int pointSize = 30);
 private:
-	// Map of point sizes to font data
-	std::unordered_map<int, TTF_Font*> mFontData;
-	class Game* mGame;
+    /** @brief サイズごとのフォントデータ */
+    std::unordered_map<int, TTF_Font*> mFontData;
+    /** @brief 親Gameインスタンス */
+    class Game* mGame;
 };

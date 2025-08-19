@@ -12,20 +12,26 @@
 #include "StateMachine.h"
 #include "AnimationControllerComponent.h"
 
-
-//コンストラクタ
+/**
+ * @brief アニメーションコントローラーコンポーネントのコンストラクタ
+ */
 AnimationControllerComponent::AnimationControllerComponent(Actor* owner, int updateOrder)
-	:StateMachineControllerComponent(owner, updateOrder)
+    : StateMachineControllerComponent(owner, updateOrder)
 {
 }
 
-//デストラクタ
+/**
+ * @brief デストラクタ
+ */
 AnimationControllerComponent::~AnimationControllerComponent()
 {
 }
 
+/**
+ * @brief アニメーションコントローラー初期化
+ */
 void AnimationControllerComponent::InitAnimationController(const Skeleton* skeleton, SkeletalMeshComponent* skeleMechSomp)
 {
-	mSkeleton = skeleton;
-	mSkeleMechComp = skeleMechSomp;
+    mSkeleton = skeleton;
+    mSkeleMechComp = skeleMechSomp;
 }

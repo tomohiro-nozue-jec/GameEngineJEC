@@ -1,26 +1,35 @@
 ﻿#include "AIControllerActor.h"
 #include "PawnActor.h"
 
-//コンストラクタ
+/**
+ * @brief AIコントローラーアクターのコンストラクタ
+ */
 AIControllerActor::AIControllerActor(Game* game, Actor* parent)
-	:ControllerActor(game, parent)
+    : ControllerActor(game, parent)
 {
-	mpAICtrlComp = CreateComponent<AIControllerComponent>();
+    mpAICtrlComp = CreateComponent<AIControllerComponent>();
 }
 
-//デストラクタ
+/**
+ * @brief デストラクタ
+ */
 AIControllerActor::~AIControllerActor()
 {
 }
 
+/**
+ * @brief Pawnの所持
+ */
 void AIControllerActor::Possess(PawnActor* pPawn)
 {
-	ControllerActor::Possess(pPawn);
-	pPawn->Possess();
+    ControllerActor::Possess(pPawn);
+    pPawn->Possess();
 }
 
-
+/**
+ * @brief Pawnの所持解除
+ */
 void AIControllerActor::UnPossess()
 {
-	ControllerActor::UnPossess();
+    ControllerActor::UnPossess();
 }

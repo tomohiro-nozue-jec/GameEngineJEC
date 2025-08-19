@@ -10,35 +10,45 @@
 #include "ControllerActor.h"
 #include "InputComponent.h"
 
-//コンストラクタ
+/**
+ * @brief ポーンアクターのコンストラクタ
+ */
 PawnActor::PawnActor(Game* game, Actor* parent)
-	:Actor(game, parent)
-	, mpControllerActor(nullptr)
-	, mpCharMoveComp(nullptr)
-	, mbInputComponentCreated(false)
+    : Actor(game, parent)
+    , mpControllerActor(nullptr)
+    , mpCharMoveComp(nullptr)
+    , mbInputComponentCreated(false)
 {
-	mpInputComponent = new InputComponent(this);
+    mpInputComponent = new InputComponent(this);
 }
 
-//デストラクタ
+/**
+ * @brief デストラクタ
+ */
 PawnActor::~PawnActor()
 {
-	if (GetController())
-		GetController()->UnPossess();
+    if (GetController())
+        GetController()->UnPossess();
 }
 
+/**
+ * @brief 移動入力を加える
+ */
 void PawnActor::AddMovementInput(const Vector3& moveInput)
 {
-	if (mpCharMoveComp)
-	{
-		mpCharMoveComp->AddInputVector(moveInput);
-	}
+    if (mpCharMoveComp)
+    {
+        mpCharMoveComp->AddInputVector(moveInput);
+    }
 }
 
+/**
+ * @brief 所持時の初期化
+ */
 void PawnActor::Possess()
 {
-	if (!mbInputComponentCreated) {
-		SetUpPlayerInputComponent(mpControllerActor->GetPawn()->GetInputComponent());
-		mbInputComponentCreated = true;
-	}
+    if (!mbInputComponentCreated) {
+        SetUpPlayerInputComponent(mpControllerActor->GetPawn()->GetInputComponent());
+        mbInputComponentCreated = true;
+    }
 }

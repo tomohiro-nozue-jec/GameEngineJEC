@@ -12,15 +12,21 @@
 #include "Renderer.h"
 #include "Mesh.h"
 
+/**
+ * @brief 球体アクターのコンストラクタ
+ */
 SphereActor::SphereActor(Game* game, Actor* parent)
-	:Actor(game, parent)
+    : Actor(game, parent)
 {
-	mMeshComp = CreateComponent<MeshComponent>();
-	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh"));
+    mMeshComp = CreateComponent<MeshComponent>();
+    mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_sphere.gpmesh"));
 }
 
+/**
+ * @brief 球体初期化
+ */
 void SphereActor::InitObject(float radius)
 {
-	mMeshComp->SetScale(Vector3(radius*2.f, radius * 2.f, radius * 2.f));
-	mRecomputeWorldTransform = true;
+    mMeshComp->SetScale(Vector3(radius * 2.f, radius * 2.f, radius * 2.f));
+    mRecomputeWorldTransform = true;
 }

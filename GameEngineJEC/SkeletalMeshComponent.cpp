@@ -17,87 +17,92 @@
 #include "Animation.h"
 #include "Skeleton.h"
 
+/**
+ * @brief スケルタルメッシュコンポーネントのコンストラクタ
+ */
 SkeletalMeshComponent::SkeletalMeshComponent(Actor* owner, int updateOrder, SceneComponent* parent)
-	:MeshComponent(owner, updateOrder, parent)
-	, mSkeleton(nullptr)
-	, mAnimation(nullptr)
-	, mAnimPlayRate(0.f)
-	, mAnimTime(0.f)
-	, mIsLoop(true)
+    : MeshComponent(owner, updateOrder, parent)
+    , mSkeleton(nullptr)
+    , mAnimation(nullptr)
+    , mAnimPlayRate(0.f)
+    , mAnimTime(0.f)
+    , mIsLoop(true)
 {
-	mIsSkeletal = true;
+    mIsSkeletal = true;
 }
 
+/**
+ * @brief メッシュ描画
+ */
 void SkeletalMeshComponent::Draw(Shader* shader)
 {
-	if (mMesh)
-	{
-		shader->SetMatrixUniform("uWorldTransform", mWorldTransform);
-		// Set the matrix palette
-		shader->SetMatrixUniforms("uMatrixPalette", &mPalette.mEntry[0], MAX_SKELETON_BONES);
-		// Set specular power
-		shader->SetFloatUniform("uSpecPower", mMesh->GetSpecPower());
-		// Set the active texture
-		Texture* t = mMesh->GetTexture(mTextureIndex);
-		if (t)
-		{
-			t->SetActive();
-		}
-		// Set the mesh's vertex array as active
-		VertexArray* va = mMesh->GetVertexArray();
-		va->SetActive();
-		// Draw
-		glDrawElements(GL_TRIANGLES, va->GetNumIndices(), GL_UNSIGNED_INT, nullptr);
-	}
+    if (mMesh)
+    {
+        shader->SetMatrixUniform("uWorldTransform", mWorldTransform);
+        shader->SetMatrixUniforms("uMatrixPalette", &mPalette.mEntry[0], MAX_SKELETON_BONES);
+        shader->SetFloatUniform("uSpecPower", mMesh->GetSpecPower());
+        Texture* t = mMesh->GetTexture(mTextureIndex);
+        if (t)
+        {
+            t->SetActive();
+        }
+        VertexArray* va = mMesh->GetVertexArray();
+        va->SetActive();
+        glDrawElements(GL_TRIANGLES, va->GetNumIndices(), GL_UNSIGNED_INT, nullptr);
+    }
 }
 
+/**
+ * @brief 更新処理
+ */
 void SkeletalMeshComponent::Update(float deltaTime)
 {
-	if (mAnimation && mSkeleton)
-	{
-		mAnimTime += deltaTime * mAnimPlayRate;
-		// Wrap around anim time if past duration
-		if (mIsLoop)
-		{
-			while (mAnimTime > mAnimation->GetDuration())
-			{
-				mAnimTime -= mAnimation->GetDuration();
-			}
-		}
-		else
-		{
-			if (mAnimTime > mAnimation->GetDuration())
-				mAnimTime = mAnimation->GetDuration();
-		}
-
-		// Recompute matrix palette
-		ComputeMatrixPalette();
-	}
+    if (mAnimation && mSkeleton)
+    {
+        mAnimTime += deltaTime * mAnimPlayRate;
+        if (mIsLoop)
+        {
+            while (mAnimTime > mAnimation->GetDuration())
+            {
+                mAnimTime -= mAnimation->GetDuration();
+            }
+        }
+        else
+        {
+            if (mAnimTime > mAnimation->GetDuration())
+                mAnimTime = mAnimation->GetDuration();
+        }
+        ComputeMatrixPalette();
+    }
 }
 
+/**
+ * @brief アニメーション再生
+ */
 float SkeletalMeshComponent::PlayAnimation(const Animation* anim, float playRate)
 {
-	mAnimation = anim;
-	mAnimTime = 0.0f;
-	mAnimPlayRate = playRate;
+    mAnimation = anim;
+    mAnimTime = 0.0f;
+    mAnimPlayRate = playRate;
 
-	if (!mAnimation) { return 0.0f; }
+    if (!mAnimation) { return 0.0f; }
 
-	ComputeMatrixPalette();
+    ComputeMatrixPalette();
 
-	return mAnimation->GetDuration();
+    return mAnimation->GetDuration();
 }
 
+/**
+ * @brief マトリクスパレット計算
+ */
 void SkeletalMeshComponent::ComputeMatrixPalette()
 {
-	const std::vector<Matrix4>& globalInvBindPoses = mSkeleton->GetGlobalInvBindPoses();
-	std::vector<Matrix4> currentPoses;
-	mAnimation->GetGlobalPoseAtTime(currentPoses, mSkeleton, mAnimTime);
+    const std::vector<Matrix4>& globalInvBindPoses = mSkeleton->GetGlobalInvBindPoses();
+    std::vector<Matrix4> currentPoses;
+    mAnimation->GetGlobalPoseAtTime(currentPoses, mSkeleton, mAnimTime);
 
-	// Setup the palette for each bone
-	for (size_t i = 0; i < mSkeleton->GetNumBones(); i++)
-	{
-		// Global inverse bind pose matrix times current pose matrix
-		mPalette.mEntry[i] = globalInvBindPoses[i] * currentPoses[i];
-	}
+    for (size_t i = 0; i < mSkeleton->GetNumBones(); i++)
+    {
+        mPalette.mEntry[i] = globalInvBindPoses[i] * currentPoses[i];
+    }
 }

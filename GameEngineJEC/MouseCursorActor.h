@@ -6,17 +6,19 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-/**
-* @file ArrowActor.h
-* @brief 矢印（XYZ）アクター
-* @author Tomohiro Nozue
-*/
-
 #pragma once
 #include "Actor.h"
 
+/**
+ * @brief マウスカーソルアクター
+ */
 class MouseCursorActor : public Actor
 {
 public:
-	MouseCursorActor(class Game* game, Actor* parent = nullptr);
+    /**
+     * @brief コンストラクタ
+     * @param game Gameインスタンス
+     * @param parent 親アクター
+     */
+    MouseCursorActor(class Game* game, Actor* parent = nullptr);
 };

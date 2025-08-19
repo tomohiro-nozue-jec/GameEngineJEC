@@ -1,7 +1,7 @@
 ﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
-// 
+//
 // Released under the BSD License
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
@@ -13,6 +13,11 @@
 #include <rapidjson/document.h>
 #include <SDL/SDL_log.h>
 
+/**
+ * @brief アニメーションデータをファイルから読み込む
+ * @param fileName 読み込むファイル名
+ * @return 成功時true、失敗時false
+ */
 bool Animation::Load(const std::string& fileName)
 {
 	std::ifstream file(fileName);
@@ -44,16 +49,16 @@ bool Animation::Load(const std::string& fileName)
 		return false;
 	}
 
-	const rapidjson::Value& sequence = doc["sequence"];
+	const auto& sequence = doc["sequence"];
 	if (!sequence.IsObject())
 	{
 		SDL_Log("Animation %s doesn't have a sequence.", fileName.c_str());
 		return false;
 	}
 
-	const rapidjson::Value& frames = sequence["frames"];
-	const rapidjson::Value& length = sequence["length"];
-	const rapidjson::Value& bonecount = sequence["bonecount"];
+	const auto& frames = sequence["frames"];
+	const auto& length = sequence["length"];
+	const auto& bonecount = sequence["bonecount"];
 
 	if (!frames.IsUint() || !length.IsDouble() || !bonecount.IsUint())
 	{
@@ -62,13 +67,13 @@ bool Animation::Load(const std::string& fileName)
 	}
 
 	mNumFrames = frames.GetUint();
-	mDuration = (float)length.GetDouble();
+	mDuration = static_cast<float>(length.GetDouble());
 	mNumBones = bonecount.GetUint();
 	mFrameDuration = mDuration / (mNumFrames - 1);
 
 	mTracks.resize(mNumBones);
 
-	const rapidjson::Value& tracks = sequence["tracks"];
+	const auto& tracks = sequence["tracks"];
 
 	if (!tracks.IsArray())
 	{
@@ -86,7 +91,7 @@ bool Animation::Load(const std::string& fileName)
 
 		size_t boneIndex = tracks[i]["bone"].GetUint();
 
-		const rapidjson::Value& transforms = tracks[i]["transforms"];
+		const auto& transforms = tracks[i]["transforms"];
 		if (!transforms.IsArray())
 		{
 			SDL_Log("Animation %s: Track element %d is missing transforms.", fileName.c_str(), i);
@@ -103,8 +108,8 @@ bool Animation::Load(const std::string& fileName)
 
 		for (rapidjson::SizeType j = 0; j < transforms.Size(); j++)
 		{
-			const rapidjson::Value& rot = transforms[j]["rot"];
-			const rapidjson::Value& trans = transforms[j]["trans"];
+			const auto& rot = transforms[j]["rot"];
+			const auto& trans = transforms[j]["trans"];
 
 			if (!rot.IsArray() || !trans.IsArray())
 			{
@@ -112,14 +117,14 @@ bool Animation::Load(const std::string& fileName)
 				return false;
 			}
 
-			temp.mRotation.x = (float)rot[0].GetDouble();
-			temp.mRotation.y = (float)rot[1].GetDouble();
-			temp.mRotation.z = (float)rot[2].GetDouble();
-			temp.mRotation.w = (float)rot[3].GetDouble();
+			temp.mRotation.x = static_cast<float>(rot[0].GetDouble());
+			temp.mRotation.y = static_cast<float>(rot[1].GetDouble());
+			temp.mRotation.z = static_cast<float>(rot[2].GetDouble());
+			temp.mRotation.w = static_cast<float>(rot[3].GetDouble());
 
-			temp.mTranslation.x = (float)trans[0].GetDouble();
-			temp.mTranslation.y = (float)trans[1].GetDouble();
-			temp.mTranslation.z = (float)trans[2].GetDouble();
+			temp.mTranslation.x = static_cast<float>(trans[0].GetDouble());
+			temp.mTranslation.y = static_cast<float>(trans[1].GetDouble());
+			temp.mTranslation.z = static_cast<float>(trans[2].GetDouble());
 
 			mTracks[boneIndex].emplace_back(temp);
 		}
@@ -128,6 +133,12 @@ bool Animation::Load(const std::string& fileName)
 	return true;
 }
 
+/**
+ * @brief 指定時刻のグローバルボーン姿勢を取得
+ * @param[out] outPoses ボーン姿勢行列配列
+ * @param[in] inSkeleton 対象スケルトン
+ * @param[in] inTime 時刻（秒）
+ */
 void Animation::GetGlobalPoseAtTime(std::vector<Matrix4>& outPoses, const Skeleton* inSkeleton, float inTime) const
 {
 	if (outPoses.size() != mNumBones)
@@ -135,23 +146,21 @@ void Animation::GetGlobalPoseAtTime(std::vector<Matrix4>& outPoses, const Skelet
 		outPoses.resize(mNumBones);
 	}
 
-	// Figure out the current frame index and next frame
-	// (This assumes inTime is bounded by [0, AnimDuration]
+	// 現在フレームと次フレームを算出
 	size_t frame = static_cast<size_t>(inTime / mFrameDuration);
 	size_t nextFrame = frame + 1;
-	
-	//Add T.Nozue for "Buffer Over Flow"
-	if (mTracks[0].size() == nextFrame) 
+
+	// バッファオーバーフロー防止
+	if (mTracks[0].size() == nextFrame)
 		nextFrame = frame;
 
-	// Calculate fractional value between frame and next frame
+	// フレーム間の補間率
 	float pct = inTime / mFrameDuration - frame;
 
-	// Setup the pose for the root
-	if (mTracks[0].size() > 0)
+	// ルートの姿勢設定
+	if (!mTracks[0].empty())
 	{
-		// Interpolate between the current frame's pose and the next frame
-		BoneTransform interp = BoneTransform::Interpolate(mTracks[0][frame],mTracks[0][nextFrame], pct);
+		BoneTransform interp = BoneTransform::Interpolate(mTracks[0][frame], mTracks[0][nextFrame], pct);
 		outPoses[0] = interp.ToMatrix();
 	}
 	else
@@ -159,18 +168,16 @@ void Animation::GetGlobalPoseAtTime(std::vector<Matrix4>& outPoses, const Skelet
 		outPoses[0] = Matrix4::Identity;
 	}
 
-	const std::vector<Skeleton::Bone>& bones = inSkeleton->GetBones();
-	// Now setup the poses for the rest
+	const auto& bones = inSkeleton->GetBones();
+	// 残りのボーン姿勢設定
 	for (size_t bone = 1; bone < mNumBones; bone++)
 	{
-		Matrix4 localMat; // (Defaults to identity)
-		if (mTracks[bone].size() > 0)
+		Matrix4 localMat; // デフォルトはIdentity
+		if (!mTracks[bone].empty())
 		{
-			BoneTransform interp = BoneTransform::Interpolate(mTracks[bone][frame],
-				mTracks[bone][nextFrame], pct);
+			BoneTransform interp = BoneTransform::Interpolate(mTracks[bone][frame], mTracks[bone][nextFrame], pct);
 			localMat = interp.ToMatrix();
 		}
-
 		outPoses[bone] = localMat * outPoses[bones[bone].mParent];
 	}
 }

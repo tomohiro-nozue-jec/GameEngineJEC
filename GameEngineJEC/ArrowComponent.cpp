@@ -15,14 +15,19 @@
 #include "Texture.h"
 #include "VertexArray.h"
 
+/**
+ * @brief 矢印コンポーネントのコンストラクタ
+ */
 ArrowComponent::ArrowComponent(Actor* owner, int updateOrder, SceneComponent* parent)
-	:MeshComponent(owner, updateOrder, parent)
+    : MeshComponent(owner, updateOrder, parent)
 {
 }
 
-
+/**
+ * @brief 初期化処理
+ */
 void ArrowComponent::Start()
 {
-	MeshComponent::Start();
-	SetMesh(mOwner->GetGame()->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh"));
+    MeshComponent::Start();
+    SetMesh(mOwner->GetGame()->GetRenderer()->GetMesh("Assets/xyz_arrow_100.gpmesh"));
 }

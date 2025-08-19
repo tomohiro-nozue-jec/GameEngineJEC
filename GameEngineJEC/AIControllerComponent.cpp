@@ -10,13 +10,17 @@
 #include "StateMachine.h"
 #include "AIControllerComponent.h"
 
-//コンストラクタ
+/**
+ * @brief AIコントローラーコンポーネントのコンストラクタ
+ */
 AIControllerComponent::AIControllerComponent(Actor* owner, int updateOrder)
-	:StateMachineControllerComponent(owner, updateOrder)
+    : StateMachineControllerComponent(owner, updateOrder)
 {
 }
 
-//デストラクタ
+/**
+ * @brief デストラクタ
+ */
 AIControllerComponent::~AIControllerComponent()
 {
 }

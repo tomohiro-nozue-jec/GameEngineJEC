@@ -14,77 +14,84 @@
 #include "AIControllerActor.h"
 #include <SDL/SDL_log.h>
 
-//コンストラクタ
+/**
+ * @brief ステートマシン制御コンポーネントのコンストラクタ
+ */
 StateMachineControllerComponent::StateMachineControllerComponent(Actor* owner, int updateOrder)
-	:Component(owner, updateOrder)
-	, mCurrentState(nullptr)
-	, mChangeStateNameAtStart("DumyState")
+    : Component(owner, updateOrder)
+    , mCurrentState(nullptr)
+    , mChangeStateNameAtStart("DumyState")
 {
 }
 
-//初期化処理
+/**
+ * @brief 初期化処理
+ */
 void StateMachineControllerComponent::Start()
 {
-	if(mChangeStateNameAtStart.compare("DumyState") != 0)
-		ChangeState(mChangeStateNameAtStart);
+    if (mChangeStateNameAtStart.compare("DumyState") != 0)
+        ChangeState(mChangeStateNameAtStart);
 }
 
-//更新処理
+/**
+ * @brief 更新処理
+ */
 void StateMachineControllerComponent::Update(float deltaTime)
 {
-	if (!(static_cast<AIControllerActor*>(mOwner))->GetPawn()) return;
+    if (!(static_cast<AIControllerActor*>(mOwner))->GetPawn()) return;
 
-	if (mCurrentState)
-	{
-		mCurrentState->Update(deltaTime);
-	}
+    if (mCurrentState)
+    {
+        mCurrentState->Update(deltaTime);
+    }
 }
 
-
-int  StateMachineControllerComponent::ChangeState(const std::string& name)
+/**
+ * @brief ステート変更
+ */
+int StateMachineControllerComponent::ChangeState(const std::string& name)
 {
-	if (mChangeStateNameAtStart.compare("DumyState") == 0)
-	{
-		mChangeStateNameAtStart = name;
-		return 0;
-	}
+    if (mChangeStateNameAtStart.compare("DumyState") == 0)
+    {
+        mChangeStateNameAtStart = name;
+        return 0;
+    }
 
-	// First exit the current state
-	if( mCurrentState)
-		mCurrentState->OnExit();
+    if (mCurrentState)
+        mCurrentState->OnExit();
 
-	// Try to find the new state from the map
-	auto iter = mStateMap.find(name);
-	if (iter != mStateMap.end())
-	{
-		mCurrentState = iter->second;
-		// We're entering the new state
-		mCurrentState->OnEnter();
-
-		return 0;
-	}
-	else
-	{
-		SDL_Log("Could not find AIState %s in state map", name.c_str());
-		mCurrentState = nullptr;
-	}
-
-	return -1;
+    auto iter = mStateMap.find(name);
+    if (iter != mStateMap.end())
+    {
+        mCurrentState = iter->second;
+        mCurrentState->OnEnter();
+        return 0;
+    }
+    else
+    {
+        SDL_Log("Could not find AIState %s in state map", name.c_str());
+        mCurrentState = nullptr;
+    }
+    return -1;
 }
 
+/**
+ * @brief ステート登録
+ */
 void StateMachineControllerComponent::RegisterState(StateMachine* state)
 {
-	mStateMap.emplace(state->GetName(), state);
+    mStateMap.emplace(state->GetName(), state);
 }
 
-
-//デストラクタ
+/**
+ * @brief デストラクタ
+ */
 StateMachineControllerComponent::~StateMachineControllerComponent()
 {
-	for (auto it = mStateMap.begin(); it != mStateMap.end(); it++)
-	{
-		if (it->second)
-			delete it->second;
-	}
-	mStateMap.clear();
+    for (auto it = mStateMap.begin(); it != mStateMap.end(); it++)
+    {
+        if (it->second)
+            delete it->second;
+    }
+    mStateMap.clear();
 }

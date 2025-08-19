@@ -8,12 +8,18 @@
 
 #include "JecMath.h"
 
+/**
+ * @brief Vector2の定数定義
+ */
 const Vector2 Vector2::Zero(0.0f, 0.0f);
 const Vector2 Vector2::UnitX(1.0f, 0.0f);
 const Vector2 Vector2::UnitY(0.0f, 1.0f);
 const Vector2 Vector2::NegUnitX(-1.0f, 0.0f);
 const Vector2 Vector2::NegUnitY(0.0f, -1.0f);
 
+/**
+ * @brief Vector3の定数定義
+ */
 const Vector3 Vector3::Zero(0.0f, 0.0f, 0.f);
 const Vector3 Vector3::UnitX(1.0f, 0.0f, 0.0f);
 const Vector3 Vector3::UnitY(0.0f, 1.0f, 0.0f);
@@ -30,6 +36,9 @@ const Vector3 Vector3::Right(UnitY);
 const Vector3 Vector3::Up(UnitZ);
 const Vector3 Vector3::Down(NegUnitZ);
 
+/**
+ * @brief Matrix3の単位行列定義
+ */
 static float m3Ident[3][3] =
 {
 	{ 1.0f, 0.0f, 0.0f },
@@ -38,6 +47,9 @@ static float m3Ident[3][3] =
 };
 const Matrix3 Matrix3::Identity(m3Ident);
 
+/**
+ * @brief Matrix4の単位行列定義
+ */
 static float m4Ident[4][4] =
 {
 	{ 1.0f, 0.0f, 0.0f, 0.0f },
@@ -45,20 +57,36 @@ static float m4Ident[4][4] =
 	{ 0.0f, 0.0f, 1.0f, 0.0f },
 	{ 0.0f, 0.0f, 0.0f, 1.0f }
 };
-
 const Matrix4 Matrix4::Identity(m4Ident);
 
+/**
+ * @brief 単位クォータニオン定義
+ */
 const Quaternion Quaternion::Identity(0.0f, 0.0f, 0.0f, 1.0f);
 
+/**
+ * @brief 2次元ベクトルの行列変換
+ * @param vec 変換対象ベクトル
+ * @param mat 変換行列
+ * @param w w成分（デフォルト1.0）
+ * @return 変換後ベクトル
+ */
 Vector2 Vector2::Transform(const Vector2& vec, const Matrix3& mat, float w /*= 1.0f*/)
 {
 	Vector2 retVal;
 	retVal.x = vec.x * mat.mat[0][0] + vec.y * mat.mat[1][0] + w * mat.mat[2][0];
 	retVal.y = vec.x * mat.mat[0][1] + vec.y * mat.mat[1][1] + w * mat.mat[2][1];
-	//ignore w since we aren't returning a new value for it...
+	// w成分は返さない
 	return retVal;
 }
 
+/**
+ * @brief 3次元ベクトルの行列変換
+ * @param vec 変換対象ベクトル
+ * @param mat 変換行列
+ * @param w w成分（デフォルト1.0）
+ * @return 変換後ベクトル
+ */
 Vector3 Vector3::Transform(const Vector3& vec, const Matrix4& mat, float w /*= 1.0f*/)
 {
 	Vector3 retVal;
@@ -68,11 +96,17 @@ Vector3 Vector3::Transform(const Vector3& vec, const Matrix4& mat, float w /*= 1
 		vec.z * mat.mat[2][1] + w * mat.mat[3][1];
 	retVal.z = vec.x * mat.mat[0][2] + vec.y * mat.mat[1][2] +
 		vec.z * mat.mat[2][2] + w * mat.mat[3][2];
-	//ignore w since we aren't returning a new value for it...
+	// w成分は返さない
 	return retVal;
 }
 
-// This will transform the vector and renormalize the w component
+/**
+ * @brief 3次元ベクトルの射影変換（wで除算）
+ * @param vec 変換対象ベクトル
+ * @param mat 変換行列
+ * @param w w成分（デフォルト1.0）
+ * @return 変換後ベクトル
+ */
 Vector3 Vector3::TransformWithPerspDiv(const Vector3& vec, const Matrix4& mat, float w /*= 1.0f*/)
 {
 	Vector3 retVal;
@@ -92,7 +126,12 @@ Vector3 Vector3::TransformWithPerspDiv(const Vector3& vec, const Matrix4& mat, f
 	return retVal;
 }
 
-// Transform a Vector3 by a quaternion
+/**
+ * @brief クォータニオンによる3次元ベクトルの回転
+ * @param v 回転対象ベクトル
+ * @param q クォータニオン
+ * @return 回転後ベクトル
+ */
 Vector3 Vector3::Transform(const Vector3& v, const Quaternion& q)
 {
 	// v + 2.0*cross(q.xyz, cross(q.xyz,v) + q.w*v);
@@ -102,6 +141,9 @@ Vector3 Vector3::Transform(const Vector3& v, const Quaternion& q)
 	return retVal;
 }
 
+/**
+ * @brief 4x4行列の逆行列を計算
+ */
 void Matrix4::Invert()
 {
 	// Thanks slow math
@@ -111,32 +153,28 @@ void Matrix4::Invert()
 	float dst[16];
 	float det;
 
-	// Transpose matrix
-	// row 1 to col 1
+	// 転置
 	src[0] = mat[0][0];
 	src[4] = mat[0][1];
 	src[8] = mat[0][2];
 	src[12] = mat[0][3];
 
-	// row 2 to col 2
 	src[1] = mat[1][0];
 	src[5] = mat[1][1];
 	src[9] = mat[1][2];
 	src[13] = mat[1][3];
 
-	// row 3 to col 3
 	src[2] = mat[2][0];
 	src[6] = mat[2][1];
 	src[10] = mat[2][2];
 	src[14] = mat[2][3];
 
-	// row 4 to col 4
 	src[3] = mat[3][0];
 	src[7] = mat[3][1];
 	src[11] = mat[3][2];
 	src[15] = mat[3][3];
 
-	// Calculate cofactors
+	// 余因子計算
 	tmp[0] = src[10] * src[15];
 	tmp[1] = src[11] * src[14];
 	tmp[2] = src[9] * src[15];
@@ -197,17 +235,17 @@ void Matrix4::Invert()
 	dst[15] = tmp[10] * src[10] + tmp[4] * src[8] + tmp[9] * src[9];
 	dst[15] -= tmp[8] * src[9] + tmp[11] * src[10] + tmp[5] * src[8];
 	
-	// Calculate determinant
+	// 行列式
 	det = src[0] * dst[0] + src[1] * dst[1] + src[2] * dst[2] + src[3] * dst[3];
 	
-	// Inverse of matrix is divided by determinant
+	// 逆行列は行列式で割る
 	det = 1 / det;
 	for (int j = 0; j < 16; j++)
 	{
 		dst[j] *= det;
 	}
 
-	// Set it back
+	// 結果をセット
 	for (int i = 0; i < 4; i++)
 	{
 		for (int j = 0; j < 4; j++)
@@ -217,6 +255,11 @@ void Matrix4::Invert()
 	}
 }
 
+/**
+ * @brief クォータニオンから4x4回転行列を生成
+ * @param q クォータニオン
+ * @return 回転行列
+ */
 Matrix4 Matrix4::CreateFromQuaternion(const class Quaternion& q)
 {
 	float mat[4][4];

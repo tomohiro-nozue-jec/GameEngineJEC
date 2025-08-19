@@ -13,7 +13,7 @@ EnemyActor::EnemyActor(Game* game, Actor* parent)
 	mpCharMoveComp = CreateComponent<MyCharacterMoveComponent>();
 
 	auto ccc = CreateComponent<CapsuleColliderComponent>();
-	ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
+	ccc->InitCollisionObject(Vector3::Zero, 25.f, 100.f);
 
 	auto mc = CreateComponent<MeshComponent>();
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/3dpg_cube.gpmesh"));

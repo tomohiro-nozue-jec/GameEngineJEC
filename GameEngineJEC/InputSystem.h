@@ -15,7 +15,9 @@
 #include "JecMath.h"
 #include <string>
 
-// The different button states
+/**
+ * @brief ボタンの状態を表す列挙型
+ */
 enum ButtonState
 {
 	ENone,
@@ -24,108 +26,176 @@ enum ButtonState
 	EHeld
 };
 
-// Helper for keyboard input
+/**
+ * @brief キーボード入力の状態を管理するクラス
+ */
 class KeyboardState
 {
 public:
-	// Friend so InputSystem can easily update it
-	friend class InputSystem;
-	// Get just the boolean true/false value of key
-	bool GetKeyValue(SDL_Scancode keyCode) const;
-	// Get a state based on current and previous frame
-	ButtonState GetKeyState(SDL_Scancode keyCode) const;
+    friend class InputSystem;
+
+    /**
+     * @brief 指定キーが押されているか取得
+     * @param keyCode SDLスキャンコード
+     * @return 押されていればtrue
+     */
+    bool GetKeyValue(SDL_Scancode keyCode) const;
+
+    /**
+     * @brief 指定キーの状態を取得
+     * @param keyCode SDLスキャンコード
+     * @return ButtonState
+     */
+    ButtonState GetKeyState(SDL_Scancode keyCode) const;
+
 private:
-	const Uint8* mCurrState;
-	Uint8 mPrevState[SDL_NUM_SCANCODES];
+    /// 現在のキー状態
+    const Uint8* mCurrState{nullptr};
+    /// 前フレームのキー状態
+    Uint8 mPrevState[SDL_NUM_SCANCODES]{};
 };
 
-// Helper for mouse input
+/**
+ * @brief マウス入力の状態を管理するクラス
+ */
 class MouseState
 {
 public:
-	friend class InputSystem;
+    friend class InputSystem;
 
-	// For mouse position
-	const Vector2& GetPosition() const { return mMousePos; }
-	const Vector2& GetScrollWheel() const { return mScrollWheel; }
-	bool IsRelative() const { return mIsRelative; }
+    /**
+     * @brief マウス座標を取得
+     */
+    const Vector2& GetPosition() const { return mMousePos; }
+    /**
+     * @brief スクロールホイールの移動量を取得
+     */
+    const Vector2& GetScrollWheel() const { return mScrollWheel; }
+    /**
+     * @brief 相対モードかどうか
+     */
+    bool IsRelative() const { return mIsRelative; }
 
-	// For buttons
-	bool GetButtonValue(int button) const;
-	ButtonState GetButtonState(int button) const;
+    /**
+     * @brief 指定ボタンが押されているか
+     */
+    bool GetButtonValue(int button) const;
+    /**
+     * @brief 指定ボタンの状態を取得
+     */
+    ButtonState GetButtonState(int button) const;
+
 private:
-	// Store current mouse position
-	Vector2 mMousePos;
-	// Motion of scroll wheel
-	Vector2 mScrollWheel;
-	// Store button data
-	Uint32 mCurrButtons;
-	Uint32 mPrevButtons;
-	// Are we in relative mouse mode
-	bool mIsRelative;
+    /// マウス座標
+    Vector2 mMousePos{};
+    /// スクロールホイール移動量
+    Vector2 mScrollWheel{};
+    /// 現在のボタン状態
+    Uint32 mCurrButtons{0};
+    /// 前フレームのボタン状態
+    Uint32 mPrevButtons{0};
+    /// 相対モードか
+    bool mIsRelative{false};
 };
 
-// Helper for controller input
+/**
+ * @brief コントローラー入力の状態を管理するクラス
+ */
 class ControllerState
 {
 public:
-	friend class InputSystem;
+    friend class InputSystem;
 
-	// For buttons
-	bool GetButtonValue(SDL_GameControllerButton button) const;
-	ButtonState GetButtonState(SDL_GameControllerButton button) const;
+    bool GetButtonValue(SDL_GameControllerButton button) const;
+    ButtonState GetButtonState(SDL_GameControllerButton button) const;
 
-	const Vector2& GetLeftStick() const { return mLeftStick; }
-	const Vector2& GetRightStick() const { return mRightStick; }
-	float GetStick(SDL_GameControllerAxis code);
-	float GetLeftTrigger() const { return mLeftTrigger; }
-	float GetRightTrigger() const { return mRightTrigger; }
+    const Vector2& GetLeftStick() const { return mLeftStick; }
+    const Vector2& GetRightStick() const { return mRightStick; }
+    float GetStick(SDL_GameControllerAxis code);
+    float GetLeftTrigger() const { return mLeftTrigger; }
+    float GetRightTrigger() const { return mRightTrigger; }
+    bool GetIsConnected() const { return mIsConnected; }
 
-	bool GetIsConnected() const { return mIsConnected; }
 private:
-	// Current/previous buttons
-	Uint8 mCurrButtons[SDL_CONTROLLER_BUTTON_MAX];
-	Uint8 mPrevButtons[SDL_CONTROLLER_BUTTON_MAX];
-	// Left/right sticks
-	Vector2 mLeftStick;
-	Vector2 mRightStick;
-	// Left/right trigger
-	float mLeftTrigger;
-	float mRightTrigger;
-	// Is this controller connected?
-	bool mIsConnected;
+    /// 現在のボタン状態
+    Uint8 mCurrButtons[SDL_CONTROLLER_BUTTON_MAX]{};
+    /// 前フレームのボタン状態
+    Uint8 mPrevButtons[SDL_CONTROLLER_BUTTON_MAX]{};
+    /// 左スティック
+    Vector2 mLeftStick{};
+    /// 右スティック
+    Vector2 mRightStick{};
+    /// 左トリガー
+    float mLeftTrigger{0.0f};
+    /// 右トリガー
+    float mRightTrigger{0.0f};
+    /// 接続状態
+    bool mIsConnected{false};
 };
 
-// Wrapper that contains current state of input
+/**
+ * @brief 入力状態をまとめた構造体
+ */
 struct InputState
 {
-	KeyboardState Keyboard;
-	MouseState Mouse;
-	ControllerState Controller;
+    KeyboardState Keyboard;
+    MouseState Mouse;
+    ControllerState Controller;
 };
 
+/**
+ * @brief 入力システムの管理クラス
+ */
 class InputSystem
 {
 public:
-	bool Initialize();
-	void Shutdown();
+    /**
+     * @brief 初期化
+     */
+    bool Initialize();
+    /**
+     * @brief 終了処理
+     */
+    void Shutdown();
 
-	// Called right before SDL_PollEvents loop
-	void PrepareForUpdate();
-	// Called after SDL_PollEvents loop
-	void Update();
-	// Called to process an SDL event in input system
-	void ProcessEvent(union SDL_Event& event);
+    /**
+     * @brief SDL_PollEvents前の準備
+     */
+    void PrepareForUpdate();
+    /**
+     * @brief SDL_PollEvents後の更新
+     */
+    void Update();
+    /**
+     * @brief SDLイベントの処理
+     */
+    void ProcessEvent(union SDL_Event& event);
 
-	const InputState& GetState() const { return mState; }
+    /**
+     * @brief 入力状態の取得
+     */
+    const InputState& GetState() const { return mState; }
 
-	void SetRelativeMouseMode(bool value);
+    /**
+     * @brief マウスの相対モード設定
+     */
+    void SetRelativeMouseMode(bool value);
 
-	ButtonState GetActionMapingState(const std::string& actionName);
-	float GetAxisMapingValue(const std::string& actionName);
+    /**
+     * @brief アクション名からボタン状態を取得
+     */
+    ButtonState GetActionMapingState(const std::string& actionName);
+    /**
+     * @brief アクション名から軸値を取得
+     */
+    float GetAxisMapingValue(const std::string& actionName);
+
 private:
-	float Filter1D(int input);
-	Vector2 Filter2D(int inputX, int inputY);
-	InputState mState;
-	SDL_GameController* mController;
+    float Filter1D(int input);
+    Vector2 Filter2D(int inputX, int inputY);
+
+    /// 入力状態
+    InputState mState{};
+    /// SDLコントローラ
+    SDL_GameController* mController{nullptr};
 };

@@ -9,22 +9,28 @@
 #include "Actor.h"
 #include "AmplitudeComponent.h"
 
+/**
+ * @brief 振幅コンポーネントのコンストラクタ
+ */
 AmplitudeComponent::AmplitudeComponent(class Actor* owner, int updateOrder)
-	:Component(owner, updateOrder)
-	, mFrequency(1)
-	, mAmpitude(Vector3(0, 100, 0))
-	, mTimer(0.f)
+    : Component(owner, updateOrder)
+    , mFrequency(1)
+    , mAmplitude(Vector3(0, 100, 0))
+    , mTimer(0.f)
 {
-	mPos = mOwner->GetPosition();
+    mPos = mOwner->GetPosition();
 }
 
+/**
+ * @brief 更新処理
+ */
 void AmplitudeComponent::Update(float deltaTime)
 {
-	auto qt= mOwner->GetRotation();	
-	auto ampitude= Vector3::Transform(mAmpitude, qt);
+    auto qt = mOwner->GetRotation();
+    auto ampitude = Vector3::Transform(mAmplitude, qt);
 
-	auto pos = mPos + ampitude * Math::Sin(Math::ToRadians(mTimer * (360.f * mFrequency)));
-	mOwner->SetPosition(pos);
+    auto pos = mPos + ampitude * Math::Sin(Math::ToRadians(mTimer * (360.f * mFrequency)));
+    mOwner->SetPosition(pos);
 
-	mTimer += deltaTime;
+    mTimer += deltaTime;
 }

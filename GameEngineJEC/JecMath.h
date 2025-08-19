@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------
+﻿																																																																																																																// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -12,166 +12,220 @@
 #include <memory.h>
 #include <limits>
 
+/**
+ * @namespace Math
+ * @brief 数学定数・関数群
+ */
 namespace Math
 {
+	/// 円周率
 	const float Pi = 3.1415926535f;
+	/// 2π
 	const float TwoPi = Pi * 2.0f;
+	/// π/2
 	const float PiOver2 = Pi / 2.0f;
+	/// 正の無限大
 	const float Infinity = std::numeric_limits<float>::infinity();
+	/// 負の無限大
 	const float NegInfinity = -std::numeric_limits<float>::infinity();
 
+	/**
+	 * @brief 度をラジアンに変換
+	 */
 	inline float ToRadians(float degrees)
 	{
 		return degrees * Pi / 180.0f;
 	}
 
+	/**
+	 * @brief ラジアンを度に変換
+	 */
 	inline float ToDegrees(float radians)
 	{
 		return radians * 180.0f / Pi;
 	}
 
+	/**
+	 * @brief 値がほぼゼロか判定
+	 */
 	inline bool NearZero(float val, float epsilon = 0.001f)
 	{
-		if (fabs(val) <= epsilon)
-		{
-			return true;
-		}
-		else
-		{
-			return false;
-		}
+		return fabs(val) <= epsilon;
 	}
 
+	/**
+	 * @brief 2値の大きい方を返す
+	 */
 	template <typename T>
 	T Max(const T& a, const T& b)
 	{
 		return (a < b ? b : a);
 	}
 
+	/**
+	 * @brief 2値の小さい方を返す
+	 */
 	template <typename T>
 	T Min(const T& a, const T& b)
 	{
 		return (a < b ? a : b);
 	}
 
+	/**
+	 * @brief 値を範囲でクランプ
+	 */
 	template <typename T>
 	T Clamp(const T& value, const T& lower, const T& upper)
 	{
 		return Min(upper, Max(lower, value));
 	}
 
+	/**
+	 * @brief 絶対値
+	 */
 	inline float Abs(float value)
 	{
 		return fabs(value);
 	}
 
+	/**
+	 * @brief コサイン
+	 */
 	inline float Cos(float angle)
 	{
 		return cosf(angle);
 	}
 
+	/**
+	 * @brief サイン
+	 */
 	inline float Sin(float angle)
 	{
 		return sinf(angle);
 	}
 
+	/**
+	 * @brief タンジェント
+	 */
 	inline float Tan(float angle)
 	{
 		return tanf(angle);
 	}
 
+	/**
+	 * @brief アークコサイン
+	 */
 	inline float Acos(float value)
 	{
 		return acosf(value);
 	}
 	
+	/**
+	 * @brief アークタンジェント2
+	 */
 	inline float Atan2(float y, float x)
 	{
 		return atan2f(y, x);
 	}
 
+	/**
+	 * @brief コタンジェント
+	 */
 	inline float Cot(float angle)
 	{
 		return 1.0f / Tan(angle);
 	}
 
+	/**
+	 * @brief 線形補間
+	 */
 	inline float Lerp(float a, float b, float f)
 	{
 		return a + f * (b - a);
 	}
 
+	/**
+	 * @brief 平方根
+	 */
 	inline float Sqrt(float value)
 	{
 		return sqrtf(value);
 	}
 	
+	/**
+	 * @brief 剰余
+	 */
 	inline float Fmod(float numer, float denom)
 	{
 		return fmod(numer, denom);
 	}
 }
 
-// 2D Vector
+/**
+ * @brief 2次元ベクトル
+ */
 class Vector2
 {
 public:
+	/// X成分
 	float x;
+	/// Y成分
 	float y;
 
 	Vector2()
-		:x(0.0f)
-		,y(0.0f)
-	{}
+		: x(0.0f), y(0.0f) {}
 
 	explicit Vector2(float inX, float inY)
-		:x(inX)
-		,y(inY)
-	{}
+		: x(inX), y(inY) {}
 
+	/**
+	 * @brief float配列として取得
+	 */
 	const float* GetAsFloatPtr() const
 	{
 		return reinterpret_cast<const float*>(&x);
 	}
 
-	// Set both components in one line
+	/**
+	 * @brief 両成分を一度に設定
+	 */
 	void Set(float inX, float inY)
 	{
 		x = inX;
 		y = inY;
 	}
 
-	// Vector addition (a + b)
+	/// ベクトル加算
 	friend Vector2 operator+(const Vector2& a, const Vector2& b)
 	{
 		return Vector2(a.x + b.x, a.y + b.y);
 	}
 
-	// Vector subtraction (a - b)
+	/// ベクトル減算
 	friend Vector2 operator-(const Vector2& a, const Vector2& b)
 	{
 		return Vector2(a.x - b.x, a.y - b.y);
 	}
 
-	// Component-wise multiplication
-	// (a.x * b.x, ...)
+	/// 成分ごとの乗算
 	friend Vector2 operator*(const Vector2& a, const Vector2& b)
 	{
 		return Vector2(a.x * b.x, a.y * b.y);
 	}
 
-	// Scalar multiplication
+	/// スカラー乗算
 	friend Vector2 operator*(const Vector2& vec, float scalar)
 	{
 		return Vector2(vec.x * scalar, vec.y * scalar);
 	}
 
-	// Scalar multiplication
+	/// スカラー乗算
 	friend Vector2 operator*(float scalar, const Vector2& vec)
 	{
 		return Vector2(vec.x * scalar, vec.y * scalar);
 	}
 
-	// Scalar *=
+	/// スカラー乗算代入
 	Vector2& operator*=(float scalar)
 	{
 		x *= scalar;
@@ -179,7 +233,7 @@ public:
 		return *this;
 	}
 
-	// Vector +=
+	/// ベクトル加算代入
 	Vector2& operator+=(const Vector2& right)
 	{
 		x += right.x;
@@ -187,7 +241,7 @@ public:
 		return *this;
 	}
 
-	// Vector -=
+	/// ベクトル減算代入
 	Vector2& operator-=(const Vector2& right)
 	{
 		x -= right.x;
@@ -195,19 +249,25 @@ public:
 		return *this;
 	}
 
-	// Length squared of vector
+	/**
+	 * @brief 長さの2乗
+	 */
 	float LengthSq() const
 	{
-		return (x*x + y*y);
+		return (x * x + y * y);
 	}
 
-	// Length of vector
+	/**
+	 * @brief 長さ
+	 */
 	float Length() const
 	{
 		return (Math::Sqrt(LengthSq()));
 	}
 
-	// Normalize this vector
+	/**
+	 * @brief 正規化
+	 */
 	void Normalize()
 	{
 		float length = Length();
@@ -215,7 +275,9 @@ public:
 		y /= length;
 	}
 
-	// Normalize the provided vector
+	/**
+	 * @brief 正規化ベクトルを返す
+	 */
 	static Vector2 Normalize(const Vector2& vec)
 	{
 		Vector2 temp = vec;
@@ -223,61 +285,77 @@ public:
 		return temp;
 	}
 
-	// Dot product between two vectors (a dot b)
+	/**
+	 * @brief ドット積
+	 */
 	static float Dot(const Vector2& a, const Vector2& b)
 	{
 		return (a.x * b.x + a.y * b.y);
 	}
 
-	// Lerp from A to B by f
+	/**
+	 * @brief 線形補間
+	 */
 	static Vector2 Lerp(const Vector2& a, const Vector2& b, float f)
 	{
 		return Vector2(a + f * (b - a));
 	}
 	
-	// Reflect V about (normalized) N
+	/**
+	 * @brief 法線nでvを反射
+	 */
 	static Vector2 Reflect(const Vector2& v, const Vector2& n)
 	{
 		return v - 2.0f * Vector2::Dot(v, n) * n;
 	}
 
-	// Transform vector by matrix
+	/**
+	 * @brief 行列で変換
+	 */
 	static Vector2 Transform(const Vector2& vec, const class Matrix3& mat, float w = 1.0f);
 
+	/// ゼロベクトル
 	static const Vector2 Zero;
+	/// X単位ベクトル
 	static const Vector2 UnitX;
+	/// Y単位ベクトル
 	static const Vector2 UnitY;
+	/// -X単位ベクトル
 	static const Vector2 NegUnitX;
+	/// -Y単位ベクトル
 	static const Vector2 NegUnitY;
 };
 
-// 3D Vector
+/**
+ * @brief 3次元ベクトル
+ */
 class Vector3
 {
 public:
+	/// X成分
 	float x;
+	/// Y成分
 	float y;
+	/// Z成分
 	float z;
 
 	Vector3()
-		:x(0.0f)
-		,y(0.0f)
-		,z(0.0f)
-	{}
+		: x(0.0f), y(0.0f), z(0.0f) {}
 
 	explicit Vector3(float inX, float inY, float inZ)
-		:x(inX)
-		,y(inY)
-		,z(inZ)
-	{}
+		: x(inX), y(inY), z(inZ) {}
 
-	// Cast to a const float pointer
+	/**
+	 * @brief float配列として取得
+	 */
 	const float* GetAsFloatPtr() const
 	{
 		return reinterpret_cast<const float*>(&x);
 	}
 
-	// Set all three components in one line
+	/**
+	 * @brief 3成分を一度に設定
+	 */
 	void Set(float inX, float inY, float inZ)
 	{
 		x = inX;
@@ -285,37 +363,37 @@ public:
 		z = inZ;
 	}
 
-	// Vector addition (a + b)
+	/// ベクトル加算
 	friend Vector3 operator+(const Vector3& a, const Vector3& b)
 	{
 		return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 	}
 
-	// Vector subtraction (a - b)
+	/// ベクトル減算
 	friend Vector3 operator-(const Vector3& a, const Vector3& b)
 	{
 		return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 	}
 
-	// Component-wise multiplication
+	/// 成分ごとの乗算
 	friend Vector3 operator*(const Vector3& left, const Vector3& right)
 	{
 		return Vector3(left.x * right.x, left.y * right.y, left.z * right.z);
 	}
 
-	// Scalar multiplication
+	/// スカラー乗算
 	friend Vector3 operator*(const Vector3& vec, float scalar)
 	{
 		return Vector3(vec.x * scalar, vec.y * scalar, vec.z * scalar);
 	}
 
-	// Scalar multiplication
+	/// スカラー乗算
 	friend Vector3 operator*(float scalar, const Vector3& vec)
 	{
 		return Vector3(vec.x * scalar, vec.y * scalar, vec.z * scalar);
 	}
 
-	// Scalar *=
+	/// スカラー乗算代入
 	Vector3& operator*=(float scalar)
 	{
 		x *= scalar;
@@ -324,7 +402,7 @@ public:
 		return *this;
 	}
 
-	// Vector +=
+	/// ベクトル加算代入
 	Vector3& operator+=(const Vector3& right)
 	{
 		x += right.x;
@@ -333,7 +411,7 @@ public:
 		return *this;
 	}
 
-	// Vector -=
+	/// ベクトル減算代入
 	Vector3& operator-=(const Vector3& right)
 	{
 		x -= right.x;
@@ -342,19 +420,25 @@ public:
 		return *this;
 	}
 
-	// Length squared of vector
+	/**
+	 * @brief 長さの2乗
+	 */
 	float LengthSq() const
 	{
-		return (x*x + y*y + z*z);
+		return (x * x + y * y + z * z);
 	}
 
-	// Length of vector
+	/**
+	 * @brief 長さ
+	 */
 	float Length() const
 	{
 		return (Math::Sqrt(LengthSq()));
 	}
 
-	// Normalize this vector
+	/**
+	 * @brief 正規化
+	 */
 	void Normalize()
 	{
 		float length = Length();
@@ -363,7 +447,9 @@ public:
 		z /= length;
 	}
 
-	// Normalize the provided vector
+	/**
+	 * @brief 正規化ベクトルを返す
+	 */
 	static Vector3 Normalize(const Vector3& vec)
 	{
 		Vector3 temp = vec;
@@ -371,13 +457,17 @@ public:
 		return temp;
 	}
 
-	// Dot product between two vectors (a dot b)
+	/**
+	 * @brief ドット積
+	 */
 	static float Dot(const Vector3& a, const Vector3& b)
 	{
 		return (a.x * b.x + a.y * b.y + a.z * b.z);
 	}
 
-	// Cross product between two vectors (a cross b)
+	/**
+	 * @brief クロス積
+	 */
 	static Vector3 Cross(const Vector3& a, const Vector3& b)
 	{
 		Vector3 temp;
@@ -387,25 +477,29 @@ public:
 		return temp;
 	}
 
-	// Lerp from A to B by f
+	/**
+	 * @brief 線形補間
+	 */
 	static Vector3 Lerp(const Vector3& a, const Vector3& b, float f)
 	{
 		return Vector3(a + f * (b - a));
 	}
 	
-	// Reflect V about (normalized) N
+	/**
+	 * @brief 法線nでvを反射
+	 */
 	static Vector3 Reflect(const Vector3& v, const Vector3& n)
 	{
 		return v - 2.0f * Vector3::Dot(v, n) * n;
 	}
 
 	static Vector3 Transform(const Vector3& vec, const class Matrix4& mat, float w = 1.0f);
-	// This will transform the vector and renormalize the w component
 	static Vector3 TransformWithPerspDiv(const Vector3& vec, const class Matrix4& mat, float w = 1.0f);
-
-	// Transform a Vector3 by a quaternion
 	static Vector3 Transform(const Vector3& v, const class Quaternion& q);
 
+	/**
+	 * @brief 2ベクトル間の角度をup基準で計算
+	 */
 	static float CalcAngle(const Vector3& nowDir, const Vector3& targetDir, const Vector3& up)
 	{
 		auto tDir = targetDir;
@@ -421,28 +515,45 @@ public:
 		return angle;
 	}
 
-
+	/// ゼロベクトル
 	static const Vector3 Zero;
+	/// X単位ベクトル
 	static const Vector3 UnitX;
+	/// Y単位ベクトル
 	static const Vector3 UnitY;
+	/// Z単位ベクトル
 	static const Vector3 UnitZ;
+	/// -X単位ベクトル
 	static const Vector3 NegUnitX;
+	/// -Y単位ベクトル
 	static const Vector3 NegUnitY;
+	/// -Z単位ベクトル
 	static const Vector3 NegUnitZ;
+	/// 無限大ベクトル
 	static const Vector3 Infinity;
+	/// -無限大ベクトル
 	static const Vector3 NegInfinity;
+	/// 前方向
 	static const Vector3 Forward;
+	/// 後方向
 	static const Vector3 Back;
+	/// 左方向
 	static const Vector3 Left;
+	/// 右方向
 	static const Vector3 Right;
+	/// 上方向
 	static const Vector3 Up;
+	/// 下方向
 	static const Vector3 Down;
 };
 
-// 3x3 Matrix
+/**
+ * @brief 3x3行列
+ */
 class Matrix3
 {
 public:
+	/// 行列本体
 	float mat[3][3];
 
 	Matrix3()
@@ -455,13 +566,15 @@ public:
 		memcpy(mat, inMat, 9 * sizeof(float));
 	}
 
-	// Cast to a const float pointer
+	/**
+	 * @brief float配列として取得
+	 */
 	const float* GetAsFloatPtr() const
 	{
 		return reinterpret_cast<const float*>(&mat[0][0]);
 	}
 
-	// Matrix multiplication
+	/// 行列乗算
 	friend Matrix3 operator*(const Matrix3& left, const Matrix3& right)
 	{
 		Matrix3 retVal;
@@ -516,13 +629,16 @@ public:
 		return retVal;
 	}
 
+	/// 行列乗算代入
 	Matrix3& operator*=(const Matrix3& right)
 	{
 		*this = *this * right;
 		return *this;
 	}
 
-	// Create a scale matrix with x and y scales
+	/**
+	 * @brief X,Yスケール行列生成
+	 */
 	static Matrix3 CreateScale(float xScale, float yScale)
 	{
 		float temp[3][3] =
@@ -534,19 +650,25 @@ public:
 		return Matrix3(temp);
 	}
 
+	/**
+	 * @brief ベクトルスケール行列生成
+	 */
 	static Matrix3 CreateScale(const Vector2& scaleVector)
 	{
 		return CreateScale(scaleVector.x, scaleVector.y);
 	}
 
-	// Create a scale matrix with a uniform factor
+	/**
+	 * @brief 一様スケール行列生成
+	 */
 	static Matrix3 CreateScale(float scale)
 	{
 		return CreateScale(scale, scale);
 	}
 
-	// Create a rotation matrix about the Z axis
-	// theta is in radians
+	/**
+	 * @brief Z軸回転行列生成（ラジアン）
+	 */
 	static Matrix3 CreateRotation(float theta)
 	{
 		float temp[3][3] =
@@ -558,7 +680,9 @@ public:
 		return Matrix3(temp);
 	}
 
-	// Create a translation matrix (on the xy-plane)
+	/**
+	 * @brief 平行移動行列生成
+	 */
 	static Matrix3 CreateTranslation(const Vector2& trans)
 	{
 		float temp[3][3] =
@@ -570,13 +694,17 @@ public:
 		return Matrix3(temp);
 	}
 
+	/// 単位行列
 	static const Matrix3 Identity;
 };
 
-// 4x4 Matrix
+/**
+ * @brief 4x4行列
+ */
 class Matrix4
 {
 public:
+	/// 行列本体
 	float mat[4][4];
 
 	Matrix4()
@@ -589,13 +717,15 @@ public:
 		memcpy(mat, inMat, 16 * sizeof(float));
 	}
 
-	// Cast to a const float pointer
+	/**
+	 * @brief float配列として取得
+	 */
 	const float* GetAsFloatPtr() const
 	{
 		return reinterpret_cast<const float*>(&mat[0][0]);
 	}
 
-	// Matrix multiplication (a * b)
+	/// 行列乗算
 	friend Matrix4 operator*(const Matrix4& a, const Matrix4& b)
 	{
 		Matrix4 retVal;
@@ -702,40 +832,53 @@ public:
 		return retVal;
 	}
 
+	/// 行列乗算代入
 	Matrix4& operator*=(const Matrix4& right)
 	{
 		*this = *this * right;
 		return *this;
 	}
 
-	// Invert the matrix - super slow
+	/**
+	 * @brief 行列の逆行列を計算（低速）
+	 */
 	void Invert();
 
-	// Get the translation component of the matrix
+	/**
+	 * @brief 平行移動成分を取得
+	 */
 	Vector3 GetTranslation() const
 	{
 		return Vector3(mat[3][0], mat[3][1], mat[3][2]);
 	}
 	
-	// Get the X axis of the matrix (forward)
+	/**
+	 * @brief X軸ベクトル（forward）を取得
+	 */
 	Vector3 GetXAxis() const
 	{
 		return Vector3::Normalize(Vector3(mat[0][0], mat[0][1], mat[0][2]));
 	}
 
-	// Get the Y axis of the matrix (left)
+	/**
+	 * @brief Y軸ベクトル（left）を取得
+	 */
 	Vector3 GetYAxis() const
 	{
 		return Vector3::Normalize(Vector3(mat[1][0], mat[1][1], mat[1][2]));
 	}
 
-	// Get the Z axis of the matrix (up)
+	/**
+	 * @brief Z軸ベクトル（up）を取得
+	 */
 	Vector3 GetZAxis() const
 	{
 		return Vector3::Normalize(Vector3(mat[2][0], mat[2][1], mat[2][2]));
 	}
 
-	// Extract the scale component from the matrix
+	/**
+	 * @brief スケール成分を抽出
+	 */
 	Vector3 GetScale() const
 	{
 		Vector3 retVal;
@@ -745,7 +888,9 @@ public:
 		return retVal;
 	}
 
-	// Create a scale matrix with x, y, and z scales
+	/**
+	 * @brief X,Y,Zスケール行列生成
+	 */
 	static Matrix4 CreateScale(float xScale, float yScale, float zScale)
 	{
 		float temp[4][4] =
@@ -758,18 +903,25 @@ public:
 		return Matrix4(temp);
 	}
 
+	/**
+	 * @brief ベクトルスケール行列生成
+	 */
 	static Matrix4 CreateScale(const Vector3& scaleVector)
 	{
 		return CreateScale(scaleVector.x, scaleVector.y, scaleVector.z);
 	}
 
-	// Create a scale matrix with a uniform factor
+	/**
+	 * @brief 一様スケール行列生成
+	 */
 	static Matrix4 CreateScale(float scale)
 	{
 		return CreateScale(scale, scale, scale);
 	}
 
-	// Rotation about x-axis
+	/**
+	 * @brief X軸回転行列生成（ラジアン）
+	 */
 	static Matrix4 CreateRotationX(float theta)
 	{
 		float temp[4][4] =
@@ -782,7 +934,9 @@ public:
 		return Matrix4(temp);
 	}
 
-	// Rotation about y-axis
+	/**
+	 * @brief Y軸回転行列生成（ラジアン）
+	 */
 	static Matrix4 CreateRotationY(float theta)
 	{
 		float temp[4][4] =
@@ -795,7 +949,9 @@ public:
 		return Matrix4(temp);
 	}
 
-	// Rotation about z-axis
+	/**
+	 * @brief Z軸回転行列生成（ラジアン）
+	 */
 	static Matrix4 CreateRotationZ(float theta)
 	{
 		float temp[4][4] =
@@ -808,9 +964,14 @@ public:
 		return Matrix4(temp);
 	}
 
-	// Create a rotation matrix from a quaternion
+	/**
+	 * @brief クォータニオンからの回転行列生成
+	 */
 	static Matrix4 CreateFromQuaternion(const class Quaternion& q);
 
+	/**
+	 * @brief 平行移動行列生成
+	 */
 	static Matrix4 CreateTranslation(const Vector3& trans)
 	{
 		float temp[4][4] =
@@ -823,6 +984,9 @@ public:
 		return Matrix4(temp);
 	}
 
+	/**
+	 * @brief 視点行列生成
+	 */
 	static Matrix4 CreateLookAt(const Vector3& eye, const Vector3& target, const Vector3& up)
 	{
 		Vector3 zaxis = Vector3::Normalize(target - eye);
@@ -843,6 +1007,9 @@ public:
 		return Matrix4(temp);
 	}
 
+	/**
+	 * @brief 正射影投影行列生成
+	 */
 	static Matrix4 CreateOrtho(float _width, float _height, float _near, float _far)
 	{
 		float temp[4][4] =
@@ -855,6 +1022,9 @@ public:
 		return Matrix4(temp);
 	}
 
+	/**
+	 * @brief 視野角による透視投影行列生成
+	 */
 	static Matrix4 CreatePerspectiveFOV(float _fovY, float _width, float _height, float _near, float _far)
 	{
 		float yScale = Math::Cot(_fovY / 2.0f);
@@ -869,7 +1039,9 @@ public:
 		return Matrix4(temp);
 	}
 
-	// Create "Simple" View-Projection Matrix from Chapter 6
+	/**
+	 * @brief "シンプル" ビュー・プロジェクション行列生成
+	 */
 	static Matrix4 CreateSimpleViewProj(float width, float height)
 	{
 		float temp[4][4] =
@@ -882,16 +1054,23 @@ public:
 		return Matrix4(temp);
 	}
 	
+	/// 単位行列
 	static const Matrix4 Identity;
 };
 
-// (Unit) Quaternion
+/**
+ * @brief 単位クォータニオン
+ */
 class Quaternion
 {
 public:
+	/// X成分
 	float x;
+	/// Y成分
 	float y;
+	/// Z成分
 	float z;
+	/// W成分
 	float w;
 
 	Quaternion()
@@ -899,16 +1078,11 @@ public:
 		*this = Quaternion::Identity;
 	}
 
-	// This directly sets the quaternion components --
-	// don't use for axis/angle
 	explicit Quaternion(float inX, float inY, float inZ, float inW)
 	{
 		Set(inX, inY, inZ, inW);
 	}
 
-	// Construct the quaternion from an axis and angle
-	// It is assumed that axis is already normalized,
-	// and the angle is in radians
 	explicit Quaternion(const Vector3& axis, float angle)
 	{
 		float scalar = Math::Sin(angle / 2.0f);
@@ -918,7 +1092,9 @@ public:
 		w = Math::Cos(angle / 2.0f);
 	}
 
-	// Directly set the internal components
+	/**
+	 * @brief 成分を直接設定
+	 */
 	void Set(float inX, float inY, float inZ, float inW)
 	{
 		x = inX;
@@ -927,6 +1103,9 @@ public:
 		w = inW;
 	}
 
+	/**
+	 * @brief 共役クォータニオン
+	 */
 	void Conjugate()
 	{
 		x *= -1.0f;
@@ -934,16 +1113,25 @@ public:
 		z *= -1.0f;
 	}
 
+	/**
+	 * @brief 長さの2乗
+	 */
 	float LengthSq() const
 	{
-		return (x*x + y*y + z*z + w*w);
+		return (x * x + y * y + z * z + w * w);
 	}
 
+	/**
+	 * @brief 長さ
+	 */
 	float Length() const
 	{
 		return Math::Sqrt(LengthSq());
 	}
 
+	/**
+	 * @brief 正規化
+	 */
 	void Normalize()
 	{
 		float length = Length();
@@ -953,7 +1141,9 @@ public:
 		w /= length;
 	}
 
-	// Normalize the provided quaternion
+	/**
+	 * @brief 正規化クォータニオンを返す
+	 */
 	static Quaternion Normalize(const Quaternion& q)
 	{
 		Quaternion retVal = q;
@@ -961,7 +1151,9 @@ public:
 		return retVal;
 	}
 
-	// Linear interpolation
+	/**
+	 * @brief 線形補間
+	 */
 	static Quaternion Lerp(const Quaternion& a, const Quaternion& b, float f)
 	{
 		Quaternion retVal;
@@ -973,12 +1165,17 @@ public:
 		return retVal;
 	}
 
+	/**
+	 * @brief ドット積
+	 */
 	static float Dot(const Quaternion& a, const Quaternion& b)
 	{
 		return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
 	}
 
-	// Spherical Linear Interpolation
+	/**
+	 * @brief 球面線形補間
+	 */
 	static Quaternion Slerp(const Quaternion& a, const Quaternion& b, float f)
 	{
 		float rawCosm = Quaternion::Dot(a, b);
@@ -1000,8 +1197,6 @@ public:
 		}
 		else
 		{
-			// Use linear interpolation if the quaternions
-			// are collinear
 			scale0 = 1.0f - f;
 			scale1 = f;
 		}
@@ -1020,41 +1215,50 @@ public:
 		return retVal;
 	}
 
-	// Concatenate
-	// Rotate by q FOLLOWED BY p
+	/**
+	 * @brief クォータニオン合成（qの後にpを回転）
+	 */
 	static Quaternion Concatenate(const Quaternion& q, const Quaternion& p)
 	{
 		Quaternion retVal;
-
-		// Vector component is:
-		// ps * qv + qs * pv + pv x qv
 		Vector3 qv(q.x, q.y, q.z);
 		Vector3 pv(p.x, p.y, p.z);
 		Vector3 newVec = p.w * qv + q.w * pv + Vector3::Cross(pv, qv);
 		retVal.x = newVec.x;
 		retVal.y = newVec.y;
 		retVal.z = newVec.z;
-
-		// Scalar component is:
-		// ps * qs - pv . qv
 		retVal.w = p.w * q.w - Vector3::Dot(pv, qv);
-
 		return retVal;
 	}
 
+	/// 単位クォータニオン
 	static const Quaternion Identity;
 };
 
+/**
+ * @namespace Color
+ * @brief 標準色定数
+ */
 namespace Color
 {
+	/// 黒
 	static const Vector3 Black(0.0f, 0.0f, 0.0f);
+	/// 白
 	static const Vector3 White(1.0f, 1.0f, 1.0f);
+	/// 赤
 	static const Vector3 Red(1.0f, 0.0f, 0.0f);
+	/// 緑
 	static const Vector3 Green(0.0f, 1.0f, 0.0f);
+	/// 青
 	static const Vector3 Blue(0.0f, 0.0f, 1.0f);
+	/// 黄
 	static const Vector3 Yellow(1.0f, 1.0f, 0.0f);
+	/// 明るい黄
 	static const Vector3 LightYellow(1.0f, 1.0f, 0.88f);
+	/// 明るい青
 	static const Vector3 LightBlue(0.68f, 0.85f, 0.9f);
+	/// 明るいピンク
 	static const Vector3 LightPink(1.0f, 0.71f, 0.76f);
+	/// 明るい緑
 	static const Vector3 LightGreen(0.56f, 0.93f, 0.56f);
 }

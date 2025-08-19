@@ -6,7 +6,6 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-
 #include "RigidBodyComponent.h"
 #include "ColliderComponent.h"
 #include "Actor.h"
@@ -19,8 +18,13 @@
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 #pragma warning(default : 4099)
 
+/**
+ * @brief RigidBodyComponentのコンストラクタ
+ * @param owner 所有アクター
+ * @param updateOrder 更新順序
+ */
 RigidBodyComponent::RigidBodyComponent(Actor* owner, int updateOrder)
-	:Component(owner)
+	: Component(owner)
 	, mpMyMotionState(nullptr)
 	, mpRigitBody(nullptr)
 	, mCenter(Vector3::Zero)
@@ -36,6 +40,9 @@ RigidBodyComponent::RigidBodyComponent(Actor* owner, int updateOrder)
 	mOwner->GetGame()->GetPhysWorldEx()->AddAction(this);
 }
 
+/**
+ * @brief RigidBodyComponentのデストラクタ
+ */
 RigidBodyComponent::~RigidBodyComponent()
 {
 	if (mpRigitBody) {
@@ -50,10 +57,20 @@ RigidBodyComponent::~RigidBodyComponent()
 	mOwner->GetGame()->GetPhysWorldEx()->RemoveRigitBodyComponent(this);
 }
 
+/**
+ * @brief Bullet物理ワールドのアクション更新
+ * @param collisionWorld 衝突ワールド
+ * @param deltaTime 経過時間
+ */
 void RigidBodyComponent::updateAction(btCollisionWorld* collisionWorld, btScalar deltaTime)
 {
+	// 実装なし（必要に応じて拡張可能）
 }
 
+/**
+ * @brief 剛体の初期化処理
+ * ColliderComponentから形状・物理パラメータを取得し、btRigidBodyを生成
+ */
 void RigidBodyComponent::Start()
 {
 	btCollisionShape* colShape = nullptr;
@@ -65,7 +82,7 @@ void RigidBodyComponent::Start()
 		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(cc->GetGhostObject());
 		cc->SetIsRigidBody(true);
 
-		/// Create Dynamic Objects
+		/// 動的オブジェクト生成
 		btTransform startTransform;
 		startTransform.setIdentity();
 		auto pos = cc->GetPosition() + mCenter;
@@ -87,14 +104,14 @@ void RigidBodyComponent::Start()
 
 		btScalar mass(mMass);
 
-		//rigidbody is dynamic if and only if mass is non zero, otherwise static
+		// 質量が0でなければ動的
 		bool isDynamic = (mass > 0.00001f);
 
 		btVector3 localInertia(0, 0, 0);
 		if (isDynamic && colShape)
 			colShape->calculateLocalInertia(mass, localInertia);
 
-		//using motionstate is recommended, it provides interpolation capabilities, and only synchronizes 'active' objects
+		// MotionState推奨（補間・同期用）
 		mpMyMotionState = new btDefaultMotionState(startTransform);
 		btRigidBody::btRigidBodyConstructionInfo rbInfo(mass, mpMyMotionState, colShape, localInertia);
 		mpRigitBody = new btRigidBody(rbInfo);
@@ -112,9 +129,12 @@ void RigidBodyComponent::Start()
 	}
 }
 
+/**
+ * @brief 毎フレーム更新処理
+ * @param deltaTime 経過時間
+ */
 void RigidBodyComponent::Update(float deltaTime)
 {
-	// Base class update moves based on forward speed
 	if (mpRigitBody) {
 		btTransform trans = mpRigitBody->getWorldTransform();
 
@@ -131,10 +151,18 @@ void RigidBodyComponent::Update(float deltaTime)
 	}
 }
 
+/**
+ * @brief btRigidBodyインスタンス取得
+ * @return btRigidBodyポインタ
+ */
 btRigidBody* RigidBodyComponent::GetRigitBody() {
 	return mpRigitBody;
 }
 
+/**
+ * @brief 剛体の線形移動可能軸を設定
+ * @param vec 各軸の有効/無効 (1.0:有効, 0.0:無効)
+ */
 void RigidBodyComponent::SetLinearFactor(const Vector3& vec)
 {
 	mLinearFactor = vec;
@@ -144,6 +172,10 @@ void RigidBodyComponent::SetLinearFactor(const Vector3& vec)
 	}
 }
 
+/**
+ * @brief 剛体の回転可能軸を設定
+ * @param vec 各軸の有効/無効 (1.0:有効, 0.0:無効)
+ */
 void RigidBodyComponent::SetAngularFactor(const Vector3& vec)
 {
 	mAngularFactor = vec;
@@ -153,6 +185,10 @@ void RigidBodyComponent::SetAngularFactor(const Vector3& vec)
 	}
 }
 
+/**
+ * @brief 重力加速度ベクトルを設定
+ * @param vec 重力ベクトル
+ */
 void RigidBodyComponent::SetGravity(const Vector3& vec)
 {
 	mGravity = vec;
@@ -162,6 +198,11 @@ void RigidBodyComponent::SetGravity(const Vector3& vec)
 	}
 }
 
+/**
+ * @brief 指定位置に力を加える
+ * @param force 力ベクトル
+ * @param pos 力を加える位置（ワールド座標）
+ */
 void RigidBodyComponent::ApplyForce(const Vector3& force, const Vector3& pos)
 {
 	mForce = force;
@@ -172,6 +213,10 @@ void RigidBodyComponent::ApplyForce(const Vector3& force, const Vector3& pos)
 	}
 }
 
+/**
+ * @brief 剛体の中心にインパルス（瞬間的な力）を加える
+ * @param force インパルスベクトル
+ */
 void RigidBodyComponent::ApplyCentralImpulse(const Vector3& force)
 {
 	mForce = force;
@@ -181,6 +226,10 @@ void RigidBodyComponent::ApplyCentralImpulse(const Vector3& force)
 	}
 }
 
+/**
+ * @brief 線形速度を設定
+ * @param vec 速度ベクトル
+ */
 void RigidBodyComponent::SetLinearVelocity(const Vector3& vec)
 {
 	mLinearVelocity = vec;

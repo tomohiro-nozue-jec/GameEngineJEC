@@ -14,39 +14,46 @@
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision\CollisionDispatch\btGhostObject.h"
 
+/**
+ * @brief 静的平面コライダーコンポーネントのコンストラクタ
+ */
 StaticPlaneColliderComponent::StaticPlaneColliderComponent(Actor* owner, int updateOrder)
-	:ColliderComponent(owner, updateOrder)
+    : ColliderComponent(owner, updateOrder)
 {
 }
 
+/**
+ * @brief デストラクタ
+ */
 StaticPlaneColliderComponent::~StaticPlaneColliderComponent()
 {
 }
 
-
+/**
+ * @brief 衝突オブジェクト初期化
+ */
 void StaticPlaneColliderComponent::InitCollisionObject(const Vector3& center, const Vector3& normal, float constant)
 {
-	mCenter = center;
+    mCenter = center;
 
-	mpColShape = new btStaticPlaneShape(btVector3(normal.x, normal.y, normal.z), constant);
+    mpColShape = new btStaticPlaneShape(btVector3(normal.x, normal.y, normal.z), constant);
 
-	btTransform startTransform;
-	startTransform.setIdentity();
-	auto pos = mOwner->GetPosition() + mCenter;
-	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
-	startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
+    btTransform startTransform;
+    startTransform.setIdentity();
+    auto pos = mOwner->GetPosition() + mCenter;
+    startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
+    startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
 
-	mpGhostObject = new btPairCachingGhostObject;
-	mpGhostObject->setUserPointer((void*)this);
-	mpGhostObject->setCollisionShape(mpColShape);
+    mpGhostObject = new btPairCachingGhostObject;
+    mpGhostObject->setUserPointer((void*)this);
+    mpGhostObject->setCollisionShape(mpColShape);
 
-	if (mIsTrigger)
-		mpGhostObject->setCollisionFlags(mpGhostObject->getCollisionFlags() | btCollisionObject::CF_NO_CONTACT_RESPONSE);
-	else
-		mpGhostObject->setCollisionFlags(mpGhostObject->getCollisionFlags());
+    if (mIsTrigger)
+        mpGhostObject->setCollisionFlags(mpGhostObject->getCollisionFlags() | btCollisionObject::CF_NO_CONTACT_RESPONSE);
+    else
+        mpGhostObject->setCollisionFlags(mpGhostObject->getCollisionFlags());
 
-	mpGhostObject->setWorldTransform(startTransform);
+    mpGhostObject->setWorldTransform(startTransform);
 
-	mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject);
-
+    mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(mpGhostObject);
 }
