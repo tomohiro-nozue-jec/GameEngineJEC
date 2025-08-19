@@ -16,10 +16,11 @@
 #include "SphereColliderComponent.h"
 #include "RigidBodyComponent.h"
 
-
-//コンストラクタ
+/**
+ * @brief プレイヤーコントローラーアクターのコンストラクタ
+ */
 PlayerControllerActor::PlayerControllerActor(Game* game, Actor* parent)
-	:ControllerActor(game, parent)
+    : ControllerActor(game, parent)
 {
 }
 
