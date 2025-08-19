@@ -9,31 +9,34 @@
 #pragma once
 #include "StateMachineControllerComponent.h"
 
+/**
+ * @brief AI制御用コンポーネント
+ */
 class AIControllerComponent : public StateMachineControllerComponent
 {
 public:
-	/**
-	* コンストラクタ
-	*
-	* @param[out] owner アクターインスタンスのポインタ
-	* @param[in] updateOrder 更新処理の優先順位
-	*/
-	// (the lower the update order, the earlier the component updates)
-	AIControllerComponent(class Actor* owner, int updateOrder = 100);
+    /**
+     * @brief コンストラクタ
+     * @param owner アクターインスタンスのポインタ
+     * @param updateOrder 更新処理の優先順位
+     */
+    AIControllerComponent(class Actor* owner, int updateOrder = 100);
 
-	/**
-	* デストラクタ
-	*
-	* @param[out] game Gameインスタンスのポインタ
-	*/
-	virtual ~AIControllerComponent();
+    /**
+     * @brief デストラクタ
+     */
+    virtual ~AIControllerComponent();
 
-	template<class TStateMachine>
-	void CreateStateMachine()
-	{
-		this->RegisterState(new TStateMachine(this));
-	}
+    /**
+     * @brief 状態マシンを生成
+     * @tparam TStateMachine 状態マシンクラス
+     */
+    template<class TStateMachine>
+    void CreateStateMachine()
+    {
+        this->RegisterState(new TStateMachine(this));
+    }
 
 protected:
-
+    // メンバ変数なし
 };
