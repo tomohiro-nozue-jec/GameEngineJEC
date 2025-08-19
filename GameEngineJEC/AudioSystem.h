@@ -15,60 +15,102 @@
 // Forward declarations to avoid including FMOD header
 namespace FMOD
 {
-	class System;
-	namespace Studio
-	{
-		class Bank;
-		class EventDescription;
-		class EventInstance;
-		class System;
-		class Bus;
-	};
+    class System;
+    namespace Studio
+    {
+        class Bank;
+        class EventDescription;
+        class EventInstance;
+        class System;
+        class Bus;
+    };
 };
 
+/**
+ * @brief FMODベースのオーディオシステム
+ */
 class AudioSystem
 {
 public:
-	AudioSystem(class Game* game);
-	~AudioSystem();
+    /**
+     * @brief コンストラクタ
+     * @param game 親Gameインスタンス
+     */
+    AudioSystem(class Game* game);
+    /**
+     * @brief デストラクタ
+     */
+    ~AudioSystem();
 
-	bool Initialize();
-	void Shutdown();
+    /**
+     * @brief 初期化
+     */
+    bool Initialize();
+    /**
+     * @brief 終了処理
+     */
+    void Shutdown();
 
-	// Load/unload banks
-	void LoadBank(const std::string& name);
-	void UnloadBank(const std::string& name);
-	void UnloadAllBanks();
+    /**
+     * @brief バンクのロード
+     * @param name バンク名
+     */
+    void LoadBank(const std::string& name);
+    /**
+     * @brief バンクのアンロード
+     * @param name バンク名
+     */
+    void UnloadBank(const std::string& name);
+    /**
+     * @brief 全バンクのアンロード
+     */
+    void UnloadAllBanks();
 
-	SoundEvent PlayEvent(const std::string& name);
+    /**
+     * @brief サウンドイベント再生
+     * @param name イベント名
+     * @return サウンドイベント
+     */
+    SoundEvent PlayEvent(const std::string& name);
 
-	void Update(float deltaTime);
+    /**
+     * @brief 更新処理
+     * @param deltaTime 経過時間
+     */
+    void Update(float deltaTime);
 
-	// For positional audio
-	void SetListener(const Matrix4& viewMatrix);
-	// Control buses
-	float GetBusVolume(const std::string& name) const;
-	bool GetBusPaused(const std::string& name) const;
-	void SetBusVolume(const std::string& name, float volume);
-	void SetBusPaused(const std::string& name, bool pause);
+    /**
+     * @brief リスナー行列の設定（3D音響用）
+     * @param viewMatrix ビュー行列
+     */
+    void SetListener(const Matrix4& viewMatrix);
+
+    // バス制御
+    float GetBusVolume(const std::string& name) const;
+    bool GetBusPaused(const std::string& name) const;
+    void SetBusVolume(const std::string& name, float volume);
+    void SetBusPaused(const std::string& name, bool pause);
+
 protected:
-	friend class SoundEvent;
-	FMOD::Studio::EventInstance* GetEventInstance(unsigned int id);
-private:
-	// Tracks the next ID to use for event instances
-	static unsigned int sNextID;
+    friend class SoundEvent;
+    FMOD::Studio::EventInstance* GetEventInstance(unsigned int id);
 
-	class Game* mGame;
-	// Map of loaded banks
-	std::unordered_map<std::string, FMOD::Studio::Bank*> mBanks;
-	// Map of event name to EventDescription
-	std::unordered_map<std::string, FMOD::Studio::EventDescription*> mEvents;
-	// Map of event id to EventInstance
-	std::unordered_map<unsigned int, FMOD::Studio::EventInstance*> mEventInstances;
-	// Map of buses
-	std::unordered_map<std::string, FMOD::Studio::Bus*> mBuses;
-	// FMOD studio system
-	FMOD::Studio::System* mSystem;
-	// FMOD Low-level system (in case needed)
-	FMOD::System* mLowLevelSystem;
+private:
+    /** @brief 次に割り当てるイベントID */
+    static unsigned int sNextID;
+
+    /** @brief 親Gameインスタンス */
+    class Game* mGame;
+    /** @brief ロード済みバンク */
+    std::unordered_map<std::string, FMOD::Studio::Bank*> mBanks;
+    /** @brief イベント名→EventDescription */
+    std::unordered_map<std::string, FMOD::Studio::EventDescription*> mEvents;
+    /** @brief イベントID→EventInstance */
+    std::unordered_map<unsigned int, FMOD::Studio::EventInstance*> mEventInstances;
+    /** @brief バス名→Bus */
+    std::unordered_map<std::string, FMOD::Studio::Bus*> mBuses;
+    /** @brief FMOD Studioシステム */
+    FMOD::Studio::System* mSystem;
+    /** @brief FMOD Low-levelシステム */
+    FMOD::System* mLowLevelSystem;
 };
