@@ -9,13 +9,33 @@
 #pragma once
 #include "ColliderComponent.h"
 
+/**
+ * @brief ボックス型コライダーコンポーネント
+ */
 class BoxColliderComponent : public ColliderComponent
 {
 public:
-	BoxColliderComponent(class Actor* owner, int updateOrder = 100);
-	~BoxColliderComponent();
+    /**
+     * @brief コンストラクタ
+     * @param owner 所有するアクター
+     * @param updateOrder 更新順序
+     */
+    BoxColliderComponent(class Actor* owner, int updateOrder = 100);
 
-	void InitCollisionObject(const class Vector3& center, float x, float y, float z) override;
+    /**
+     * @brief デストラクタ
+     */
+    ~BoxColliderComponent();
+
+    /**
+     * @brief 衝突オブジェクトの初期化
+     * @param center 中心座標
+     * @param x Xサイズ
+     * @param y Yサイズ
+     * @param z Zサイズ
+     */
+    void InitCollisionObject(const class Vector3& center, float x, float y, float z) override;
 
 private:
+    // メンバ変数なし
 };
