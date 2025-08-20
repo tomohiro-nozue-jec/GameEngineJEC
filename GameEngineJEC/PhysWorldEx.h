@@ -48,6 +48,26 @@ public:
     };
 
     /**
+     * @brief レイキャストの結果を格納する構造体
+	 */
+    struct RayHitResults
+    {
+        /**
+         * @brief 衝突した数
+		 */
+        std::vector<class Actor*> mpActors{};
+        /**
+		 * @brief 衝突したコンポーネント
+         */
+        std::vector<class Component*> mpComponents{};
+
+        /**
+         * @brief 距離の2乗
+		 */
+        std::vector<float> lengthSqs{};
+    };
+
+    /**
      * @brief 物理ワールドの初期化
      * @return 成功時true
      */
@@ -133,11 +153,19 @@ public:
     void RemoveAction(class btActionInterface* controller);
 
     /**
+     * @brief レイキャストテスト（結果をコールバックで受け取る）
+     * @param from 始点
+     * @param to 終点
+     * @param rayHitResults 衝突情報を格納する構造体
+     */
+    void RayTest(const Vector3& from, const Vector3& to, RayHitResults& rayHitResults);
+
+    /**
      * @brief レイキャストテスト
      * @param from 始点
      * @param to 終点
      */
-    void RayTest(Vector3& from, Vector3& to);
+    void RayTestOne(const Vector3& from, const Vector3& to, class Actor** actor=nullptr, class Component** component= nullptr);
 
 private:
     /**
