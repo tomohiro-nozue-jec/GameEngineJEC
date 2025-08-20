@@ -5,6 +5,7 @@
 #include "SampleGame00Scene.h"
 #include "PlayerActor.h"
 #include "PlayerComponent.h"
+#include "TestComponent.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
 {
@@ -61,13 +62,25 @@ void GameScene::LoadData()
 
 		// Physics Test
 		{
-			auto a = mGame->SpawnActor<SphereActor>();
-			a->InitObject(50.f);
-			auto scm = a->CreateComponent<SphereColliderComponent>();
-			scm->InitCollisionObject(Vector3::Zero, 50.f);
-			scm->SetFriction(0.9f);
-			a->SetPosition(Vector3(0.0f, 10.0f, 550.0f));
-			auto rb = a->CreateComponent<RigidBodyComponent>();
+			{
+				auto a = mGame->SpawnActor<SphereActor>();
+				a->SetName("Sphere2");
+				a->InitObject(50.f);
+				auto scm = a->CreateComponent<SphereColliderComponent>();
+				scm->InitCollisionObject(Vector3::Zero, 50.f);
+				scm->SetFriction(0.9f);
+				a->SetPosition(Vector3(450.0f, 10.0f, 50.0f));
+				auto rb = a->CreateComponent<RigidBodyComponent>();
+			}
+			{
+				auto a = mGame->SpawnActor<SphereActor>();
+				a->SetName("Sphere1");
+				a->InitObject(50.f);
+				auto scm = a->CreateComponent<SphereColliderComponent>();
+				scm->InitCollisionObject(Vector3::Zero, 50.f);
+				scm->SetFriction(0.9f);
+				a->SetPosition(Vector3(0.0f, 10.0f, 50.0f));
+			}
 		}
 
 		{

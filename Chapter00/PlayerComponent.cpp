@@ -44,14 +44,17 @@ void PlayerComponent::Update(float deltaTime)
 
 		}
 
-		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire")
-			== EPressed)
+		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
 		{
 			auto from = mOwner->GetPosition();
-			from.z += 50.f;
-			auto to = from + mOwner->GetForward() * 100.f;
-			mOwner->GetGame()->GetPhysWorldEx()->RayTest(from, to);
-
+			auto to = from + mOwner->GetForward() * 500.f;
+#if 0
+			PhysWorldEx::RayHitResults hitResults;
+			mOwner->GetGame()->GetPhysWorldEx()->RayTest(from, to, hitResults);
+#else
+			Actor* actor = nullptr;
+			mOwner->GetGame()->GetPhysWorldEx()->RayTestOne(from, to, &actor);
+#endif
 		}
 
 

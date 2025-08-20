@@ -155,7 +155,7 @@
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <AdditionalIncludeDirectories>$(SolutionDir)External\bullet\include\bullet;$(SolutionDir)External\SDL\include;$(SolutionDir)External\GL\include;$(SolutionDir)External\SOIL\include;$(SolutionDir)External\rapidjson\include;$(SolutionDir)External\FMOD\include;$(SolutionDir)External\Effekseer\include\Effekseer;$(SolutionDir)External\Effekseer\include\EffekseerRendererGL;$(SolutionDir)External\Boost\include;$(SolutionDir)External\rxcpp;$(SolutionDir)External\recastnavigation\include\recastnavigation;$(SolutionDir)External\box2d\include\box2d;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>MaxSpeed</Optimization>
-      <DebugInformationFormat>None</DebugInformationFormat>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <FavorSizeOrSpeed>Neither</FavorSizeOrSpeed>
       <WholeProgramOptimization>false</WholeProgramOptimization>
     </ClCompile>
