@@ -166,6 +166,11 @@ public:
     void updateAction(class btCollisionWorld* collisionWorld, btScalar deltaTimeStep) override;
 
     /**
+     * @brief 位置再計算
+     */
+    void ReloadTranslate();
+
+    /**
      * @brief デバッグ描画
      * @param debugDrawer デバッグ描画インターフェース
      */

@@ -61,6 +61,18 @@ void SceneComponent::ComputeWorldTransform(bool force)
         else
             mWorldTransform = localTransform;
 
+        //CharacterMoveComponent::InitCollisionObjectの中で物理の計算結果を
+        //再度ルートコンポーネントにもどしてるので
+        //ActorのコンストラクターでCharacterMoveComponent::InitCollisionObject()をする場合は
+        //再度、ReloadTranslateでルートコンポーネント(移動、回転、拡縮）を更新するほうがよい
+        //なぜなら、アクター生成後にすぐに移動、回転、拡縮を修正しても、前述のとおり
+        //物理の計算で上書きされて無効になるから
+        auto cc = dynamic_cast<ColliderComponent*>(this);
+        if (cc)
+        {
+            cc->ReloadTranslate();
+        }
+
         // 親が変更されたら、子のマトリックスも強制的に再計算
         for (auto* child : mChilds)
         {

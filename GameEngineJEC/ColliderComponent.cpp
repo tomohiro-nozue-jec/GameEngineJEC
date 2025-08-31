@@ -57,6 +57,19 @@ void ColliderComponent::updateAction(btCollisionWorld* collisionWorld, btScalar 
 }
 
 /**
+ * @brief 位置再計算
+ */
+void ColliderComponent::ReloadTranslate()
+{
+    btTransform startTransform;
+    startTransform.setIdentity();
+    auto pos = mOwner->GetPosition() + GetCenter();
+    startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
+    startTransform.setRotation(btQuaternion(mOwner->GetRotation().x, mOwner->GetRotation().y, mOwner->GetRotation().z, mOwner->GetRotation().w));
+    GetGhostObject()->setWorldTransform(startTransform);
+}
+
+/**
  * @brief 更新処理
  */
 void ColliderComponent::Update(float deltaTime)

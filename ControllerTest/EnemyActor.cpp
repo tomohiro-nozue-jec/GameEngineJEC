@@ -30,6 +30,13 @@ EnemyActor::EnemyActor(Game* game, Actor* parent)
 				GetController()->SetState(Actor::EDead);
 		}
 	);
+
+	InitCollisionObject();
+	SetGravity(Vector3(0, 0, -980.f));
+	SetFallSpeed(10000.f);
+	SetRestitution(0.f);
+	SetForwardSpeed(100.f);
+	SetAngularSpeed(90.f);
 }
 
 //デストラクタ
