@@ -29,11 +29,6 @@ public:
     ~CharacterMoveComponent();
 
     /**
-     * @brief 初期化処理
-     */
-    void Start() override;
-
-    /**
      * @brief 更新処理
      * @param deltaTime 経過時間
      */

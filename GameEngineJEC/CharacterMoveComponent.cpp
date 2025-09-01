@@ -71,20 +71,6 @@ void CharacterMoveComponent::InitCollisionObject(float stepHeight, float slopeRa
 }
 
 /**
- * @brief 初期化処理
- */
-void CharacterMoveComponent::Start()
-{
-	//CharacterMoveComponentEx::InitCollisionObjectの中で物理の計算結果を
-	//再度ルートコンポーネントにもどしてるので
-	//ActorのコンストラクターでCharacterMoveComponentEx::InitCollisionObject()をする場合は
-	//再度、ReloadTranslateでルートコンポーネント(移動、回転、拡縮）を更新するほうがよい
-	//なぜなら、アクター生成後にすぐに移動、回転、拡縮を修正しても、前述のとおり
-	//物理の計算で上書きされて無効になるから
-    ReloadTranslate();
-}
-
-/**
  * @brief 更新処理
  */
 void CharacterMoveComponent::Update(float deltaTime)
