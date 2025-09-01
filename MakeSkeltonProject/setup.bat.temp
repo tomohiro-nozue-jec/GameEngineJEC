@@ -21,6 +21,7 @@ set output_proj=..\%input%\Chapter01.vcxproj
 for /f "delims=" %%a in (%input_proj%) do (
   set line=%%a
   set line=!line:External=..\External!
+  set line=!line:$^(SolutionDir^)$^(PlatformTarget^)\$^(Configuration^)=$^(SolutionDir^)..\External\GameEngineJEC\lib\$^(PlatformTarget^)\$^(Configuration^)!
   echo !line! >> %output_proj%
 )
 endlocal
