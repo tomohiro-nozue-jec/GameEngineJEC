@@ -133,7 +133,7 @@
       <Command> xcopy /y /d "$(SolutionDir)External\SDL\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
  xcopy /y /d "$(SolutionDir)External\GL\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
  xcopy /y /d "$(SolutionDir)External\FMOD\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
- xcopy /y /d "$(SolutionDir)$(PlatformTarget)\$(Configuration)\*.lib" "$(SolutionDir)External\GameEngineJec\lib\$(PlatformTarget)"
+ xcopy /y /d "$(SolutionDir)$(PlatformTarget)\$(Configuration)\*.lib" "$(SolutionDir)External\GameEngineJec\lib\$(PlatformTarget)\$(Configuration)"
  xcopy /y /d "$(ProjectDir)*.h" "$(SolutionDir)External\GameEngineJec\include"
 
 
@@ -169,7 +169,7 @@
       <Command> xcopy /y /d "$(SolutionDir)External\SDL\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
  xcopy /y /d "$(SolutionDir)External\GL\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
  xcopy /y /d "$(SolutionDir)External\FMOD\lib\win\$(PlatformTarget)\*.dll" "$(OutDir)"
- xcopy /y /d "$(SolutionDir)$(PlatformTarget)\$(Configuration)\*.lib" "$(SolutionDir)External\GameEngineJec\lib\$(PlatformTarget)"
+ xcopy /y /d "$(SolutionDir)$(PlatformTarget)\$(Configuration)\*.lib" "$(SolutionDir)External\GameEngineJec\lib\$(PlatformTarget)\$(Configuration)"
  xcopy /y /d "$(ProjectDir)*.h" "$(SolutionDir)External\GameEngineJec\include"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
