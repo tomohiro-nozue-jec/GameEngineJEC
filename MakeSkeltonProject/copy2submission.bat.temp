@@ -1,17 +1,40 @@
 @echo off
-echo 仮提出フォルダ名を入力してください（例：22ci0400 電子太郎）
+
+:: 仮提出フォルダ名（例：2XciXXXX）の入力を促す
+echo 仮提出フォルダ名を入力してください（例：2XciXXXX）
 :loop
+:: ユーザーからフォルダ名を入力
 set /p input=
+:: 入力が空の場合は再入力を促す
 if "%input%"=="" (
   echo 入力が空です。もう一度入力してください。
   goto loop
 )
+:: 入力されたフォルダ名を表示
 echo 入力された仮提出フォルダ名は %input% です。
+:: 仮提出フォルダが存在しなければ作成
 if not exist "..\%input%" md "..\%input%"
 
+:: 学籍番号（input）のハッシュ値（MD5）を生成し、一時ファイルに保存
+echo %input% > temp_id.txt
+certutil -hashfile temp_id.txt MD5 >> temp_hash.txt
+:: ハッシュ値のみを抽出して変数hashに格納
+for /f "skip=1 tokens=1" %%a in (temp_hash.txt) do (
+    set hash=%%a
+    goto :hashdone
+)
+:hashdone
+copy temp_hash.txt ".\Assets\%hash%.txt" /Y
+:: 一時ファイルを削除
+del temp_id.txt
+del temp_hash.txt
+
+:: 現在のディレクトリ名を取得し、currentDirに格納
 FOR /f "delims=\" %%i IN ("%cd%") DO SET currentDir=%%~nxi
 
+:: 仮提出フォルダ内の既存ディレクトリを削除
 rd /s /q "..\%input%\%currentDir%"
+:: 必要なフォルダ・ファイルを仮提出フォルダにコピー
 xcopy .\Assets          "..\%input%\%currentDir%\Assets" /Y /I /E
 xcopy .\Shaders         "..\%input%\%currentDir%\Shaders" /Y /I /E
 xcopy .\x64\Debug\*.dll "..\%input%\%currentDir%\" /Y
@@ -19,4 +42,5 @@ xcopy .\x64\Debug\*.exe "..\%input%\%currentDir%\" /Y
 xcopy .\*.cpp           "..\%input%\%currentDir%\Src\" /Y
 xcopy .\*.h             "..\%input%\%currentDir%\Src\" /Y
 
+:: 処理終了後、一時停止
 pause
