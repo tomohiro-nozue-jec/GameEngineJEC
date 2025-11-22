@@ -461,6 +461,12 @@
     <None Include="Shaders\DepthShadow.vert">
       <Filter>シェーダーアイル</Filter>
     </None>
+    <None Include="Shaders\Skinned.vert">
+      <Filter>シェーダーアイル</Filter>
+    </None>
+    <None Include="Shaders\DepthShadowSkinned.vert">
+      <Filter>シェーダーアイル</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ソースファイル">
