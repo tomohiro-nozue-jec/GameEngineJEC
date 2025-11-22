@@ -75,58 +75,60 @@ void RigidBodyComponent::Start()
 {
 	btCollisionShape* colShape = nullptr;
 	auto cc = this->GetOwner()->GetComponent<ColliderComponent>();
-	if (cc) {
-		colShape = cc->GetCollisionShape();
-		mCenter = cc->GetCenter();
-		mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(cc);
-		mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(cc->GetGhostObject());
-		cc->SetIsRigidBody(true);
-
-		/// 動的オブジェクト生成
-		btTransform startTransform;
-		startTransform.setIdentity();
-		auto pos = cc->GetPosition() + mCenter;
-		startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
-		startTransform.setRotation(btQuaternion(cc->GetRotation().x, cc->GetRotation().y, cc->GetRotation().z, cc->GetRotation().w));
-
-		auto parent = cc->GetParent();
-		if (parent) {
-			auto parentPos = parent->GetPosition();
-			auto parentRot = parent->GetRotation();
-
-			btTransform startParentTransform;
-			startParentTransform.setIdentity();
-			startParentTransform.setOrigin(btVector3(parentPos.x, parentPos.y, parentPos.z));
-			startParentTransform.setRotation(btQuaternion(parentRot.x, parentRot.y, parentRot.z, parentRot.w));
-
-			startTransform = startParentTransform * startTransform;
-		}
-
-		btScalar mass(mMass);
-
-		// 質量が0でなければ動的
-		bool isDynamic = (mass > 0.00001f);
-
-		btVector3 localInertia(0, 0, 0);
-		if (isDynamic && colShape)
-			colShape->calculateLocalInertia(mass, localInertia);
-
-		// MotionState推奨（補間・同期用）
-		mpMyMotionState = new btDefaultMotionState(startTransform);
-		btRigidBody::btRigidBodyConstructionInfo rbInfo(mass, mpMyMotionState, colShape, localInertia);
-		mpRigitBody = new btRigidBody(rbInfo);
-		mpRigitBody->setUserPointer((void*)cc);
-		mpRigitBody->setFriction(cc->GetFriction());
-		mpRigitBody->setRestitution(cc->GetRestitution());
-
-		mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
-
-		SetLinearFactor(mLinearFactor);
-		SetAngularFactor(mAngularFactor);
-		SetLinearVelocity(mLinearVelocity);
-		ApplyForce(mForce, mForcePos);
-		SetGravity(mGravity);
+	if (!cc) {
+		SDL_assert(false && "RigidBodyComponent requires ColliderComponent.");
 	}
+
+	colShape = cc->GetCollisionShape();
+	mCenter = cc->GetCenter();
+	mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(cc);
+	mOwner->GetGame()->GetPhysWorldEx()->RemoveCollisionObject(cc->GetGhostObject());
+	cc->SetIsRigidBody(true);
+
+	/// 動的オブジェクト生成
+	btTransform startTransform;
+	startTransform.setIdentity();
+	auto pos = cc->GetPosition() + mCenter;
+	startTransform.setOrigin(btVector3(pos.x, pos.y, pos.z));
+	startTransform.setRotation(btQuaternion(cc->GetRotation().x, cc->GetRotation().y, cc->GetRotation().z, cc->GetRotation().w));
+
+	auto parent = cc->GetParent();
+	if (parent) {
+		auto parentPos = parent->GetPosition();
+		auto parentRot = parent->GetRotation();
+
+		btTransform startParentTransform;
+		startParentTransform.setIdentity();
+		startParentTransform.setOrigin(btVector3(parentPos.x, parentPos.y, parentPos.z));
+		startParentTransform.setRotation(btQuaternion(parentRot.x, parentRot.y, parentRot.z, parentRot.w));
+
+		startTransform = startParentTransform * startTransform;
+	}
+
+	btScalar mass(mMass);
+
+	// 質量が0でなければ動的
+	bool isDynamic = (mass > 0.00001f);
+
+	btVector3 localInertia(0, 0, 0);
+	if (isDynamic && colShape)
+		colShape->calculateLocalInertia(mass, localInertia);
+
+	// MotionState推奨（補間・同期用）
+	mpMyMotionState = new btDefaultMotionState(startTransform);
+	btRigidBody::btRigidBodyConstructionInfo rbInfo(mass, mpMyMotionState, colShape, localInertia);
+	mpRigitBody = new btRigidBody(rbInfo);
+	mpRigitBody->setUserPointer((void*)cc);
+	mpRigitBody->setFriction(cc->GetFriction());
+	mpRigitBody->setRestitution(cc->GetRestitution());
+
+	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
+
+	SetLinearFactor(mLinearFactor);
+	SetAngularFactor(mAngularFactor);
+	SetLinearVelocity(mLinearVelocity);
+	ApplyForce(mForce, mForcePos);
+	SetGravity(mGravity);
 }
 
 /**
