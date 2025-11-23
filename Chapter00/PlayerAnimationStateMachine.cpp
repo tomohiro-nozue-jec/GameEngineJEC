@@ -10,7 +10,7 @@ void AniamtionIdle::Update(float deltaTime)
 	if (!isGround)
 	{
 		mOwner->ChangeState("JumpDown");
-		printf("AniamtionState:Jumpうほ\n");
+		printf("AniamtionState:Jump\n");
 	}
 	else if (speed > 0.001f)
 	{
@@ -37,7 +37,7 @@ void AniamtionWalk::Update(float deltaTime)
 {
 	float speed= mOwner->GetParam<float>("Speed");
 
-	if (speed >= 400.f)
+	if (speed >= 350.f)
 	{
 		mOwner->ChangeState("Run");
 		printf("AniamtionState:Run\n");
@@ -57,7 +57,7 @@ void AniamtionWalk::Update(float deltaTime)
 void AniamtionWalk::OnEnter()
 {
 	float speed = mOwner->GetParam<float>("Speed");
-	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim, speed/400.f);
+	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim);
 }
 
 void AniamtionWalk::OnExit()
@@ -68,7 +68,7 @@ void AniamtionRun::Update(float deltaTime)
 {
 	float speed = mOwner->GetParam<float>("Speed");
 
-	if (speed < 400.f)
+	if (speed < 350.f)
 	{
 		mOwner->ChangeState("Walk");
 		printf("AniamtionState:Walk\n");
@@ -78,7 +78,7 @@ void AniamtionRun::Update(float deltaTime)
 void AniamtionRun::OnEnter()
 {
 	float speed = mOwner->GetParam<float>("Speed");
-	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim, speed / 400.f);
+	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim,1.2f);
 }
 
 void AniamtionRun::OnExit()
@@ -105,7 +105,7 @@ void AniamtionBack::OnEnter()
 	float speed = mOwner->GetParam<float>("Speed");
 	if (speed < 0.f)
 		speed *= -1.f;
-	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim, speed / 400.f);
+	mOwner->GetSkeletalMeshComponent()->PlayAnimation(mAnim);
 }
 
 void AniamtionBack::OnExit()
