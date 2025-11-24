@@ -1233,6 +1233,39 @@ public:
 
 	/// 単位クォータニオン
 	static const Quaternion Identity;
+
+	/// クォータニオン乗算
+	Quaternion& operator+=(const Quaternion& right)
+	{
+		*this = Concatenate(*this, right);
+		return *this;
+	}
+
+	/// クォータニオン除算
+	Quaternion& operator-=(const Quaternion& right)
+	{
+#if 0
+		// 逆元 right^{-1} = conjugate(right) / |right|^2
+		const float len2 = right.LengthSq();
+		if (Math::NearZero(len2))
+		{
+			// 逆数が定義できない場合は何もしない（またはアサート）
+			return *this;
+		}
+
+		Quaternion inv(-right.x, -right.y, -right.z, right.w);
+		inv.x /= len2;
+		inv.y /= len2;
+		inv.z /= len2;
+		inv.w /= len2;
+#else
+		Quaternion inv = right;
+		inv.Conjugate();
+#endif
+
+		*this=  Concatenate(*this, inv);
+		return *this;
+	}
 };
 
 /**

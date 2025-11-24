@@ -50,6 +50,18 @@ ColliderComponent::~ColliderComponent()
 }
 
 /**
+ * @brief 初期化処理
+ */
+void ColliderComponent::Start()
+{
+    if (!mpColShape)
+        SDL_assert(false && "ColliderComponent::Start() mpColShape is null.Be sure to call the InitCollisionObject() before calling the Start().");
+
+    if (!mpGhostObject)
+        SDL_assert(false && "ColliderComponent::Start() mpGhostObject is null.Be sure to call the InitCollisionObject() before calling the Start().");
+}
+
+/**
  * @brief Bullet物理アクション更新
  */
 void ColliderComponent::updateAction(btCollisionWorld* collisionWorld, btScalar deltaTime)

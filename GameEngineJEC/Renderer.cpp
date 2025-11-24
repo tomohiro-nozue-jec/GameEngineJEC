@@ -242,9 +242,10 @@ void Renderer::UnloadMeshData(const std::string& fileName)
  */
 void Renderer::Draw()
 {
-    // デプスシャドウ描画
+    // 深度シャドウマップ（高解像度）への描画
     if (mIsDepthShadow)
     {
+        // 深度シャドウマップのクリア
         glBindFramebuffer(GL_FRAMEBUFFER, mDepthShadowBuffer);
         glViewport(0, 0, mDepthShadowTexture->GetHeight(), mDepthShadowTexture->GetWidth());
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
@@ -252,6 +253,7 @@ void Renderer::Draw()
         glEnable(GL_DEPTH_TEST);
         glClear(GL_DEPTH_BUFFER_BIT);
 
+        // 深度シャドウマップの描画
         mDepthShadowShader->SetActive();
         mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye + mDirLight.mDirection * (-256.f), mDepthShadowEye + mDirLight.mDirection, Vector3::UnitZ);
         mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
@@ -263,6 +265,7 @@ void Renderer::Draw()
             }
         }
 
+        // スケルタルメッシュの描画
         mDepthShadowSkinnedShader->SetActive();
         mDepthShadowSkinnedShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection);
         for (auto sk : mSkeletalMeshes)
@@ -274,8 +277,10 @@ void Renderer::Draw()
         }
     }
 
+    // 深度シャドウマップ2（低解像度）への描画
     if (mIsDepthShadow)
     {
+        // 深度シャドウマップ2のクリア
         glBindFramebuffer(GL_FRAMEBUFFER, mDepthShadowBuffer2);
         glViewport(0, 0, mDepthShadowTexture2->GetHeight(), mDepthShadowTexture2->GetWidth());
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
@@ -283,6 +288,7 @@ void Renderer::Draw()
         glEnable(GL_DEPTH_TEST);
         glClear(GL_DEPTH_BUFFER_BIT);
 
+        // 深度シャドウマップ2の描画
         mDepthShadowShader->SetActive();
         mDepthShadowShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection2);
         for (auto mc : mMeshComps)
@@ -293,6 +299,7 @@ void Renderer::Draw()
             }
         }
 
+        // スケルタルメッシュの描画
         mDepthShadowSkinnedShader->SetActive();
         mDepthShadowSkinnedShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection2);
         for (auto sk : mSkeletalMeshes)
@@ -304,7 +311,8 @@ void Renderer::Draw()
         }
     }
 
-    // ミラーテクスチャへの描画
+
+    // ミラーへの描画
     Draw3DScene(mMirrorBuffer, mMirrorView, mProjection, 0.25f);
 
     // Gバッファへの描画
@@ -317,7 +325,7 @@ void Renderer::Draw()
     glEnable(GL_BLEND);
     glBlendEquationSeparate(GL_FUNC_ADD, GL_FUNC_ADD);
     glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ZERO);
-
+    // スプライトの描画
     mSpriteShader->SetActive();
     mSpriteVerts->SetActive();
     for (auto sprite : mSprites)
@@ -328,6 +336,7 @@ void Renderer::Draw()
         }
     }
 
+    // UIの描画
     mSpriteShader->SetActive();
     mSpriteVerts->SetActive();
     for (auto ui : mGame->GetUIStack())
@@ -335,6 +344,7 @@ void Renderer::Draw()
         ui->Draw(mSpriteShader);
     }
 
+    // PrintStringの描画
     mSpriteShader->SetActive();
     mSpriteVerts->SetActive();
     for (auto ps : mGame->GetPrintStrings())
@@ -516,6 +526,7 @@ void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const 
     glEnable(GL_DEPTH_TEST);
     glDisable(GL_BLEND);
 
+    // Draw static meshes
     mMeshShader->SetActive();
     mMeshShader->SetMatrixUniform("uViewProj", view * proj);
     mMeshShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection * mDepthBiasScreen);
@@ -535,6 +546,7 @@ void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const 
         }
     }
 
+    // Draw skeletal meshes
     mSkinnedShader->SetActive();
     mSkinnedShader->SetMatrixUniform("uViewProj", view * proj);
     mSkinnedShader->SetMatrixUniform("uDepthVP", mDepthShadowView * mDepthShadowProjection * mDepthBiasScreen);
@@ -542,10 +554,13 @@ void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const 
     mMeshShader->SetMatrixUniform("uDepthVP2", mDepthShadowView * mDepthShadowProjection2 * mDepthBiasScreen);
     mDepthShadowTexture2->SetActive(2);
 
+    // Skeletal mesh用ライティング情報セット
     if (lit)
     {
         SetLightUniforms(mSkinnedShader, view);
     }
+
+    // Draw skeletal meshes
     for (auto sk : mSkeletalMeshes)
     {
         if (sk->GetVisible())
@@ -554,6 +569,7 @@ void Renderer::Draw3DScene(unsigned int framebuffer, const Matrix4& view, const 
         }
     }
 
+    // Effekseer描画
     mGame->GetEffectSystem()->SetProjectionMatrix(proj);
     mGame->GetEffectSystem()->SetCameraMatrix(view);
     mGame->GetEffectSystem()->Draw();
@@ -602,6 +618,7 @@ bool Renderer::CreateMirrorTarget()
  */
 bool Renderer::CreateDepthShadow()
 {
+    // 高解像度深度シャドウマップ作成
     {
         int width = 512 * 2;
         int height = 512 * 2;
@@ -632,6 +649,7 @@ bool Renderer::CreateDepthShadow()
         }
     }
 
+    // 低解像度深度シャドウマップ2作成
     {
         int width = 512 * 2;
         int height = 512 * 2;
@@ -661,6 +679,7 @@ bool Renderer::CreateDepthShadow()
             return false;
         }
     }
+
     return true;
 }
 
@@ -708,16 +727,19 @@ void Renderer::DrawFromGBuffer()
  */
 bool Renderer::LoadShaders()
 {
+    // スプライトシェーダーのロード
     mSpriteShader = new Shader();
     if (!mSpriteShader->Load("Shaders/Sprite.vert", "Shaders/Sprite.frag"))
     {
         return false;
     }
 
+    // スプライトシェーダーのアクティブ化とビュー投影行列の設定
     mSpriteShader->SetActive();
     Matrix4 spriteViewProj = Matrix4::CreateSimpleViewProj(mScreenWidth, mScreenHeight);
     mSpriteShader->SetMatrixUniform("uViewProj", spriteViewProj);
 
+    // デプスシャドウシェーダーのロード
     mDepthShadowShader = new Shader();
     if (!mDepthShadowShader->Load("Shaders/DepthShadow.vert", "Shaders/DepthShadow.frag"))
     {
@@ -725,12 +747,13 @@ bool Renderer::LoadShaders()
     }
     mDepthShadowShader->SetActive();
     mDepthShadowView = Matrix4::CreateLookAt(mDepthShadowEye + mDirLight.mDirection * (-256.f), mDepthShadowEye + mDirLight.mDirection, Vector3::UnitZ);
-    mDepthShadowProjection = Matrix4::CreateOrtho(1024, 1024, 0, 512 * 2);
+    mDepthShadowProjection = Matrix4::CreateOrtho(1024 * 2, 1024 * 2, 0, 1024*2);
     mDepthBiasScreen = Matrix4::CreateTranslation(Vector3(0.5f, 0.5f, 0.5f));
     mDepthBiasScreen.mat[0][0] = 0.5f;
     mDepthBiasScreen.mat[1][1] = 0.5f;
     mDepthBiasScreen.mat[2][2] = 0.5f;
 
+    // デプスシャドウスキン付きシェーダーのロード
     mDepthShadowSkinnedShader = new Shader();
     if (!mDepthShadowSkinnedShader->Load("Shaders/DepthShadowSkinned.vert", "Shaders/DepthShadow.frag"))
     {
@@ -738,8 +761,9 @@ bool Renderer::LoadShaders()
     }
     mDepthShadowSkinnedShader->SetActive();
 
-    mDepthShadowProjection2 = Matrix4::CreateOrtho(1024 * 6, 1024 * 6, 0, 1024 * 6);
-
+    // 低解像度深度シャドウマップ用投影行列の設定
+    mDepthShadowProjection2 = Matrix4::CreateOrtho(1024 * 12, 1024 * 12, 0, 1024 * 12);
+    
     mMeshShader = new Shader();
     if (!mMeshShader->Load("Shaders/Phong.vert", "Shaders/GBufferWrite.frag"))
     {
@@ -791,80 +815,80 @@ bool Renderer::LoadShaders()
 
 void Renderer::CreateSpriteVerts()
 {
-	float vertices[] = {
-		-0.5f, 0.5f, 0.f, 0.f, 0.f, 0.0f, 0.f, 0.f, // top left
-		0.5f, 0.5f, 0.f, 0.f, 0.f, 0.0f, 1.f, 0.f, // top right
-		0.5f,-0.5f, 0.f, 0.f, 0.f, 0.0f, 1.f, 1.f, // bottom right
-		-0.5f,-0.5f, 0.f, 0.f, 0.f, 0.0f, 0.f, 1.f  // bottom left
-	};
+    float vertices[] = {
+        -0.5f, 0.5f, 0.f, 0.f, 0.f, 0.0f, 0.f, 0.f, // top left
+        0.5f, 0.5f, 0.f, 0.f, 0.f, 0.0f, 1.f, 0.f, // top right
+        0.5f,-0.5f, 0.f, 0.f, 0.f, 0.0f, 1.f, 1.f, // bottom right
+        -0.5f,-0.5f, 0.f, 0.f, 0.f, 0.0f, 0.f, 1.f  // bottom left
+    };
 
-	unsigned int indices[] = {
-		0, 1, 2,
-		2, 3, 0
-	};
+    unsigned int indices[] = {
+        0, 1, 2,
+        2, 3, 0
+    };
 
-	mSpriteVerts = new VertexArray(vertices, 4, VertexArray::PosNormTex, indices, 6);
+    mSpriteVerts = new VertexArray(vertices, 4, VertexArray::PosNormTex, indices, 6);
 }
 
 void Renderer::SetLightUniforms(Shader* shader, const Matrix4& view)
 {
-	// Camera position is from inverted view
-	Matrix4 invView = view;
-	invView.Invert();
-	shader->SetVectorUniform("uCameraPos", invView.GetTranslation());
-	// Ambient light
-	shader->SetVectorUniform("uAmbientLight", mAmbientLight);
-	// Directional light
-	shader->SetVectorUniform("uDirLight.mDirection",
-		mDirLight.mDirection);
-	shader->SetVectorUniform("uDirLight.mDiffuseColor",
-		mDirLight.mDiffuseColor);
-	shader->SetVectorUniform("uDirLight.mSpecColor",
-		mDirLight.mSpecColor);
+    // Camera position is from inverted view
+    Matrix4 invView = view;
+    invView.Invert();
+    shader->SetVectorUniform("uCameraPos", invView.GetTranslation());
+    // Ambient light
+    shader->SetVectorUniform("uAmbientLight", mAmbientLight);
+    // Directional light
+    shader->SetVectorUniform("uDirLight.mDirection",
+        mDirLight.mDirection);
+    shader->SetVectorUniform("uDirLight.mDiffuseColor",
+        mDirLight.mDiffuseColor);
+    shader->SetVectorUniform("uDirLight.mSpecColor",
+        mDirLight.mSpecColor);
 }
 
 Vector3 Renderer::Unproject(const Vector3& screenPoint) const
 {
-	// Convert screenPoint to device coordinates (between -1 and +1)
-	Vector3 deviceCoord = screenPoint;
-	deviceCoord.x /= (mScreenWidth) * 0.5f;
-	deviceCoord.y /= (mScreenHeight) * 0.5f;
+    // Convert screenPoint to device coordinates (between -1 and +1)
+    Vector3 deviceCoord = screenPoint;
+    deviceCoord.x /= (mScreenWidth) * 0.5f;
+    deviceCoord.y /= (mScreenHeight) * 0.5f;
 
-	// Transform vector by unprojection matrix
-	Matrix4 unprojection = mView * mProjection;
-	unprojection.Invert();
-	return Vector3::TransformWithPerspDiv(deviceCoord, unprojection);
+    // Transform vector by unprojection matrix
+    Matrix4 unprojection = mView * mProjection;
+    unprojection.Invert();
+    return Vector3::TransformWithPerspDiv(deviceCoord, unprojection);
 }
 
 void Renderer::GetScreenDirection(Vector3& outStart, Vector3& outDir) const
 {
-	// Get start point (in center of screen on near plane)
-	Vector3 screenPoint(0.0f, 0.0f, 0.0f);
-	outStart = Unproject(screenPoint);
-	// Get end point (in center of screen, between near and far)
-	screenPoint.z = 0.9f;
-	Vector3 end = Unproject(screenPoint);
-	// Get direction vector
-	outDir = end - outStart;
-	outDir.Normalize();
+    // Get start point (in center of screen on near plane)
+    Vector3 screenPoint(0.0f, 0.0f, 0.0f);
+    outStart = Unproject(screenPoint);
+    // Get end point (in center of screen, between near and far)
+    screenPoint.z = 0.9f;
+    Vector3 end = Unproject(screenPoint);
+    // Get direction vector
+    outDir = end - outStart;
+    outDir.Normalize();
 }
 
 Texture* Renderer::GetMirrorTexture()
 {
-	return mMirrorTexture;
+    return mMirrorTexture;
 }
 
 GBuffer* Renderer::GetGBuffer()
 {
-	return mGBuffer;
+    return mGBuffer;
 }
 
 Texture* Renderer::GetDepthShadowTexture()
 {
-	return mDepthShadowTexture;
+    return mDepthShadowTexture;
 }
 
 Texture* Renderer::GetDepthShadowTexture2()
 {
-	return mDepthShadowTexture2;
+    return mDepthShadowTexture2;
 }

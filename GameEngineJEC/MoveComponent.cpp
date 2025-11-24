@@ -28,9 +28,8 @@ void MoveComponent::Update(float deltaTime)
     if (!Math::NearZero(mAngularSpeed))
     {
         Quaternion rot = mOwner->GetRotation();
-        float angle = mAngularSpeed * deltaTime;
-        Quaternion inc(Vector3::UnitZ, angle);
-        rot = Quaternion::Concatenate(rot, inc);
+        Quaternion inc(Vector3::UnitZ, mAngularSpeed * deltaTime);
+        rot += inc;
         mOwner->SetRotation(rot);
     }
 

@@ -31,6 +31,12 @@ public:
     ~ColliderComponent();
 
     /**
+     * @brief 初期化処理
+     * ColliderComponentから形状・物理パラメータを取得し、btRigidBodyを生成
+     */
+    void Start() override;
+
+    /**
      * @brief ゴーストオブジェクト取得
      * @return ゴーストオブジェクト
      */
