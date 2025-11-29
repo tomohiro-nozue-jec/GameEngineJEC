@@ -201,6 +201,8 @@
     </ClInclude>
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameScene.h" />
+    <ClInclude Include="HelloGameAbility.h" />
+    <ClInclude Include="JumpGameAbility.h" />
     <ClInclude Include="PlayerActor.h" />
     <ClInclude Include="PlayerAnimationStateMachine.h" />
     <ClInclude Include="PlayerComponent.h" />

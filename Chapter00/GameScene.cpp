@@ -7,6 +7,9 @@
 #include "PlayerComponent.h"
 #include "TestComponent.h"
 
+#include "HelloGameAbility.h"
+#include "JumpGameAbility.h" // 追加
+
 GameScene::GameScene(Game* game) : Scene(game)
 {
 }
@@ -58,6 +61,29 @@ void GameScene::LoadData()
 			auto a= mGame->SpawnActor<PlayerActor>();
 			a->SetName("Player");
 			a->CreateComponent<PlayerComponent>();
+
+			auto asc = a->CreateComponent<AbilitySystemComponent>();
+
+			// 入力タグ定義
+			const GameplayTag helloInputTag = TagManager::Get().RegisterTag("Input.Hello");
+			const GameplayTag jumpInputTag  = TagManager::Get().RegisterTag("Input.Jump");
+
+			// HelloAbility
+			GameplayAbilitySpec::AbilityFactory helloFactory = []()
+				{
+					return std::make_unique<HelloAbility>();
+				};
+			asc->AddAbilitySpec(helloFactory, 1, helloInputTag);
+
+			// JumpAbility ファクトリ（Actorをキャプチャ）
+			GameplayAbilitySpec::AbilityFactory jumpFactory = [a]()
+				{
+					return std::make_unique<JumpGameAbility>(a);
+				};
+			asc->AddAbilitySpec(jumpFactory, 1, jumpInputTag);
+
+			// 行動可能タグ
+			asc->GrantTag("State.CanAct");
 		}
 
 		// Physics Test
