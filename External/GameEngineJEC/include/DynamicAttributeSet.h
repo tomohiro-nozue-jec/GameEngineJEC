@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <string>
 #include <unordered_map>
 #include <cstdint>
@@ -6,7 +6,7 @@
 
 /**
  * @file DynamicAttributeSet.h
- * @brief ‰Â•Ï”‚Ì‘®«‚ğ–¼‘O/ID‚ÅŠÇ—‚·‚éÅ¬À‘•
+ * @brief å¯å¤‰æ•°ã®å±æ€§ã‚’åå‰/IDã§ç®¡ç†ã™ã‚‹æœ€å°å®Ÿè£…
  */
 class DynamicAttributeSet
 {
@@ -17,7 +17,7 @@ public:
         float Current{0.0f};
     };
 
-    /** @brief –¼‘O‚Å‘®«‚ğ“o˜^iŠù‘¶‚È‚ç‰½‚à‚µ‚È‚¢j */
+    /** @brief åå‰ã§å±æ€§ã‚’ç™»éŒ²ï¼ˆæ—¢å­˜ãªã‚‰ä½•ã‚‚ã—ãªã„ï¼‰ */
     uint32_t Register(const std::string& name, float baseValue)
     {
         auto it = mNameToId.find(name);
@@ -30,21 +30,21 @@ public:
         return id;
     }
 
-    /** @brief –¼‘O‚©‚çIDæ“¾i–¢“o˜^‚È‚ç0j */
+    /** @brief åå‰ã‹ã‚‰IDå–å¾—ï¼ˆæœªç™»éŒ²ãªã‚‰0ï¼‰ */
     uint32_t GetId(const std::string& name) const
     {
         auto it = mNameToId.find(name);
         return it != mNameToId.end() ? it->second : 0u;
     }
 
-    /** @brief ID‚©‚ç–¼‘Oæ“¾ */
+    /** @brief IDã‹ã‚‰åå‰å–å¾— */
     std::string GetName(uint32_t id) const
     {
         auto it = mIdToName.find(id);
         return it != mIdToName.end() ? it->second : std::string();
     }
 
-    /** @brief ’læ“¾iIDj */
+    /** @brief å€¤å–å¾—ï¼ˆIDï¼‰ */
     AttributeValue* Get(uint32_t id)
     {
         auto it = mValues.find(id);
@@ -56,7 +56,7 @@ public:
         return it != mValues.end() ? &it->second : nullptr;
     }
 
-    /** @brief ’læ“¾i–¼‘Oj */
+    /** @brief å€¤å–å¾—ï¼ˆåå‰ï¼‰ */
     AttributeValue* GetByName(const std::string& name)
     {
         return Get(GetId(name));
@@ -66,7 +66,7 @@ public:
         return Get(GetId(name));
     }
 
-    /** @brief Current‚É‰ÁZ */
+    /** @brief Currentã«åŠ ç®— */
     void AddCurrent(uint32_t id, float delta)
     {
         if (auto* v = Get(id)) v->Current += delta;
@@ -76,7 +76,7 @@ public:
         AddCurrent(GetId(name), delta);
     }
 
-    /** @brief Current‚ğİ’è */
+    /** @brief Currentã‚’è¨­å®š */
     void SetCurrent(uint32_t id, float value)
     {
         if (auto* v = Get(id)) v->Current = value;
@@ -86,13 +86,13 @@ public:
         SetCurrent(GetId(name), value);
     }
 
-    /** @brief Base‚ğİ’èi•K—v‚È‚çÄƒNƒ‰ƒ“ƒvj */
+    /** @brief Baseã‚’è¨­å®šï¼ˆå¿…è¦ãªã‚‰å†ã‚¯ãƒ©ãƒ³ãƒ—ï¼‰ */
     void SetBase(uint32_t id, float value)
     {
         if (auto* v = Get(id)) v->Base = value;
     }
 
-    /** @brief Á”ïiCurrent >= amount ‚È‚çŒ¸Z‚µ‚Ätruej */
+    /** @brief æ¶ˆè²»ï¼ˆCurrent >= amount ãªã‚‰æ¸›ç®—ã—ã¦trueï¼‰ */
     bool Consume(const std::string& name, float amount)
     {
         if (amount <= 0.0f) return true;

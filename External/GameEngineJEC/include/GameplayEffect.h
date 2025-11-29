@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <cstdint>
 #include <string>
 #include <functional>
@@ -9,36 +9,36 @@
 
 /**
  * @file GameplayEffect.h
- * @brief ‘®«•Ï‰»‚âƒŠƒLƒƒƒXƒgiƒN[ƒ‹ƒ_ƒEƒ“j‚ğ•\‚·Å¬‚ÌGameplayEffect (Dynamic attributes”Å)
+ * @brief å±æ€§å¤‰åŒ–ã‚„ãƒªã‚­ãƒ£ã‚¹ãƒˆï¼ˆã‚¯ãƒ¼ãƒ«ãƒ€ã‚¦ãƒ³ï¼‰ã‚’è¡¨ã™æœ€å°ã®GameplayEffect (Dynamic attributesç‰ˆ)
  */
 struct GameplayEffectContext
 {
-    void* SourceObject{nullptr}; /**< •t—^Œ³ƒIƒuƒWƒFƒNƒgi”CˆÓj */
+    void* SourceObject{nullptr}; /**< ä»˜ä¸å…ƒã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆï¼ˆä»»æ„ï¼‰ */
 };
 
 enum class GEAttributeOp : uint8_t { Add, Multiply, Override };
 
 struct GEAttributeModifier
 {
-    std::string Name;   /**< ‘ÎÛ‘®«–¼ */
+    std::string Name;   /**< å¯¾è±¡å±æ€§å */
     GEAttributeOp Op{GEAttributeOp::Add};
-    float Magnitude{0.0f}; /**< Add:‰ÁZ, Multiply:æZŒW”, Override:’¼Ú‘ã“ü */
+    float Magnitude{0.0f}; /**< Add:åŠ ç®—, Multiply:ä¹—ç®—ä¿‚æ•°, Override:ç›´æ¥ä»£å…¥ */
 };
 
 struct GameplayEffectSpec
 {
-    // ƒŠƒLƒƒƒXƒgi•bj
+    // ãƒªã‚­ãƒ£ã‚¹ãƒˆï¼ˆç§’ï¼‰
     float Cooldown{0.0f};
-    GameplayTag CooldownTag{ GameplayTag::Invalid() }; /**< ƒN[ƒ‹ƒ_ƒEƒ“’†‚ğ•\‚·ƒ^ƒO */
+    GameplayTag CooldownTag{ GameplayTag::Invalid() }; /**< ã‚¯ãƒ¼ãƒ«ãƒ€ã‚¦ãƒ³ä¸­ã‚’è¡¨ã™ã‚¿ã‚° */
 
-    // ‘®«•ÏXƒŠƒXƒg
+    // å±æ€§å¤‰æ›´ãƒªã‚¹ãƒˆ
     std::vector<GEAttributeModifier> Modifiers;
 
-    // •K{/ƒuƒƒbƒNƒ^ƒO
+    // å¿…é ˆ/ãƒ–ãƒ­ãƒƒã‚¯ã‚¿ã‚°
     TagContainer RequiredTags;
     TagContainer BlockedTags;
 
-    float Duration{0.0f}; /**< Œp‘±Œø‰Ê•b (0‚È‚ç‘¦) */
+    float Duration{0.0f}; /**< ç¶™ç¶šåŠ¹æœç§’ (0ãªã‚‰å³æ™‚) */
 };
 
 class GameplayEffect
@@ -46,19 +46,19 @@ class GameplayEffect
 public:
     explicit GameplayEffect(const GameplayEffectSpec& spec) : mSpec(spec) {}
 
-    /** @brief ‘¦“K—p•”•ª‚Ì‚İˆ— (Duration>0 ‚ÌŒp‘±‚ÍASC‘¤‚ÅŠÇ—) */
+    /** @brief å³æ™‚é©ç”¨éƒ¨åˆ†ã®ã¿å‡¦ç† (Duration>0 ã®ç¶™ç¶šã¯ASCå´ã§ç®¡ç†) */
     bool ApplyInstant(TagContainer& ownerTags, DynamicAttributeSet& attributes) const
     {
-        // ƒ^ƒO—vŒ
+        // ã‚¿ã‚°è¦ä»¶
         if (!ownerTags.HasAll(mSpec.RequiredTags)) return false;
         if (ownerTags.HasAny(mSpec.BlockedTags)) return false;
         if (mSpec.CooldownTag.IsValid() && ownerTags.HasTag(mSpec.CooldownTag)) return false;
 
-        // ‘®«Cü
+        // å±æ€§ä¿®é£¾
         for (const auto& mod : mSpec.Modifiers)
         {
             auto* val = attributes.GetByName(mod.Name);
-            if (!val) continue; // –¢“o˜^‚È‚çƒXƒLƒbƒvi‰^—p‚Å–‘O“o˜^„§j
+            if (!val) continue; // æœªç™»éŒ²ãªã‚‰ã‚¹ã‚­ãƒƒãƒ—ï¼ˆé‹ç”¨ã§äº‹å‰ç™»éŒ²æ¨å¥¨ï¼‰
             switch (mod.Op)
             {
             case GEAttributeOp::Add:
@@ -73,7 +73,7 @@ public:
             }
         }
 
-        // ƒN[ƒ‹ƒ_ƒEƒ“ƒ^ƒO•t—^iŒp‘±ŠÇ—‚ÍASCj
+        // ã‚¯ãƒ¼ãƒ«ãƒ€ã‚¦ãƒ³ã‚¿ã‚°ä»˜ä¸ï¼ˆç¶™ç¶šç®¡ç†ã¯ASCï¼‰
         if (mSpec.CooldownTag.IsValid() && mSpec.Cooldown > 0.0f)
         {
             ownerTags.AddTag(mSpec.CooldownTag);
