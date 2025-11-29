@@ -194,6 +194,7 @@
     <None Include="Shaders\Sprite.vert" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AbilitySystemComponent.cpp" />
     <ClCompile Include="Actor.cpp" />
     <ClCompile Include="AIControllerActor.cpp" />
     <ClCompile Include="AIControllerComponent.cpp">
@@ -267,6 +268,7 @@
     <ClCompile Include="SpriteComponent.cpp" />
     <ClCompile Include="StateMachineControllerComponent.cpp" />
     <ClCompile Include="StaticPlaneColliderComponent.cpp" />
+    <ClCompile Include="TagManager.cpp" />
     <ClCompile Include="TargetComponent.cpp" />
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="TimeLineComponent.cpp" />
@@ -274,6 +276,7 @@
     <ClCompile Include="VertexArray.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AbilitySystemComponent.h" />
     <ClInclude Include="Actor.h" />
     <ClInclude Include="AIControllerActor.h" />
     <ClInclude Include="AIControllerComponent.h">
@@ -290,6 +293,8 @@
     <ClInclude Include="CharacterMoveComponent.h" />
     <ClInclude Include="Collider2DComponent.h" />
     <ClInclude Include="ControllerActor.h" />
+    <ClInclude Include="GameplayAbility.h" />
+    <ClInclude Include="GameplayAbilitySpec.h" />
     <ClInclude Include="InputComponent.h">
       <SubType>
       </SubType>
@@ -349,6 +354,8 @@
     <ClInclude Include="SpriteComponent.h" />
     <ClInclude Include="StateMachineControllerComponent.h" />
     <ClInclude Include="StaticPlaneColliderComponent.h" />
+    <ClInclude Include="TagContainer.h" />
+    <ClInclude Include="TagManager.h" />
     <ClInclude Include="TargetComponent.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="TimeLineComponent.h" />

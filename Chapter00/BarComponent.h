@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "Component.h"
+#include "GameEngineJEC.h"
 
 class BarComponent : public Component
 {

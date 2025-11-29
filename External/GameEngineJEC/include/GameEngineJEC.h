@@ -59,8 +59,9 @@
 #include "CharacterMoveComponent.h"
 #include "InputComponent.h"
 #include "TimeLineComponent.h"
+#include "AbilitySystemComponent.h"
 
-
+//System
 #include "Renderer.h"
 #include "EffectSystem.h"
 #include "InputSystem.h"
@@ -68,6 +69,7 @@
 #include "GBuffer.h"
 #include "MirrorCamera.h"
 
+// Mesh & Animation
 #include "Mesh.h"
 #include "VertexArray.h"
 #include "Texture.h"
@@ -78,25 +80,33 @@
 #include "PauseMenu.h"
 #include "StateMachine.h"
 
+// UI
 #include "UIScreen.h"
 #include "HUD.h"
+
+// GameAbilitySystem
+#include "TagManager.h"
+#include "TagContainer.h"
+#include "GameplayAbility.h"
+#include "GameplayAbilitySpec.h"
 
 #include "PhysWorldEx.h"
 #pragma warning(disable : 4099)
 #include "PhysBox2D.h"
 #pragma warning(default : 4099)
 
+// SoundEvent
 #include "SoundEvent.h"
 
+// Font & PrintString
 #include "Font.h"
 #include "PrintString.h"
 
-//Bullet
+// BulletPhysics
 #pragma warning(disable : 4099)
 #include "btBulletDynamicsCommon.h"
 #include "BulletDynamics\Character\btKinematicCharacterController.h"
 #pragma warning(default : 4099)
-
 
 //RxCPP
 #include "rx.hpp"

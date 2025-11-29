@@ -36,12 +36,14 @@ void PlayerComponent::Update(float deltaTime)
 		if (!mpCharaCtrlComp->OnGround()) { angularSpeed *= 0.25f; }
 		mpCharaCtrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
 
-		// ジャンプ
-		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump")
-			== EPressed && mpCharaCtrlComp->OnGround())
+		// ジャンプ (旧直接制御削除)
+		// if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump") == EPressed && mpCharaCtrlComp->OnGround()) { ... }
+		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump") == EPressed)
 		{
-			mpCharaCtrlComp->ApplyImpulse(Vector3(0.f, 0.f, 600.f));
-
+			if (auto asc = mOwner->GetComponent<AbilitySystemComponent>())
+			{
+				asc->TryActivateAbilityByInputTag("Input.Jump");
+			}
 		}
 
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
@@ -55,6 +57,13 @@ void PlayerComponent::Update(float deltaTime)
 			Actor* actor = nullptr;
 			mOwner->GetGame()->GetPhysWorldEx()->RayTestOne(from, to, &actor);
 #endif
+
+			auto asc = mOwner->GetComponent<AbilitySystemComponent>();
+			if (asc)
+			{
+				asc->TryActivateAbilityByInputTag("Input.Hello");
+			}
+
 		}
 
 

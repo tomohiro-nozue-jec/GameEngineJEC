@@ -208,6 +208,12 @@
     <ClCompile Include="TimeLineComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
+    <ClCompile Include="TagManager.cpp">
+      <Filter>ソースファイル\GameAbilitySystem</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilitySystemComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EffectSystem.h">
@@ -423,6 +429,21 @@
     <ClInclude Include="TimeLineComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
+    <ClInclude Include="TagManager.h">
+      <Filter>ヘッダーファイル\GameAbilitySystem</Filter>
+    </ClInclude>
+    <ClInclude Include="TagContainer.h">
+      <Filter>ヘッダーファイル\GameAbilitySystem</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayAbility.h">
+      <Filter>ヘッダーファイル\GameAbilitySystem</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilitySystemComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayAbilitySpec.h">
+      <Filter>ヘッダーファイル\GameAbilitySystem</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\BasicMesh.frag">
@@ -504,6 +525,12 @@
     </Filter>
     <Filter Include="ソースファイル\UI">
       <UniqueIdentifier>{21bd8c1d-2e2a-4b24-bf45-aa87321933e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\GameAbilitySystem">
+      <UniqueIdentifier>{3ce5f9b1-7afd-42b0-a5a3-4cbfab3073fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\GameAbilitySystem">
+      <UniqueIdentifier>{9e513f40-2182-40a6-9334-98f92e20b7ba}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

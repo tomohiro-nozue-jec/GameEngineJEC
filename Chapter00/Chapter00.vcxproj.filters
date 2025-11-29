@@ -81,6 +81,12 @@
     <Filter Include="ソースファイル\Actor">
       <UniqueIdentifier>{f9f68272-faa1-4669-9422-e4b8536f6f8e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソースファイル\GameAbility">
+      <UniqueIdentifier>{31eea821-fb77-43a8-8143-3dce72c1e1bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\GameAbility">
+      <UniqueIdentifier>{eb2a7233-ac10-430b-be01-a2d1b121a217}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameScene.h">
@@ -130,6 +136,12 @@
     </ClInclude>
     <ClInclude Include="TimeLineTestScene.h">
       <Filter>ヘッダーファイル\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="HelloGameAbility.h">
+      <Filter>ヘッダーファイル\GameAbility</Filter>
+    </ClInclude>
+    <ClInclude Include="JumpGameAbility.h">
+      <Filter>ヘッダーファイル\GameAbility</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
