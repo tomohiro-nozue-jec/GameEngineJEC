@@ -72,27 +72,15 @@ void GameScene::LoadData()
 			const GameplayTag hello2InputTag = TagManager::Get().RegisterTag("Input.Hello2");
 			const GameplayTag jumpInputTag   = TagManager::Get().RegisterTag("Input.Jump");
 
-			// HelloAbility (ASCキャプチャ)
-			GameplayAbilitySpec::AbilityFactory helloFactory = [asc]()
-				{
-					return std::make_unique<HelloAbility>(asc);
-				};
-			asc->AddAbilitySpec(helloFactory, 1, helloInputTag);
+			// HelloAbility
+            asc->AddAbility<HelloAbility>(1, helloInputTag, asc);
 
-			// Hello2Ability
-			GameplayAbilitySpec::AbilityFactory hello2Factory = [asc]()
-				{
-					return std::make_unique<Hello2Ability>(asc);
-				};
-			asc->AddAbilitySpec(hello2Factory, 1, hello2InputTag);
+            // Hello2Ability
+            asc->AddAbility<Hello2Ability>(1, hello2InputTag, asc);
 
+            // JumpAbility（Actor渡し）
+            asc->AddAbility<JumpGameAbility>(1, jumpInputTag, a);
 
-			// JumpAbility ファクトリ（Actorをキャプチャ）
-			GameplayAbilitySpec::AbilityFactory jumpFactory = [a]()
-				{
-					return std::make_unique<JumpGameAbility>(a);
-				};
-			asc->AddAbilitySpec(jumpFactory, 1, jumpInputTag);
 
 			// 行動可能タグ
 			asc->GrantTag("State.CanAct");

@@ -51,6 +51,31 @@ public:
     /** @brief 入力タグに一致する Spec を検索する */
     GameplayAbilitySpec* FindSpecByInputTag(const GameplayTag& tag);
 
+    /**
+     * @brief Ability を特定のクラスで生成して付与するテンプレート関数
+     * @tparam T Ability クラス
+     * @tparam Args 可変引数テンプレート（コンストラクタ引数）
+     * @param level 能力レベル（将来拡張用）
+     * @param inputTag 入力バインド用タグ
+     * @param args コンストラクタ引数
+     * @return 付与した Spec のハンドル
+     */
+    template <typename T, typename... Args>
+    GameplayAbilitySpecHandle AddAbility(int level, GameplayTag inputTag, Args&&... args)
+    {
+        // コンストラクタ引数をタプルに保持してラムダ内で展開（発動時に生成）
+        auto tupleArgs = std::make_tuple(std::forward<Args>(args)...);
+        GameplayAbilitySpec::AbilityFactory factory =
+            [tupleArgs]() mutable
+            {
+                return std::apply([](auto&&... unpack)
+                {
+                    return std::make_unique<T>(std::forward<decltype(unpack)>(unpack)...);
+                }, tupleArgs);
+            };
+        return AddAbilitySpec(factory, level, inputTag);
+    }
+
     // --- Activate ---
     /** @brief Abilityタグで発動を試みる */
     bool TryActivateAbilityByTag(const std::string& tagPath);
