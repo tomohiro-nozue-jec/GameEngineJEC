@@ -89,6 +89,8 @@
 #include "TagContainer.h"
 #include "GameplayAbility.h"
 #include "GameplayAbilitySpec.h"
+#include "GameplayEffect.h"
+#include "DynamicAttributeSet.h"
 
 #include "PhysWorldEx.h"
 #pragma warning(disable : 4099)

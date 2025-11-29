@@ -4,12 +4,12 @@
 
 /**
  * @file AbilitySystemComponent.cpp
- * @brief AbilitySystemComponent の実装（Factory＋ActiveInstance 方式）
+ * @brief ASC 実装 (Dynamic Attributes + Effects + Cooldowns)
  */
 
 GameplayAbilitySpecHandle AbilitySystemComponent::AddAbilitySpec(GameplayAbilitySpec::AbilityFactory factory, int level, GameplayTag inputTag)
 {
-    // Ability「クラス」（工場）をSpecとして付与
+    // Ability「クラス」（Factory）をSpecとして付与し、ハンドルを返す
     GameplayAbilitySpec spec;
     spec.Handle = GameplayAbilitySpecHandle{ ++mNextSpecId };
     spec.Factory = std::move(factory);
@@ -32,37 +32,12 @@ GameplayAbilitySpec* AbilitySystemComponent::FindSpecByInputTag(const GameplayTa
     return nullptr;
 }
 
-GameplayAbilitySpec* AbilitySystemComponent::FindSpecByAbilityTag(const GameplayTag& tag)
-{
-    // ActiveInstance の AbilityTags で検索（最小仕様）
-    for (auto& s : mSpecs)
-    {
-        if (s.ActiveInstance && s.ActiveInstance->AbilityTags.HasTag(tag))
-        {
-            return &s;
-        }
-    }
-    return nullptr;
-}
-
 bool AbilitySystemComponent::TryActivateAbilityByTag(const std::string& tagPath)
 {
-    // Abilityタグで発動
+    // Abilityタグで発動（ActiveInstanceを生成してタグ一致なら起動）
     const GameplayTag tag = TagManager::Get().GetTag(tagPath);
     if (!tag.IsValid()) return false;
 
-    // 既にActiveなSpecから検索（再発動/再起動が必要ならここで扱う）
-    if (auto* spec = FindSpecByAbilityTag(tag))
-    {
-        if (spec->ActiveInstance && spec->ActiveInstance->CanActivate(mOwnedTags))
-        {
-            spec->ActiveInstance->Activate();
-            spec->bActive = true;
-            return true;
-        }
-    }
-
-    // 未アクティブならFactoryから生成して起動
     for (auto& s : mSpecs)
     {
         if (!s.ActiveInstance && s.Factory)
@@ -71,7 +46,6 @@ bool AbilitySystemComponent::TryActivateAbilityByTag(const std::string& tagPath)
             if (!s.ActiveInstance) continue;
             if (!s.ActiveInstance->AbilityTags.HasTag(tag))
             {
-                // タグが合わなければ破棄
                 s.ActiveInstance.reset();
                 continue;
             }
@@ -81,7 +55,6 @@ bool AbilitySystemComponent::TryActivateAbilityByTag(const std::string& tagPath)
                 s.bActive = true;
                 return true;
             }
-            // 失敗ならインスタンスを破棄
             s.ActiveInstance.reset();
         }
     }
@@ -105,7 +78,6 @@ bool AbilitySystemComponent::TryActivateAbilityByInputTag(const std::string& inp
             spec->bActive = true;
             return true;
         }
-        // 失敗時は破棄
         if (spec->ActiveInstance && !spec->bActive)
         {
             spec->ActiveInstance.reset();
@@ -116,13 +88,51 @@ bool AbilitySystemComponent::TryActivateAbilityByInputTag(const std::string& inp
 
 void AbilitySystemComponent::Update(float deltaTime)
 {
-    // 発動中のAbilityのみTick
+    // 毎フレーム更新: クールダウン時間を減算し、発動中Abilityを更新
     Component::Update(deltaTime);
+    UpdateCooldowns(deltaTime);
     for (auto& spec : mSpecs)
     {
         if (spec.bActive && spec.ActiveInstance)
         {
             spec.ActiveInstance->Update(deltaTime);
         }
+    }
+}
+
+bool AbilitySystemComponent::ApplyEffect(const GameplayEffect& effect)
+{
+    // GE適用（属性変更 ＋ 必要ならクールダウン開始）
+    const auto& spec = effect.GetSpec();
+    bool ok = effect.ApplyInstant(mOwnedTags, mAttributes);
+    if (ok && spec.CooldownTag.IsValid() && spec.Cooldown > 0.0f)
+    {
+        StartCooldown(spec.CooldownTag, spec.Cooldown);
+    }
+    return ok;
+}
+
+void AbilitySystemComponent::StartCooldown(GameplayTag cooldownTag, float durationSec)
+{
+    // クールダウンタグの残り秒を登録
+    mCooldownTimers[cooldownTag.GetId()] = durationSec;
+}
+
+void AbilitySystemComponent::UpdateCooldowns(float deltaTime)
+{
+    // タイマー減算し、0以下になったタグを解除
+    std::vector<uint32_t> toClear;
+    for (auto& kv : mCooldownTimers)
+    {
+        kv.second -= deltaTime;
+        if (kv.second <= 0.0f)
+        {
+            toClear.push_back(kv.first);
+        }
+    }
+    for (auto id : toClear)
+    {
+        mCooldownTimers.erase(id);
+        mOwnedTags.RemoveTag(GameplayTag(id));
     }
 }
