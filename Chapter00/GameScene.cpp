@@ -70,6 +70,7 @@ void GameScene::LoadData()
 			// 入力タグ定義
 			const GameplayTag helloInputTag  = TagManager::Get().RegisterTag("Input.Hello");
 			const GameplayTag hello2InputTag = TagManager::Get().RegisterTag("Input.Hello2");
+			const GameplayTag fireInputTag = TagManager::Get().RegisterTag("Input.Fire");
 			const GameplayTag jumpInputTag   = TagManager::Get().RegisterTag("Input.Jump");
 
 			// HelloAbility
@@ -78,9 +79,11 @@ void GameScene::LoadData()
             // Hello2Ability
             asc->AddAbility<Hello2Ability>(1, hello2InputTag, asc);
 
-            // JumpAbility（Actor渡し）
-            asc->AddAbility<JumpGameAbility>(1, jumpInputTag, a);
+			// FireAbilit
+			asc->AddAbility<FireGameAbility>(1, fireInputTag, asc);
 
+            // JumpAbility
+            asc->AddAbility<JumpGameAbility>(1, jumpInputTag, asc);
 
 			// 行動可能タグ
 			asc->GrantTag("State.CanAct");

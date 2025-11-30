@@ -6,6 +6,7 @@ PlayerComponent::PlayerComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
 	, mpCharaCtrlComp(nullptr)
 	, mpAnimCtrComp(nullptr)
+	, mpAbilitySysComp(nullptr)
 {
 }
 
@@ -19,6 +20,7 @@ void PlayerComponent::Start()
 {
 	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponent>();
 	mpAnimCtrComp = GetOwner()->GetComponent<AnimationControllerComponent>();
+	mpAbilitySysComp = GetOwner()->GetComponent<AbilitySystemComponent>();
 }
 
 //更新処理
@@ -36,21 +38,14 @@ void PlayerComponent::Update(float deltaTime)
 		if (!mpCharaCtrlComp->OnGround()) { angularSpeed *= 0.25f; }
 		mpCharaCtrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
 
-		// ジャンプ (旧直接制御削除)
-		// if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump") == EPressed && mpCharaCtrlComp->OnGround()) { ... }
+		// ジャンプ（入力ID/タグはUE5準拠でタグ発動のみに統一)
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump") == EPressed)
 		{
-			if (auto asc = mOwner->GetComponent<AbilitySystemComponent>())
+			if (mpAbilitySysComp)
 			{
-				asc->TryActivateAbilityByInputTag("Input.Jump");
+				mpAbilitySysComp->TryActivateAbilityByTag("Ability.Movement.Jump");
+				mpAbilitySysComp->TryActivateAbilityByTag("Ability.Movement.Hello2");
 			}
-
-			auto asc = mOwner->GetComponent<AbilitySystemComponent>();
-			if (asc)
-			{
-				asc->TryActivateAbilityByInputTag("Input.Hello2");
-			}
-
 		}
 
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
@@ -65,14 +60,12 @@ void PlayerComponent::Update(float deltaTime)
 			mOwner->GetGame()->GetPhysWorldEx()->RayTestOne(from, to, &actor);
 #endif
 
-			auto asc = mOwner->GetComponent<AbilitySystemComponent>();
-			if (asc)
+			if (mpAbilitySysComp)
 			{
-				asc->TryActivateAbilityByInputTag("Input.Hello");
+				mpAbilitySysComp->TryActivateAbilityByTag("Ability.Movement.Hello");
+				mpAbilitySysComp->TryActivateAbilityByTag("Ability.Movement.Fire");
 			}
-
 		}
-
 
 		if (mpAnimCtrComp)
 		{
