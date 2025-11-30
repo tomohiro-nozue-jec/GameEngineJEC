@@ -64,23 +64,23 @@ void GameScene::LoadData()
 
 			auto asc = a->CreateComponent<AbilitySystemComponent>();
 
+			// MP初期登録（共有リソース）
+			asc->GetAttributeSet().Register("MP", 100.0f);
+
 			// 入力タグ定義
-			const GameplayTag helloInputTag = TagManager::Get().RegisterTag("Input.Hello");
-			const GameplayTag jumpInputTag  = TagManager::Get().RegisterTag("Input.Jump");
+			const GameplayTag helloInputTag  = TagManager::Get().RegisterTag("Input.Hello");
+			const GameplayTag hello2InputTag = TagManager::Get().RegisterTag("Input.Hello2");
+			const GameplayTag jumpInputTag   = TagManager::Get().RegisterTag("Input.Jump");
 
 			// HelloAbility
-			GameplayAbilitySpec::AbilityFactory helloFactory = []()
-				{
-					return std::make_unique<HelloAbility>();
-				};
-			asc->AddAbilitySpec(helloFactory, 1, helloInputTag);
+            asc->AddAbility<HelloAbility>(1, helloInputTag, asc);
 
-			// JumpAbility ファクトリ（Actorをキャプチャ）
-			GameplayAbilitySpec::AbilityFactory jumpFactory = [a]()
-				{
-					return std::make_unique<JumpGameAbility>(a);
-				};
-			asc->AddAbilitySpec(jumpFactory, 1, jumpInputTag);
+            // Hello2Ability
+            asc->AddAbility<Hello2Ability>(1, hello2InputTag, asc);
+
+            // JumpAbility（Actor渡し）
+            asc->AddAbility<JumpGameAbility>(1, jumpInputTag, a);
+
 
 			// 行動可能タグ
 			asc->GrantTag("State.CanAct");

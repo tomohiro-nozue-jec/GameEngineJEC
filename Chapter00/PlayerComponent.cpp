@@ -44,6 +44,13 @@ void PlayerComponent::Update(float deltaTime)
 			{
 				asc->TryActivateAbilityByInputTag("Input.Jump");
 			}
+
+			auto asc = mOwner->GetComponent<AbilitySystemComponent>();
+			if (asc)
+			{
+				asc->TryActivateAbilityByInputTag("Input.Hello2");
+			}
+
 		}
 
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
