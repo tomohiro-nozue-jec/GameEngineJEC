@@ -85,4 +85,5 @@ public:
 protected:
 	class CharacterMoveComponent* mpCharaCtrlComp;
 	class AnimationControllerComponent* mpAnimCtrComp;
+	class AbilitySystemComponent* mpAbilitySysComp;
 };

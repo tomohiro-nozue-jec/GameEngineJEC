@@ -42,45 +42,29 @@ public:
      * @brief Ability を Spec として付与する
      * @param factory Ability 生成用ファクトリ
      * @param level 能力レベル（将来拡張用）
-     * @param inputTag 入力バインド用タグ
+     * @param inputTag 入力バインド用タグ（UE5準拠ではID推奨。ここでは保持のみ）
      * @return 付与した Spec のハンドル
      */
     GameplayAbilitySpecHandle AddAbilitySpec(GameplayAbilitySpec::AbilityFactory factory, int level = 1, GameplayTag inputTag = GameplayTag::Invalid());
     /** @brief 指定ハンドルの Spec を削除する */
     void RemoveAbilitySpec(GameplayAbilitySpecHandle handle);
-    /** @brief 入力タグに一致する Spec を検索する */
-    GameplayAbilitySpec* FindSpecByInputTag(const GameplayTag& tag);
 
-    /**
-     * @brief Ability を特定のクラスで生成して付与するテンプレート関数
-     * @tparam T Ability クラス
-     * @tparam Args 可変引数テンプレート（コンストラクタ引数）
-     * @param level 能力レベル（将来拡張用）
-     * @param inputTag 入力バインド用タグ
-     * @param args コンストラクタ引数
-     * @return 付与した Spec のハンドル
-     */
+    // 簡易テンプレート: Ability型と引数で登録（既存コード互換維持）
     template <typename T, typename... Args>
     GameplayAbilitySpecHandle AddAbility(int level, GameplayTag inputTag, Args&&... args)
     {
-        // コンストラクタ引数をタプルに保持してラムダ内で展開（発動時に生成）
         auto tupleArgs = std::make_tuple(std::forward<Args>(args)...);
-        GameplayAbilitySpec::AbilityFactory factory =
-            [tupleArgs]() mutable
-            {
-                return std::apply([](auto&&... unpack)
-                {
-                    return std::make_unique<T>(std::forward<decltype(unpack)>(unpack)...);
-                }, tupleArgs);
-            };
+        GameplayAbilitySpec::AbilityFactory factory = [tupleArgs]() mutable {
+            return std::apply([](auto&&... unpack) {
+                return std::make_unique<T>(std::forward<decltype(unpack)>(unpack)...);
+            }, tupleArgs);
+        };
         return AddAbilitySpec(factory, level, inputTag);
     }
 
     // --- Activate ---
-    /** @brief Abilityタグで発動を試みる */
+    /** @brief Abilityタグで発動を試みる（UE5: TryActivateAbilitiesByTag 相当） */
     bool TryActivateAbilityByTag(const std::string& tagPath);
-    /** @brief 入力タグで発動を試みる */
-    bool TryActivateAbilityByInputTag(const std::string& inputTagPath);
 
     // --- Update ---
     /** @brief 毎フレーム更新（発動中Abilityの更新＋クールダウン更新） */

@@ -1,75 +1,67 @@
 ﻿#pragma once
+#include "Component.h"
 #include "GameEngineJec.h"
-#include "AbilitySystemComponent.h"
-#include "GameplayEffect.h"
-#include "TagManager.h"
 
 /**
- * @brief ジャンプ処理を行う Ability（CooldownTag を使用）
+ * @brief ジャンプ処理 Ability (UE5風: ASC参照で遅延情報取得 + CooldownTag)
  */
 class JumpGameAbility : public GameplayAbility
 {
 public:
-    explicit JumpGameAbility(Actor* owner)
-        : mOwner(owner)
+    /**
+     * @brief コンストラクタ（ASCを受け取り、所有Actor/MoveComponentは必要時に取得）
+     * @param asc AbilitySystemComponent 参照
+     */
+    explicit JumpGameAbility(AbilitySystemComponent* asc)
+        : mASC(asc)
     {
-        // 機能識別タグ
-        AbilityTags.AddTag("Ability.Movement.Jump");
-        // 必須タグ（行動可能）
+        AbilityTags.AddTag("Ability.Movement.Jump"); // TagContainer::AddTagで内部的にRegister
         RequiredTags.AddTag("State.CanAct");
-        // 発動禁止タグ（スタンなど）
         BlockTags.AddTag("State.Stunned");
-
-        mMove = mOwner ? mOwner->GetComponent<CharacterMoveComponent>() : nullptr;
-        mASC  = mOwner ? mOwner->GetComponent<AbilitySystemComponent>() : nullptr;
-
-        // ジャンプ用クールダウンタグ（未登録なら登録）
         mCooldownTag = TagManager::Get().RegisterTag("Cooldown.Ability.Jump");
+        mOwner = mASC ? mASC->GetOwner() : nullptr;
+        mCMC   = mOwner ? mOwner->GetComponent<CharacterMoveComponent>() : nullptr;
     }
 
-    // 公開設定：クールダウン秒数
-    float CooldownSeconds{ 3.f };
+    float CooldownSeconds{ 3.f }; /**< クールダウン秒数 */
 
     bool CanActivate(const TagContainer& ownerTags) const override
     {
-        // 基本タグ判定（Required/Blocked）
         if (!GameplayAbility::CanActivate(ownerTags)) return false;
-
-        // クールダウン中なら不可（ASCの所持タグにあるか）
-        if (mASC && mCooldownTag.IsValid() && mASC->GetOwnedTags().HasTag(mCooldownTag)) return false;
-
-        // 地面にいるか
-        if (!mMove || !mMove->OnGround()) return false;
-
+        if (!mASC) return false;
+        // クールダウンタグ所持中は不可
+        if (mCooldownTag.IsValid() && mASC->GetOwnedTags().HasTag(mCooldownTag)) return false;
+        // MoveComponentが未取得なら再取得試行
+        if (!mCMC && mASC) { const_cast<JumpGameAbility*>(this)->TryResolveComponents(); }
+        if (!mCMC || !mCMC->OnGround()) return false;
         return true;
     }
 
     void Activate() override
     {
-        if (!mMove || !mASC) return;
+        if (!mASC) return;
+        if (!mCMC) TryResolveComponents();
+        if (!mCMC || !mCMC->OnGround()) return;
 
-        // 実際のジャンプ
-        if (mMove->OnGround())
-        {
-            mMove->ApplyImpulse(Vector3(0.f, 0.f, 600.f));
-            std::printf("JumpAbility Activate: impulse applied\n");
+        mCMC->ApplyImpulse(Vector3(0.f, 0.f, 600.f));
+        std::printf("JumpAbility Activate: impulse applied\n");
 
-            // クールダウンGEを適用（タグ付与とタイマーはASCに集約）
-            GameplayEffectSpec spec;
-            spec.Cooldown   = CooldownSeconds;
-            spec.CooldownTag = mCooldownTag;
-            // ジャンプは属性変更しないので Modifiers は空のまま
-            // 必要なら Required/BlockedTags を設定可能
-
-            GameplayEffect ge(spec);
-            mASC->ApplyEffect(ge);
-        }
+        GameplayEffectSpec spec;
+        spec.Cooldown    = CooldownSeconds;
+        spec.CooldownTag = mCooldownTag;
+        GameplayEffect ge(spec);
+        mASC->ApplyEffect(ge);
     }
 
 private:
-    Actor* mOwner{ nullptr };
-    CharacterMoveComponent* mMove{ nullptr };
-    AbilitySystemComponent* mASC{ nullptr };
+    void TryResolveComponents()
+    {
+        mOwner = mASC ? mASC->GetOwner() : nullptr;
+        mCMC   = mOwner ? mOwner->GetComponent<CharacterMoveComponent>() : nullptr;
+    }
 
-    GameplayTag mCooldownTag{ GameplayTag::Invalid() };
+    AbilitySystemComponent* mASC{ nullptr }; /**< 所有 ASC */
+    Actor* mOwner{ nullptr };                /**< 所有 Actor */
+    CharacterMoveComponent* mCMC{ nullptr }; /**< 移動コンポーネント */
+    GameplayTag mCooldownTag{ GameplayTag::Invalid() }; /**< ジャンプ用CDタグ */
 };
