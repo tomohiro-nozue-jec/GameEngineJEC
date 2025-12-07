@@ -14,12 +14,11 @@ struct GameplayEffectContext
 #ifndef GE_ATTRIBUTE_ENUMS_DEFINED
 #define GE_ATTRIBUTE_ENUMS_DEFINED
 enum class GEAttributeOp : uint8_t { Add, Multiply, Override };
-enum class GEAttributeId : uint8_t { None = 0, MP, MaxMP, HP, MaxHP };
 #endif
 
 struct GEAttributeModifier
 {
-    GEAttributeId Attr{GEAttributeId::None};
+    uint32_t Attr{0};
     GEAttributeOp Op{GEAttributeOp::Add};
     float Magnitude{0.0f};
 };

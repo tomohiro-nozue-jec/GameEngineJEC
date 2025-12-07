@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "IAttributeSet.h"
+#include <cstdint>
 
 class PlayerAttributeSet : public IAttributeSet
 {
@@ -8,40 +9,37 @@ public:
                                 float hpInit = 100.0f, float maxHpInit = 100.0f)
         : MP(mpInit), MaxMP(maxMpInit), HP(hpInit), MaxHP(maxHpInit) {}
 
-    void Apply(GEAttributeId attr, GEAttributeOp op, float magnitude) override
+    enum : uint32_t { Attr_MP = 1, Attr_MaxMP = 2, Attr_HP = 3, Attr_MaxHP = 4 };
+
+    void Set(uint32_t attr, float value) override
     {
         float* target = nullptr;
         float* clampMax = nullptr;
         switch (attr)
         {
-        case GEAttributeId::MP:     target = &MP;     clampMax = &MaxMP; break;
-        case GEAttributeId::MaxMP:  target = &MaxMP;  break;
-        case GEAttributeId::HP:     target = &HP;     clampMax = &MaxHP; break;
-        case GEAttributeId::MaxHP:  target = &MaxHP;  break;
+        case Attr_MP:     target = &MP;     clampMax = &MaxMP; break;
+        case Attr_MaxMP:  target = &MaxMP;  break;
+        case Attr_HP:     target = &HP;     clampMax = &MaxHP; break;
+        case Attr_MaxHP:  target = &MaxHP;  break;
         default: return;
         }
         if (!target) return;
-        switch (op)
-        {
-        case GEAttributeOp::Add:      *target += magnitude; break;
-        case GEAttributeOp::Multiply: *target *= magnitude; break;
-        case GEAttributeOp::Override: *target  = magnitude; break;
-        }
         if (clampMax)
         {
-            if (*target < 0.0f) *target = 0.0f;
-            if (*target > *clampMax) *target = *clampMax;
+            if (value < 0.0f) value = 0.0f;
+            if (value > *clampMax) value = *clampMax;
         }
+        *target = value;
     }
 
-    float Get(GEAttributeId attr) const override
+    float Get(uint32_t attr) const override
     {
         switch (attr)
         {
-        case GEAttributeId::MP:    return MP;
-        case GEAttributeId::MaxMP: return MaxMP;
-        case GEAttributeId::HP:    return HP;
-        case GEAttributeId::MaxHP: return MaxHP;
+        case Attr_MP:    return MP;
+        case Attr_MaxMP: return MaxMP;
+        case Attr_HP:    return HP;
+        case Attr_MaxHP: return MaxHP;
         default: return 0.0f;
         }
     }

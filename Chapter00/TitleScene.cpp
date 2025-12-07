@@ -25,7 +25,7 @@ void TitleScene::LoadData()
 		auto sc = a->CreateComponent<SpriteComponent>();
 		auto img = mGame->GetRenderer()->GetTexture("Assets/Title.png");
 		sc->SetTexture(img);
-		sc->SetRect(img->GetWidth(), img->GetHeight());
+		//sc->SetRect(img->GetWidth(), img->GetHeight());
 		sc->SetRect(1024, 768);
 	}
 }

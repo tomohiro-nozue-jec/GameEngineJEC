@@ -6,6 +6,7 @@ class IAttributeSet
 {
 public:
     virtual ~IAttributeSet() = default;
-    virtual void Apply(GEAttributeId attr, GEAttributeOp op, float magnitude) = 0;
-    virtual float Get(GEAttributeId attr) const = 0;
+    // UE5-like: AS is a data container; ASC performs calculations and writes back.
+    virtual float Get(uint32_t attr) const = 0;
+    virtual void Set(uint32_t attr, float value) = 0;
 };

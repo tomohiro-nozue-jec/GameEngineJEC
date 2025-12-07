@@ -26,7 +26,7 @@ public:
         if (mCooldownTag.IsValid() && mASC->GetOwnedTags().HasTag(mCooldownTag)) return false;
         const IAttributeSet* attrs = mASC->GetAttributeSet();
         if (!attrs) return false;
-        if (attrs->Get(GEAttributeId::MP) < ManaCost) return false;
+        if (attrs->Get(PlayerAttributeSet::Attr_MP) < ManaCost) return false;
 
         return true;
     }
@@ -35,7 +35,7 @@ public:
     {
         if (!mASC) return;
         GameplayEffectSpec spec;
-        spec.Modifiers.push_back({ GEAttributeId::MP, GEAttributeOp::Add, -ManaCost });
+        spec.Modifiers.push_back({ PlayerAttributeSet::Attr_MP, GEAttributeOp::Add, -ManaCost });
         spec.Cooldown = CooldownSeconds;
         spec.CooldownTag = mCooldownTag;
         GameplayEffect ge(spec);
@@ -58,7 +58,7 @@ class Hello2Ability : public GameplayAbility
 public:
     explicit Hello2Ability(AbilitySystemComponent* asc) : mASC(asc)
     {
-        AbilityTags.AddTag("Ability.Test.Hello2");
+        AbilityTags.AddTag("Ability.Movement.Hello2");
         RequiredTags.AddTag("State.CanAct");
         BlockTags.AddTag("State.Stunned");
         mCooldownTag = TagManager::Get().RegisterTag("Cooldown.Magic.Hello2");
@@ -75,7 +75,7 @@ public:
         if (mCooldownTag.IsValid() && mASC->GetOwnedTags().HasTag(mCooldownTag)) return false;
         const IAttributeSet* attrs = mASC->GetAttributeSet();
         if (!attrs) return false;
-        if (attrs->Get(GEAttributeId::MP) < ManaCost) return false;
+        if (attrs->Get(PlayerAttributeSet::Attr_MP) < ManaCost) return false;
         return true;
     }
 
@@ -83,7 +83,7 @@ public:
     {
         if (!mASC) return;
         GameplayEffectSpec spec;
-        spec.Modifiers.push_back({ GEAttributeId::MP, GEAttributeOp::Add, -ManaCost });
+        spec.Modifiers.push_back({ PlayerAttributeSet::Attr_MP, GEAttributeOp::Add, -ManaCost });
         spec.Cooldown = CooldownSeconds;
         spec.CooldownTag = mCooldownTag;
         GameplayEffect ge(spec);

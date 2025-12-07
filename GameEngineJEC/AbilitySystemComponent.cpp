@@ -79,7 +79,16 @@ bool AbilitySystemComponent::ApplyEffect(const GameplayEffect& effect)
     IAttributeSet* attrs = GetAttributeSet();
     for (const auto& mod : mods)
     {
-        if (attrs) attrs->Apply(mod.Attr, mod.Op, mod.Magnitude);
+        if (!attrs) continue;
+        const float current = attrs->Get(mod.Attr);
+        float next = current;
+        switch (mod.Op)
+        {
+        case GEAttributeOp::Add:      next = current + mod.Magnitude; break;
+        case GEAttributeOp::Multiply: next = current * mod.Magnitude; break;
+        case GEAttributeOp::Override: next = mod.Magnitude; break;
+        }
+        attrs->Set(mod.Attr, next);
     }
 
     if (spec.CooldownTag.IsValid() && spec.Cooldown > 0.0f)
