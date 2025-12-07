@@ -62,29 +62,20 @@ void GameScene::LoadData()
 			a->SetName("Player");
 			a->CreateComponent<PlayerComponent>();
 
-			auto asc = a->CreateComponent<AbilitySystemComponent>();
-
-			// MP初期登録（共有リソース）
-			asc->GetAttributeSet().Register("MP", 100.0f);
+			//GASの設定
+			auto asc= a->GetComponent<AbilitySystemComponent>();
 
 			// 入力タグ定義
 			const GameplayTag helloInputTag  = TagManager::Get().RegisterTag("Input.Hello");
 			const GameplayTag hello2InputTag = TagManager::Get().RegisterTag("Input.Hello2");
-			const GameplayTag fireInputTag = TagManager::Get().RegisterTag("Input.Fire");
 			const GameplayTag jumpInputTag   = TagManager::Get().RegisterTag("Input.Jump");
 
 			// HelloAbility
             asc->AddAbility<HelloAbility>(1, helloInputTag, asc);
-
             // Hello2Ability
             asc->AddAbility<Hello2Ability>(1, hello2InputTag, asc);
-
-			// FireAbilit
-			asc->AddAbility<FireGameAbility>(1, fireInputTag, asc);
-
             // JumpAbility
             asc->AddAbility<JumpGameAbility>(1, jumpInputTag, asc);
-
 			// 行動可能タグ
 			asc->GrantTag("State.CanAct");
 		}

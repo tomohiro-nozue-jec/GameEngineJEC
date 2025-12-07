@@ -1,10 +1,11 @@
 ﻿#include "AbilitySystemComponent.h"
 #include <algorithm>
+#include "Actor.h"
 #include "TagManager.h"
 
 /**
  * @file AbilitySystemComponent.cpp
- * @brief ASC 実装 (Dynamic Attributes + Effects + Cooldowns)
+ * @brief ASC 実装 (Fixed Attributes + Effects + Cooldowns)
  */
 
 GameplayAbilitySpecHandle AbilitySystemComponent::AddAbilitySpec(GameplayAbilitySpec::AbilityFactory factory, int level, GameplayTag inputTag)
@@ -67,15 +68,26 @@ void AbilitySystemComponent::Update(float deltaTime)
     }
 }
 
+// Attributes are provided by game via IAttributeSet; ASC does not own a fallback implementation.
+
 bool AbilitySystemComponent::ApplyEffect(const GameplayEffect& effect)
 {
     const auto& spec = effect.GetSpec();
-    bool ok = effect.ApplyInstant(mOwnedTags, mAttributes);
-    if (ok && spec.CooldownTag.IsValid() && spec.Cooldown > 0.0f)
+    std::vector<GEAttributeModifier> mods;
+    if (!effect.Evaluate(mOwnedTags, mods)) { return false; }
+
+    IAttributeSet* attrs = GetAttributeSet();
+    for (const auto& mod : mods)
     {
+        if (attrs) attrs->Apply(mod.Attr, mod.Op, mod.Magnitude);
+    }
+
+    if (spec.CooldownTag.IsValid() && spec.Cooldown > 0.0f)
+    {
+        mOwnedTags.AddTag(spec.CooldownTag);
         StartCooldown(spec.CooldownTag, spec.Cooldown);
     }
-    return ok;
+    return true;
 }
 
 void AbilitySystemComponent::StartCooldown(GameplayTag cooldownTag, float durationSec)

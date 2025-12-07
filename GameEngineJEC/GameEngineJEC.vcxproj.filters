@@ -444,9 +444,6 @@
     <ClInclude Include="GameplayAbilitySpec.h">
       <Filter>ヘッダーファイル\GameAbilitySystem</Filter>
     </ClInclude>
-    <ClInclude Include="DynamicAttributeSet.h">
-      <Filter>ヘッダーファイル\GameAbilitySystem</Filter>
-    </ClInclude>
     <ClInclude Include="GameplayEffect.h">
       <Filter>ヘッダーファイル\GameAbilitySystem</Filter>
     </ClInclude>

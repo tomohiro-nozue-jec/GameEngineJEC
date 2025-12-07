@@ -1,18 +1,15 @@
-#pragma once
-#include "Component.h"
+ï»¿#pragma once
 #include "GameEngineJec.h"
 
 /**
- * @brief MPÁ”ï{ƒN[ƒ‹ƒ_ƒEƒ“•t‚« Ability (Hello) UE5•—: ASC’“ü + ’x‰„Žæ“¾
+ * @brief MPæ¶ˆè²»ï¼‹ã‚¯ãƒ¼ãƒ«ãƒ€ã‚¦ãƒ³ä»˜ã Ability (Hello) å›ºå®šå±žæ€§ID
  */
 class HelloAbility : public GameplayAbility
 {
-public: 
+public:
     explicit HelloAbility(AbilitySystemComponent* asc) : mASC(asc)
     {
-        // Abilityƒ^ƒO‚ðŒŸõ—p‚ÉÝ’è‚µATagManager‚É‚à“o˜^iUE5‚Ìƒ^ƒOŽ–‘O“o˜^‚É•í‚¤j
         AbilityTags.AddTag("Ability.Movement.Hello");
-
         RequiredTags.AddTag("State.CanAct");
         BlockTags.AddTag("State.Stunned");
         mCooldownTag = TagManager::Get().RegisterTag("Cooldown.Magic.Hello");
@@ -26,11 +23,11 @@ public:
     {
         if (!GameplayAbility::CanActivate(ownerTags)) return false;
         if (!mASC) return false;
-        // ƒN[ƒ‹ƒ_ƒEƒ“’†
         if (mCooldownTag.IsValid() && mASC->GetOwnedTags().HasTag(mCooldownTag)) return false;
-        // MPŠm”F
-        auto* mp = mASC->GetAttributeSet().GetByName("MP");
-        if (!mp || mp->Current < ManaCost) return false;
+        const IAttributeSet* attrs = mASC->GetAttributeSet();
+        if (!attrs) return false;
+        if (attrs->Get(GEAttributeId::MP) < ManaCost) return false;
+
         return true;
     }
 
@@ -38,13 +35,13 @@ public:
     {
         if (!mASC) return;
         GameplayEffectSpec spec;
-        spec.Modifiers.push_back({"MP", GEAttributeOp::Add, -ManaCost});
+        spec.Modifiers.push_back({ GEAttributeId::MP, GEAttributeOp::Add, -ManaCost });
         spec.Cooldown = CooldownSeconds;
         spec.CooldownTag = mCooldownTag;
         GameplayEffect ge(spec);
         if (mASC->ApplyEffect(ge))
         {
-            std::printf("‚±‚ñ‚É‚¿‚Í (Activate) MP:%0.1f CD:%0.1fs\n", ManaCost, CooldownSeconds);
+            std::printf("ã“ã‚“ã«ã¡ã¯ (Activate) MP:%0.1f CD:%0.1fs\n", ManaCost, CooldownSeconds);
         }
     }
 
@@ -54,14 +51,14 @@ private:
 };
 
 /**
- * @brief MPÁ”ï{ƒN[ƒ‹ƒ_ƒEƒ“•t‚« Ability (Hello2) UE5•—
+ * @brief MPæ¶ˆè²»ï¼‹ã‚¯ãƒ¼ãƒ«ãƒ€ã‚¦ãƒ³ä»˜ã Ability (Hello2) å›ºå®šå±žæ€§ID
  */
 class Hello2Ability : public GameplayAbility
 {
 public:
     explicit Hello2Ability(AbilitySystemComponent* asc) : mASC(asc)
     {
-        AbilityTags.AddTag("Ability.Movement.Hello2");
+        AbilityTags.AddTag("Ability.Test.Hello2");
         RequiredTags.AddTag("State.CanAct");
         BlockTags.AddTag("State.Stunned");
         mCooldownTag = TagManager::Get().RegisterTag("Cooldown.Magic.Hello2");
@@ -76,8 +73,9 @@ public:
         if (!GameplayAbility::CanActivate(ownerTags)) return false;
         if (!mASC) return false;
         if (mCooldownTag.IsValid() && mASC->GetOwnedTags().HasTag(mCooldownTag)) return false;
-        auto* mp = mASC->GetAttributeSet().GetByName("MP");
-        if (!mp || mp->Current < ManaCost) return false;
+        const IAttributeSet* attrs = mASC->GetAttributeSet();
+        if (!attrs) return false;
+        if (attrs->Get(GEAttributeId::MP) < ManaCost) return false;
         return true;
     }
 
@@ -85,81 +83,17 @@ public:
     {
         if (!mASC) return;
         GameplayEffectSpec spec;
-        spec.Modifiers.push_back({"MP", GEAttributeOp::Add, -ManaCost});
+        spec.Modifiers.push_back({ GEAttributeId::MP, GEAttributeOp::Add, -ManaCost });
         spec.Cooldown = CooldownSeconds;
         spec.CooldownTag = mCooldownTag;
         GameplayEffect ge(spec);
         if (mASC->ApplyEffect(ge))
         {
-            std::printf("‚±‚ñ‚É‚¿‚Í2 (Activate) MP:%0.1f CD:%0.1fs\n", ManaCost, CooldownSeconds);
+            std::printf("ã“ã‚“ã«ã¡ã¯2 (Activate) MP:%0.1f CD:%0.1fs\n", ManaCost, CooldownSeconds);
         }
     }
 
 private:
     AbilitySystemComponent* mASC{nullptr};
-    GameplayTag mCooldownTag{GameplayTag::Invalid()};
-};
-
-/**
- * @brief ”­ŽË Ability iASCŒo—R^’x‰„Žæ“¾‚É“ˆê + ‹ŒActor*ŒÝŠ·j
- */
-class FireGameAbility : public GameplayAbility
-{
-public:
-    explicit FireGameAbility(AbilitySystemComponent* asc) : mASC(asc)
-    {
-        AbilityTags.AddTag("Ability.Movement.Fire");
-
-        RequiredTags.AddTag("State.CanAct");
-        BlockTags.AddTag("State.Stunned");
-        mCooldownTag = TagManager::Get().RegisterTag("Cooldown.Ability.Fire");
-        TryResolveComponents();
-    }
-
-    float CooldownSeconds{1.f};
-
-    bool CanActivate(const TagContainer& ownerTags) const override
-    {
-        if (!GameplayAbility::CanActivate(ownerTags)) return false;
-        if (!mASC) return false;
-        if (mCooldownTag.IsValid() && mASC->GetOwnedTags().HasTag(mCooldownTag)) return false;
-        if (!mCMC) { const_cast<FireGameAbility*>(this)->TryResolveComponents(); }
-        if (!mCMC || !mCMC->OnGround()) return false;
-        return true;
-    }
-
-    void Activate() override
-    {
-        if (!mASC) return;
-        if (!mCMC) TryResolveComponents();
-        if (!mCMC) return;
-        auto* owner = mCMC->GetOwner();
-        if (owner)
-        {
-            auto vec = owner->GetForward();
-            auto pos = owner->GetPosition();
-            auto a = owner->GetGame()->SpawnActor<SphereActor>();
-            a->SetPosition(pos + vec * 100.f);
-            a->SetScale(50.f);
-            a->CreateComponent<SelfKillTimerComponent>();
-            auto scm = a->CreateComponent<SphereColliderComponent>();
-            scm->InitCollisionObject(Vector3::Zero, 25.f);
-            scm->SetFriction(0.9f);
-            auto rb  = a->CreateComponent<RigidBodyComponent>();
-            rb->SetLinearVelocity(mCMC->GetLinearVelocity());
-            rb->ApplyForce(vec * 1000000.f);
-        }
-        GameplayEffectSpec spec; spec.Cooldown = CooldownSeconds; spec.CooldownTag = mCooldownTag; GameplayEffect ge(spec); mASC->ApplyEffect(ge);
-    }
-
-private:
-    void TryResolveComponents()
-    {
-        Actor* owner = mASC ? mASC->GetOwner() : nullptr;
-        mCMC = owner ? owner->GetComponent<CharacterMoveComponent>() : nullptr;
-    }
-
-    AbilitySystemComponent* mASC{nullptr};
-    CharacterMoveComponent* mCMC{nullptr};
     GameplayTag mCooldownTag{GameplayTag::Invalid()};
 };
