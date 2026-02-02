@@ -101,6 +101,7 @@ void GameScene::LoadData()
 
 		auto mc = a->CreateComponent<MoveComponent>();
 		mc->SetAngularSpeed(Math::Pi * 0.05);
+
 		{
 			auto aa = mGame->SpawnActor<CubeActor>(a);
 			aa->SetName("HogeHoge");

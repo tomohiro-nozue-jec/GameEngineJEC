@@ -108,16 +108,12 @@ void RigidBodyComponent::Start()
 	}
 
 	btScalar mass(mMass);
+	const bool isDynamic = (mass > 0.00001f);
 
-	// 質量が0でなければ動的
-	bool isDynamic = (mass > 0.00001f);
-
-	// 慣性テンソルを計算
 	btVector3 localInertia(0, 0, 0);
 	if (isDynamic && colShape)
 		colShape->calculateLocalInertia(mass, localInertia);
 
-	// MotionState推奨（補間・同期用）
 	mpMyMotionState = new btDefaultMotionState(startTransform);
 	btRigidBody::btRigidBodyConstructionInfo rbInfo(mass, mpMyMotionState, colShape, localInertia);
 	mpRigitBody = new btRigidBody(rbInfo);
@@ -125,13 +121,14 @@ void RigidBodyComponent::Start()
 	mpRigitBody->setFriction(cc->GetFriction());
 	mpRigitBody->setRestitution(cc->GetRestitution());
 
-	// 質量0ならキネマティックとして挙動させる
+	// 質量0（非動的）ならキネマティック化
 	if (!isDynamic)
 	{
-		mpRigitBody->setCollisionFlags(mpRigitBody->getCollisionFlags() | btCollisionObject::CF_KINEMATIC_OBJECT);
-		mpRigitBody->setActivationState(DISABLE_DEACTIVATION);
-		// 必要なら回転/移動の軸制限もここで設定（例：回転を禁止）
-		// mpRigitBody->setAngularFactor(btVector3(0,0,0));
+		int flags = mpRigitBody->getCollisionFlags();
+		flags &= ~btCollisionObject::CF_STATIC_OBJECT;               // 念のため静的フラグを外す
+		flags |= btCollisionObject::CF_KINEMATIC_OBJECT;             // キネマティックに設定
+		mpRigitBody->setCollisionFlags(flags);
+		mpRigitBody->setActivationState(DISABLE_DEACTIVATION);       // スリープさせない
 	}
 
 	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
@@ -149,10 +146,33 @@ void RigidBodyComponent::Start()
  */
 void RigidBodyComponent::Update(float deltaTime)
 {
-	if (mpRigitBody) {
+	if (!mpRigitBody)
+		return;
 
-#if 0
+	// キネマティック判定
+	const bool isKinematic = (mpRigitBody->getCollisionFlags() & btCollisionObject::CF_KINEMATIC_OBJECT) != 0;
+
+	// キネマティック剛体
+	if (isKinematic)
+	{
+		// 俳優のワールド姿勢を Bullet へPush（床やギミック向け）
+		const Matrix4 wt = mOwner->GetWorldTransform();
+		const Vector3 posW = wt.GetTranslation() + mCenter;
+		const Quaternion rotW = Quaternion::GetRotation(wt);
+
+		btTransform t; t.setIdentity();
+		t.setOrigin(btVector3(posW.x, posW.y, posW.z));
+		t.setRotation(btQuaternion(rotW.x, rotW.y, rotW.z, rotW.w));
+
+		mpRigitBody->setWorldTransform(t);
+		if (mpMyMotionState)
+			mpMyMotionState->setWorldTransform(t);
+	}
+	// 動的剛体
+	else
+	{
 		btTransform trans = mpRigitBody->getWorldTransform();
+
 		Vector3 pos;
 		pos.x = float(trans.getOrigin().getX());
 		pos.y = float(trans.getOrigin().getY());
@@ -162,35 +182,7 @@ void RigidBodyComponent::Update(float deltaTime)
 		auto _qt = trans.getRotation();
 		Quaternion qt;
 		qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
-		mOwner->SetRotation(qt);
-#else
-		//物理演算結果からワールド変換行列を取得
-		btTransform trans = mpRigitBody->getWorldTransform();
-		Vector3 pos;
-		pos.x = float(trans.getOrigin().getX());
-		pos.y = float(trans.getOrigin().getY());
-		pos.z = float(trans.getOrigin().getZ());
-		auto _qt = trans.getRotation();
-		Quaternion qt;
-		qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
-
-		// スケール→回転→平行移動の順でワールド変換行列を作成
-		Matrix4 localTransform = Matrix4::CreateFromQuaternion(qt);
-		localTransform *= Matrix4::CreateTranslation(pos);
-
-		if (mOwner->GetRootComponent()->GetParent())
-		{
-			//逆行列をもとめる
-			auto inv = mOwner->GetRootComponent()->GetParent()->GetWorldTransform();
-			inv.Invert();
-
-			//ローカル変換行列を求める
-			localTransform = localTransform * inv;
-		}
-
-		mOwner->SetPosition(localTransform.GetTranslation() - mCenter);
-		mOwner->SetRotation(Quaternion::GetRotation(localTransform));
-#endif
+		mOwner->SetRotation(qt); 
 	}
 }
 
