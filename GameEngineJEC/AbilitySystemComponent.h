@@ -6,13 +6,15 @@
 #include "Component.h"
 #include "GameplayAbility.h"
 #include "GameplayAbilitySpec.h"
-#include "DynamicAttributeSet.h"
+#include "IAttributeSet.h"
 #include "GameplayEffect.h"
 
 /**
  * @file AbilitySystemComponent.h
- * @brief Ability/Effect/Attributes を管理するASC (Dynamic Attribute対応)
+ * @brief Ability/Effect/Attributes を管理するASC
  */
+
+// DynamicAttributeSet used for engine-level attribute access
 class AbilitySystemComponent : public Component
 {
 public:
@@ -33,9 +35,10 @@ public:
     const TagContainer& GetOwnedTags() const { return mOwnedTags; }
 
     // --- Dynamic Attributes ---
-    /** @brief 共有属性セットを取得する（MP/HP 等の管理用） */
-    DynamicAttributeSet& GetAttributeSet() { return mAttributes; }
-    const DynamicAttributeSet& GetAttributeSet() const { return mAttributes; }
+    // UE5寄せ: ゲーム固有の固定フィールドAttributeSet
+    IAttributeSet* GetAttributeSet() { return mExternalAttributes; }
+    const IAttributeSet* GetAttributeSet() const { return mExternalAttributes; }
+    void SetExternalAttributeSet(IAttributeSet* attrs) { mExternalAttributes = attrs; }
 
     // --- Spec management ---
     /**
@@ -83,6 +86,6 @@ private:
     std::vector<GameplayAbilitySpec> mSpecs;         /**< 所持 Ability の Spec 一覧 */
     uint32_t mNextSpecId{0};                         /**< Spec ハンドル採番 */
 
-    DynamicAttributeSet mAttributes;                 /**< 共有属性（MP/HP 等） */
     std::unordered_map<uint32_t, float> mCooldownTimers; /**< クールダウン: CooldownTag.Id → 残り秒 */
+    IAttributeSet* mExternalAttributes{ nullptr }; /**< 外部所有の属性セット参照 */
 };

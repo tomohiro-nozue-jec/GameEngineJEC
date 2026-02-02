@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "GameEngineJEC.h"
+#include "PlayerAttributeSet.h"
 
 class PlayerActor : public FollowActor
 {
@@ -13,5 +14,6 @@ public:
 	void OnCollisionStay() override;
 	void OnCollisionExit(const class Collision& other) override;
 private:
-	class AnimationControllerComponent* mAnimCtrlComp;
+    class AnimationControllerComponent* mAnimCtrlComp;
+    PlayerAttributeSet mAttributeSet{ 150.0f, 150.0f, 200.0f, 200.0f };
 };

@@ -1,34 +1,33 @@
 ﻿#include "GameEngineJEC.h"
 #include "PlayerActor.h"
 #include "PlayerAnimationStateMachine.h"
+#include "PlayerAttributeSet.h"
 
 PlayerActor::PlayerActor(Game* game, Actor* parent)
 	:FollowActor(game, parent)
 {
 	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
 
-	//スケルトンメッシュコンポーネント生成
+	// スケルトンメッシュ
 	mMeshComp = CreateComponent<SkeletalMeshComponent>();
-
-	//スケルトンメッシュコンポーネントの設定
 	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/ch_w001_ver04.gpmesh"));
 	mMeshComp->SetSkeleton(game->GetSkeleton("Assets/ch_w001_ver04.gpskel"));
 	mMeshComp->SetScale(Vector3(100.f, 100.f, 100.f));
 	mMeshComp->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(-90)));
 	mMeshComp->SetPosition(Vector3(0.f, 0.f, -80.f));
 
-	//コリジョン
+	// コリジョン
 	auto ccc = CreateComponent<CapsuleColliderComponent>();
 	ccc->InitCollisionObject(Vector3::Zero, 30.f, 100.f);
 
-	//キャラクターコントローラーコンポーネントの生成＆設定
+	// キャラクターコントローラー
 	mCharMoveComp = CreateComponent<CharacterMoveComponent>();
 	mCharMoveComp->InitCollisionObject();
 	mCharMoveComp->SetGravity(Vector3(0, 0, -980.f));
 	mCharMoveComp->SetFallSpeed(100000.f);
 	mCharMoveComp->SetRestitution(0.f);
 
-	//アニメーションコントローラーコンポーネントの生成＆設定
+	// アニメーションコントローラ
 	mAnimCtrlComp = CreateComponent<AnimationControllerComponent>();
 	mAnimCtrlComp->InitAnimationController(game->GetSkeleton("Assets/MobManSkin001.gpskel"), mMeshComp);
 	mAnimCtrlComp->CreateStateMachine<AniamtionIdle>(game->GetAnimation("Assets/ch_w001_ver04_idleArmature_mixamo.com_Layer0.001.gpanim"));
@@ -40,6 +39,10 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mAnimCtrlComp->SetParam("Speed", 0.f);
 	mAnimCtrlComp->SetParam("IsGround", false);
 	mAnimCtrlComp->ChangeState("Idle");
+
+    // Ability System + Attribute Set (fixed fields)
+    auto* asc = CreateComponent<AbilitySystemComponent>();
+    asc->SetExternalAttributeSet(&mAttributeSet);
 }
 
 void PlayerActor::SetVisible(bool visible)
