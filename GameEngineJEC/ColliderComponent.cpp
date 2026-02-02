@@ -96,8 +96,14 @@ void ColliderComponent::Update(float deltaTime)
         auto parent = mOwner->GetRootComponent()->GetParent();
         if (parent)
         {
+#if 0
             auto parentPos = parent->GetPosition();
-            auto parentRot = parent->GetRotation();
+            auto parentRot = parent->GetRotation(); 
+#else
+            auto parentWorld = parent->GetWorldTransform();
+            auto parentPos = parent->GetWorldTransform().GetTranslation();
+            auto parentRot = Quaternion::GetRotation(parentWorld);
+#endif
 
             btTransform startParentTransform;
             startParentTransform.setIdentity();

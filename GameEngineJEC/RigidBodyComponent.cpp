@@ -94,8 +94,10 @@ void RigidBodyComponent::Start()
 
 	auto parent = cc->GetParent();
 	if (parent) {
-		auto parentPos = parent->GetPosition();
-		auto parentRot = parent->GetRotation();
+		auto parentWorld = parent->GetWorldTransform();
+		parent->ComputeWorldTransform();
+		auto parentPos = parent->GetWorldTransform().GetTranslation();
+		auto parentRot = Quaternion::GetRotation(parentWorld);
 
 		btTransform startParentTransform;
 		startParentTransform.setIdentity();
@@ -110,6 +112,7 @@ void RigidBodyComponent::Start()
 	// 質量が0でなければ動的
 	bool isDynamic = (mass > 0.00001f);
 
+	// 慣性テンソルを計算
 	btVector3 localInertia(0, 0, 0);
 	if (isDynamic && colShape)
 		colShape->calculateLocalInertia(mass, localInertia);
@@ -121,6 +124,15 @@ void RigidBodyComponent::Start()
 	mpRigitBody->setUserPointer((void*)cc);
 	mpRigitBody->setFriction(cc->GetFriction());
 	mpRigitBody->setRestitution(cc->GetRestitution());
+
+	// 質量0ならキネマティックとして挙動させる
+	if (!isDynamic)
+	{
+		mpRigitBody->setCollisionFlags(mpRigitBody->getCollisionFlags() | btCollisionObject::CF_KINEMATIC_OBJECT);
+		mpRigitBody->setActivationState(DISABLE_DEACTIVATION);
+		// 必要なら回転/移動の軸制限もここで設定（例：回転を禁止）
+		// mpRigitBody->setAngularFactor(btVector3(0,0,0));
+	}
 
 	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
 
@@ -138,8 +150,9 @@ void RigidBodyComponent::Start()
 void RigidBodyComponent::Update(float deltaTime)
 {
 	if (mpRigitBody) {
-		btTransform trans = mpRigitBody->getWorldTransform();
 
+#if 0
+		btTransform trans = mpRigitBody->getWorldTransform();
 		Vector3 pos;
 		pos.x = float(trans.getOrigin().getX());
 		pos.y = float(trans.getOrigin().getY());
@@ -150,6 +163,34 @@ void RigidBodyComponent::Update(float deltaTime)
 		Quaternion qt;
 		qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
 		mOwner->SetRotation(qt);
+#else
+		//物理演算結果からワールド変換行列を取得
+		btTransform trans = mpRigitBody->getWorldTransform();
+		Vector3 pos;
+		pos.x = float(trans.getOrigin().getX());
+		pos.y = float(trans.getOrigin().getY());
+		pos.z = float(trans.getOrigin().getZ());
+		auto _qt = trans.getRotation();
+		Quaternion qt;
+		qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
+
+		// スケール→回転→平行移動の順でワールド変換行列を作成
+		Matrix4 localTransform = Matrix4::CreateFromQuaternion(qt);
+		localTransform *= Matrix4::CreateTranslation(pos);
+
+		if (mOwner->GetRootComponent()->GetParent())
+		{
+			//逆行列をもとめる
+			auto inv = mOwner->GetRootComponent()->GetParent()->GetWorldTransform();
+			inv.Invert();
+
+			//ローカル変換行列を求める
+			localTransform = localTransform * inv;
+		}
+
+		mOwner->SetPosition(localTransform.GetTranslation() - mCenter);
+		mOwner->SetRotation(Quaternion::GetRotation(localTransform));
+#endif
 	}
 }
 
