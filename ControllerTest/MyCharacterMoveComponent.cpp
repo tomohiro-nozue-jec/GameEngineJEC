@@ -36,7 +36,7 @@ void MyCharacterMoveComponent::MoveForward(float forwad, float deltaTime)
 
 void MyCharacterMoveComponent::MoveRight(float right, float deltaTime)
 {
-	float angle = mAngularSpeed * right * deltaTime;
+	float angle = mAngularSpeed * right;
 	if (!(OnGround())) { angle *= 0.25f; }
-	SetAngularVelocity(Vector3(0, 0, angle));
+	SetAngularVelocity(Vector3(0, 0, Math::ToRadians(angle)));
 }

@@ -94,8 +94,10 @@ void RigidBodyComponent::Start()
 
 	auto parent = cc->GetParent();
 	if (parent) {
-		auto parentPos = parent->GetPosition();
-		auto parentRot = parent->GetRotation();
+		auto parentWorld = parent->GetWorldTransform();
+		parent->ComputeWorldTransform();
+		auto parentPos = parent->GetWorldTransform().GetTranslation();
+		auto parentRot = Quaternion::GetRotation(parentWorld);
 
 		btTransform startParentTransform;
 		startParentTransform.setIdentity();
@@ -106,21 +108,28 @@ void RigidBodyComponent::Start()
 	}
 
 	btScalar mass(mMass);
-
-	// 質量が0でなければ動的
-	bool isDynamic = (mass > 0.00001f);
+	const bool isDynamic = (mass > 0.00001f);
 
 	btVector3 localInertia(0, 0, 0);
 	if (isDynamic && colShape)
 		colShape->calculateLocalInertia(mass, localInertia);
 
-	// MotionState推奨（補間・同期用）
 	mpMyMotionState = new btDefaultMotionState(startTransform);
 	btRigidBody::btRigidBodyConstructionInfo rbInfo(mass, mpMyMotionState, colShape, localInertia);
 	mpRigitBody = new btRigidBody(rbInfo);
 	mpRigitBody->setUserPointer((void*)cc);
 	mpRigitBody->setFriction(cc->GetFriction());
 	mpRigitBody->setRestitution(cc->GetRestitution());
+
+	// 質量0（非動的）ならキネマティック化
+	if (!isDynamic)
+	{
+		int flags = mpRigitBody->getCollisionFlags();
+		flags &= ~btCollisionObject::CF_STATIC_OBJECT;               // 念のため静的フラグを外す
+		flags |= btCollisionObject::CF_KINEMATIC_OBJECT;             // キネマティックに設定
+		mpRigitBody->setCollisionFlags(flags);
+		mpRigitBody->setActivationState(DISABLE_DEACTIVATION);       // スリープさせない
+	}
 
 	mOwner->GetGame()->GetPhysWorldEx()->AddRigitBody(mpRigitBody);
 
@@ -137,7 +146,31 @@ void RigidBodyComponent::Start()
  */
 void RigidBodyComponent::Update(float deltaTime)
 {
-	if (mpRigitBody) {
+	if (!mpRigitBody)
+		return;
+
+	// キネマティック判定
+	const bool isKinematic = (mpRigitBody->getCollisionFlags() & btCollisionObject::CF_KINEMATIC_OBJECT) != 0;
+
+	// キネマティック剛体
+	if (isKinematic)
+	{
+		// 俳優のワールド姿勢を Bullet へPush（床やギミック向け）
+		const Matrix4 wt = mOwner->GetWorldTransform();
+		const Vector3 posW = wt.GetTranslation() + mCenter;
+		const Quaternion rotW = Quaternion::GetRotation(wt);
+
+		btTransform t; t.setIdentity();
+		t.setOrigin(btVector3(posW.x, posW.y, posW.z));
+		t.setRotation(btQuaternion(rotW.x, rotW.y, rotW.z, rotW.w));
+
+		mpRigitBody->setWorldTransform(t);
+		if (mpMyMotionState)
+			mpMyMotionState->setWorldTransform(t);
+	}
+	// 動的剛体
+	else
+	{
 		btTransform trans = mpRigitBody->getWorldTransform();
 
 		Vector3 pos;
@@ -149,7 +182,7 @@ void RigidBodyComponent::Update(float deltaTime)
 		auto _qt = trans.getRotation();
 		Quaternion qt;
 		qt.Set((float)_qt.getX(), (float)_qt.getY(), (float)_qt.getZ(), (float)_qt.getW());
-		mOwner->SetRotation(qt);
+		mOwner->SetRotation(qt); 
 	}
 }
 

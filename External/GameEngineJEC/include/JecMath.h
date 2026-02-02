@@ -1,4 +1,4 @@
-﻿																																																																																																																// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 // 
@@ -308,6 +308,8 @@ public:
 	{
 		return v - 2.0f * Vector2::Dot(v, n) * n;
 	}
+
+    // （Vector2 には不要）
 
 	/**
 	 * @brief 行列で変換
@@ -851,6 +853,7 @@ public:
 	{
 		return Vector3(mat[3][0], mat[3][1], mat[3][2]);
 	}
+
 	
 	/**
 	 * @brief X軸ベクトル（forward）を取得
@@ -1265,6 +1268,77 @@ public:
 
 		*this=  Concatenate(*this, inv);
 		return *this;
+	}
+
+	//Matrix4から回転成分を抽出してクォータニオンに変換
+	static Quaternion GetRotation(const Matrix4& mat)
+	{
+		// 列ベクトルから軸を抽出してスケール除去
+		Vector3 xAxis = Vector3(mat.mat[0][0], mat.mat[1][0], mat.mat[2][0]);
+		Vector3 yAxis = Vector3(mat.mat[0][1], mat.mat[1][1], mat.mat[2][1]);
+		Vector3 zAxis = Vector3(mat.mat[0][2], mat.mat[1][2], mat.mat[2][2]);
+		xAxis = Vector3::Normalize(xAxis);
+		yAxis = Vector3::Normalize(yAxis);
+		// z は x×y から再計算して右手系を保証
+		zAxis = Vector3::Normalize(Vector3::Cross(xAxis, yAxis));
+		// y を z×x で再直交化（数値誤差対策）
+		yAxis = Vector3::Normalize(Vector3::Cross(zAxis, xAxis));
+
+		// 3x3の回転行列（行ベクトル）に展開
+		float r00 = xAxis.x, r01 = xAxis.y, r02 = xAxis.z;
+		float r10 = yAxis.x, r11 = yAxis.y, r12 = yAxis.z;
+		float r20 = zAxis.x, r21 = zAxis.y, r22 = zAxis.z;
+
+		Quaternion q;
+		float trace = r00 + r11 + r22;
+		if (trace > 0.0f)
+		{
+			float s = Math::Sqrt(trace + 1.0f) * 2.0f; // s = 4*w
+			q.w = 0.25f * s;
+			q.x = (r21 - r12) / s;
+			q.y = (r02 - r20) / s;
+			q.z = (r10 - r01) / s;
+		}
+		else if (r00 > r11 && r00 > r22)
+		{
+			float s = Math::Sqrt(1.0f + r00 - r11 - r22) * 2.0f; // s = 4*x
+			q.w = (r21 - r12) / s;
+			q.x = 0.25f * s;
+			q.y = (r01 + r10) / s;
+			q.z = (r02 + r20) / s;
+		}
+		else if (r11 > r22)
+		{
+			float s = Math::Sqrt(1.0f + r11 - r00 - r22) * 2.0f; // s = 4*y
+			q.w = (r02 - r20) / s;
+			q.x = (r01 + r10) / s;
+			q.y = 0.25f * s;
+			q.z = (r12 + r21) / s;
+		}
+		else
+		{
+			float s = Math::Sqrt(1.0f + r22 - r00 - r11) * 2.0f; // s = 4*z
+			q.w = (r10 - r01) / s;
+			q.x = (r02 + r20) / s;
+			q.y = (r12 + r21) / s;
+			q.z = 0.25f * s;
+		}
+
+		q.Normalize();
+		// 符号の安定化：wを正にして半球を固定（必要に応じて全成分反転）
+		if (q.w < 0.0f)
+		{
+			q.x = -q.x;
+			q.y = -q.y;
+			q.z = -q.z;
+			q.w = -q.w;
+		}
+		// -0.0f や極小値を丸めて表記揺れ・符号ブレを防止（しきい値少し広め）
+		const float eps = 1e-5f;
+		if (Math::NearZero(q.x, eps)) q.x = 0.0f;
+		if (Math::NearZero(q.y, eps)) q.y = 0.0f;
+		if (Math::NearZero(q.z, eps)) q.z = 0.0f;
+		return q;
 	}
 };
 
