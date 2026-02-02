@@ -94,29 +94,41 @@ void GameScene::LoadData()
 		a->SetName("FugaFuga");
 		a->InitObject(50.f, 100.f);
 		a->SetPosition(Vector3(0.f, 0.f, 100.f));
+		a->SetRotation(Quaternion(Vector3::UnitZ, Math::ToRadians(90.f)));
 
 		auto ccc = a->CreateComponent<CapsuleColliderComponent>();
 		ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
 
-		auto mc= a->CreateComponent<MoveComponent>();
-		mc->SetAngularSpeed(Math::Pi*0.2);	
-
+		auto mc = a->CreateComponent<MoveComponent>();
+		mc->SetAngularSpeed(Math::Pi * 0.05);
 		{
 			auto aa = mGame->SpawnActor<CubeActor>(a);
 			aa->SetName("HogeHoge");
 			aa->InitObject(100.f, 100.f, 200.f);
-			aa->SetPosition(Vector3(0.f, 200.f, 100.f));
+			aa->SetPosition(Vector3(0.f, 100.f, 100.f));
 
 			auto bcc = aa->CreateComponent<BoxColliderComponent>();
 			bcc->InitCollisionObject(Vector3::Zero, 100.f, 100.f, 200.f);
 			{
-				auto aaa = mGame->SpawnActor<CapsuleActor>(aa);
-				aaa->SetName("HogeHoge");
-				aaa->InitObject(50.f, 100.f);
-				aaa->SetPosition(Vector3(0.f, 200.f, 100.f));
+				auto aaa = mGame->SpawnActor<CubeActor>(aa);
+				aaa->SetName("FugaFuga");
+				aaa->InitObject(100.f, 100.f, 200.f);
+				aaa->SetPosition(Vector3(0.f, 100.f, 100.f));
 
-				auto ccc = aaa->CreateComponent<CapsuleColliderComponent>();
-				ccc->InitCollisionObject(Vector3::Zero, 50.f, 100.f);
+				auto bccc = aaa->CreateComponent<BoxColliderComponent>();
+				bccc->InitCollisionObject(Vector3::Zero, 100.f, 100.f, 200.f);
+				{
+					auto aaaa = mGame->SpawnActor<CubeActor>(aaa);
+					aaaa->SetName("UhoUho");
+					aaaa->InitObject(100.f, 100.f, 200.f);
+					aaaa->SetPosition(Vector3(0.f, 100.f, 100.f));
+
+					auto bcccc = aaaa->CreateComponent<BoxColliderComponent>();
+					bcccc->InitCollisionObject(Vector3::Zero, 100.f, 100.f, 200.f);
+
+					auto rbc = aaaa->CreateComponent<RigidBodyComponent>();
+					rbc->SetMass(0.f);
+				}
 			}
 		}
 	}

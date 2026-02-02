@@ -56,11 +56,11 @@ void PlayerComponent::Update(float deltaTime)
 			auto pos = GetOwner()->GetPosition();
 			{
 				auto a = GetOwner()->GetGame()->SpawnActor<SphereActor>();
+				a->SetPosition(pos + vec * 100.f);
+				a->InitObject(25.f);
 				auto stk = a->CreateComponent<SelfKillTimerComponent>();
 				auto scm = a->CreateComponent<SphereColliderComponent>();
 				scm->InitCollisionObject(Vector3::Zero, 25.f);
-				a->SetPosition(pos + vec * 100.f);
-				a->SetScale(50.f);
 				scm->SetFriction(0.9f);
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 
