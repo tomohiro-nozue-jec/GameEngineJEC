@@ -1273,21 +1273,27 @@ public:
 	//Matrix4から回転成分を抽出してクォータニオンに変換
 	static Quaternion GetRotation(const Matrix4& mat)
 	{
-		// 列ベクトルから軸を抽出してスケール除去
-		Vector3 xAxis = Vector3(mat.mat[0][0], mat.mat[1][0], mat.mat[2][0]);
-		Vector3 yAxis = Vector3(mat.mat[0][1], mat.mat[1][1], mat.mat[2][1]);
-		Vector3 zAxis = Vector3(mat.mat[0][2], mat.mat[1][2], mat.mat[2][2]);
-		xAxis = Vector3::Normalize(xAxis);
-		yAxis = Vector3::Normalize(yAxis);
-		// z は x×y から再計算して右手系を保証
-		zAxis = Vector3::Normalize(Vector3::Cross(xAxis, yAxis));
-		// y を z×x で再直交化（数値誤差対策）
-		yAxis = Vector3::Normalize(Vector3::Cross(zAxis, xAxis));
+		// スケールの抽出
+		Vector3 scale(
+			Vector3(mat.mat[0][0], mat.mat[0][1], mat.mat[0][2]).Length(),
+			Vector3(mat.mat[1][0], mat.mat[1][1], mat.mat[1][2]).Length(),
+			Vector3(mat.mat[2][0], mat.mat[2][1], mat.mat[2][2]).Length()
+		);
+		float sx = Math::NearZero(scale.x) ? 1.0f : scale.x;
+		float sy = Math::NearZero(scale.y) ? 1.0f : scale.y;
+		float sz = Math::NearZero(scale.z) ? 1.0f : scale.z;
 
-		// 3x3の回転行列（行ベクトル）に展開
-		float r00 = xAxis.x, r01 = xAxis.y, r02 = xAxis.z;
-		float r10 = yAxis.x, r11 = yAxis.y, r12 = yAxis.z;
-		float r20 = zAxis.x, r21 = zAxis.y, r22 = zAxis.z;
+		// スケールを除去した回転行列
+		float r00 = mat.mat[0][0] / sx, r01 = mat.mat[0][1] / sx, r02 = mat.mat[0][2] / sx;
+		float r10 = mat.mat[1][0] / sy, r11 = mat.mat[1][1] / sy, r12 = mat.mat[1][2] / sy;
+		float r20 = mat.mat[2][0] / sz, r21 = mat.mat[2][1] / sz, r22 = mat.mat[2][2] / sz;
+
+		// 左手/右手の反転対応はここでは行わない（Actorの回転値と一致させる）
+		float det =
+			r00 * (r11 * r22 - r12 * r21) -
+			r01 * (r10 * r22 - r12 * r20) +
+			r02 * (r10 * r21 - r11 * r20);
+		(void)det;
 
 		Quaternion q;
 		float trace = r00 + r11 + r22;
