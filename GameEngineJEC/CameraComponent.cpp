@@ -70,9 +70,11 @@ void CameraComponent::UpdateAfter(float deltaTime)
     Vector3 target;
     Vector3 up = Vector3::UnitZ;
 
+	// 注視対象アクターが設定されている場合はその位置をターゲットにする
     if (mpTargetLookActor) {
         target = mpTargetLookActor->GetPosition();
     }
+	// 設定されていない場合はカメラの前方方向をターゲットにする
     else {
         target = Vector3::Transform(Vector3::Forward, camMat);
     }
