@@ -2,7 +2,6 @@
 #include <string>
 #include <unordered_map>
 #include <mutex>
-#include <cstdint>
 
 /**
  * @file TagManager.h
