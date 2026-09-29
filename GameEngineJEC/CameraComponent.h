@@ -21,6 +21,12 @@ private:
      */
     const Actor* mpTargetLookActor;
 
+    /**
+     * @brief 手動でビュー行列が設定されており、UpdateAfterでの自動上書きを行わないかどうか
+     */
+    bool mIsManualView;
+
+
 public:
     /**
      * @brief コンストラクタ
@@ -43,6 +49,11 @@ public:
      * @param up 上方向ベクトル
      */
     void SetLookAt(const Vector3& pos, const Vector3& target, const Vector3& up = Vector3::UnitZ);
+
+    /**
+      * @brief 手動ビュー設定モードを解除し、UpdateAfterによる自動更新に戻す
+      */
+    void ClearManualView() { mIsManualView = false; }
 
     /**
      * @brief ビュー行列を設定

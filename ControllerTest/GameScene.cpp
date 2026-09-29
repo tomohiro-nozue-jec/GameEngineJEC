@@ -17,8 +17,11 @@
 GameScene::GameScene(Game* game) : Scene(game)
 , mpScoreString(nullptr)
 , mpPlayerCtrlActor(nullptr)
-, mpAICtrlActors(nullptr)
 {
+	//mpAICtrlActorsの初期化
+	for (int i = 0; i < 3; i++) {
+		mpAICtrlActors[i] = nullptr;
+	}
 }
 
 void GameScene::LoadData()
@@ -28,9 +31,9 @@ void GameScene::LoadData()
 	{
 		auto a = mGame->SpawnActor<Actor>();
 		auto cm = a->CreateComponent<CameraComponent>();
-		cm->SetPosition(Vector3(-800.0f, 0.0f, 800.0f));
-		cm->SetRotation(Quaternion(Vector3::UnitY, Math::ToRadians(45.f)));
-
+		auto camPos = Vector3(-800.0f, 0.0f, 800.0f);
+		auto camTarget = Vector3(0, 0, 100.f);
+		cm->SetLookAt(camPos, camTarget);
 	}
 
 	//ライトの設定1

@@ -28,6 +28,8 @@ CameraComponent::CameraComponent(Actor* owner, int updateOrder)
 void CameraComponent::SetTargetLookActor(const Actor *pTarget, const Vector3& up)
 {
     mpTargetLookActor = pTarget;
+
+    ClearManualView();
 }
 
 /**
@@ -35,6 +37,8 @@ void CameraComponent::SetTargetLookActor(const Actor *pTarget, const Vector3& up
  */
 void CameraComponent::SetLookAt(const Vector3& pos, const Vector3& target, const Vector3& up)
 {
+	mIsManualView = true;  //手動ビュー設定モードにする
+
     Matrix4 view = Matrix4::CreateLookAt(pos, target, up);  //ビュー行列を作成
     SetViewMatrix(view);                                    //ビュー行列を設定
 }
@@ -65,6 +69,9 @@ void CameraComponent::Update(float deltaTime)
  */
 void CameraComponent::UpdateAfter(float deltaTime)
 {
+    if(mIsManualView)
+		return;  //手動ビュー設定モードの場合は自動更新しない
+
     auto camMat = GetWorldTransform();
     Vector3 pos = camMat.GetTranslation();
     Vector3 target;
