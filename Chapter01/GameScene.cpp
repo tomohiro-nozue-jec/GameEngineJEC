@@ -18,23 +18,12 @@ void GameScene::LoadData()
 
 	//カメラの設定
 	{
-#if 0
 		auto a = mGame->SpawnActor<Actor>();
 		a->SetPosition(Vector3(-800.0f, 400.0f, 1200.0f));
 		auto cm = a->CreateComponent<CameraComponent>();
 		auto camPos = a->GetPosition();
 		auto camTarget = Vector3(400, 500, 0);
 		cm->SetLookAt(camPos, camTarget);
-#else
-		auto a = mGame->SpawnActor<Actor>();
-		a->SetPosition(Vector3(-800.0f, 400.0f, 1200.0f));
-		auto cm = a->CreateComponent<CameraComponent>();
-		{
-			auto target = mGame->SpawnActor<Actor>();
-			target->SetPosition(Vector3(400, 500, 0));
-			cm->SetTargetLookActor(target);
-		}
-#endif
 	}
 
 	//ライトの設定
