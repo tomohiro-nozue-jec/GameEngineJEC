@@ -18,29 +18,7 @@
  */
 CameraComponent::CameraComponent(Actor* owner, int updateOrder)
     :SceneComponent(owner, updateOrder)
-    , mpTargetLookActor(nullptr)
 {
-}
-
-/**
- * @brief 注視対象アクターを設定
- */
-void CameraComponent::SetTargetLookActor(const Actor *pTarget, const Vector3& up)
-{
-    mpTargetLookActor = pTarget;
-
-    ClearManualView();
-}
-
-/**
- * @brief 指定位置からターゲットを注視
- */
-void CameraComponent::SetLookAt(const Vector3& pos, const Vector3& target, const Vector3& up)
-{
-	mIsManualView = true;  //手動ビュー設定モードにする
-
-    Matrix4 view = Matrix4::CreateLookAt(pos, target, up);  //ビュー行列を作成
-    SetViewMatrix(view);                                    //ビュー行列を設定
 }
 
 /**
@@ -69,23 +47,21 @@ void CameraComponent::Update(float deltaTime)
  */
 void CameraComponent::UpdateAfter(float deltaTime)
 {
-    if(mIsManualView)
-		return;  //手動ビュー設定モードの場合は自動更新しない
+	// ワールド変換行列からビュー行列を更新
+    UpdateViewFromTransform();
+}
 
+
+/**
+ * @brief ワールド変換行列からビュー行列を更新
+ */
+void CameraComponent::UpdateViewFromTransform()
+{
     auto camMat = GetWorldTransform();
     Vector3 pos = camMat.GetTranslation();
-    Vector3 target;
+    Vector3 target = Vector3::Transform(Vector3::Forward, camMat);
     Vector3 up = Vector3::UnitZ;
 
-	// 注視対象アクターが設定されている場合はその位置をターゲットにする
-    if (mpTargetLookActor) {
-        target = mpTargetLookActor->GetPosition();
-    }
-	// 設定されていない場合はカメラの前方方向をターゲットにする
-    else {
-        target = Vector3::Transform(Vector3::Forward, camMat);
-    }
-
-    Matrix4 view = Matrix4::CreateLookAt(pos, target, up);  //ビュー行列を作成
-    SetViewMatrix(view);                                    //ビュー行列を設定
+    Matrix4 view = Matrix4::CreateLookAt(pos, target, up);
+    SetViewMatrix(view);
 }

@@ -30,10 +30,16 @@ void GameScene::LoadData()
 	//カメラの設定
 	{
 		auto a = mGame->SpawnActor<Actor>();
+		a->SetPosition(Vector3(-800.0f, 400.0f, 1200.0f));
 		auto cm = a->CreateComponent<CameraComponent>();
-		auto camPos = Vector3(-800.0f, 0.0f, 800.0f);
+
+		auto camPos = a->GetPosition();
 		auto camTarget = Vector3(0, 0, 100.f);
-		cm->SetLookAt(camPos, camTarget);
+
+		// 注視点方向を向くようにアクターの回転を設定する（UE5のSpringArm/Cameraと同じ考え方）
+		Vector3 forward = (camTarget - camPos);
+		forward.Normalize();
+		a->RotateToNewForward(forward);
 	}
 
 	//ライトの設定1
