@@ -1285,7 +1285,7 @@ public:
 	//Matrix4から回転成分を抽出してクォータニオンに変換
 	static Quaternion GetRotation(const Matrix4& mat)
 	{
-		// スケールの抽出
+		// スケールの抽出（行ベクトル規約：各行が基底軸）
 		Vector3 scale(
 			Vector3(mat.mat[0][0], mat.mat[0][1], mat.mat[0][2]).Length(),
 			Vector3(mat.mat[1][0], mat.mat[1][1], mat.mat[1][2]).Length(),
@@ -1296,16 +1296,10 @@ public:
 		float sz = Math::NearZero(scale.z) ? 1.0f : scale.z;
 
 		// スケールを除去した回転行列
-		float r00 = mat.mat[0][0] / sx, r01 = mat.mat[0][1] / sx, r02 = mat.mat[0][2] / sx;
-		float r10 = mat.mat[1][0] / sy, r11 = mat.mat[1][1] / sy, r12 = mat.mat[1][2] / sy;
-		float r20 = mat.mat[2][0] / sz, r21 = mat.mat[2][1] / sz, r22 = mat.mat[2][2] / sz;
-
-		// 左手/右手の反転対応はここでは行わない（Actorの回転値と一致させる）
-		float det =
-			r00 * (r11 * r22 - r12 * r21) -
-			r01 * (r10 * r22 - r12 * r20) +
-			r02 * (r10 * r21 - r11 * r20);
-		(void)det;
+		// 行ベクトル規約のため、標準公式（列ベクトル規約）用に転置して読み替える
+		float r00 = mat.mat[0][0] / sx, r10 = mat.mat[0][1] / sx, r20 = mat.mat[0][2] / sx;
+		float r01 = mat.mat[1][0] / sy, r11 = mat.mat[1][1] / sy, r21 = mat.mat[1][2] / sy;
+		float r02 = mat.mat[2][0] / sz, r12 = mat.mat[2][1] / sz, r22 = mat.mat[2][2] / sz;
 
 		Quaternion q;
 		float trace = r00 + r11 + r22;
@@ -1343,7 +1337,7 @@ public:
 		}
 
 		q.Normalize();
-		// 符号の安定化：wを正にして半球を固定（必要に応じて全成分反転）
+		// 符号の安定化：wを正にして半球を固定
 		if (q.w < 0.0f)
 		{
 			q.x = -q.x;
@@ -1351,7 +1345,6 @@ public:
 			q.z = -q.z;
 			q.w = -q.w;
 		}
-		// -0.0f や極小値を丸めて表記揺れ・符号ブレを防止（しきい値少し広め）
 		const float eps = 1e-5f;
 		if (Math::NearZero(q.x, eps)) q.x = 0.0f;
 		if (Math::NearZero(q.y, eps)) q.y = 0.0f;

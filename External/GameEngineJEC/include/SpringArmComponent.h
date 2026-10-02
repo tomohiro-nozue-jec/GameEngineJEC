@@ -65,6 +65,17 @@ public:
     void SetCollisionMargin(float margin) { mCollisionMargin = margin; }
 
     /**
+     * @brief バネ定数を一括設定（水平・垂直）
+     * @param k バネ定数
+     */
+    void SetSpringConstant(float k)
+    {
+        float clamped = Math::Max(0.0f, k);
+        mSpringConstantHorizontal = clamped;
+        mSpringConstantVertical = clamped;
+    }
+
+    /**
      * @brief 水平方向(X/Y)のバネ定数を設定
      * @param k バネ定数
      */
@@ -125,12 +136,12 @@ private:
     Vector3 mVelocity{ Vector3::Zero };
 
     /**
-     * @brief 水平方向(X/Y)のバネ定数
+     * @brief バネ定数（水平方向 X/Y）
      */
     float mSpringConstantHorizontal{ 128.0f };
 
     /**
-     * @brief 垂直方向(Z)のバネ定数
+     * @brief バネ定数（垂直方向 Z）
      */
     float mSpringConstantVertical{ 64.0f };
 
