@@ -3,7 +3,7 @@
 #include "PlayerAnimationStateMachine.h"
 
 PlayerActor::PlayerActor(Game* game, Actor* parent)
-	:FollowActor(game, parent)
+	:Actor(game, parent)
 {
 	//スケルトンメッシュコンポーネント生成
 	mMeshComp = CreateComponent<SkeletalMeshComponent>();
@@ -35,6 +35,16 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mAnimCtrlComp->SetParam("IsGround", false);
 	mAnimCtrlComp->ChangeState("Idle");
 
+	// カメラ
+	auto sa = this->CreateComponent<SpringArmComponent>();
+	sa->SetPosition(Vector3(0.f, 0.f, 100.f));
+	sa->SetRotation(Quaternion(Vector3::UnitY, Math::ToRadians(15.f)));
+	sa->SetArmLength(300.f);
+	// 横追従を速くする
+	sa->SetSpringConstantHorizontal(220.f);
+	sa->SetSpringConstantVertical(64.f);
+	this->CreateComponent<CameraComponent>(100, sa->GetArmEndComponent());
+
 	SetName("Player");
 }
 
@@ -43,16 +53,3 @@ void PlayerActor::SetVisible(bool visible)
 	mMeshComp->SetVisible(visible);
 }
 
-void PlayerActor::OnCollisionEnter(const Collision& other)
-{
-	FollowActor::OnCollisionEnter(other);
-}
-
-void PlayerActor::OnCollisionStay()
-{
-	FollowActor::OnCollisionStay();
-}
-void PlayerActor::OnCollisionExit(const Collision& other)
-{
-	FollowActor::OnCollisionExit(other);
-}

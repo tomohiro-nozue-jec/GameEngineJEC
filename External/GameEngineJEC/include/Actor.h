@@ -206,8 +206,9 @@ public:
     /**
      * @brief 指定方向に回転
      * @param forward 向きたい方向
+     * @param up 上方向
      */
-    void RotateToNewForward(const Vector3& forward);
+    void RotateToNewForward(const Vector3& forward, const Vector3& up = Vector3::UnitZ);
 
     /**
      * @brief 状態取得

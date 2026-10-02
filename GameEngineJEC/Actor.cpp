@@ -181,25 +181,90 @@ void Actor::SetRootComponent(SceneComponent* component)
 /**
  * @brief 指定方向に回転
  * @param forward 向きたい方向
+ * @param up 上方向
  */
-void Actor::RotateToNewForward(const Vector3& forward)
+void Actor::RotateToNewForward(const Vector3& forward, const Vector3& up)
 {
-    float dot = Vector3::Dot(Vector3::UnitX, forward);
-    float angle = Math::Acos(dot);
+    // forwardが無効なら何もしない
+    if (Math::NearZero(forward.LengthSq()))
+    {
+        return;
+    }
+
+    Vector3 fwd = forward;
+    fwd.Normalize();
+
+    // ---- 1) まずは従来どおり「+X -> forward」の回転を作る ----
+    Quaternion baseRot;
+    float dot = Vector3::Dot(Vector3::UnitX, fwd);
+    dot = Math::Clamp(dot, -1.0f, 1.0f);
+
     if (dot > 0.9999f)
     {
-        SetRotation(Quaternion::Identity);
+        baseRot = Quaternion::Identity;
     }
     else if (dot < -0.9999f)
     {
-        SetRotation(Quaternion(Vector3::UnitZ, Math::Pi));
+        baseRot = Quaternion(Vector3::UnitZ, Math::Pi);
     }
     else
     {
-        Vector3 axis = Vector3::Cross(Vector3::UnitX, forward);
+        Vector3 axis = Vector3::Cross(Vector3::UnitX, fwd);
         axis.Normalize();
-        SetRotation(Quaternion(axis, angle));
+        baseRot = Quaternion(axis, Math::Acos(dot));
     }
+
+    // up無効なら従来挙動で終了
+    if (Math::NearZero(up.LengthSq()))
+    {
+        SetRotation(baseRot);
+        return;
+    }
+
+    // ---- 2) upを満たすように、forward軸まわりのtwistだけ追加 ----
+    Vector3 desiredUp = up;
+    desiredUp.Normalize();
+
+    // forward成分を除去して平面上に射影
+    desiredUp -= fwd * Vector3::Dot(desiredUp, fwd);
+    if (Math::NearZero(desiredUp.LengthSq()))
+    {
+        SetRotation(baseRot);
+        return;
+    }
+    desiredUp.Normalize();
+
+    // baseRot適用後の現在up
+    Vector3 currentUp = Vector3::Transform(Vector3::UnitZ, baseRot);
+    currentUp -= fwd * Vector3::Dot(currentUp, fwd);
+    if (Math::NearZero(currentUp.LengthSq()))
+    {
+        SetRotation(baseRot);
+        return;
+    }
+    currentUp.Normalize();
+
+    float cosTheta = Vector3::Dot(currentUp, desiredUp);
+    cosTheta = Math::Clamp(cosTheta, -1.0f, 1.0f);
+
+    // 微小角はtwist省略（揺れ防止）
+    if (cosTheta > 0.9999f)
+    {
+        SetRotation(baseRot);
+        return;
+    }
+
+    float angle = Math::Acos(cosTheta);
+
+    // ねじり方向の符号
+    float sign = Vector3::Dot(Vector3::Cross(currentUp, desiredUp), fwd) < 0.0f ? -1.0f : 1.0f;
+    Quaternion twist(fwd, angle * sign);
+
+    // base回転の後にtwistを適用
+    Quaternion finalRot = Quaternion::Concatenate(baseRot, twist);
+    finalRot.Normalize();
+
+    SetRotation(finalRot);
 }
 
 /**
