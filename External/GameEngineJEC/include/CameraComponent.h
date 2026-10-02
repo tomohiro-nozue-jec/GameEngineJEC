@@ -24,6 +24,14 @@ public:
     CameraComponent(class Actor* owner, int updateOrder = 100);
 
     /**
+     * @brief コンストラクタ（親コンポーネント指定）
+     * @param owner 所有アクター
+     * @param updateOrder 更新順序
+     * @param parent 親コンポーネント
+     */
+    CameraComponent(class Actor* owner, int updateOrder, class SceneComponent* parent);
+
+    /**
      * @brief ビュー行列を設定
      * @param view ビュー行列
      */

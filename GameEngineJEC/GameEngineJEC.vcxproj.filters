@@ -214,6 +214,9 @@
     <ClCompile Include="AbilitySystemComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
+    <ClCompile Include="SpringArmComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EffectSystem.h">
@@ -446,6 +449,9 @@
     </ClInclude>
     <ClInclude Include="GameplayEffect.h">
       <Filter>ヘッダーファイル\GameAbilitySystem</Filter>
+    </ClInclude>
+    <ClInclude Include="SpringArmComponent.h">
+      <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -22,6 +22,14 @@ CameraComponent::CameraComponent(Actor* owner, int updateOrder)
 }
 
 /**
+ * @brief カメラコンポーネントのコンストラクタ（親コンポーネント指定）
+ */
+CameraComponent::CameraComponent(Actor* owner, int updateOrder, SceneComponent* parent)
+    :SceneComponent(owner, updateOrder, parent)
+{
+}
+
+/**
  * @brief ビュー行列を設定
  */
 void CameraComponent::SetViewMatrix(const Matrix4& view)

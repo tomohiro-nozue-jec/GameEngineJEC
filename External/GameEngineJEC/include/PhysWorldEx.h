@@ -49,22 +49,33 @@ public:
 
     /**
      * @brief レイキャストの結果を格納する構造体
-	 */
+     */
     struct RayHitResults
     {
         /**
          * @brief 衝突した数
-		 */
+         */
         std::vector<class Actor*> mpActors{};
         /**
-		 * @brief 衝突したコンポーネント
+         * @brief 衝突したコンポーネント
          */
         std::vector<class Component*> mpComponents{};
-
         /**
          * @brief 距離の2乗
-		 */
+         */
         std::vector<float> lengthSqs{};
+        /**
+         * @brief ヒットした割合（fromからtoまでの0.0～1.0）
+         */
+        std::vector<float> mHitFractions{};
+        /**
+         * @brief ヒットした位置
+         */
+        std::vector<Vector3> mHitPoints{};
+        /**
+         * @brief ヒットした法線
+         */
+        std::vector<Vector3> mHitNormals{};
     };
 
     /**

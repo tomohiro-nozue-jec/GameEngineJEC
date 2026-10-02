@@ -20,16 +20,11 @@ void GameScene::LoadData()
 	{
 		auto a = mGame->SpawnActor<Actor>();
 		a->SetPosition(Vector3(-800.0f, 400.0f, 1200.0f));
-		auto cm = a->CreateComponent<CameraComponent>();
 
 		//カメラの注視点を設定する
 		auto camPos = a->GetPosition();
 		auto camTarget = Vector3(400, 500, 0);
-
-		// 注視点方向を向くようにアクターの回転を設定する（UE5のSpringArm/Cameraと同じ考え方）
-		Vector3 forward = (camTarget - camPos);
-		forward.Normalize();
-		a->RotateToNewForward(forward);
+		auto cm = a->CreateComponent<CameraComponent>();
 	}
 
 	//ライトの設定
@@ -48,6 +43,18 @@ void GameScene::LoadData()
 	{
 		auto a = mGame->SpawnActor<ArrowActor>();
 		a->SetScale(4.f);
+	}
+
+	//カメラと原点の間にテストでCubeを配置する
+	{
+#if 1
+		auto a = mGame->SpawnActor<CubeActor>();
+		a->InitObject(50.f, 2000.f, 1500.f);
+		a->SetPosition(Vector3(-300.0f, 0.0f, 0.0f));
+
+		auto bcc = a->CreateComponent<BoxColliderComponent>();
+		bcc->InitCollisionObject(Vector3::Zero, 50.f, 2000.f, 1500.f);
+#endif
 	}
 }
 

@@ -388,6 +388,14 @@ void PhysWorldEx::RayTest(const Vector3& _from, const Vector3& _to, RayHitResult
 		rayHitResults.mpComponents.push_back(cc);
 		rayHitResults.mpActors.push_back(cc->GetOwner());
 		rayHitResults.lengthSqs.push_back((_from - cc->GetOwner()->GetPosition()).LengthSq());
+
+		auto hitPoint = rayCallback.m_hitPointWorld[i];
+		rayHitResults.mHitPoints.push_back(Vector3((float)hitPoint.getX(), (float)hitPoint.getY(), (float)hitPoint.getZ()));
+
+		auto hitNormal = rayCallback.m_hitNormalWorld[i];
+		rayHitResults.mHitNormals.push_back(Vector3((float)hitNormal.getX(), (float)hitNormal.getY(), (float)hitNormal.getZ()));
+
+		rayHitResults.mHitFractions.push_back(rayCallback.m_hitFractions[i]);
 	}
 }
 
