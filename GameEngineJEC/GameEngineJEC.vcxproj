@@ -265,6 +265,7 @@
     <ClCompile Include="SoundEvent.cpp" />
     <ClCompile Include="SphereActor.cpp" />
     <ClCompile Include="SphereColliderComponent.cpp" />
+    <ClCompile Include="SpringArmComponent.cpp" />
     <ClCompile Include="SpriteComponent.cpp" />
     <ClCompile Include="StateMachineControllerComponent.cpp" />
     <ClCompile Include="StaticPlaneColliderComponent.cpp" />
@@ -305,6 +306,7 @@
     <ClInclude Include="PhysBox2D.h" />
     <ClInclude Include="PlayerControllerActor.h" />
     <ClInclude Include="RigidBody2DComponent.h" />
+    <ClInclude Include="SpringArmComponent.h" />
     <ClInclude Include="StateMachine.h" />
     <ClInclude Include="ArrowActor.h" />
     <ClInclude Include="AudioComponent.h" />

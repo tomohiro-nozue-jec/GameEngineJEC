@@ -4,7 +4,7 @@
 #include "PlayerAttributeSet.h"
 
 PlayerActor::PlayerActor(Game* game, Actor* parent)
-	:FollowActor(game, parent)
+	:Actor(game, parent)
 {
 	SetPosition(Vector3(-200.0f, 0.0f, 600.0f));
 
@@ -40,6 +40,16 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 	mAnimCtrlComp->SetParam("IsGround", false);
 	mAnimCtrlComp->ChangeState("Idle");
 
+	// カメラ
+	auto sa = this->CreateComponent<SpringArmComponent>();
+	sa->SetPosition(Vector3(0.f, 0.f, 100.f));
+	sa->SetRotation(Quaternion(Vector3::UnitY, Math::ToRadians(15.f)));
+	sa->SetArmLength(300.f);
+	// 横追従を速くする
+	sa->SetSpringConstantHorizontal(220.f);
+	sa->SetSpringConstantVertical(64.f);
+	this->CreateComponent<CameraComponent>(100, sa->GetArmEndComponent());
+
     // Ability System + Attribute Set (fixed fields)
     auto* asc = CreateComponent<AbilitySystemComponent>();
     asc->SetExternalAttributeSet(&mAttributeSet);
@@ -52,20 +62,20 @@ void PlayerActor::SetVisible(bool visible)
 
 void PlayerActor::OnCollisionEnter(const Collision& other)
 {
-	FollowActor::OnCollisionEnter(other);
+	Actor::OnCollisionEnter(other);
 
 	printf("FollowActor::OnCollisionEnter()\n");
 }
 
 void PlayerActor::OnCollisionStay()
 {
-	FollowActor::OnCollisionStay();
+	Actor::OnCollisionStay();
 
 	//printf("FollowActor::OnCollisionStay()\n");
 }
 void PlayerActor::OnCollisionExit(const Collision& other)
 {
-	FollowActor::OnCollisionExit(other);
+	Actor::OnCollisionExit(other);
 
 	printf("FollowActor::OnCollisionExit()\n");
 }

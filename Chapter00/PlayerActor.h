@@ -2,7 +2,7 @@
 #include "GameEngineJEC.h"
 #include "PlayerAttributeSet.h"
 
-class PlayerActor : public FollowActor
+class PlayerActor : public Actor
 {
 public:
 	PlayerActor(class Game* game, class Actor* parent = nullptr);
@@ -16,4 +16,14 @@ public:
 private:
     class AnimationControllerComponent* mAnimCtrlComp;
     PlayerAttributeSet mAttributeSet{ 150.0f, 150.0f, 200.0f, 200.0f };
+
+    /**
+     * @brief スケルタルメッシュコンポーネント
+     */
+    class SkeletalMeshComponent* mMeshComp;
+
+    /**
+     * @brief キャラクター移動コンポーネント
+     */
+    class CharacterMoveComponent* mCharMoveComp;
 };

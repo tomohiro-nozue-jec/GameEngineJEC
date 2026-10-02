@@ -32,9 +32,15 @@ void SampleGame00Scene::LoadData()
 		auto a = mGame->SpawnActor<Actor>();
 		a->SetPosition(Vector3(-600.0f, 00.0f, 250.0f));
 		auto cm = a->CreateComponent<CameraComponent>();
+
+		//カメラの注視点を設定する
 		auto camPos = a->GetPosition();
 		auto camTarget = Vector3(0, 0, 200);
-		cm->SetLookAt(camPos, camTarget);
+
+		// 注視点方向を向くようにアクターの回転を設定する（UE5のSpringArm/Cameraと同じ考え方）
+		Vector3 forward = (camTarget - camPos);
+		forward.Normalize();
+		a->RotateToNewForward(forward);
 	}
 
 	//ライトの設定

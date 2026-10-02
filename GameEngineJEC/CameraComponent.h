@@ -15,18 +15,6 @@
  */
 class CameraComponent : public SceneComponent
 {
-private:
-    /**
-     * @brief 注視対象アクター
-     */
-    const Actor* mpTargetLookActor;
-
-    /**
-     * @brief 手動でビュー行列が設定されており、UpdateAfterでの自動上書きを行わないかどうか
-     */
-    bool mIsManualView;
-
-
 public:
     /**
      * @brief コンストラクタ
@@ -36,24 +24,12 @@ public:
     CameraComponent(class Actor* owner, int updateOrder = 100);
 
     /**
-     * @brief 注視対象アクターを設定
-     * @param target 注視アクター
-     * @param up 上方向ベクトル
+     * @brief コンストラクタ（親コンポーネント指定）
+     * @param owner 所有アクター
+     * @param updateOrder 更新順序
+     * @param parent 親コンポーネント
      */
-    void SetTargetLookActor(const Actor* target, const Vector3& up = Vector3::UnitZ);
-
-    /**
-     * @brief 指定位置からターゲットを注視
-     * @param pos カメラ位置
-     * @param target 注視点
-     * @param up 上方向ベクトル
-     */
-    void SetLookAt(const Vector3& pos, const Vector3& target, const Vector3& up = Vector3::UnitZ);
-
-    /**
-      * @brief 手動ビュー設定モードを解除し、UpdateAfterによる自動更新に戻す
-      */
-    void ClearManualView() { mIsManualView = false; }
+    CameraComponent(class Actor* owner, int updateOrder, class SceneComponent* parent);
 
     /**
      * @brief ビュー行列を設定
@@ -72,4 +48,10 @@ public:
      * @param deltaTime 経過時間
      */
     void UpdateAfter(float deltaTime) override;
+
+private:
+    /**
+     * @brief 注視対象アクターの位置からビュー行列を更新する
+	 */
+    void UpdateViewFromTransform();
 };

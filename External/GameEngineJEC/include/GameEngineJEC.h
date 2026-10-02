@@ -60,6 +60,7 @@
 #include "InputComponent.h"
 #include "TimeLineComponent.h"
 #include "AbilitySystemComponent.h"
+#include "SpringArmComponent.h"
 
 //System
 #include "Renderer.h"
