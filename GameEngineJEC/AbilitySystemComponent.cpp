@@ -10,47 +10,45 @@
 
 GameplayAbilitySpecHandle AbilitySystemComponent::AddAbilitySpec(GameplayAbilitySpec::AbilityFactory factory, int level, GameplayTag inputTag)
 {
-    // Ability「クラス」（Factory）をSpecとして付与し、ハンドルを返す
     GameplayAbilitySpec spec;
     spec.Handle = GameplayAbilitySpecHandle{ ++mNextSpecId };
     spec.Factory = std::move(factory);
     spec.Level = level;
-    spec.InputTag = inputTag; // 保持のみ（UE5ではInputIDが推奨）
-    // 登録時に生成（コンストラクタ呼出し）
-    if (spec.Factory)
-    {
-        spec.ActiveInstance = spec.Factory();
-        spec.bActive = false;
-    }
+    spec.InputTag = inputTag;
     mSpecs.emplace_back(std::move(spec));
+    EnsureInstance(mSpecs.back());
     return mSpecs.back().Handle;
 }
 
-void AbilitySystemComponent::RemoveAbilitySpec(GameplayAbilitySpecHandle handle)
+GameplayAbility* AbilitySystemComponent::EnsureInstance(GameplayAbilitySpec& spec)
 {
-    mSpecs.erase(std::remove_if(mSpecs.begin(), mSpecs.end(), [&](const GameplayAbilitySpec& s){ return s.Handle == handle; }), mSpecs.end());
+    if (!spec.ActiveInstance && spec.Factory)
+        spec.ActiveInstance = spec.Factory();
+    if (spec.ActiveInstance)
+        spec.ActiveInstance->mASC = this; // friend
+    return spec.ActiveInstance.get();
+}
+
+bool AbilitySystemComponent::InternalTryActivateAbility(GameplayAbilitySpec& spec, const GameplayEventData* eventData)
+{
+    GameplayAbility* ability = EnsureInstance(spec);
+    if (!ability || !ability->CanActivateAbility()) return false;
+
+    ability->mIsActive = true; // ActivateAbility 内で EndAbility されても整合するよう、先に立てる
+    ability->ActivateAbility(eventData);
+    return true;
 }
 
 bool AbilitySystemComponent::TryActivateAbilityByTag(const std::string& tagPath)
 {
-    // Abilityタグで発動（UE5: TryActivateAbilitiesByTag 相当）
     const GameplayTag tag = TagManager::Get().GetTag(tagPath);
     if (!tag.IsValid()) return false;
 
     for (auto& s : mSpecs)
     {
-        if (!s.ActiveInstance && s.Factory)
-        {
-            s.ActiveInstance = s.Factory();
-        }
-        if (!s.ActiveInstance) continue;
-        if (!s.ActiveInstance->AbilityTags.HasTag(tag)) continue;
-        if (s.ActiveInstance->CanActivate(mOwnedTags))
-        {
-            s.ActiveInstance->Activate();
-            s.bActive = true;
-            return true;
-        }
+        GameplayAbility* ability = EnsureInstance(s);
+        if (!ability || !ability->AbilityTags.HasTag(tag)) continue;
+        if (InternalTryActivateAbility(s, nullptr)) return true;
     }
     return false;
 }
@@ -61,10 +59,8 @@ void AbilitySystemComponent::Update(float deltaTime)
     UpdateCooldowns(deltaTime);
     for (auto& spec : mSpecs)
     {
-        if (spec.bActive && spec.ActiveInstance)
-        {
+        if (spec.ActiveInstance && spec.ActiveInstance->IsActive())
             spec.ActiveInstance->Update(deltaTime);
-        }
     }
 }
 
@@ -132,20 +128,11 @@ int AbilitySystemComponent::HandleGameplayEvent(const GameplayTag& eventTag, con
 
     // 1. TriggerTags による Ability 発動
     int activated = 0;
-    for (size_t i = 0; i < mSpecs.size(); ++i) // 発動中に Spec が増えても安全なようにインデックスで回す
+    for (size_t i = 0; i < mSpecs.size(); ++i)
     {
-        auto& s = mSpecs[i];
-        if (!s.ActiveInstance && s.Factory)
-        {
-            s.ActiveInstance = s.Factory();
-        }
-        if (!s.ActiveInstance) continue;
-        if (!s.ActiveInstance->TriggerTags.HasTag(eventTag)) continue;
-        if (!s.ActiveInstance->CanActivate(mOwnedTags)) continue;
-
-        s.ActiveInstance->ActivateFromEvent(data);
-        s.bActive = true;
-        ++activated;
+        GameplayAbility* ability = EnsureInstance(mSpecs[i]);
+        if (!ability || !ability->TriggerTags.HasTag(eventTag)) continue;
+        if (InternalTryActivateAbility(mSpecs[i], &data)) ++activated;
     }
 
     // 2. Rx ストリームへ通知（購読者は GetGameplayEventStream / AddGameplayEventListener で受信）

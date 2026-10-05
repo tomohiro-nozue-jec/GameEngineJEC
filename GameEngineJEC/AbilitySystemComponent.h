@@ -119,6 +119,11 @@ public:
      */
     static int SendGameplayEventToActor(class Actor* target, const std::string& tagPath, const GameplayEventData& payload = {});
 
+    /** @brief Ability インスタンスを（未生成なら）生成し、ASC 参照を設定する */
+    GameplayAbility* EnsureInstance(GameplayAbilitySpec& spec);
+    /** @brief 発動を試みる（CanActivateAbility → ActivateAbility） */
+    bool InternalTryActivateAbility(GameplayAbilitySpec& spec, const GameplayEventData* eventData);
+
 private:
     TagContainer mOwnedTags;                         /**< アクターの所持タグ */
     std::vector<GameplayAbilitySpec> mSpecs;         /**< 所持 Ability の Spec 一覧 */

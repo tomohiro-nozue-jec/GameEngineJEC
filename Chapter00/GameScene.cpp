@@ -72,11 +72,11 @@ void GameScene::LoadData()
 			const GameplayTag jumpInputTag   = TagManager::Get().RegisterTag("Input.Jump");
 
 			// HelloAbility
-            asc->AddAbility<HelloAbility>(1, helloInputTag, asc);
+            asc->AddAbility<HelloAbility>(1, helloInputTag);
             // Hello2Ability
-            asc->AddAbility<Hello2Ability>(1, hello2InputTag, asc);
+            asc->AddAbility<Hello2Ability>(1, hello2InputTag);
             // JumpAbility
-            asc->AddAbility<JumpGameAbility>(1, jumpInputTag, asc);
+            asc->AddAbility<JumpGameAbility>(1, jumpInputTag);
 			// GameplayEvent テスト用 Ability
 			asc->AddAbility<HitReactGameAbility>(1, GameplayTag::Invalid());
 			// 行動可能タグ

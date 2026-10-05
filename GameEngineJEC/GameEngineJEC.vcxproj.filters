@@ -217,6 +217,9 @@
     <ClCompile Include="SpringArmComponent.cpp">
       <Filter>ソースファイル\Component</Filter>
     </ClCompile>
+    <ClCompile Include="GameplayAbility.cpp">
+      <Filter>ソースファイル\GameAbilitySystem</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EffectSystem.h">
@@ -453,7 +456,9 @@
     <ClInclude Include="SpringArmComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
-    <ClInclude Include="GameplayEventData.h" />
+    <ClInclude Include="GameplayEventData.h">
+      <Filter>ヘッダーファイル\GameAbilitySystem</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\BasicMesh.frag">

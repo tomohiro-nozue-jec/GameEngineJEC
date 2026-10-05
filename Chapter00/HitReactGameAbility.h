@@ -2,19 +2,24 @@
 #include "GameEngineJEC.h"
 
 /**
- * @brief GameplayEvent "Event.Hit" で自動発動するテスト用Ability
+ * @brief ダメージを受けたときのリアクション用 Ability
  */
 class HitReactGameAbility : public GameplayAbility
 {
 public:
     HitReactGameAbility()
     {
-        TriggerTags.AddTag("Event.Hit");   // イベントでの発動タグ
-        BlockTags.AddTag("State.Stunned"); // 付与中は発動しない
+		// このAbilityを表すタグ
+        TriggerTags.AddTag("Event.Hit");
+		// 所持していると発動できないタグ
+        this->ActivationBlockedTags.AddTag("State.Stunned");
     }
 
-    void ActivateFromEvent(const GameplayEventData& e) override
+	/// 発動処理
+    void ActivateAbility(const GameplayEventData* e) override
     {
-        std::printf("[HitReactAbility] 発動 damage:%0.1f\n", e.EventMagnitude);
+		// 発動時のログ出力
+        std::printf("[HitReactAbility] 発動 damage:%0.1f\n", e ? e->EventMagnitude : 0.f);
+        EndAbility();
     }
 };
