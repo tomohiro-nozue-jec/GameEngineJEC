@@ -9,6 +9,7 @@
 
 #include "HelloGameAbility.h"
 #include "JumpGameAbility.h" // 追加
+#include "HitReactGameAbility.h"
 
 GameScene::GameScene(Game* game) : Scene(game)
 {
@@ -76,8 +77,23 @@ void GameScene::LoadData()
             asc->AddAbility<Hello2Ability>(1, hello2InputTag, asc);
             // JumpAbility
             asc->AddAbility<JumpGameAbility>(1, jumpInputTag, asc);
+			// GameplayEvent テスト用 Ability
+			asc->AddAbility<HitReactGameAbility>(1, GameplayTag::Invalid());
 			// 行動可能タグ
 			asc->GrantTag("State.CanAct");
+
+			// --- GameplayEvent テスト ---
+			// (A) Rx購読。unsubscribe できるようメンバに保持する
+			mEventSub = asc->AddGameplayEventListener("Event.Hit", [](const GameplayEventData& e) {
+				std::printf("[Listener] Event.Hit magnitude:%0.1f\n", e.EventMagnitude);
+			});
+
+			// (B) 起動時に1回送信
+			GameplayEventData payload;
+			payload.Instigator = a;
+			payload.EventMagnitude = 25.f;
+			const int n = AbilitySystemComponent::SendGameplayEventToActor(a, "Event.Hit", payload);
+			std::printf("発動したAbility数: %d\n", n);
 		}
 
 		// Physics Test
@@ -298,6 +314,8 @@ void GameScene::UnloadData()
 	//mGame->UnloadAnimationData("Assets/CatActionIdle.gpanim");
 	//mGame->UnloadAnimationData("Assets/CatRunSprint.gpanim");
 
+	mEventSub.unsubscribe();
+
 	mGame->GetRenderer()->UnloadMeshData("Assets/Target.gpmesh");
 
 	//テクスチャデータデータ削除
@@ -305,9 +323,10 @@ void GameScene::UnloadData()
 	//Effekseer削除
 	mGame->GetEffectSystem()->UnloadData("Assets/Effekseer/MagmaEffect.efk");
 
-	//
+	// Stop music
 	mGame->GetAudioSystem()->SetBusPaused("event:/Music", true);
 
+	// Disable relative mouse mode
 	mGame->GetRenderer()->SetIsDepthShadow(true);
 }
 
@@ -318,4 +337,5 @@ void GameScene::GenerateOutput()
 	if (mGame->GetInputSystem()->GetActionMapingState("SceneNext") == EPressed) {
 		mGame->SetScene(std::make_unique<SampleGame00Scene>(mGame));
 	}
+
 }

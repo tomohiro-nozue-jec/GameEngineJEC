@@ -22,8 +22,10 @@ public:
         mCMC   = mOwner ? mOwner->GetComponent<CharacterMoveComponent>() : nullptr;
     }
 
+	/// @brief クールダウン秒数
     float CooldownSeconds{ 3.f }; /**< クールダウン秒数 */
 
+	/// @brief Ability発動可否判定
     bool CanActivate(const TagContainer& ownerTags) const override
     {
         if (!GameplayAbility::CanActivate(ownerTags)) return false;
@@ -36,6 +38,7 @@ public:
         return true;
     }
 
+	/// @brief Ability発動時の処理
     void Activate() override
     {
         if (!mASC) return;
@@ -53,6 +56,7 @@ public:
     }
 
 private:
+	/// @brief 所有ActorとMoveComponentを再取得する
     void TryResolveComponents()
     {
         mOwner = mASC ? mASC->GetOwner() : nullptr;

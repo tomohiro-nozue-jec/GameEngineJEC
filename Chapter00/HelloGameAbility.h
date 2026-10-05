@@ -41,7 +41,7 @@ public:
         GameplayEffect ge(spec);
         if (mASC->ApplyEffect(ge))
         {
-            std::printf("こんにちは (Activate) MP:%0.1f CD:%0.1fs\n", ManaCost, CooldownSeconds);
+            std::printf("こんにちは１(Activate) MP:%0.1f MPCost:%0.1f CD:%0.1fs\n", mASC->GetAttributeSet()->Get(PlayerAttributeSet::Attr_MP),ManaCost, CooldownSeconds);
         }
     }
 
@@ -89,7 +89,7 @@ public:
         GameplayEffect ge(spec);
         if (mASC->ApplyEffect(ge))
         {
-            std::printf("こんにちは2 (Activate) MP:%0.1f CD:%0.1fs\n", ManaCost, CooldownSeconds);
+            std::printf("こんにちは２(Activate) MP:%0.1f MPCost:%0.1f CD:%0.1fs\n", mASC->GetAttributeSet()->Get(PlayerAttributeSet::Attr_MP), ManaCost, CooldownSeconds);
         }
     }
 
