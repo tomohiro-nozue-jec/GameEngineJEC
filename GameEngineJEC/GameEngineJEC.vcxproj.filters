@@ -453,6 +453,7 @@
     <ClInclude Include="SpringArmComponent.h">
       <Filter>ヘッダーファイル\Component</Filter>
     </ClInclude>
+    <ClInclude Include="GameplayEventData.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\BasicMesh.frag">

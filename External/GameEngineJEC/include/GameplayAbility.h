@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include <functional>
 #include "TagContainer.h"
+#include "GameplayEventData.h"
 
 /**
  * @file GameplayAbility.h
@@ -17,6 +18,7 @@ public:
     TagContainer AbilityTags;   /**< このAbilityを表す/付与するタグ */
     TagContainer BlockTags;     /**< 所持していると発動がブロックされるタグ */
     TagContainer RequiredTags;  /**< 発動に必須となる所持タグ群（全て必要） */
+    TagContainer TriggerTags;   /**< GameplayEvent で自動発動するイベントタグ */
 
     /**
      * @brief 発動可否判定
@@ -36,6 +38,15 @@ public:
     virtual void Activate()
     {
         if (mActivateFunc) mActivateFunc();
+    }
+
+    /**
+     * @brief GameplayEvent による発動（UE5: ActivateAbilityFromEvent 相当）
+     * 既定では Activate() を呼ぶ。ペイロードが必要なAbilityはオーバーライドする。
+     */
+    virtual void ActivateFromEvent(const GameplayEventData& /*eventData*/)
+    {
+        Activate();
     }
 
     /**

@@ -91,6 +91,7 @@
 #include "GameplayAbility.h"
 #include "GameplayAbilitySpec.h"
 #include "GameplayEffect.h"
+#include "GameplayEventData.h"
 
 #include "PhysWorldEx.h"
 #pragma warning(disable : 4099)

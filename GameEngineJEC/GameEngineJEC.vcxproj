@@ -297,6 +297,7 @@
     <ClInclude Include="GameplayAbility.h" />
     <ClInclude Include="GameplayAbilitySpec.h" />
     <ClInclude Include="GameplayEffect.h" />
+    <ClInclude Include="GameplayEventData.h" />
     <ClInclude Include="InputComponent.h">
       <SubType>
       </SubType>

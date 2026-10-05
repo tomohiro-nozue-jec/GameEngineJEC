@@ -121,3 +121,64 @@ void AbilitySystemComponent::UpdateCooldowns(float deltaTime)
         mOwnedTags.RemoveTag(GameplayTag(id));
     }
 }
+
+int AbilitySystemComponent::HandleGameplayEvent(const GameplayTag& eventTag, const GameplayEventData* payload)
+{
+    if (!eventTag.IsValid()) return 0;
+
+    GameplayEventData data;
+    if (payload) data = *payload;
+    data.EventTag = eventTag;
+
+    // 1. TriggerTags による Ability 発動
+    int activated = 0;
+    for (size_t i = 0; i < mSpecs.size(); ++i) // 発動中に Spec が増えても安全なようにインデックスで回す
+    {
+        auto& s = mSpecs[i];
+        if (!s.ActiveInstance && s.Factory)
+        {
+            s.ActiveInstance = s.Factory();
+        }
+        if (!s.ActiveInstance) continue;
+        if (!s.ActiveInstance->TriggerTags.HasTag(eventTag)) continue;
+        if (!s.ActiveInstance->CanActivate(mOwnedTags)) continue;
+
+        s.ActiveInstance->ActivateFromEvent(data);
+        s.bActive = true;
+        ++activated;
+    }
+
+    // 2. Rx ストリームへ通知（購読者は GetGameplayEventStream / AddGameplayEventListener で受信）
+    mEventSubject.get_subscriber().on_next(data);
+    return activated;
+}
+
+int AbilitySystemComponent::HandleGameplayEvent(const std::string& tagPath, const GameplayEventData* payload)
+{
+    return HandleGameplayEvent(TagManager::Get().GetTag(tagPath), payload);
+}
+
+int AbilitySystemComponent::SendGameplayEventToActor(Actor* target, const std::string& tagPath, const GameplayEventData& payload)
+{
+    if (!target) return 0;
+    auto* asc = target->GetComponent<AbilitySystemComponent>();
+    if (!asc) return 0;
+    return asc->HandleGameplayEvent(tagPath, &payload);
+}
+
+AbilitySystemComponent::~AbilitySystemComponent()
+{
+    // 購読者に完了を通知し、保持しているラムダ（キャプチャ）を解放させる
+    mEventSubject.get_subscriber().on_completed();
+}
+
+rxcpp::composite_subscription AbilitySystemComponent::AddGameplayEventListener(const GameplayTag& eventTag, GameplayEventCallback callback)
+{
+    if (!eventTag.IsValid() || !callback) return rxcpp::composite_subscription();
+    return GetGameplayEventStream(eventTag).subscribe(std::move(callback));
+}
+
+rxcpp::composite_subscription AbilitySystemComponent::AddGameplayEventListener(const std::string& tagPath, GameplayEventCallback callback)
+{
+    return AddGameplayEventListener(TagManager::Get().RegisterTag(tagPath), std::move(callback));
+}
