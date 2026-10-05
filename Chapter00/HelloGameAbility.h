@@ -2,98 +2,69 @@
 #include "GameEngineJec.h"
 
 /**
- * @brief MP消費＋クールダウン付き Ability (Hello) 固定属性ID
+ * @brief MP消費＋クールダウン付き Ability (Hello)
  */
 class HelloAbility : public GameplayAbility
 {
 public:
-    explicit HelloAbility(AbilitySystemComponent* asc) : mASC(asc)
+    HelloAbility()
     {
+		// このAbilityを表すタグ
         AbilityTags.AddTag("Ability.Movement.Hello");
-        RequiredTags.AddTag("State.CanAct");
-        BlockTags.AddTag("State.Stunned");
-        mCooldownTag = TagManager::Get().RegisterTag("Cooldown.Magic.Hello");
-    }
-    explicit HelloAbility(Actor* owner) : HelloAbility(owner ? owner->GetComponent<AbilitySystemComponent>() : nullptr) {}
-
-    float ManaCost{10.0f};
-    float CooldownSeconds{1.5f};
-
-    bool CanActivate(const TagContainer& ownerTags) const override
-    {
-        if (!GameplayAbility::CanActivate(ownerTags)) return false;
-        if (!mASC) return false;
-        if (mCooldownTag.IsValid() && mASC->GetOwnedTags().HasTag(mCooldownTag)) return false;
-        const IAttributeSet* attrs = mASC->GetAttributeSet();
-        if (!attrs) return false;
-        if (attrs->Get(PlayerAttributeSet::Attr_MP) < ManaCost) return false;
-
-        return true;
+		// 発動に必須となる所持タグ（全て必要）
+        ActivationRequiredTags.AddTag("State.CanAct");
+		// 所持していると発動できないタグ
+        ActivationBlockedTags.AddTag("State.Stunned");
+		// 属性を amount だけ減らす
+        SetCost(PlayerAttributeSet::Attr_MP, 10.0f);
+		// クールダウンを設定する
+        SetCooldown("Cooldown.Magic.Hello", 1.5f);
     }
 
-    void Activate() override
+	/// 発動処理
+    void ActivateAbility(const GameplayEventData*) override
     {
-        if (!mASC) return;
-        GameplayEffectSpec spec;
-        spec.Modifiers.push_back({ PlayerAttributeSet::Attr_MP, GEAttributeOp::Add, -ManaCost });
-        spec.Cooldown = CooldownSeconds;
-        spec.CooldownTag = mCooldownTag;
-        GameplayEffect ge(spec);
-        if (mASC->ApplyEffect(ge))
+		//  コストとクールダウンを確定する
+        if (CommitAbility())
         {
-            std::printf("こんにちは (Activate) MP:%0.1f CD:%0.1fs\n", ManaCost, CooldownSeconds);
+            std::printf("こんにちは１(Activate) MP:%0.1f\n",
+                GetAbilitySystemComponent()->GetAttributeSet()->Get(PlayerAttributeSet::Attr_MP));
         }
+        //  
+        EndAbility();
     }
-
-private:
-    AbilitySystemComponent* mASC{nullptr};
-    GameplayTag mCooldownTag{GameplayTag::Invalid()};
 };
 
 /**
- * @brief MP消費＋クールダウン付き Ability (Hello2) 固定属性ID
+ * @brief MP消費＋クールダウン付き Ability (Hello2)
  */
 class Hello2Ability : public GameplayAbility
 {
 public:
-    explicit Hello2Ability(AbilitySystemComponent* asc) : mASC(asc)
+    Hello2Ability()
     {
+        // このAbilityを表すタグ
         AbilityTags.AddTag("Ability.Movement.Hello2");
-        RequiredTags.AddTag("State.CanAct");
-        BlockTags.AddTag("State.Stunned");
-        mCooldownTag = TagManager::Get().RegisterTag("Cooldown.Magic.Hello2");
-    }
-    explicit Hello2Ability(Actor* owner) : Hello2Ability(owner ? owner->GetComponent<AbilitySystemComponent>() : nullptr) {}
-
-    float ManaCost{25.0f};
-    float CooldownSeconds{3.0f};
-
-    bool CanActivate(const TagContainer& ownerTags) const override
-    {
-        if (!GameplayAbility::CanActivate(ownerTags)) return false;
-        if (!mASC) return false;
-        if (mCooldownTag.IsValid() && mASC->GetOwnedTags().HasTag(mCooldownTag)) return false;
-        const IAttributeSet* attrs = mASC->GetAttributeSet();
-        if (!attrs) return false;
-        if (attrs->Get(PlayerAttributeSet::Attr_MP) < ManaCost) return false;
-        return true;
+		// 発動に必須となる所持タグ（全て必要）
+        ActivationRequiredTags.AddTag("State.CanAct");
+		// 所持していると発動できないタグ
+        ActivationBlockedTags.AddTag("State.Stunned");
+		// 属性を amount だけ減らす
+        SetCost(PlayerAttributeSet::Attr_MP, 25.0f);
+		// クールダウンを設定する
+        SetCooldown("Cooldown.Magic.Hello2", 3.0f);
     }
 
-    void Activate() override
+	/// 発動処理
+    void ActivateAbility(const GameplayEventData*) override
     {
-        if (!mASC) return;
-        GameplayEffectSpec spec;
-        spec.Modifiers.push_back({ PlayerAttributeSet::Attr_MP, GEAttributeOp::Add, -ManaCost });
-        spec.Cooldown = CooldownSeconds;
-        spec.CooldownTag = mCooldownTag;
-        GameplayEffect ge(spec);
-        if (mASC->ApplyEffect(ge))
+		// コストとクールダウンを確定する
+        if (CommitAbility())
         {
-            std::printf("こんにちは2 (Activate) MP:%0.1f CD:%0.1fs\n", ManaCost, CooldownSeconds);
+            std::printf("こんにちは２(Activate) MP:%0.1f\n",
+                GetAbilitySystemComponent()->GetAttributeSet()->Get(PlayerAttributeSet::Attr_MP));
         }
+		// 発動処理の最後で必ず EndAbility() を呼ぶこと
+        EndAbility();
     }
-
-private:
-    AbilitySystemComponent* mASC{nullptr};
-    GameplayTag mCooldownTag{GameplayTag::Invalid()};
 };

@@ -1,53 +1,75 @@
 ﻿#pragma once
-#include <functional>
+#include <cstdint>
+#include <string>
 #include "TagContainer.h"
+#include "GameplayEffect.h"
+#include "GameplayEventData.h"
+
+class AbilitySystemComponent;
 
 /**
  * @file GameplayAbility.h
- * @brief 最小構成のGameplayAbility基底クラス
+ * @brief GameplayAbility 基底クラス（UE5: UGameplayAbility 簡易版）
  */
 class GameplayAbility
 {
 public:
-    using ActivateFunc = std::function<void()>; /**< 発動時コールバック */
-
     GameplayAbility() = default;
-    explicit GameplayAbility(ActivateFunc func) : mActivateFunc(std::move(func)) {}
-
-    TagContainer AbilityTags;   /**< このAbilityを表す/付与するタグ */
-    TagContainer BlockTags;     /**< 所持していると発動がブロックされるタグ */
-    TagContainer RequiredTags;  /**< 発動に必須となる所持タグ群（全て必要） */
-
-    /**
-     * @brief 発動可否判定
-     * 1. RequiredTags を全て所持しているか
-     * 2. BlockTags を一つも所持していないか
-     */
-    virtual bool CanActivate(const TagContainer& ownerTags) const
-    {
-        if (!ownerTags.HasAll(RequiredTags)) return false;
-        if (ownerTags.HasAny(BlockTags)) return false;
-        return true;
-    }
-
-    /**
-     * @brief 発動処理（コールバックがあれば呼ぶ）
-     */
-    virtual void Activate()
-    {
-        if (mActivateFunc) mActivateFunc();
-    }
-
-    /**
-     * @brief フレーム毎更新（必要なAbilityのみ）
-     */
-    virtual void Update(float /*deltaTime*/) {}
-
-    /** @brief 発動コールバックを設定 */
-    void SetActivateFunc(ActivateFunc func) { mActivateFunc = std::move(func); }
-
     virtual ~GameplayAbility() = default;
 
+    // --- Tags ---
+    TagContainer AbilityTags;              /**< このAbilityを表すタグ */
+    TagContainer ActivationRequiredTags;   /**< 発動に必須となる所持タグ（全て必要） */
+    TagContainer ActivationBlockedTags;    /**< 所持していると発動できないタグ */
+    TagContainer TriggerTags;              /**< GameplayEvent で自動発動するイベントタグ */
+
+    // --- Cost / Cooldown（UE5: CostGameplayEffectClass / CooldownGameplayEffectClass 相当） ---
+    GameplayEffectSpec CostEffect;         /**< 発動時に適用するコスト */
+    GameplayEffectSpec CooldownEffect;     /**< 発動時に適用するクールダウン */
+
+    /** @brief コストを設定する（属性を amount だけ減らす） */
+    void SetCost(uint32_t attr, float amount)
+    {
+        CostEffect.Modifiers.push_back({ attr, GEAttributeOp::Add, -amount });
+    }
+    /** @brief クールダウンを設定する */
+    void SetCooldown(const std::string& tagPath, float seconds)
+    {
+        CooldownEffect.CooldownTag = TagManager::Get().RegisterTag(tagPath);
+        CooldownEffect.Cooldown = seconds;
+    }
+
+    // --- Lifecycle ---
+    /** @brief 発動可否（タグ・クールダウン・コスト・多重発動） */
+    virtual bool CanActivateAbility() const;
+    /** @brief コストが足りているか */
+    virtual bool CheckCost() const;
+    /** @brief クールダウン中でないか */
+    virtual bool CheckCooldown() const;
+
+    /**
+     * @brief 発動処理（UE5: ActivateAbility）
+     * @param triggerEventData GameplayEvent 経由の場合のみ非 null
+     * 処理の最後で必ず EndAbility() を呼ぶこと
+     */
+    virtual void ActivateAbility(const GameplayEventData* triggerEventData) = 0;
+
+    /** @brief コストとクールダウンを確定する（UE5: CommitAbility） */
+    virtual bool CommitAbility();
+    virtual void ApplyCost();
+    virtual void ApplyCooldown();
+
+    /** @brief 終了処理（UE5: EndAbility） */
+    virtual void EndAbility() { mIsActive = false; }
+
+    /** @brief フレーム毎更新（発動中のみ呼ばれる） */
+    virtual void Update(float /*deltaTime*/) {}
+
+    bool IsActive() const { return mIsActive; }
+    AbilitySystemComponent* GetAbilitySystemComponent() const { return mASC; }
+
 private:
-    ActivateFunc mActivateFunc; /**< 発動時に呼ばれるコールバック */
+    friend class AbilitySystemComponent;
+    AbilitySystemComponent* mASC{ nullptr }; /**< ASC が設定する */
+    bool mIsActive{ false };                 /**< 発動中フラグ */
 };

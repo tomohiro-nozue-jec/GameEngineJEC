@@ -52,7 +52,7 @@ PlayerActor::PlayerActor(Game* game, Actor* parent)
 
     // Ability System + Attribute Set (fixed fields)
     auto* asc = CreateComponent<AbilitySystemComponent>();
-    asc->SetExternalAttributeSet(&mAttributeSet);
+    asc->SetExternalAttributeSet(&mAttributeSet);;
 }
 
 void PlayerActor::SetVisible(bool visible)

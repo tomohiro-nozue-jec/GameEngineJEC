@@ -231,6 +231,7 @@
     <ClCompile Include="FollowCamera.cpp" />
     <ClCompile Include="Font.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GameplayAbility.cpp" />
     <ClCompile Include="GBuffer.cpp" />
     <ClCompile Include="HUD.cpp" />
     <ClCompile Include="InputComponent.cpp">
@@ -297,6 +298,7 @@
     <ClInclude Include="GameplayAbility.h" />
     <ClInclude Include="GameplayAbilitySpec.h" />
     <ClInclude Include="GameplayEffect.h" />
+    <ClInclude Include="GameplayEventData.h" />
     <ClInclude Include="InputComponent.h">
       <SubType>
       </SubType>

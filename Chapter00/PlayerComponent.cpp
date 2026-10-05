@@ -64,6 +64,13 @@ void PlayerComponent::Update(float deltaTime)
 			{
 				mpAbilitySysComp->TryActivateAbilityByTag("Ability.Movement.Hello");
 				mpAbilitySysComp->TryActivateAbilityByTag("Ability.Movement.Fire");
+
+
+				{
+					GameplayEventData payload;
+					payload.EventMagnitude = 10.f;
+					mpAbilitySysComp->SendGameplayEventToActor(mOwner, "Event.Hit", payload);					
+				}
 			}
 		}
 

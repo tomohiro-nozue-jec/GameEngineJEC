@@ -146,6 +146,9 @@
     <ClInclude Include="PlayerAttributeSet.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
+    <ClInclude Include="HitReactGameAbility.h">
+      <Filter>ヘッダーファイル\GameAbility</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\GBufferWrite.frag">

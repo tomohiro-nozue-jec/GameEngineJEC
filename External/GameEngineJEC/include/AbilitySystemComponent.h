@@ -1,13 +1,17 @@
 ﻿#pragma once
+#include <functional>
 #include <memory>
+#include <string>
 #include <vector>
 #include <unordered_map>
 #include "TagContainer.h"
 #include "Component.h"
 #include "GameplayAbility.h"
 #include "GameplayAbilitySpec.h"
+#include "GameplayEventData.h"
 #include "IAttributeSet.h"
 #include "GameplayEffect.h"
+#include "rx.hpp"
 
 /**
  * @file AbilitySystemComponent.h
@@ -81,6 +85,45 @@ public:
     /** @brief クールダウンの残時間を更新し、完了時にタグ解除する */
     void UpdateCooldowns(float deltaTime);
 
+    // --- GameplayEvent ---
+    using GameplayEventCallback = std::function<void(const GameplayEventData&)>;
+
+    ~AbilitySystemComponent() override;
+
+    /** @brief 指定タグのイベントストリームを取得する（購読側で Rx 演算子を合成可能） */
+    rxcpp::observable<GameplayEventData> GetGameplayEventStream(const GameplayTag& eventTag) const
+    {
+        return mEventSubject.get_observable()
+            .filter([id = eventTag.GetId()](const GameplayEventData& e) { return e.EventTag.GetId() == id; });
+    }
+
+    /**
+     * @brief イベントの購読（GetGameplayEventStream の簡易版）
+     * @return 解除用サブスクリプション（unsubscribe() で解除）
+     */
+    rxcpp::composite_subscription AddGameplayEventListener(const GameplayTag& eventTag, GameplayEventCallback callback);
+    rxcpp::composite_subscription AddGameplayEventListener(const std::string& tagPath, GameplayEventCallback callback);
+
+    /**
+     * @brief GameplayEvent を処理する（UE5: HandleGameplayEvent 相当）
+     * 1. TriggerTags に一致する Ability を発動
+     * 2. Rx ストリームの購読者へ通知
+     * @return 発動した Ability の数
+     */
+    int HandleGameplayEvent(const GameplayTag& eventTag, const GameplayEventData* payload = nullptr);
+    int HandleGameplayEvent(const std::string& tagPath, const GameplayEventData* payload = nullptr);
+
+    /**
+     * @brief 対象アクターの ASC にイベントを送る（UE5: SendGameplayEventToActor 相当）
+     * @return 発動した Ability の数
+     */
+    static int SendGameplayEventToActor(class Actor* target, const std::string& tagPath, const GameplayEventData& payload = {});
+
+    /** @brief Ability インスタンスを（未生成なら）生成し、ASC 参照を設定する */
+    GameplayAbility* EnsureInstance(GameplayAbilitySpec& spec);
+    /** @brief 発動を試みる（CanActivateAbility → ActivateAbility） */
+    bool InternalTryActivateAbility(GameplayAbilitySpec& spec, const GameplayEventData* eventData);
+
 private:
     TagContainer mOwnedTags;                         /**< アクターの所持タグ */
     std::vector<GameplayAbilitySpec> mSpecs;         /**< 所持 Ability の Spec 一覧 */
@@ -88,4 +131,6 @@ private:
 
     std::unordered_map<uint32_t, float> mCooldownTimers; /**< クールダウン: CooldownTag.Id → 残り秒 */
     IAttributeSet* mExternalAttributes{ nullptr }; /**< 外部所有の属性セット参照 */
+
+    rxcpp::subjects::subject<GameplayEventData> mEventSubject; /**< 全イベントの流れ */
 };
