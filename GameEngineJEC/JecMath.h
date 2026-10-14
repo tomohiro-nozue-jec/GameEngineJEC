@@ -1423,6 +1423,88 @@ public:
 		}
 		return conj;
 	}
+
+	// Quaternion class 内に追加
+	static Quaternion CreateFromForwardUp(
+		const Vector3& forward,
+		const Vector3& up = Vector3::UnitZ,
+		const Vector3& localForwardAxis = Vector3::UnitX)
+	{
+		if (Math::NearZero(forward.LengthSq()))
+		{
+			return Quaternion::Identity;
+		}
+
+		Vector3 fwd = forward;
+		fwd.Normalize();
+
+		Vector3 localFwd = localForwardAxis;
+		if (Math::NearZero(localFwd.LengthSq()))
+		{
+			localFwd = Vector3::UnitX;
+		}
+		localFwd.Normalize();
+
+		Quaternion baseRot;
+		float dot = Vector3::Dot(localFwd, fwd);
+		dot = Math::Clamp(dot, -1.0f, 1.0f);
+
+		if (dot > 0.9999f)
+		{
+			baseRot = Quaternion::Identity;
+		}
+		else if (dot < -0.9999f)
+		{
+			baseRot = Quaternion(Vector3::UnitZ, Math::Pi);
+		}
+		else
+		{
+			Vector3 axis = Vector3::Cross(localFwd, fwd);
+			axis.Normalize();
+			baseRot = Quaternion(axis, Math::Acos(dot));
+		}
+
+		if (Math::NearZero(up.LengthSq()))
+		{
+			baseRot.Normalize();
+			return baseRot;
+		}
+
+		Vector3 desiredUp = up;
+		desiredUp.Normalize();
+		desiredUp -= fwd * Vector3::Dot(desiredUp, fwd);
+		if (Math::NearZero(desiredUp.LengthSq()))
+		{
+			baseRot.Normalize();
+			return baseRot;
+		}
+		desiredUp.Normalize();
+
+		Vector3 currentUp = Vector3::Transform(Vector3::UnitZ, baseRot);
+		currentUp -= fwd * Vector3::Dot(currentUp, fwd);
+		if (Math::NearZero(currentUp.LengthSq()))
+		{
+			baseRot.Normalize();
+			return baseRot;
+		}
+		currentUp.Normalize();
+
+		float cosTheta = Vector3::Dot(currentUp, desiredUp);
+		cosTheta = Math::Clamp(cosTheta, -1.0f, 1.0f);
+		if (cosTheta > 0.9999f)
+		{
+			baseRot.Normalize();
+			return baseRot;
+		}
+
+		float angle = Math::Acos(cosTheta);
+		float sign = Vector3::Dot(Vector3::Cross(currentUp, desiredUp), fwd) < 0.0f ? -1.0f : 1.0f;
+		Quaternion twist(fwd, angle * sign);
+
+		Quaternion out = Quaternion::Concatenate(baseRot, twist);
+		out.Normalize();
+		return out;
+	}
 };
 
 /**

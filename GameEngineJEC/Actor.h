@@ -211,6 +211,21 @@ public:
     void RotateToNewForward(const Vector3& forward, const Vector3& up = Vector3::UnitZ);
 
     /**
+     * @brief 指定したfrom→to方向を向くように回転
+     * @param from 始点
+     * @param to 終点
+     * @param up 上方向
+     */
+    void RotateToLookAt(const Vector3& from, const Vector3& to, const Vector3& up = Vector3::UnitZ);
+
+    /**
+     * @brief 現在位置からtarget方向を向くように回転
+     * @param target 注視点
+     * @param up 上方向
+     */
+    void LookAt(const Vector3& target, const Vector3& up = Vector3::UnitZ);
+
+    /**
      * @brief 状態取得
      * @return 状態
      */
