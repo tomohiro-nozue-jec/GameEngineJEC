@@ -1249,38 +1249,56 @@ public:
 	/// 単位クォータニオン
 	static const Quaternion Identity;
 
-	/// クォータニオン乗算
-	Quaternion& operator+=(const Quaternion& right)
+	/// クォータニオン乗算（合成）
+	friend Quaternion operator*(const Quaternion& left, const Quaternion& right)
+	{
+		return Concatenate(left, right);
+	}
+
+	/// クォータニオン乗算代入（合成）
+	Quaternion& operator*=(const Quaternion& right)
 	{
 		*this = Concatenate(*this, right);
 		return *this;
 	}
 
-	/// クォータニオン除算
-	Quaternion& operator-=(const Quaternion& right)
+	/// クォータニオン除算（rightの逆元を合成）
+	friend Quaternion operator/(const Quaternion& left, const Quaternion& right)
 	{
-#if 0
-		// 逆元 right^{-1} = conjugate(right) / |right|^2
-		const float len2 = right.LengthSq();
-		if (Math::NearZero(len2))
-		{
-			// 逆数が定義できない場合は何もしない（またはアサート）
-			return *this;
-		}
+		return Concatenate(left, Inverse(right));
+	}
 
-		Quaternion inv(-right.x, -right.y, -right.z, right.w);
-		inv.x /= len2;
-		inv.y /= len2;
-		inv.z /= len2;
-		inv.w /= len2;
-#else
-		Quaternion inv = right;
-		inv.Conjugate();
-#endif
-
-		*this=  Concatenate(*this, inv);
+	/// クォータニオン除算代入
+	Quaternion& operator/=(const Quaternion& right)
+	{
+		*this = Concatenate(*this, Inverse(right));
 		return *this;
 	}
+
+#if 0
+	/// クォータニオン加算（互換: 回転合成）
+	friend Quaternion operator+(const Quaternion& left, const Quaternion& right)
+	{
+		return left * right;
+	}
+
+	/// クォータニオン減算（互換: rightの逆元を合成）
+	friend Quaternion operator-(const Quaternion& left, const Quaternion& right)
+	{
+		return left / right;
+	}
+
+	// 既存コード互換（必要なら残す）
+	Quaternion& operator+=(const Quaternion& right)
+	{
+		return (*this *= right);
+	}
+
+	Quaternion& operator-=(const Quaternion& right)
+	{
+		return (*this /= right);
+	}
+#endif
 
 	//Matrix4から回転成分を抽出してクォータニオンに変換
 	static Quaternion GetRotation(const Matrix4& mat)
