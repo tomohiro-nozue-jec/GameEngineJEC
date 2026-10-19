@@ -53,7 +53,7 @@ public:
 	void SetWalkDirection(const Vector3& walkDirection) { mpCharMoveComp->SetWalkDirection(walkDirection); }
 
 	/**
-	 * @brief 角速度を設定
+	 * @brief 角速度(ラディアン)を設定
 	 * @param velocity 角速度ベクトル
 	 */
 	void SetAngularVelocity(const Vector3& velocity) { mpCharMoveComp->SetAngularVelocity(velocity); }

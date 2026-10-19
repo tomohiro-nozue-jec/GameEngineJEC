@@ -4,7 +4,7 @@
 //コンストラクタ
 BarComponent::BarComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
-	, mpCharaCtrlComp(nullptr)
+	, mpCharMoveComp(nullptr)
 {
 }
 
@@ -16,18 +16,18 @@ BarComponent::~BarComponent()
 //初回処理
 void BarComponent::Start()
 {
-	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponent>();
+	mpCharMoveComp = GetOwner()->GetComponent<CharacterMoveComponent>();
 }
 
 //更新処理
 void BarComponent::Update(float deltaTime)
 {
-	if (mpCharaCtrlComp)
+	if (mpCharMoveComp)
 	{
 		// 左右
 		float strafeSpeed = 400.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
 		auto dir = GetOwner()->GetRight() * strafeSpeed * deltaTime;
-		mpCharaCtrlComp->SetWalkDirection(dir);
+		mpCharMoveComp->SetWalkDirection(dir);
 
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
 		{
