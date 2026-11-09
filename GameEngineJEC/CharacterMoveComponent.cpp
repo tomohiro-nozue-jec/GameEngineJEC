@@ -62,6 +62,10 @@ void CharacterMoveComponent::InitCollisionObject(float stepHeight, float slopeRa
 
         mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(pGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::CharacterFilter | btBroadphaseProxy::DefaultFilter);
         mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
+    
+        // Sleep防止
+        pGhostObject->setActivationState(DISABLE_DEACTIVATION);
+
     }
     else
     {
