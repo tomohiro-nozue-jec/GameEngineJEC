@@ -297,6 +297,7 @@
     <ClInclude Include="ControllerActor.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="EntityRegistry.h" />
+    <ClInclude Include="ExecutionMode.h" />
     <ClInclude Include="GameplayAbility.h" />
     <ClInclude Include="GameplayAbilitySpec.h" />
     <ClInclude Include="GameplayEffect.h" />
