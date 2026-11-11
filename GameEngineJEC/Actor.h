@@ -23,6 +23,8 @@
 #include <cstdint>
 #include "SceneComponent.h"
 #include "ColliderComponent.h"
+#include "Entity.h"
+#include "ExecutionMode.h"
 
  /**
   * @brief ゲーム内のアクターを表すクラス
@@ -423,6 +425,42 @@ public:
      */
     [[nodiscard]] std::string GetName() const { return mName; }
 
+    // --- ExecutionMode / Entity連携 ---
+
+    /**
+     * @brief 実行モードを取得
+     * @return 現在のExecutionMode
+     */
+    [[nodiscard]] ExecutionMode GetExecutionMode() const { return mExecutionMode; }
+
+    /**
+     * @brief 実行モードを設定する
+     * @param mode 設定したいExecutionMode
+     * @note HybridまたはEntityOnlyに変更する場合は、
+     *       別途 BindEntity() でEntityを明示的に紐付けること
+     */
+    void SetExecutionMode(ExecutionMode mode) { mExecutionMode = mode; }
+
+    /**
+     * @brief Entityを明示的に紐付ける
+     * @param entity 紐付け対象のEntity
+     * @note Hybrid/EntityOnly運用時に、利用者が明示的に呼び出す想定
+     *       （自動生成は行わない）
+     */
+    void BindEntity(const Entity& entity) { mEntity = entity; }
+
+    /**
+     * @brief 紐付けられているEntityを取得
+     * @return Entity（未紐付けの場合はEntity::Invalid()相当の値）
+     */
+    [[nodiscard]] const Entity& GetEntity() const { return mEntity; }
+
+    /**
+     * @brief Entityが紐付けられているかどうか
+     * @return 紐付けられていればtrue
+     */
+    [[nodiscard]] bool HasEntity() const { return !mEntity.IsNull(); }
+
 protected:
     /**
      * @brief ワールド行列再計算フラグ
@@ -459,4 +497,14 @@ private:
      * @brief アクター名
      */
     std::string mName{ "" };
+
+    /**
+     * @brief 実行モード（デフォルトは従来通りActorOnly）
+     */
+    ExecutionMode mExecutionMode{ ExecutionMode::ActorOnly };
+
+    /**
+     * @brief 紐付けられたEntity（未紐付け時はIndex/Generationともに0）
+     */
+    Entity mEntity{};
 };

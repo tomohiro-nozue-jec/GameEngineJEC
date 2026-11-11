@@ -465,6 +465,9 @@
     <ClInclude Include="EntityRegistry.h">
       <Filter>ヘッダーファイル\Entity</Filter>
     </ClInclude>
+    <ClInclude Include="ExecutionMode.h">
+      <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\BasicMesh.frag">
