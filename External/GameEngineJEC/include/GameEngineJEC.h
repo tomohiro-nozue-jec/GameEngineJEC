@@ -62,6 +62,10 @@
 #include "AbilitySystemComponent.h"
 #include "SpringArmComponent.h"
 
+//Entity
+#include "Entity.h"
+#include "EntityRegistry.h"
+
 //System
 #include "Renderer.h"
 #include "EffectSystem.h"

@@ -459,6 +459,12 @@
     <ClInclude Include="GameplayEventData.h">
       <Filter>ヘッダーファイル\GameAbilitySystem</Filter>
     </ClInclude>
+    <ClInclude Include="Entity.h">
+      <Filter>ヘッダーファイル\Entity</Filter>
+    </ClInclude>
+    <ClInclude Include="EntityRegistry.h">
+      <Filter>ヘッダーファイル\Entity</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\BasicMesh.frag">
@@ -546,6 +552,9 @@
     </Filter>
     <Filter Include="ヘッダーファイル\GameAbilitySystem">
       <UniqueIdentifier>{9e513f40-2182-40a6-9334-98f92e20b7ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\Entity">
+      <UniqueIdentifier>{f3ac00bf-9489-46b4-90f4-1d47a090a735}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
