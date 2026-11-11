@@ -56,16 +56,21 @@ void CharacterMoveComponent::InitCollisionObject(float stepHeight, float slopeRa
         mOwner->GetGame()->GetPhysWorldEx()->RemoveAction(mpColliderComponent);
         mpColliderComponent->SetIsRigidBody(true);
 
+        // キャラクターコントローラ用のゴーストオブジェクトを作成
         pGhostObject->setCollisionFlags(pGhostObject->getCollisionFlags() | btCollisionObject::CF_CHARACTER_OBJECT);
         mpCharacterController = new btKinematicCharacterController(pGhostObject, (btConvexShape*)pColShape, stepHeight, btVector3(0, 0, 1.0));
         mpCharacterController->setMaxSlope(slopeRadians);
 
+        // キャラクターコントローラを物理ワールドに追加
+        // キャラクターコントローラのゴーストオブジェクトを衝突オブジェクトとして追加
+        // btBroadphaseProxy::CharacterFilterを使用して、キャラクターコントローラのゴーストオブジェクトが他のオブジェクトと衝突するように設定
+        // btBroadphaseProxy::StaticFilter | btBroadphaseProxy::CharacterFilter | btBroadphaseProxy::DefaultFilterを使用して、キャラクターコントローラのゴーストオブジェクトが静的オブジェクト、キャラクターコントローラ、その他のオブジェクトと衝突するように設定
+        // これにより、キャラクターコントローラが地形や他のキャラクターと衝突するようになります
         mOwner->GetGame()->GetPhysWorldEx()->AddCollisionObject(pGhostObject, btBroadphaseProxy::CharacterFilter, btBroadphaseProxy::StaticFilter | btBroadphaseProxy::CharacterFilter | btBroadphaseProxy::DefaultFilter);
         mOwner->GetGame()->GetPhysWorldEx()->AddAction(mpCharacterController);
-    
-        // Sleep防止
-        pGhostObject->setActivationState(DISABLE_DEACTIVATION);
 
+        // キャラクターコントローラのゴーストオブジェクトを非アクティブ化しないように設定
+        pGhostObject->setActivationState(DISABLE_DEACTIVATION);
     }
     else
     {
