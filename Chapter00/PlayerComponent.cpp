@@ -4,7 +4,7 @@
 //コンストラクタ
 PlayerComponent::PlayerComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
-	, mpCharaCtrlComp(nullptr)
+	, mpCharMoveComp(nullptr)
 	, mpAnimCtrComp(nullptr)
 	, mpAbilitySysComp(nullptr)
 {
@@ -18,7 +18,7 @@ PlayerComponent::~PlayerComponent()
 //初回処理
 void PlayerComponent::Start()
 {
-	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponent>();
+	mpCharMoveComp = GetOwner()->GetComponent<CharacterMoveComponent>();
 	mpAnimCtrComp = GetOwner()->GetComponent<AnimationControllerComponent>();
 	mpAbilitySysComp = GetOwner()->GetComponent<AbilitySystemComponent>();
 }
@@ -26,17 +26,17 @@ void PlayerComponent::Start()
 //更新処理
 void PlayerComponent::Update(float deltaTime)
 {
-	if (mpCharaCtrlComp)
+	if (mpCharMoveComp)
 	{
 		// 前進
 		float forwardSpeed = 400.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveForward");
 		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime;
-		mpCharaCtrlComp->SetWalkDirection(dir);
+		mpCharMoveComp->SetWalkDirection(dir);
 
 		// 旋回
-		float angularSpeed = Math::Pi * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
-		if (!mpCharaCtrlComp->OnGround()) { angularSpeed *= 0.25f; }
-		mpCharaCtrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
+		float angularSpeed = Math::ToRadians( 90.f*GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight"));
+		if (!mpCharMoveComp->OnGround()) { angularSpeed *= 0.25f; }
+		mpCharMoveComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
 
 		// ジャンプ（入力ID/タグはUE5準拠でタグ発動のみに統一)
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump") == EPressed)
@@ -78,7 +78,7 @@ void PlayerComponent::Update(float deltaTime)
 		{
 			//アニメーションコントローラ用のパラメータ設定
 			mpAnimCtrComp->SetParam("Speed", forwardSpeed);
-			mpAnimCtrComp->SetParam("IsGround", mpCharaCtrlComp->OnGround());
+			mpAnimCtrComp->SetParam("IsGround", mpCharMoveComp->OnGround());
 		}
 	}
 }

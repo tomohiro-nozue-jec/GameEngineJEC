@@ -28,19 +28,19 @@ void GameScene::LoadData()
 {	Scene::LoadData();
 
 	//カメラの設定
-#if 0
+#if 1
 	{
 		auto a = mGame->SpawnActor<Actor>();
-		a->SetPosition(Vector3(-800.0f, 400.0f, 1200.0f));
 		auto cm = a->CreateComponent<CameraComponent>();
 
-		auto camPos = a->GetPosition();
-		auto camTarget = Vector3(0, 0, 100.f);
+		//カメラの視点、注視点を設定する
+		auto camPos = Vector3(-800.0f, 0.0f, 800.0f);
+		auto camTarget = Vector3( 0, 0,100);
 
-		// 注視点方向を向くようにアクターの回転を設定する（UE5のSpringArm/Cameraと同じ考え方）
-		Vector3 forward = (camTarget - camPos);
-		forward.Normalize();
-		a->RotateToNewForward(forward);
+		//カメラの視点に移動
+		cm->SetPosition(camPos);
+		//注視点方向を向くようにアクターの回転を設定する
+		cm->RotateToLookAt(camPos, camTarget);
 	}
 #endif
 
@@ -78,7 +78,7 @@ void GameScene::LoadData()
 	}
 
 	// AIコントローラーアクターの生成
-	for (int i = 0; i < 0; i++) {
+	for (int i = 0; i < 3; i++) {
 		//AIコントローラーの生成
 		{
 			mpAICtrlActors[i] = mGame->SpawnActor<AIControllerActor>();
@@ -132,30 +132,20 @@ void GameScene::LoadData()
 		if (i == 0)
 			mpPlayerCtrlActor->Possess(a);
 
-		auto sa = a->CreateComponent<SpringArmComponent>();
-		sa->SetPosition(Vector3(0.f, 0.f, 100.f));
-		sa->SetRotation(Quaternion(Vector3::UnitY, Math::ToRadians(15.f)));
-		sa->SetArmLength(300.f);
+		//スプリングアームとカメラを設定
+		//{
+		//	auto sa = a->CreateComponent<SpringArmComponent>();
+		//	sa->SetPosition(Vector3(0.f, 0.f, 100.f));
+		//	sa->SetRotation(Quaternion(Vector3::UnitY, Math::ToRadians(15.f)));
+		//	sa->SetArmLength(300.f);
 
-		// 横追従を速くする
-		sa->SetSpringConstantHorizontal(220.f);
-		sa->SetSpringConstantVertical(64.f);
+		//	// 横追従を速くする
+		//	sa->SetSpringConstantHorizontal(220.f);
+		//	sa->SetSpringConstantVertical(64.f);
 
-		auto cm = a->CreateComponent<CameraComponent>(100, sa->GetArmEndComponent());
+		//	auto cm = a->CreateComponent<CameraComponent>(100, sa->GetArmEndComponent());
+		//}
 	}
-
-	//カメラと原点の間にテストでCubeを配置する
-	{
-#if 1
-		auto a = mGame->SpawnActor<CubeActor>();
-		a->InitObject(50.f, 2000.f, 1500.f);
-		a->SetPosition(Vector3(-500.0f, 0.0f, 50.0f));  // プレイヤーとカメラの間に配置
-
-		auto bcc = a->CreateComponent<BoxColliderComponent>();
-		bcc->InitCollisionObject(Vector3::Zero, 50.f, 2000.f, 1500.f);
-#endif
-	}
-
 
 	//Score
 	mpScoreString = mGame->CreatePrintString();

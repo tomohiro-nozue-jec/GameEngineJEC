@@ -83,5 +83,5 @@ public:
 	void OnTriggerExit(const class Collision& other) override;
 
 protected:
-	class CharacterMoveComponent* mpCharaCtrlComp;
+	class CharacterMoveComponent* mpCharMoveComp;
 };

@@ -4,7 +4,7 @@
 //コンストラクタ
 PlayerComponent::PlayerComponent(Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
-	, mpCharaCtrlComp(nullptr)
+	, mpCharMoveComp(nullptr)
 	, mpAnimCtrComp(nullptr)
 {
 }
@@ -17,37 +17,37 @@ PlayerComponent::~PlayerComponent()
 //初回処理
 void PlayerComponent::Start()
 {
-	mpCharaCtrlComp = GetOwner()->GetComponent<CharacterMoveComponent>();
+	mpCharMoveComp = GetOwner()->GetComponent<CharacterMoveComponent>();
 	mpAnimCtrComp = GetOwner()->GetComponent<AnimationControllerComponent>();
 }
 
 //更新処理
 void PlayerComponent::Update(float deltaTime)
 {
-	if (mpCharaCtrlComp)
+	if (mpCharMoveComp)
 	{
 		// 前進
 		float forwardSpeed = 400.0f * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveForward");
 		auto dir = GetOwner()->GetForward() * forwardSpeed * deltaTime;
-		mpCharaCtrlComp->SetWalkDirection(dir);
+		mpCharMoveComp->SetWalkDirection(dir);
 
 		// 旋回
-		float angularSpeed = Math::Pi * GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight");
-		if (!mpCharaCtrlComp->OnGround()) { angularSpeed *= 0.25f; }
-		mpCharaCtrlComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
+		float angularSpeed = Math::ToRadians(90.f*GetOwner()->GetGame()->GetInputSystem()->GetAxisMapingValue("MoveRight"));
+		if (!mpCharMoveComp->OnGround()) { angularSpeed *= 0.25f; }
+		mpCharMoveComp->SetAngularVelocity(Vector3(0, 0, angularSpeed));
 
 		// ジャンプ
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Jump")
-			== EPressed && mpCharaCtrlComp->OnGround())
+			== EPressed && mpCharMoveComp->OnGround())
 		{
-			mpCharaCtrlComp->ApplyImpulse(Vector3(0.f, 0.f, 600.f));
+			mpCharMoveComp->ApplyImpulse(Vector3(0.f, 0.f, 600.f));
 		}
 
 		if (mpAnimCtrComp)
 		{
 			//アニメーションコントローラ用のパラメータ設定
 			mpAnimCtrComp->SetParam("Speed", forwardSpeed);
-			mpAnimCtrComp->SetParam("IsGroudn", mpCharaCtrlComp->OnGround());
+			mpAnimCtrComp->SetParam("IsGroudn", mpCharMoveComp->OnGround());
 		}
 
 		if (GetOwner()->GetGame()->GetInputSystem()->GetActionMapingState("Fire") == EHeld)
@@ -64,7 +64,7 @@ void PlayerComponent::Update(float deltaTime)
 				scm->SetFriction(0.9f);
 				auto rb = a->CreateComponent<RigidBodyComponent>();
 
-				auto vel = mpCharaCtrlComp->GetLinearVelocity();
+				auto vel = mpCharMoveComp->GetLinearVelocity();
 				rb->SetLinearVelocity(vel);
 				rb->ApplyForce(vec * 1000000.f);
 			}

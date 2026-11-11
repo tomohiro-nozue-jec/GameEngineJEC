@@ -26,7 +26,7 @@ bool GameMain::Initialize()
 {
 	Game::Initialize();
 
-	SetScene(std::make_unique<GameScene>(this));
+	SetScene(std::make_unique<SampleGame00Scene>(this));
 
 	return true;
 }

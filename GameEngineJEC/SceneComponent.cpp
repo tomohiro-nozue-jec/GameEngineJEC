@@ -239,3 +239,24 @@ std::vector<SceneComponent*> SceneComponent::GetChilds() const
 {
     return mChilds;
 }
+
+/**
+ * @brief 指定方向に回転
+ * @param forward 向きたい方向
+ * @param up 上方向
+ */
+void SceneComponent::RotateToNewForward(const Vector3& forward, const Vector3& up)
+{
+    SetRotation(Quaternion::CreateFromForwardUp(forward, up, Vector3::UnitX));
+}
+
+void SceneComponent::RotateToLookAt(const Vector3& from, const Vector3& to, const Vector3& up)
+{
+    const Vector3 forward = to - from;
+    RotateToNewForward(forward, up);
+}
+
+void SceneComponent::LookAt(const Vector3& target, const Vector3& up)
+{
+    RotateToLookAt(GetPosition(), target, up);
+}

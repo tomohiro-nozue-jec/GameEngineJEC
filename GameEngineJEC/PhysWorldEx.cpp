@@ -21,6 +21,41 @@
 /// @file PhysWorldEx.cpp
 /// @brief 3D物理ワールド拡張クラスの実装
 
+
+/// @brief ナロー判定のカスタムコールバック
+/// @param collisionPair 衝突ペア
+/// @param dispatcher 衝突ディスパッチャ
+/// @param dispatchInfo ディスパッチ情報
+/// @note キャラクターと動かない床・壁のナロー判定だけをスキップするように修正
+static void CustomNearCallback(btBroadphasePair& collisionPair, btCollisionDispatcher& dispatcher, const btDispatcherInfo& dispatchInfo)
+{
+	btCollisionObject* body0 = (btCollisionObject*)collisionPair.m_pProxy0->m_clientObject;
+	btCollisionObject* body1 = (btCollisionObject*)collisionPair.m_pProxy1->m_clientObject;
+
+	if (body0 && body1)
+	{
+		bool isGhost0 = (body0->getInternalType() == btCollisionObject::CO_GHOST_OBJECT);
+		bool isGhost1 = (body1->getInternalType() == btCollisionObject::CO_GHOST_OBJECT);
+
+		if (isGhost0 || isGhost1)
+		{
+			// 修正ポイント：isStaticOrKinematicObject() をやめ、
+			// 「片方がゴースト」かつ「もう片方が純粋なStatic（質量を持たない静的物）」の時だけ弾く
+			bool isStatic0 = body0->isStaticObject() && !body0->isKinematicObject();
+			bool isStatic1 = body1->isStaticObject() && !body1->isKinematicObject();
+
+			if ((isGhost0 && isStatic1) || (isGhost1 && isStatic0))
+			{
+				// キャラクターと動かない床・壁のナロー判定だけをスキップ（警告防止）
+				return;
+			}
+		}
+	}
+
+	// それ以外の組み合わせ（キャラクター同士、動く物体など）は通常通り一発で押し戻す
+	dispatcher.defaultNearCallback(collisionPair, dispatcher, dispatchInfo);
+}
+
 /**
  * @brief Bullet物理ワールド拡張クラスのコンストラクタ
  * @param game ゲームインスタンス
@@ -194,6 +229,10 @@ bool PhysWorldEx::Initialize()
 {
 	mpCollisionConfiguration = new btDefaultCollisionConfiguration();
 	mpDispatcher = new btCollisionDispatcher(mpCollisionConfiguration);
+
+	// 作成したディスパッチャーに独自のニアコールバックを設定します
+	mpDispatcher->setNearCallback(CustomNearCallback);
+
 	mpBroadphase = new btDbvtBroadphase();
 	mpSolver = new btSequentialImpulseConstraintSolver();
 	mpWorld = new btDiscreteDynamicsWorld(mpDispatcher, mpBroadphase, mpSolver, mpCollisionConfiguration);

@@ -29,7 +29,7 @@ void MoveComponent::Update(float deltaTime)
     {
         Quaternion rot = mOwner->GetRotation();
         Quaternion inc(Vector3::UnitZ, mAngularSpeed * deltaTime);
-        rot += inc;
+        rot *= inc;
         mOwner->SetRotation(rot);
     }
 

@@ -57,6 +57,21 @@ public:
     void SetRotation(Quaternion qt);
 
     /**
+     * @brief 指定方向に回転
+     * @param forward 向きたい方向
+     * @param up 上方向
+     */
+    void RotateToNewForward(const Vector3& forward, const Vector3& up = Vector3::UnitZ);
+    void RotateToLookAt(const Vector3& from, const Vector3& to, const Vector3& up = Vector3::UnitZ);
+
+    /**
+     * @brief 指定したターゲットを見るように回転
+     * @param target ターゲット位置
+     * @param up 上方向
+     */
+    void LookAt(const Vector3& target, const Vector3& up = Vector3::UnitZ);
+
+    /**
      * @brief ワールド変換行列を取得
      * @return ワールド変換行列
      */

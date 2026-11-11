@@ -19,17 +19,16 @@ void GameScene::LoadData()
 	//カメラの設定
 	{
 		auto a = mGame->SpawnActor<Actor>();
-		a->SetPosition(Vector3(-800.0f, 400.0f, 1200.0f));
 		auto cm = a->CreateComponent<CameraComponent>();
 
-		//カメラの注視点を設定する
-		auto camPos = a->GetPosition();
+		//カメラの視点、注視点を設定する
+		auto camPos = Vector3(-800.0f, 400.0f, 1200.0f);
 		auto camTarget = Vector3(400, 500, 0);
 
+		//カメラの視点に移動
+		cm->SetPosition(camPos);
 		//注視点方向を向くようにアクターの回転を設定する
-		Vector3 forward = (camTarget - camPos);
-		forward.Normalize();
-		a->RotateToNewForward(forward);
+		cm->RotateToLookAt(camPos, camTarget);
 	}
 
 	//ライトの設定
