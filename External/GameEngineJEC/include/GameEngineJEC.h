@@ -73,6 +73,9 @@
 #include "LifetimeData.h"
 #include "ComponentDataPool.h"
 
+//System(ECS)
+#include "MovementSystem.h"
+
 //System
 #include "Renderer.h"
 #include "EffectSystem.h"

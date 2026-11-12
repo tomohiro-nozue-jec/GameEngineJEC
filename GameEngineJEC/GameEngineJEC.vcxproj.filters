@@ -480,6 +480,9 @@
     <ClInclude Include="LifetimeData.h">
       <Filter>ヘッダーファイル\ComponentData</Filter>
     </ClInclude>
+    <ClInclude Include="MovementSystem.h">
+      <Filter>ヘッダーファイル\Entity</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\BasicMesh.frag">
