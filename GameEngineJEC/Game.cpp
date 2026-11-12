@@ -319,6 +319,38 @@ void Game::Shutdown()
     }
 
     SDL_Quit();
+
+    mTransformDataPool.Clear();
+    mVelocityDataPool.Clear();
+    mLifetimeDataPool.Clear();
+    mEntityRegistry.Clear();
+}
+
+/**
+ * @brief Entityを生成する
+ * @return 生成されたEntity
+ */
+Entity Game::SpawnEntity()
+{
+    return mEntityRegistry.Create();
+}
+
+/**
+ * @brief Entityを破棄する
+ * @param entity 破棄対象Entity
+ * @return 破棄に成功したか
+ */
+bool Game::DestroyEntity(const Entity& entity)
+{
+    if (!mEntityRegistry.Destroy(entity))
+    {
+        return false;
+    }
+
+    mTransformDataPool.Remove(entity);
+    mVelocityDataPool.Remove(entity);
+    mLifetimeDataPool.Remove(entity);
+    return true;
 }
 
 /**

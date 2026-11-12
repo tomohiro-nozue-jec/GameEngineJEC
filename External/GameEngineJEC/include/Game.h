@@ -19,6 +19,11 @@
 #include <SDL/SDL_types.h>
 #include "Scene.h"
 #include "Renderer.h"
+#include "EntityRegistry.h"
+#include "ComponentDataPool.h"
+#include "TransformData.h"
+#include "VelocityData.h"
+#include "LifetimeData.h"
 
 /**
  * @brief ゲーム全体を管理するクラス
@@ -96,16 +101,54 @@ public:
     }
 
     /**
-     * @brief アクター追加
-     * @param actor 追加するアクター
+     * @brief Entityを生成する（Actorとは独立）
+     * @return 生成されたEntity
      */
-    void AddActor(class Actor* actor);
+    [[nodiscard]] Entity SpawnEntity();
 
     /**
-     * @brief アクター削除
-     * @param actor 削除するアクター
+     * @brief Entityを破棄する（関連ComponentDataも除去）
+     * @param entity 破棄対象Entity
+     * @return 破棄に成功したらtrue
      */
-    void RemoveActor(class Actor* actor);
+    bool DestroyEntity(const Entity& entity);
+
+    /**
+     * @brief Entityが有効かどうかを判定する
+     * @param entity 判定対象Entity
+     * @return 有効ならtrue
+     */
+    [[nodiscard]] bool IsEntityAlive(const Entity& entity) const { return mEntityRegistry.IsValid(entity); }
+
+    /**
+     * @brief TransformDataプールを取得
+     */
+    [[nodiscard]] ComponentDataPool<TransformData>& GetTransformDataPool() { return mTransformDataPool; }
+
+    /**
+     * @brief VelocityDataプールを取得
+     */
+    [[nodiscard]] ComponentDataPool<VelocityData>& GetVelocityDataPool() { return mVelocityDataPool; }
+
+    /**
+     * @brief LifetimeDataプールを取得
+     */
+    [[nodiscard]] ComponentDataPool<LifetimeData>& GetLifetimeDataPool() { return mLifetimeDataPool; }
+
+    /**
+     * @brief TransformDataプールを取得（const）
+     */
+    [[nodiscard]] const ComponentDataPool<TransformData>& GetTransformDataPool() const { return mTransformDataPool; }
+
+    /**
+     * @brief VelocityDataプールを取得（const）
+     */
+    [[nodiscard]] const ComponentDataPool<VelocityData>& GetVelocityDataPool() const { return mVelocityDataPool; }
+
+    /**
+     * @brief LifetimeDataプールを取得（const）
+     */
+    [[nodiscard]] const ComponentDataPool<LifetimeData>& GetLifetimeDataPool() const { return mLifetimeDataPool; }
 
     /**
      * @brief レイヤー情報取得
@@ -311,6 +354,21 @@ public:
     void UnloadAnimationData(const std::string& fileName);
 
 private:
+    friend class Actor;
+    friend class Scene;
+
+    /**
+     * @brief アクター追加（内部管理用）
+     * @param actor 追加するアクター
+     */
+    void AddActor(class Actor* actor);
+
+    /**
+     * @brief アクター削除（内部管理用）
+     * @param actor 削除するアクター
+     */
+    void RemoveActor(class Actor* actor);
+
     /**
      * @brief 入力処理
      */
@@ -350,4 +408,9 @@ private:
     std::unordered_map<std::string, std::vector<Actor*>> mLayer; ///< レイヤーマップ
 
     std::unique_ptr<Scene> mNowScene; ///< 現在のシーン
+
+    EntityRegistry mEntityRegistry; ///< Entityレジストリ
+    ComponentDataPool<TransformData> mTransformDataPool; ///< TransformDataプール
+    ComponentDataPool<VelocityData> mVelocityDataPool; ///< VelocityDataプール
+    ComponentDataPool<LifetimeData> mLifetimeDataPool; ///< LifetimeDataプール
 };
