@@ -25,7 +25,7 @@ void ECSTestScene::LoadData()
 		auto cm = a->CreateComponent<CameraComponent>();
 
 		//カメラの視点、注視点を設定する
-		auto camPos = Vector3(-1500.0f, 1000.0f, 2400.0f);
+		auto camPos = Vector3(-1500.0f, 1000.0f, 2400.0f*3);
 		auto camTarget = Vector3(1200.0f, 2000.0f, 0.0f);
 
 		//カメラの視点に移動
@@ -60,10 +60,13 @@ void ECSTestScene::LoadData()
 	mComponentMoveComponents.reserve(kComponentCubeCount);
 	mComponentBaseForwardSpeeds.reserve(kComponentCubeCount);
 
-	constexpr int gridX = 40;
-	constexpr float spacing = 120.0f;
+	// ECSモードとMoveComponentモードの切り替え
+	// Fireボタンを押すと切り替わる
+	// gridX * gridY = 10000個のキューブを生成する
+	constexpr int gridX = 80;
+	constexpr float spacing = 60.0f;
 
-	//立方体モデルの読み込み（ECS + Hybrid）
+	//立方体モデルの読み込み（ECS + Hybrid
 	for (size_t i = 0; i < kCubeCount; ++i)
 	{
 		const int xIndex = static_cast<int>(i % gridX);
@@ -112,7 +115,7 @@ void ECSTestScene::LoadData()
 			-500.0f);
 
 		auto* cubeActor = mGame->SpawnActor<CubeActor>();
-		cubeActor->SetExecutionMode(ExecutionMode::ActorOnly);
+		cubeActor->SetExecutionMode(ExecutionMode::Hybrid);
 		cubeActor->InitObject(40.0f, 40.0f, 40.0f);
 		cubeActor->SetPosition(spawnPos);
 
@@ -153,6 +156,7 @@ void ECSTestScene::UpdateGame()
 {
 	Scene::UpdateGame();
 
+	// ECSモードとMoveComponentモードの切り替え
 	if (mGame->GetInputSystem()->GetActionMapingState("Fire") == EPressed)
 	{
 		mUseEcsMode = !mUseEcsMode;
@@ -201,6 +205,7 @@ void ECSTestScene::UpdateGame()
 		}
 	}
 
+	// ECSモードの場合、MovementSystemを使用してTransformDataとVelocityDataを更新
 	if (mUseEcsMode)
 	{
 		// MovementSystemを使用してTransformDataとVelocityDataを更新
@@ -218,6 +223,7 @@ void ECSTestScene::UpdateGame()
 
 	if (mUseEcsMode)
 	{
+		// ECSモードでは、TransformDataを使用してCubeActorの位置を更新
 		for (size_t i = 0; i < mCubeActors.size() && i < mCubeEntities.size(); ++i)
 		{
 			CubeActor* cubeActor = mCubeActors[i];
@@ -228,6 +234,8 @@ void ECSTestScene::UpdateGame()
 			}
 
 			const TransformData& transformData = transformPool.Get(cubeEntity);
+			//結局、Hybridモードであっても、TransformDataの値をCubeActorに反映させる必要がある
+			//むしろコスパが悪い、、、今回は時間がないので、あれだけど
 			cubeActor->SetPosition(transformData.Position);
 			cubeActor->SetRotation(transformData.Rotation);
 			cubeActor->SetScale(transformData.Scale);
@@ -249,6 +257,7 @@ void ECSTestScene::UpdateGame()
 	}
 	else
 	{
+		// MoveComponentモードでは、MoveComponentを使用してCubeActorの位置を更新
 		for (size_t i = 0; i < mComponentCubeActors.size() && i < mComponentMoveComponents.size(); ++i)
 		{
 			CubeActor* cubeActor = mComponentCubeActors[i];
@@ -276,7 +285,7 @@ void ECSTestScene::UpdateGame()
 		oss << (mUseEcsMode ? "Mode: ECS" : "Mode: MoveComponent")
 			<< " | "
 			<< std::fixed << std::setprecision(2) << (GetDeltaTime() * 1000.0f) << " ms/frame";
-		mDebugPrint->SetString(oss.str(), Vector2(0.f, 0.f), Color::Red, 32);
+		mDebugPrint->SetString(oss.str(), Vector2(0.f, 32.f), Color::Red, 32);
 	}
 }
 

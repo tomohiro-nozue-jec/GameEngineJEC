@@ -175,10 +175,6 @@
     <ClCompile Include="Main.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_DEBUG;_CONSOLE;BT_THREADSAFE=1;BT_USE_DOUBLE_PRECISION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="MoveComponent.cpp">
-      <SubType>
-      </SubType>
-    </ClCompile>
     <ClCompile Include="PlayerActor.cpp" />
     <ClCompile Include="PlayerAnimationStateMachine.cpp" />
     <ClCompile Include="PlayerComponent.cpp" />
@@ -216,10 +212,6 @@
     <ClInclude Include="HelloGameAbility.h" />
     <ClInclude Include="HitReactGameAbility.h" />
     <ClInclude Include="JumpGameAbility.h" />
-    <ClInclude Include="MoveComponent.h">
-      <SubType>
-      </SubType>
-    </ClInclude>
     <ClInclude Include="PlayerActor.h" />
     <ClInclude Include="PlayerAnimationStateMachine.h" />
     <ClInclude Include="PlayerAttributeSet.h" />
