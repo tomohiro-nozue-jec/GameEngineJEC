@@ -52,6 +52,12 @@
     <ClCompile Include="TimeLineTestScene.cpp">
       <Filter>ソースファイル\Scene</Filter>
     </ClCompile>
+    <ClCompile Include="ECSTestScene.cpp">
+      <Filter>ソースファイル\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="MoveComponent.cpp">
+      <Filter>ソースファイル\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ヘッダーファイル">
@@ -148,6 +154,12 @@
     </ClInclude>
     <ClInclude Include="HitReactGameAbility.h">
       <Filter>ヘッダーファイル\GameAbility</Filter>
+    </ClInclude>
+    <ClInclude Include="ECSTestScene.h">
+      <Filter>ヘッダーファイル\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="MoveComponent.h">
+      <Filter>ソースファイル\Component</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
