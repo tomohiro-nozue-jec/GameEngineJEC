@@ -309,6 +309,7 @@
     </ClInclude>
     <ClInclude Include="LifetimeData.h" />
     <ClInclude Include="MouseCursorActor.h" />
+    <ClInclude Include="MovementSystem.h" />
     <ClInclude Include="PawnActor.h" />
     <ClInclude Include="PhysBox2D.h" />
     <ClInclude Include="PlayerControllerActor.h" />
