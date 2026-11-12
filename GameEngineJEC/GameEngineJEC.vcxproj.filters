@@ -468,6 +468,18 @@
     <ClInclude Include="ExecutionMode.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
+    <ClInclude Include="TransformData.h">
+      <Filter>ヘッダーファイル\ComponentData</Filter>
+    </ClInclude>
+    <ClInclude Include="ComponentDataPool.h">
+      <Filter>ヘッダーファイル\ComponentData</Filter>
+    </ClInclude>
+    <ClInclude Include="VelocityData.h">
+      <Filter>ヘッダーファイル\ComponentData</Filter>
+    </ClInclude>
+    <ClInclude Include="LifetimeData.h">
+      <Filter>ヘッダーファイル\ComponentData</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\BasicMesh.frag">
@@ -558,6 +570,9 @@
     </Filter>
     <Filter Include="ヘッダーファイル\Entity">
       <UniqueIdentifier>{f3ac00bf-9489-46b4-90f4-1d47a090a735}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\ComponentData">
+      <UniqueIdentifier>{67c7512f-94d1-4876-bb3c-899eeeaa3c90}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

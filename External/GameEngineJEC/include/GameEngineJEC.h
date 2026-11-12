@@ -67,6 +67,12 @@
 #include "EntityRegistry.h"
 #include "ExecutionMode.h"
 
+//ComponentData
+#include "TransformData.h"
+#include "VelocityData.h"
+#include "LifetimeData.h"
+#include "ComponentDataPool.h"
+
 //System
 #include "Renderer.h"
 #include "EffectSystem.h"

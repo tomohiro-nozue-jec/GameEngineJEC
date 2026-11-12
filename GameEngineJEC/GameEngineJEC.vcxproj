@@ -294,6 +294,7 @@
     <ClInclude Include="ArrowComponent.h" />
     <ClInclude Include="CharacterMoveComponent.h" />
     <ClInclude Include="Collider2DComponent.h" />
+    <ClInclude Include="ComponentDataPool.h" />
     <ClInclude Include="ControllerActor.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="EntityRegistry.h" />
@@ -306,6 +307,7 @@
       <SubType>
       </SubType>
     </ClInclude>
+    <ClInclude Include="LifetimeData.h" />
     <ClInclude Include="MouseCursorActor.h" />
     <ClInclude Include="PawnActor.h" />
     <ClInclude Include="PhysBox2D.h" />
@@ -367,7 +369,9 @@
     <ClInclude Include="TargetComponent.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="TimeLineComponent.h" />
+    <ClInclude Include="TransformData.h" />
     <ClInclude Include="UIScreen.h" />
+    <ClInclude Include="VelocityData.h" />
     <ClInclude Include="VertexArray.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
